@@ -64,7 +64,7 @@ Prospero is the codename for BitHub's next major update. Prospero runs his islan
   - It only has Sem 2 data.
 
 ### 2.4 Content
-- Meghana Garg replaces Minisha Singhal as content curator. Her notes have **not arrived yet**, so §6.3 defines the intake format she should follow.
+- Meghana Garg replaces Minisha Singhal and has supplied fresh notes. Meghana has **no active tasks right now**. Anant and Claude organise the notes into the §6.3 layout once they are on disk; they had not arrived on this machine as of 2026-12-04.
 - `CreatorsSection.jsx` still lists Minisha. It changes in the first frontend PR.
 
 ---
@@ -268,7 +268,7 @@ Full specs (tables, endpoints, screens, tests, definition of done) are in [`MODU
   - The hardcoded secrets and global progress are removed.
 - **M4 Faculty finder:** opt-in only. A faculty member signs in, consents, and chooses what to show. Status is computed from the timetable plus a manual "away until" setting. Faculty who haven't consented never appear.
 
-### 6.3 Content intake (M9, Meghana)
+### 6.3 Content intake (M9: Anant + Claude, organising the notes Meghana supplied)
 ```
 Study Material/<CODE>/MOD<n>/<kind>/<CODE>_M<n>_<kind>_<short-slug>.pdf
    kind ∈ handwritten | quick | full | slides
@@ -296,13 +296,13 @@ Study Material/<CODE>/manifest.json   ← title, author/credit, source, pages, k
 
 | Person | Role in Prospero | Owns | Pairs with |
 |---|---|---|---|
-| **Anant Acharya** | Lead and integrator. The only person who opens upstream PRs | M0 bedrock, M12 admin gateway, M10 | Mohnish (M1/M2), Harshita (M5), Claude (everything) |
+| **Anant Acharya** | Lead and integrator. The only person who opens upstream PRs | M0 bedrock, M12 admin gateway, M7 subject pages, M9 notes intake; co-owns M6, M10, M11 | Krishna (pair programming), Mohnish (M1/M2), Claude (everything); reviews Harshita's M5 |
+| **Krishna Maheshwari** | Backend engineer. Video curation is already done | Pair programs M0 and M12 with Anant; co-owns M8 lectures integration, M6 Labs & Practice hub, M10 DSA makeover, M11 lab simulators | Anant |
 | **Mohnish Agarwal** | Backend and full-stack | M1 Clubs, M2 Lost & Found | Anant |
-| **Harsh Patidar** | Data and backend | M3 Classroom finder, M4 Faculty finder, timetable and calendar collection | Anant (API review), Harshita (UI) |
-| **Harshita** | Frontend implementer | D (design kit), M5 UI, M6 hub, M7 UI | Garima (mockups), Anant (M5 logic) |
-| **Garima Sharma** | Design lead | D: paper mockups, then photographs, then the screen specs Harshita builds from | Harshita |
-| **Meghana Garg** | Content curator (replaces Minisha) | M9 notes intake and manifests | Krishna (video-to-topic mapping) |
-| **Krishna Maheshwari** | Video curator and service (proposed; to be confirmed) | M8 lectures, video spreadsheets per subject | Meghana, Anant |
+| **Harsh Patidar** | Data and backend | M3 Classroom finder, M4 Faculty finder, timetable and calendar collection | Anant (API review) |
+| **Harshita** | SGPA/CGPA calculator, end to end | M5: (1) decide the UI, (2) make it work, (3) collect accurate data for every degree and semester. Also agrees the brand kit with Garima | Garima (brand kit, GPA mockup), Anant (review) |
+| **Garima Sharma** | Design lead | D: the brand kit (with Harshita), plus a hand-drawn sketch and a Figma or Claude Artifact mockup for every UI part, each reviewed with Anant and Harshita | Harshita, Anant |
+| **Meghana Garg** | Notes contributor (replaces Minisha) | **No active tasks right now.** Supplied the fresh notes, which Anant and Claude organise (M9) | n/a |
 | **Suraj / Anurag** | Upstream maintainers | Merging frontend PRs, the DNS decision | Anant |
 | **Claude** | Orchestrator | Keeping PLAN and MODULES current, scaffolding, test harnesses, reviews, consistency checks | Everyone, through Anant |
 
@@ -317,19 +317,20 @@ Study Material/<CODE>/manifest.json   ← title, author/credit, source, pages, k
   - Test under a cleanUrls emulator.
   - Then open the PR to `Suraj766325/BitHuB` master.
 - **One feature flag per module** in `src/config.js` (`FEATURES.clubs`, …), so half-finished work can merge without showing.
-- **Mockups:** Garima photographs paper sketches into `docs/prospero/mockups/<module>/`. Harshita turns them into a screen spec (`docs/prospero/screens/<module>.md`) before writing code.
+- **Mockups:** for each UI part, Garima delivers a hand-drawn sketch (photographed into `docs/prospero/mockups/<part>/`) and a Figma frame or Claude Artifact, then reviews it with Anant and Harshita. Nobody builds a screen until its mockup is marked approved. Whoever builds it then writes the screen spec (`docs/prospero/screens/<part>.md`). The UI parts, deadlines and required states are listed in `MODULES.md` → D.
+- **Goals are pass/fail.** Every module in `MODULES.md` lists goals that can be checked by looking, running or counting. "Done" means every goal has been shown to Anant.
 - **Status:** each module in `MODULES.md` has a status line (`planned` → `in progress` → `in review` → `live`). Owners update it in their PRs.
 
 ---
 
 ## 8. Timeline (weeks starting Mon 2026-12-07)
 
-| Weeks | Bedrock (backend crew) | Surface (design crew) | Content crew |
+| Weeks | Backend crew (Anant, Krishna, Mohnish, Harsh) | Design + GPA (Garima, Harshita) | Notes (Anant + Claude) |
 |---|---|---|---|
-| **0: 1–2** | Mumbai EC2 + Elastic IP, Node 22; legacy hardening PR; `api/` skeleton, migrations, CI; auth on a Clerk dev instance; DNS request to Suraj; S3 bucket; Harsh collects timetable, academic calendar and holiday list | Garima: paper mockups for home, GPA, rooms, clubs, lost & found. Harshita: hash router, tokens, `src/ui` kit | Meghana: intake convention, first two subjects. Krishna: confirm role, Sem 1 video sheets |
-| **1: 3–6** | M3 rooms API + import; M1 clubs API; M2 lost & found API; email outbox (gated); M12 admin v1 (queues, import, audit) | M5 GPA calculator (**ships first**); rooms UI; clubs UI; lost & found UI | Manifests for all Sem 1 and 2 subjects |
-| **2: 7–10** | M8 lectures in `api/`; M7 content API; M4 faculty API + consent flow | M6 Labs & Practice hub; M7 subject and module pages; faculty UI | Video sheets for Sem 1 and 2 imported; Sem 3 started |
-| **3: 11+** | Ranking and analytics (optional); performance pass | M10 DSA makeover; M11 simulators (EE, then EC, PH, CH) | Ongoing |
+| **0: 1–2** | Anant + Krishna: Mumbai EC2 + Elastic IP, Node 22, legacy hardening PR, `api/` skeleton with migrations and CI, auth on a Clerk dev instance, S3 bucket, hash router. Anant: DNS request to Suraj. Harsh: collects the timetable, academic calendar and holiday list. Mohnish: club list and coordinators | Week 1: Garima + Harshita agree the brand kit. Week 2: home and GPA mockups (sketch + Figma/Artifact), reviewed. Harshita: GPA UI decided (M5 step 1), starts collecting programme data | Organise Meghana's notes once they're on disk; first two subjects with manifests |
+| **1: 3–6** | M3 rooms API + import (Harsh); M1 clubs and M2 lost & found APIs (Mohnish); email outbox, gated (Anant); M12 admin v1 (Anant + Krishna) | Harshita: M5 steps 2–3, **GPA ships first**. Garima: sign-in, rooms, clubs, lost & found and admin mockups by their dates | Manifests for all Sem 1 and Sem 2 subjects |
+| **2: 7–10** | M8 lectures integration (Krishna + Anant); M7 content API; M4 faculty API + consent (Harsh); M6 hub (Krishna + Anant) | Garima: hub, subject/module and faculty mockups. Harshita: GPA data for any programmes still pending | Notes appear in the M7 tabs |
+| **3: 11+** | M10 DSA makeover and M11 simulators (Krishna + Anant: EE, then EC, PH, CH); performance pass | Garima: DSA and simulator shell mockup | Ongoing |
 
 Each wave ends with **one upstream PR** per feature, after a full cleanUrls test and a mobile check.
 
@@ -342,6 +343,7 @@ Each wave ends with **one upstream PR** per feature, after a full cleanUrls test
 | No DNS access to bithub.co.in | medium | auth and email domain | Path B is designed in from the start; only `provider.ts` changes |
 | Institute email policy forbids bulk mail | medium | club notifications | Email behind a flag; the in-app feed still works; digests are opt-in |
 | Clerk free-tier limits or pricing change | low | auth cost | The provider interface allows a move to Path B |
+| GPA data incomplete or inconsistent across documents | medium | wrong SGPA shown | Official sources only, cited per number; second-person check; missing programmes show "data pending" |
 | Faculty don't opt in | high | M4 thin | Ship M4 last; useful even with a few faculty; never list without consent |
 | Timetable data is messy or changes mid-semester | high | M3 wrong answers | Effective date ranges, versioned imports with diff and rollback, "last updated" shown |
 | Upstream merge delays | medium | slower releases | Batch PRs, feature flags, keep PRs small and well described |
@@ -361,11 +363,11 @@ Each wave ends with **one upstream PR** per feature, after a full cleanUrls test
 ---
 
 ## 11. Immediate next actions
-- [ ] **Anant:** send Suraj the DNS request (template in `MODULES.md` → M0), confirm Krishna's role, ask the institute about the email policy.
-- [ ] **Anant + Claude:** Mumbai EC2, hardening PR, `api/` skeleton.
-- [ ] **Garima:** five paper mockups (home with Labs & Practice entry, GPA, rooms, clubs, lost & found).
-- [ ] **Harshita:** hash router and tokens PR on `bit_jaipur`; replace Minisha with Meghana in `CreatorsSection`.
+- [ ] **Anant:** send Suraj the DNS request (template in `MODULES.md` → M0); ask the institute about the email policy; copy Meghana's notes onto disk for M9.
+- [ ] **Anant + Krishna (+ Claude):** Mumbai EC2, hardening PR, `api/` skeleton, hash router; replace Minisha with Meghana in `CreatorsSection`.
+- [ ] **Garima + Harshita:** agree the brand kit (`MODULES.md` → D, deliverable 1) by the end of week 1.
+- [ ] **Garima:** home and GPA mockups (hand-drawn + Figma or Claude Artifact) ready for review with Anant and Harshita in week 2.
+- [ ] **Harshita:** M5 step 1 (decide the GPA UI with Garima), then list every programme and semester and find the official source document for each.
 - [ ] **Harsh:** get the CR-1 to CR-15 timetable, academic calendar and holiday list (whatever format exists).
 - [ ] **Mohnish:** list of clubs and their current coordinators; draft the club and event fields with Anant.
-- [ ] **Meghana:** deliver notes using §6.3's layout.
-- [ ] **Anant:** send the syllabus and marks distribution for every programme and semester (M5 data).
+- [ ] **Meghana:** nothing for now.

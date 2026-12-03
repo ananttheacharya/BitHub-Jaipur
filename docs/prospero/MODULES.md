@@ -3,7 +3,9 @@
 **Companion to:** [`PLAN.md`](PLAN.md) (read that first) · **Version:** v1, 2026-12-04
 
 Each module below uses the same sections, so agents and people can scan them the same way:
-**Status · Owner · Purpose · Stack · Data model · API · Frontend · Security & privacy · Tests · Done when · Depends on**
+**Status · Owner · Purpose · Stack · Data model · API · Frontend · Security & privacy · Tests · Goals · Depends on**
+
+**Goals** are pass/fail checks. A module is finished only when every goal is true and has been demonstrated to Anant. If a goal can't be checked by looking, running or counting, rewrite it.
 
 ## Conventions for all modules
 - **API base:** `/v2`, served by `BitHub-Jaipur/api/`. JSON only. Errors look like `{ "error": { "code": "SNAKE_CASE", "message": "…", "details"?: … } }`.
@@ -19,7 +21,7 @@ Each module below uses the same sections, so agents and people can scan them the
 ---
 
 ## M0 · Platform bedrock: API, auth, infra, CI
-**Status:** planned · **Owner:** Anant (+ Claude)
+**Status:** planned · **Owner:** Anant + Krishna Maheshwari (pair programming) (+ Claude)
 
 **Purpose:** everything the features stand on: the new API service, identity, roles, audit, email outbox, media, deployment, backups and CI.
 
@@ -123,7 +125,7 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 
 **Tests:** domain rule (accepted and rejected addresses, uppercase, subdomain tricks such as `a@bitmesra.ac.in.evil.com`), role guards, audit row written on every mutating route (a test helper asserts this), outbox retry and backoff, upload rejecting a spoofed MIME type and stripping EXIF (checked against a fixture with GPS data), webhook signature rejection.
 
-**Done when:**
+**Goals (all must hold):**
 - `/v2/health` is green on the Mumbai host behind HTTPS.
 - CI is green on `prospero`.
 - Path A or Path B sign-in works end to end with a real `@bitmesra.ac.in` inbox.
@@ -210,7 +212,7 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 - The digest has no duplicates and respects suppressions.
 - An unsubscribe token works without a session.
 
-**Done when:**
+**Goals (all must hold):**
 - A real coordinator has been verified through the admin queue and has posted an event.
 - A follower sees it in the feed.
 - With the email flag on in staging, the digest arrives in an `@bitmesra.ac.in` inbox with a working unsubscribe link.
@@ -260,7 +262,12 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 
 **Tests:** anonymous users get no email field; the 30-day expiry and renew limit work; the auto-hide threshold works; owner-only edits are enforced.
 
-**Done when:** posting, resolving and expiry all work in production, and the moderation queue in M12 handles a test report.
+**Goals (all must hold):**
+1. In production, a signed-in student can post a lost item and a found item with a photo, and the stored photo has no EXIF data (checked with `exiftool`).
+2. An anonymous visitor's API response for any item contains no email field (automated test).
+3. An item past `expires_at` shows as expired within 24 hours, and its owner got the renew email.
+4. Three reports on one item hide it automatically. An organizer can restore or remove it from the M12 queue, and an audit row is written.
+5. A sixth post in one day by the same user is rejected with `429`.
 
 **Depends on:** M0, M12.
 
@@ -324,7 +331,12 @@ calendar.csv  : date,kind,follows_weekday,label,source
 - A missing calendar day.
 - Importer: bad weekday, unknown room, overlapping slots in the same room (rejected in the dry run).
 
-**Done when:** the real timetable and calendars are imported, and spot checks against 10 real time and room pairs agree with reality.
+**Goals (all must hold):**
+1. The current semester's timetable for all 15 rooms, the academic calendar and the holiday list are imported through the admin gateway, with the import batch IDs recorded.
+2. 10 spot checks (room + date + time, picked by someone other than Harsh, covering at least 3 weekdays and 1 swapped or holiday day) all match what is actually happening.
+3. All the edge-case tests listed above pass in CI.
+4. `/v2/rooms/free` answers in under 300 ms (p95) from the Mumbai host.
+5. The UI shows when the timetable was last updated and which calendar it uses.
 
 **Depends on:** M0, M12 (import UI). Data from Harsh.
 
@@ -369,16 +381,28 @@ calendar.csv  : date,kind,follows_weekday,label,source
 
 **Tests:** a non-consenting faculty member is invisible everywhere; visibility levels are respected; away entries override the timetable; revoking consent takes effect at once.
 
-**Done when:** at least 5 faculty have opted in, and their statuses match reality across a week of spot checks.
+**Goals (all must hold):**
+1. At least 5 faculty have opted in through the consent screen, and each consent row records the text version they agreed to.
+2. Across one teaching week, 10 status spot checks for those faculty match reality.
+3. A faculty member who has not consented, or has revoked consent, appears in no API response (automated test across every `/v2/faculty*` route).
+4. Each visibility level shows exactly the fields it promises (automated test).
 
 **Depends on:** M3 (timetable with `faculty_id`), M0, M12.
 
 ---
 
 ## M5 · SGPA / CGPA calculator
-**Status:** planned · **Owner:** Anant (logic and data) + Harshita (UI)
+**Status:** planned · **Owner:** Harshita (UI, engine and data, end to end) · **Reviewer:** Anant
 
 **Purpose:** students choose degree → specialisation → semester, enter expected marks per subject, and see SGPA, then CGPA across semesters. A reverse mode shows what they need for a target.
+
+**Work plan** (in this order; each step ends with a review by Anant before the next starts):
+
+| Step | What | Output | Pass/fail check |
+|---|---|---|---|
+| 1. Decide the UI | Agree the calculator flow with Garima, using Garima's hand-drawn sketch and Figma or Claude Artifact mockup (see D) | Signed-off mockup + `docs/prospero/screens/gpa.md` | Anant, Garima and Harshita have signed off. The spec names the one primary action, every input, every state (empty, partial, complete, data pending, invalid mark) and the mobile and desktop layouts |
+| 2. Make it work | Build `engine.js` plus the `/#/gpa` screens | Working calculator on a preview build | All engine tests pass. Forward and reverse modes agree. It works at 360 px and 1280 px, in both themes, and with the keyboard only |
+| 3. Collect the data | Credits, mark components and grade bands for **every degree (BTech + each specialisation, BCA, BSc, BBA) and every semester** | One JSON file per programme in `data/` and a `data/SOURCES.md` | Every number cites its source document and page. A second person (Anant) has checked 100% of grade bands and at least 20% of subjects against the sources |
 
 **Stack:** **frontend only.** A pure TypeScript/JS module `src/features/gpa/engine.js` with versioned JSON data in `src/features/gpa/data/`. No API is needed. Optional account sync comes later through `/v2/me/gpa` (a JSON blob).
 
@@ -401,7 +425,10 @@ calendar.csv  : date,kind,follows_weekday,label,source
 }
 // data/grade-scales.json  → { "bit-ug-2024": { "bands": [ { "min": 90, "grade": "…", "points": 10 }, … ], "fail": { … } } }
 ```
-> The grade bands, credits and component weights are **not assumed**. They are filled only from the syllabus and regulations Anant sends. Until then the UI shows "data pending" for that programme.
+> **Accuracy rules for the data:**
+> - Grade bands, credits and component weights are **never assumed or copied from another college**. They come only from official BIT documents: the scheme of study and syllabus for each programme, and the academic regulations. If a programme has no document, its entry stays `"status": "pending"` and the UI says "data pending".
+> - Every subject entry carries `"source": "<document> p.<page>"`.
+> - Where documents disagree (for example, two syllabus versions), record both in `SOURCES.md` and ask Anant before choosing.
 
 **Engine:**
 - `subjectPercent = Σcomponent / Σmax × 100` → grade band → points.
@@ -419,14 +446,21 @@ calendar.csv  : date,kind,follows_weekday,label,source
 
 **Tests:** engine unit tests (hand-worked examples from the regulations), every data file passes the schema check, credits per semester match the syllabus totals, and the reverse mode reproduces the forward result.
 
-**Done when:** every programme with supplied data validates, and three hand-calculated real transcripts match to 2 decimals.
+**Goals (all must hold):**
+1. The UI is signed off (step 1) before any screen code is merged.
+2. Data files exist for BTech (every specialisation), BCA, BSc and BBA, covering every semester. Each is either complete or explicitly marked `pending` with the reason in `SOURCES.md`.
+3. Every data file passes the JSON Schema check in CI, and each semester's credit total equals the total stated in its source document.
+4. Three real result sheets (from volunteers, with names removed) give the same SGPA and CGPA as the calculator to 2 decimals.
+5. Reverse mode: for 10 random targets, putting the suggested marks back into forward mode reaches the target.
+6. It works with no network after first load, and a reload keeps the entered marks.
+7. It ships to production in Phase 1, as the first Prospero feature.
 
-**Depends on:** syllabus and regulations data from Anant; D (UI kit).
+**Depends on:** D (brand kit and the GPA mockup); official syllabus and regulation documents.
 
 ---
 
 ## M6 · Labs & Practice hub
-**Status:** planned · **Owner:** Harshita (UI) + Anant
+**Status:** planned · **Owner:** Krishna Maheshwari + Anant
 
 **Purpose:** gather every lab, simulator and practice mode behind one home-page entry.
 
@@ -446,14 +480,19 @@ calendar.csv  : date,kind,follows_weekday,label,source
 
 **Tests:** every registry `href` resolves under a cleanUrls emulator (`node tools/check-links.js`); the Sem filter works; existing DSA/DSD URLs still work, so bookmarks don't break.
 
-**Done when:** every lab and practice entry that exists today is reachable from `/#/labs` and the old buttons are gone, checked in production.
+**Goals (all must hold):**
+1. Every lab, simulator, judge and practice mode that exists today (DSD, DSA, CS24102 judge, the LabDashboard labs, per-subject practice) is in the registry and reachable from `/#/labs` in production.
+2. The separate DSA and DSD buttons and the per-semester "LABS" buttons are gone from the home page.
+3. `tools/check-links.js` passes under the cleanUrls emulator, and old DSA/DSD URLs still open the same pages.
+4. Each subject page has exactly one shortcut line to its lab and practice entries.
+5. The hub matches its approved mockup (D).
 
-**Depends on:** D (design kit), the hash router.
+**Depends on:** D (brand kit and the hub mockup), the hash router.
 
 ---
 
 ## M7 · Subject page makeover
-**Status:** planned · **Owner:** Harshita (UI) · Meghana (content) · Krishna (videos)
+**Status:** planned · **Owner:** Anant (UI, built from Garima's approved mockups) · Krishna (videos, API) · notes organised by Anant + Claude (M9)
 
 **Purpose:** a modules-first subject experience in which notes and videos are rich but uncluttered.
 
@@ -490,14 +529,19 @@ calendar.csv  : date,kind,follows_weekday,label,source
 
 **Tests:** the module page renders with any mix of empty tabs; videos are lazily embedded (no iframe before a click); the snapshot matches the API shape (contract test); the 360 px layout has no horizontal scroll.
 
-**Done when:** all Sem 1 and Sem 2 subjects are served from the API, with notes in the new tabs and videos for at least 80% of topics.
+**Goals (all must hold):**
+1. All Sem 1 and Sem 2 subjects are served from `/v2/subjects`, and the hardcoded `SUBJECTS_REGISTRY` and semester lists are deleted from the frontend.
+2. Every module of those subjects has at least one notes tab with content, and at least 80% of topics have one or more videos.
+3. No YouTube iframe exists in the page until a "Watch" pill is clicked (automated test).
+4. At 360 px the page has no horizontal scroll, and the module cards are the first thing below the header.
+5. With the API stopped, the page still renders from the bundled snapshot.
 
 **Depends on:** M8, M9, D.
 
 ---
 
 ## M8 · Lectures (video) service
-**Status:** planned · **Owner:** Krishna Maheshwari (proposed; Anant to confirm)
+**Status:** curation done; integration planned · **Owner:** Krishna Maheshwari + Anant
 
 **Purpose:** curated per-topic YouTube lectures (at most two options), imported from spreadsheets, with progress tracked per user.
 
@@ -535,18 +579,23 @@ calendar.csv  : date,kind,follows_weekday,label,source
 
 **Worker:** a weekly link check calls `https://www.youtube.com/oembed?url=…`. A 404 or 401 sets `is_available=false`, the video is hidden in the UI, and it lands in the admin queue. No YouTube Data API key is needed.
 
-**Curation rules (for Krishna and Meghana):** at most two options per topic. Prefer under 30 minutes, clear audio, matching syllabus depth, and a mix of English and Hindi where possible. Never more than one video from the same channel per topic.
+**Curation rules (Krishna's existing curation follows them; any future additions must too):** at most two options per topic. Prefer under 30 minutes, clear audio, matching syllabus depth, and a mix of English and Hindi where possible. Never more than one video from the same channel per topic.
 
 **Tests:** parser fixtures (Krishna's 5 sheets plus malformed cases); the import is idempotent (re-importing the same file gives an empty diff); progress is isolated per user.
 
-**Done when:** the Sem 2 sheets are imported under course codes, the Sem 1 sheets are delivered, and the link checker has run.
+**Goals (all must hold):**
+1. All of Krishna's existing sheets are imported under course codes. Re-importing the same files shows an empty diff.
+2. Every topic has at most two videos, and the parser tests cover all of Krishna's sheets plus malformed fixtures.
+3. Progress is per user: user A marking a topic done doesn't change user B's progress (automated test).
+4. The weekly link checker has run once in production, and any dead videos are in the admin queue.
+5. None of the prototype's seeded `admin`/`admin` account, hardcoded JWT secret or unauthenticated write routes exists in `api/`.
 
 **Depends on:** M0, M7 tables, M12 import UI.
 
 ---
 
 ## M9 · Content intake (notes)
-**Status:** planned · **Owner:** Meghana Garg
+**Status:** planned · **Owner:** Anant + Claude (organising the notes Meghana Garg supplied; Meghana has no active tasks)
 
 **Purpose:** a repeatable path from "Meghana has notes" to "students see them in the right module tab".
 
@@ -574,20 +623,25 @@ Study Material/<CODE>/
 **Tooling:** `tools/content-check.js <CODE>` checks that names match the convention, every file is in the manifest and every manifest path exists, PDFs are under 25 MiB (running `compress-pdfs.py` otherwise), and there are no Office lock files (`~$*`) or zips. Its output feeds `/v2/admin/import/content`.
 
 **Legacy migration:**
-- Existing `MOD<n>/*.pdf` files are classified once (default `full`) by Meghana with a helper script that writes a draft manifest.
+- Existing `MOD<n>/*.pdf` files are classified once (default `full`) by Anant + Claude, using a helper script that writes a draft manifest.
 - Existing `/study-material/...` URLs keep working; nothing is deleted.
 - Lock files and WhatsApp zips (CS24101, PE24102) are cleaned up.
 
-**Also:** replace Minisha with Meghana in `CreatorsSection.jsx` and `ProfilePics/` (frontend PR, Harshita).
+**Also:** replace Minisha with Meghana in `CreatorsSection.jsx` and `ProfilePics/` (frontend PR, Anant).
 
-**Done when:** every Sem 1 and Sem 2 subject has a validated manifest, and Meghana's new notes appear in the M7 tabs.
+**Goals (all must hold):**
+1. Meghana's notes are on disk, sorted into the layout above, and credited to "Meghana Garg" in the manifests.
+2. Every Sem 1 and Sem 2 subject has a `manifest.json` that passes `tools/content-check.js` with zero errors.
+3. No file is over 25 MiB, and no lock files or zips remain in `Study Material/`.
+4. Every old `/study-material/...` URL that worked before still works (link check over the previous file list).
+5. The notes appear in the correct M7 tabs in production.
 
 **Depends on:** M7 (the import endpoint).
 
 ---
 
 ## M10 · DSA makeover
-**Status:** planned · **Owner:** Anant (+ Claude)
+**Status:** planned · **Owner:** Anant + Krishna Maheshwari (+ Claude)
 
 **Purpose:** turn `public/dsa` into a guided path through DSA, with proper animations.
 
@@ -605,14 +659,20 @@ Study Material/<CODE>/
 
 **Tests:** extend `dsa-tools/` (`test-viz.js`, `smoke-test.js`) so every step has a visualizer and every algorithm's frames end in a correct final state; a link checker covers the external problem URLs.
 
-**Done when:** steps 1–8 are live with visualizers, and the rest are listed as "coming".
+**Goals (all must hold):**
+1. A2Z steps 1–8 are live. Each has our own explanation, at least one visualizer with step, play and scrub, and a problem list linking to takeuforward and LeetCode. Steps 9 and later are listed as "coming".
+2. `dsa-tools` tests pass. Every visualizer's frames end in the correct final state for at least 5 random inputs.
+3. The external link checker reports zero dead problem links.
+4. No text from takeuforward is copied (spot check of every step page).
+5. With `prefers-reduced-motion` set, every visualizer shows the stepped table instead of animating.
+6. The CS24201 "Exam mode" tab still serves the existing modules, PYQs and notes, and the existing DSA URLs still work.
 
 **Depends on:** M6.
 
 ---
 
 ## M11 · Lab simulators
-**Status:** planned · **Owner:** staged (Anant + Claude build the first one; others volunteer per lab)
+**Status:** planned · **Owner:** Krishna Maheshwari + Anant (+ Claude), one lab at a time
 
 **Purpose:** a simulator for each lab that follows its manual experiment by experiment, as the DSD simulator does.
 
@@ -639,7 +699,7 @@ Study Material/<CODE>/
 ---
 
 ## M12 · Admin gateway
-**Status:** planned · **Owner:** Anant (+ Claude)
+**Status:** planned · **Owner:** Anant + Krishna Maheshwari (pair programming) (+ Claude)
 
 **Purpose:** a single, strict console for every privileged action.
 
@@ -678,21 +738,55 @@ Study Material/<CODE>/
 
 **Tests:** route guard matrix (each `/v2/admin/*` route for each role, with and without MFA); four-eyes rule (self-approval rejected); an audit row exists for every admin mutation (a generic test iterates over the router); e2e smoke with Playwright for login, approving a request and seeing the audit entry.
 
-**Done when:** an external review (someone other than the author) walks through the guard matrix and finds no gaps, and the old `Admin-Dashboard/` is deleted.
+**Goals (all must hold):**
+1. The guard-matrix test covers 100% of `/v2/admin/*` routes, for each of the 5 roles, with MFA on and off, and passes in CI.
+2. The generic audit test proves every admin mutation writes an `audit_log` row, and the application database user cannot UPDATE or DELETE `audit_log` (verified with a failing query).
+3. Self-approval of a `pending_actions` entry is rejected (automated test).
+4. The Playwright smoke test (MFA sign-in → approve a coordinator request → see the audit entry) passes against the production admin host.
+5. Whichever of Anant or Krishna didn't write a given screen has walked through the checklist for it and signed it.
+6. The old `Admin-Dashboard/` folder is deleted from the repo.
 
 **Depends on:** M0.
 
 ---
 
 ## D · Design system & mockups
-**Status:** planned · **Owner:** Garima Sharma (design) → Harshita (implementation)
+**Status:** planned · **Owner:** Garima Sharma · **Works with:** Harshita (brand kit), Anant (reviews every mockup)
 
-**Purpose:** one consistent, uncluttered visual language for every Prospero surface.
+**Purpose:** one consistent, uncluttered visual language for every Prospero surface, and a reviewed mockup for every part of the UI **before** anyone builds it.
 
-**Process:**
-1. **Garima** sketches on paper. For each screen: a 360 px mobile version first, then desktop, then the empty, loading and error states. The sketches are photographed into `docs/prospero/mockups/<module>/NN-<screen>.jpg`.
-2. **Harshita** writes `docs/prospero/screens/<module>.md` for each screen: what the System 1 answer is, the single primary action, the secondary pills, the states, and which tokens and components are used. Garima signs off.
-3. **Harshita** implements in `bit-jaipur-src/src/ui/` and `src/styles/tokens.css`.
+### Deliverable 1: the brand kit (with Harshita)
+Garima and Harshita agree the kit together, since Harshita builds the first screens with it. Anant signs it off. It is one document, `docs/prospero/brand-kit.md`, plus a Figma page or Claude Artifact showing every item:
+- Colour tokens for light and dark, each with its hex value and measured contrast ratio against its background.
+- Type scale: sizes, weights and line heights for Advercase and Inter.
+- Spacing, radius, elevation and motion tokens (starting values below).
+- Icon style: one icon set, with stroke width and size.
+- A sheet of every v1 component in every state (default, hover, focus, disabled, error).
+- Five do/don't pairs showing the clutter budget.
+
+### Deliverable 2: a mockup for every UI part
+For each UI part in the table, Garima delivers, in this order:
+1. A **hand-drawn sketch** (phone first, then desktop), photographed into `docs/prospero/mockups/<part>/`.
+2. A **Figma frame or Claude Artifact** built with the brand kit, linked from `docs/prospero/mockups/<part>/README.md`.
+3. A **review with Anant and Harshita**. Changes are made, and the outcome is written in that README as "approved <date>".
+
+| UI part | Feeds | Needed by | Screens and states it must cover |
+|---|---|---|---|
+| Home page | M6 + all | Phase 0, week 2 | Labs & Practice entry, "Next up" chip, signed-in and signed-out header, both themes |
+| SGPA/CGPA calculator | M5 | Phase 0, week 2 | Programme stepper, mark entry, live SGPA, breakdown, CGPA tab, reverse mode, data pending, invalid mark |
+| Sign-in (OTP) | M0 | Phase 1, week 3 | Email entry, wrong domain, code entry, wrong or expired code, signed in |
+| Classroom finder | M3 | Phase 1, week 3 | Free now, pick a time, grid view, holiday, calendar unknown |
+| Clubs | M1 | Phase 1, week 4 | Feed, club page, event page, follow, coordinator request, new event sheet, empty club |
+| Lost & Found | M2 | Phase 1, week 4 | Lost/found list, filters, item detail (signed in and out), 3-step post sheet, resolved, expired |
+| Admin gateway | M12 | Phase 1, week 5 | Overview, a queue, an entity page with audit history, the four-eyes approval, the typed confirm dialog |
+| Labs & Practice hub | M6 | Phase 2, week 7 | Sem switch, card groups, "beta" and "soon" states |
+| Subject + module pages | M7 | Phase 2, week 7 | Module cards, notes tabs (with and without content), "Watch · 2" opened and closed, PYQ and book sheets |
+| Faculty finder | M4 | Phase 2, week 8 | Search, status card for each visibility level, faculty consent screen, away setting |
+| DSA and simulator shell | M10, M11 | Phase 3, week 11 | Shared header, step page with player controls, reduced-motion version |
+
+### How the work is checked
+- The person who will build a screen turns its approved mockup into `docs/prospero/screens/<part>.md` (Harshita for the GPA calculator; the module owner for everything else): the System 1 answer, the single primary action, the secondary pills, every state, and which tokens and components it uses.
+- Whoever builds the screen implements it in `bit-jaipur-src/src/ui/` and `src/styles/tokens.css`. Harshita builds the tokens and the components the GPA calculator needs.
 
 **Tokens:** keep the existing palette and fonts.
 - Light: cream `#fffaf5`, maroon `#4A0E0E`, rose `#c65575`.
@@ -703,8 +797,12 @@ Add a spacing scale (4/8/12/16/24/32), radius tokens (8/12/20/pill), elevation (
 
 **Component kit (v1):** `Button` (primary, secondary, quiet), `Pill` (toggle, filter, count), `Card`, `Sheet` (bottom sheet on mobile, side panel on desktop), `Tabs`, `SegmentedControl`, `Field` (text, select, date and time, file), `EmptyState`, `Skeleton`, `Toast` (unifying the two toasts that exist), `Badge` (status).
 
-**First five mockups:** home (with the Labs & Practice entry and a "Next up" chip), GPA calculator, classroom finder, clubs feed with club page, lost & found list with the post sheet.
+**Goals (all must hold):**
+1. The brand kit is agreed by Garima and Harshita and signed off by Anant by the end of Phase 0, week 1.
+2. Every colour pair in the kit used for text passes WCAG AA (4.5:1, or 3:1 for large text) in both themes, with ratios written in the kit.
+3. Every UI part in the table has all three items (sketch, Figma or Artifact, approved review) by its "needed by" date.
+4. Every mockup covers every state listed in its row. A missing state means the mockup is not approved.
+5. Every screen follows the clutter budget: one primary action and at most three secondary pills, checked during the review.
+6. The shipped GPA and classroom screens match their approved mockups. Differences are either fixed or recorded in the screen spec with a reason.
 
-**Done when:** the kit is used by the M5 and M3 screens, both themes pass the WCAG AA contrast check, and Garima has signed off on each screen spec.
-
-**Depends on:** nothing; this starts on day one.
+**Depends on:** nothing; this starts on day one, and Phase 0 cannot finish without it.

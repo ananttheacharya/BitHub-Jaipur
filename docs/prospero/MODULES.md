@@ -7,6 +7,37 @@ Each module below uses the same sections, so agents and people can scan them the
 
 **Goals** are pass/fail checks. A module is finished only when every goal is true and has been demonstrated to Anant. If a goal can't be checked by looking, running or counting, rewrite it.
 
+## How the modules fit together
+
+**Start order** (everything is due by the end of December 2026; Anant sets the dates):
+1. **Starting now, in parallel:**
+   - **Garima + Harshita:** mockups for every UI part (D).
+   - **Anant + Krishna:** accounts, auth and verification endpoints (M0).
+   - **Harsh:** finishes the classroom and faculty finder backends on top of his existing work (M3, M4).
+2. **As soon as the mockups are approved and M0's endpoints are live:**
+   - **Mohnish:** builds the club postings and Lost & Found backends (M1, M2).
+   - **Harshita:** builds the GPA calculator (M5), then the classroom and faculty finder screens against Harsh's endpoints.
+3. **Then:** the Labs & Practice hub, subject and module pages, video integration (M6, M7, M8), and the DSA makeover and simulators (M10, M11).
+
+**Who provides what to whom:**
+
+| Module | Provides | Used by |
+|---|---|---|
+| M0 Accounts & platform | sign-in, `requireUser()`, `users`, `user_roles`, `role_requests` (verification), audit, email outbox, image upload, import framework | every backend module, and M12 (role-request queue) |
+| D Mockups | approved mockup + screen spec per UI part | whoever builds each screen |
+| M3 Classroom finder | `classrooms`, `timetable_entries`, `faculty` codes, `calendar_days` | M1 (event venue picker), M4 (faculty schedule), M2 (location list) |
+| M4 Faculty finder | consented faculty status | students; uses M0 `role_requests` for faculty verification |
+| M1 Clubs | `clubs`, `club_events` | home page "Next up" chip |
+| M8 Lectures | `lec_videos` per topic | M7 module page |
+| M9 Notes intake | `cur_resources` (notes, books) | M7 module page |
+| M7 Subject/module pages | module page with notes, videos, PYQs, books | links into M6 practice |
+| M6 Labs & Practice | `/#/labs`, `/#/practice/:code?module=n` | M7 ("Practice this module" button), M10, M11 |
+| M12 Admin gateway | the screens for every queue and import | organizers and admins |
+
+**Contracts first:** every endpoint's request and response shape lives in `api/src/contracts/<module>.ts` (zod), with an example response in `api/test/fixtures/<module>/`. A frontend can be built against the fixtures before the backend is live, and the backend's tests check its real responses against the same contracts. Changing a contract needs both sides to agree in the PR.
+
+---
+
 ## Conventions for all modules
 - **API base:** `/v2`, served by `BitHub-Jaipur/api/`. JSON only. Errors look like `{ "error": { "code": "SNAKE_CASE", "message": "…", "details"?: … } }`.
 - **Auth notation:** 🌐 public · 👤 signed-in student · 🎟 coordinator of that club · 🛡 organizer · 👑 admin · 🎓 faculty.
@@ -20,10 +51,10 @@ Each module below uses the same sections, so agents and people can scan them the
 
 ---
 
-## M0 · Platform bedrock: API, auth, infra, CI
-**Status:** planned · **Owner:** Anant + Krishna Maheshwari (pair programming) (+ Claude)
+## M0 · Accounts, auth, verification and platform
+**Status:** in progress: Anant + Krishna are building the accounts, auth and verification endpoints now · **Owner:** Anant + Krishna Maheshwari (pair programming) (+ Claude)
 
-**Purpose:** everything the features stand on: the new API service, identity, roles, audit, email outbox, media, deployment, backups and CI.
+**Purpose:** everything the features stand on: sign-in, accounts, role verification, audit, email outbox, image uploads, imports, deployment, backups and CI. Mohnish (M1, M2) and Harsh (M3, M4) build **only** on what this module exposes; nobody writes their own auth or verification.
 
 **Stack:**
 - Node 22 LTS, Express 5, TypeScript 5 (strict).
@@ -61,7 +92,8 @@ ops/
 | Table | Columns |
 |---|---|
 | `users` | id, public_id, auth_provider_id (Clerk user id or Better Auth id, UNIQUE), email (UNIQUE), email_verified_at, display_name, roll_no NULL, programme_code NULL, batch_year NULL, status ENUM(active, suspended), last_seen_at |
-| `user_roles` | id, user_id FK, role ENUM(student, coordinator, faculty, organizer, admin), club_id NULL FK (coordinator only), granted_by FK users, granted_at, revoked_by NULL, revoked_at NULL, reason. UNIQUE(user_id, role, club_id) where not revoked |
+| `user_roles` | id, user_id FK, role ENUM(student, coordinator, faculty, organizer, admin), club_id NULL FK (coordinator only), faculty_code NULL FK faculty (faculty only), granted_by FK users, granted_at, revoked_by NULL, revoked_at NULL, reason. UNIQUE(user_id, role, club_id) where not revoked |
+| `role_requests` | id, user_id FK, role ENUM(coordinator, faculty), club_id NULL (coordinator), faculty_code NULL (faculty), details_json (coordinator: position, roll_no, evidence; faculty: full_name, department), status ENUM(pending, approved, rejected, withdrawn), reviewed_by NULL, reviewed_at NULL, review_note. At most one pending request per (user, role, club_id or faculty_code). **This is the verification step for both clubs (M1) and faculty (M4).** |
 | `audit_log` | id, at, actor_user_id NULL, actor_ip, actor_ua, request_id, action (e.g. `club_event.delete`), entity_type, entity_id, before_json, after_json, reason NULL. **INSERT-only grant** |
 | `pending_actions` | id, kind (`grant_admin`, `bulk_delete`, `export`), payload_json, requested_by, requested_at, approved_by NULL, approved_at NULL, status ENUM(pending, approved, rejected, expired). Expires after 72 hours |
 | `email_outbox` | id, to_email, template, vars_json, category (`otp`, `club_digest`, `club_instant`, `system`), dedupe_key UNIQUE NULL, status ENUM(queued, sending, sent, failed, suppressed), attempts, next_attempt_at, provider_message_id, last_error |
@@ -74,10 +106,19 @@ ops/
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
 | GET | `/v2/health` | 🌐 | `{ ok, db, outboxLagSec, version }` |
-| GET | `/v2/me` | 👤 | Current user, roles, and notification preferences |
+| GET | `/v2/me` | 👤 | Current user, roles, pending role requests, and notification preferences |
 | PATCH | `/v2/me` | 👤 | Display name, programme, batch year |
+| POST | `/v2/me/role-requests` | 👤 | Ask to be verified. `{ role: "coordinator", clubSlug, position, rollNo, evidence }` or `{ role: "faculty", facultyCode, fullName, department }` |
+| GET | `/v2/me/role-requests` | 👤 | Own requests and their status |
+| DELETE | `/v2/me/role-requests/:id` | 👤 | Withdraw a pending request |
+| GET | `/v2/admin/role-requests?role=&status=` | 🛡 | The verification queue (M12 renders it) |
+| POST | `/v2/admin/role-requests/:id/approve` · `/reject` | 🛡 | `{ note }`. Approve grants the `user_roles` row (and, for faculty, links `faculty.user_id` and marks the record verified). Audited; emails the requester |
+| GET | `/v2/admin/users?q=` · GET `/v2/admin/users/:id` | 👑 | Search users; one user's roles, requests and audit history |
+| POST | `/v2/admin/users/:id/roles` · DELETE `/v2/admin/users/:id/roles/:roleId` | 👑 | Grant or revoke a role directly (granting `admin` creates a `pending_actions` entry) |
+| POST | `/v2/admin/users/:id/suspend` · `/unsuspend` | 👑 | Suspend or restore an account |
 | POST | `/v2/auth/webhooks/clerk` | svix signature | Path A: upserts and soft-deletes `users` |
-| POST | `/v2/auth/*` | (Better Auth) | Path B only: OTP send/verify, sessions, TOTP |
+| POST | `/v2/auth/otp/send` · `/v2/auth/otp/verify` · `/v2/auth/sign-out` | 🌐 | Path B only (Better Auth underneath): send a code, verify it and get `{ token }`, sign out. TOTP for admins sits under `/v2/auth/2fa/*` |
+| POST | `/v2/hooks/ses` | SNS signature | SES bounce and complaint notifications → `email_suppressions` |
 | POST | `/v2/media` | 👤 | multipart `file` + `purpose`. Returns a `media` public id and URL |
 | GET | `/v2/unsubscribe/:token` | 🌐 (signed token) | One-click unsubscribe |
 
@@ -89,6 +130,27 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 ```
 - The domain check is case-insensitive on the **verified primary** email: `/^[^@]+@bitmesra\.ac\.in$/i`.
 - A first sign-in automatically creates the `users` row and the `student` role.
+- Coordinator and faculty roles are **only** granted by approving a `role_requests` row (or directly by an admin), never by the feature modules themselves.
+
+**Sign-in flow (what the frontend does):**
+1. Path A: the Clerk sign-in component (email code only) → the frontend gets a session token from Clerk.
+   Path B: `POST /v2/auth/otp/send { email }` → `POST /v2/auth/otp/verify { email, code }` returns `{ token }`.
+2. Every API call sends `Authorization: Bearer <token>`.
+3. The frontend calls `GET /v2/me` once after sign-in to learn the user's roles and pending requests.
+4. Wrong domain → `403 EMAIL_DOMAIN`, shown as "Use your @bitmesra.ac.in email".
+
+**Platform kit for feature builders** (`api/src/lib/`; Mohnish and Harsh use these and nothing else for cross-cutting concerns):
+
+| Helper | Does |
+|---|---|
+| `requireUser(opts)` | Auth and role guard (above) |
+| `validate({ body?, query?, params? })` | zod validation middleware; errors become `400 VALIDATION` with field details |
+| `audit(req, { action, entityType, entityId, before, after, reason? })` | Writes the `audit_log` row. **Every mutating route calls it** |
+| `queueEmail({ to, template, vars, category, dedupeKey? })` | Inserts into `email_outbox`; the worker sends it |
+| `saveImage(file, purpose)` | Type sniffing, sharp re-encode, EXIF strip, S3 upload, `media` row |
+| `runImport(kind, rows, applyFn)` | Dry run → diff → `import_batches` row → apply or rollback |
+| `httpError(status, code, message)` · `paginate(query)` | Standard errors and cursor pagination |
+| Test helpers `asUser(role, opts)`, `expectAudit(action)` | Make authenticated test requests; assert the audit row |
 
 **Infra tasks:**
 1. EC2 in ap-south-1 (Ubuntu 24.04, t4g.small) with an Elastic IP and a security group allowing 22 (your IP only), 80 and 443.
@@ -123,13 +185,15 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 - No secrets in the repo; `.env.example` holds placeholders.
 - Logs never include tokens, OTPs or email bodies.
 
-**Tests:** domain rule (accepted and rejected addresses, uppercase, subdomain tricks such as `a@bitmesra.ac.in.evil.com`), role guards, audit row written on every mutating route (a test helper asserts this), outbox retry and backoff, upload rejecting a spoofed MIME type and stripping EXIF (checked against a fixture with GPS data), webhook signature rejection.
+**Tests:** domain rule (accepted and rejected addresses, uppercase, subdomain tricks such as `a@bitmesra.ac.in.evil.com`), role guards, role-request lifecycle (request → approve grants exactly one role; reject grants none; a second pending request is refused; withdraw works), audit row written on every mutating route (a test helper asserts this), outbox retry and backoff, upload rejecting a spoofed MIME type and stripping EXIF (checked against a fixture with GPS data), webhook signature rejection.
 
 **Goals (all must hold):**
-- `/v2/health` is green on the Mumbai host behind HTTPS.
-- CI is green on `prospero`.
-- Path A or Path B sign-in works end to end with a real `@bitmesra.ac.in` inbox.
-- The backup has run once and a restore drill is logged.
+1. `/v2/health` is green on the Mumbai host behind HTTPS.
+2. CI is green on `prospero`.
+3. Path A or Path B sign-in works end to end with a real `@bitmesra.ac.in` inbox, and a non-institute address gets `403 EMAIL_DOMAIN`.
+4. A coordinator request and a faculty request can each be made, approved and rejected through the API, and every step writes an audit row.
+5. Every helper in the platform kit exists, is tested, and is used in at least one example route that Mohnish and Harsh can copy.
+6. The backup has run once and a restore drill is logged.
 
 **Depends on:** the DNS answer (A or B); AWS account access.
 
@@ -143,7 +207,7 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 ---
 
 ## M1 · Club postings
-**Status:** planned · **Owner:** Mohnish Agarwal + Anant
+**Status:** planned. Mohnish starts the backend as soon as the clubs mockups are approved and M0's auth and verification endpoints are live · **Owner:** Mohnish Agarwal (backend and screens) + Anant (review)
 
 **Purpose:** verified club coordinators publish events. Students discover them and, if they choose, receive email.
 
@@ -154,14 +218,13 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 | Table | Columns |
 |---|---|
 | `clubs` | id, public_id, slug UNIQUE, name, short_desc (≤160), about_md, logo_media_id NULL, category ENUM(technical, cultural, sports, social, other), contact_email NULL, instagram NULL, is_active, deleted_at |
-| `coordinator_requests` | id, user_id, club_id, position (e.g. "Secretary"), roll_no, evidence_text, status ENUM(pending, approved, rejected, withdrawn), reviewed_by NULL, reviewed_at NULL, review_note. Only one pending request per (user, club) |
-| `club_events` | id, public_id, club_id, title (≤120), body_md (≤5000), starts_at, ends_at NULL, venue (≤120), room_id NULL FK rooms, poster_media_id NULL, registration_url NULL (https only), audience ENUM(all, first_year, second_year), status ENUM(published, cancelled, taken_down), takedown_reason NULL, created_by, deleted_at |
+| `club_events` | id, public_id, club_id, title (≤120), body_md (≤5000), starts_at, ends_at NULL, venue (≤120), classroom_id NULL FK classrooms (M3), poster_media_id NULL, registration_url NULL (https only), audience ENUM(all, first_year, second_year), status ENUM(published, cancelled, taken_down), takedown_reason NULL, created_by, deleted_at |
 | `club_follows` | user_id, club_id, created_at. PK(user_id, club_id) |
 | `notification_prefs` | user_id PK, club_email ENUM(off, digest_daily, digest_weekly, instant) DEFAULT `digest_weekly`, unsubscribe_token CHAR(32) |
 
 **Flow:**
-1. A student signs in (M0) and opens `/#/clubs/<slug>`, then chooses "I coordinate this club". This creates a `coordinator_request`.
-2. An organizer sees the request in the admin queue (M12).
+1. A student signs in (M0) and opens `/#/clubs/<slug>`, then chooses "I coordinate this club". The frontend calls M0's `POST /v2/me/role-requests` with `role: "coordinator"`.
+2. An organizer sees the request in the admin verification queue (M12, backed by M0's `/v2/admin/role-requests`).
    - They check identity against the club roster or faculty in-charge, and the student ID or roll number.
    - Approving grants `user_roles(role=coordinator, club_id)`, audited.
    - **This is a one-time verification. Individual events are never approved.**
@@ -178,17 +241,15 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 | GET | `/v2/events?from=&to=&club=` | 🌐 | Feed; default is the next 30 days |
 | GET | `/v2/events/:publicId` | 🌐 | Event detail |
 | POST | `/v2/clubs/:slug/follow` / DELETE | 👤 | Follow or unfollow |
-| POST | `/v2/clubs/:slug/coordinator-requests` | 👤 | `{ position, rollNo, evidenceText }` |
 | POST | `/v2/clubs/:slug/events` | 🎟 | Create (zod: future `starts_at`, `ends_at` after `starts_at`, https URL) |
 | PATCH | `/v2/events/:publicId` | 🎟 (own club) | Edit, or cancel with `status=cancelled` |
 | PATCH | `/v2/clubs/:slug` | 🎟 | Edit about, logo and links (name and slug are admin only) |
 | PUT | `/v2/me/notification-prefs` | 👤 | `{ clubEmail }` |
-| POST | `/v2/admin/coordinator-requests/:id/{approve,reject}` | 🛡 | With note; audited |
 | POST | `/v2/admin/events/:publicId/takedown` | 🛡 | With reason; audited |
 | POST/PATCH | `/v2/admin/clubs` | 👑 | Create or rename clubs |
 
 **Email:**
-- Templates: `club_event_instant`, `club_digest`, `coordinator_approved`, `coordinator_rejected`, `event_taken_down`.
+- Templates: `club_event_instant`, `club_digest`, `event_taken_down`. (Verification emails are sent by M0.)
 - The digest worker runs at 18:00 IST daily and on Monday for weekly digests. Each digest groups new events from followed clubs and is skipped when there is nothing new.
 - `dedupe_key = digest:<user>:<yyyy-mm-dd>` stops double sends.
 
@@ -217,12 +278,12 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 - A follower sees it in the feed.
 - With the email flag on in staging, the digest arrives in an `@bitmesra.ac.in` inbox with a working unsubscribe link.
 
-**Depends on:** M0 and M12 (the queue). Club list and coordinators come from Mohnish.
+**Depends on:** M0 (`requireUser`, `role_requests`, `saveImage`, `queueEmail`, `audit`), D (approved clubs mockup), M3 (`classrooms` for the venue picker), M12 (queue screens). Club list and coordinators come from Mohnish.
 
 ---
 
 ## M2 · Lost & Found
-**Status:** planned · **Owner:** Mohnish Agarwal + Anant
+**Status:** planned. Starts with M1, once the Lost & Found mockup is approved · **Owner:** Mohnish Agarwal (backend and screens) + Anant (review)
 
 **Purpose:** a fast, trustworthy board for lost and found items on campus.
 
@@ -230,7 +291,7 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 
 | Table | Columns |
 |---|---|
-| `campus_locations` | id, name (e.g. "Library", "Canteen", "CR-7", "Hostel H1"), kind ENUM(academic, hostel, food, sports, transport, other), sort. Seeded and editable by admins |
+| `campus_locations` | id, name (e.g. "Library", "Canteen", "CR-07", "Hostel H1"), kind ENUM(academic, hostel, food, sports, transport, other), sort. Seeded and editable by admins |
 | `lf_items` | id, public_id, kind ENUM(lost, found), title (≤80), description (≤1000), category ENUM(id_card, electronics, keys, bottle, books, clothing, wallet, other), location_id NULL, location_text (≤120), occurred_at, photo_media_id NULL, contact_pref ENUM(email, phone_on_request), status ENUM(open, resolved, expired, removed), resolved_at NULL, expires_at (+30 days), created_by, deleted_at |
 | `lf_reports` | id, item_id, reporter_id, reason ENUM(spam, inappropriate, scam, other), note, status ENUM(open, actioned, dismissed), handled_by NULL. UNIQUE(item_id, reporter_id) |
 
@@ -269,130 +330,170 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 4. Three reports on one item hide it automatically. An organizer can restore or remove it from the M12 queue, and an audit row is written.
 5. A sixth post in one day by the same user is rejected with `429`.
 
-**Depends on:** M0, M12.
+**Depends on:** M0 (`requireUser`, `saveImage`, `audit`, worker), D (approved Lost & Found mockup), M12 (moderation queue).
 
 ---
 
 ## M3 · Classroom finder
-**Status:** planned · **Owner:** Harsh Patidar
+**Status:** in progress. Harsh has the data, schema and import pipeline (fork `harshp07/BitHubv2`, branch `harsh`); the API is next · **Owner:** Harsh Patidar · **Frontend:** Harshita, built against this module's contracts
 
-**Purpose:** answer "which classroom is free now / at time T / for the next N minutes?" for CR-1 to CR-15.
+**Purpose:** answer "which classroom has no scheduled class now / at time T?", show a room's day, and show a cohort's timetable, for the schedulable classrooms (CR-01 onwards).
 
-**Data model:**
+### Already done by Harsh
+- **Raw data:** `data/raw/`, 36 timetable CSVs covering the current odd semester for every cohort: B.Tech 1st year (sections A–D), B.Tech AI / CSE / ECE / EEE (sems 3, 5, 7), BBA, BCA, BSc AI&DS, BSc Visual Communications, BSc Animation & Multimedia, MCA, MSc AI&DS and Master of Animation Design.
+- **Merge:** `scripts/merge_timetables.py` produces `data/processed/master_timetable.csv` (711 rows, 10 columns: `course, semester, section, day, time, subject, faculty_code, venue, source_file, source_row`) plus `merge_report.txt` and `validation_warnings.csv`.
+- **Schema:** `docs/database-schema.md` (classrooms, venue aliases, faculty codes, timetable entries, entry-faculty junction, indexes, overlap queries, open-world rules).
+- **Import:** `scripts/import_to_sqlite.py`, an atomic SQLite import with integrity checks and an availability test query.
+
+### Decisions Harsh needs from Anant (from his schema doc, §9)
+| # | Question | Recommendation |
+|---|---|---|
+| 1 | 318 rows have times without AM/PM. Adopt the rule 8:00–11:59 = AM, 12:xx = PM, 1:00–7:59 = PM? | Yes. Mark those rows `INFERRED`, and show the count in the UI footer |
+| 2 | Canonical room IDs: `CR-01`, `CR-02`, …? | Yes, two digits. The timetable only shows CR-01 to CR-14, so **confirm whether CR-15 exists** and add it to `classrooms` by hand if so |
+| 3 | Hide `Campus`, `Online`, gym and outdoor venues from free-room searches? | Yes (`is_schedulable_classroom = 0`). Labs stay searchable only through the room-day view |
+| 4 | Where do faculty full names and emails come from? | From faculty themselves: when they verify through M0 `role_requests` (`role: "faculty"`, `facultyCode`), approval fills `full_name` and `email` and sets `is_verified = 1`. An official directory, if the college gives one, can be imported too |
+
+### Remaining tasks (Harsh)
+1. Move the work into this repo on branch `feat/rooms`: raw CSVs and the merge script into `tools/timetable/`, the schema doc into `docs/prospero/rooms-schema.md`.
+2. Port the schema to MySQL as Drizzle tables in `api/src/db/schema/rooms.ts`, keeping Harsh's table and column names, and add the tables below marked *new*.
+3. Port the import logic from `import_to_sqlite.py` into `POST /v2/admin/import/timetable` (it takes `master_timetable.csv` as is), using M0's `runImport` (dry-run diff, apply, rollback). The Python merge stays as the raw → master step.
+4. Collect the academic calendar and holiday list into `calendar.csv` and build its import.
+5. Build every endpoint below so its responses match the contracts exactly, and commit the example responses as fixtures so Harshita can build the screens straight away.
+6. Write the tests listed below.
+
+### Data model (MySQL, Harsh's schema plus the *new* tables)
 
 | Table | Columns |
 |---|---|
-| `rooms` | id, code UNIQUE (`CR-1` … `CR-15`), name NULL, building NULL, floor NULL, capacity NULL, has_projector BOOL, notes, is_active |
-| `periods` | id, label (`P1`…), start_time TIME, end_time TIME, sort. The college bell schedule |
-| `timetable_slots` | id, room_id, weekday TINYINT (1 = Mon … 6 = Sat), start_time, end_time, course_code NULL, section NULL, kind ENUM(lecture, tutorial, lab, other), faculty_id NULL FK faculty, effective_from DATE, effective_to DATE, import_batch_id |
-| `calendar_days` | date PK, kind ENUM(teaching, holiday, exam, no_class, event), follows_weekday TINYINT NULL (e.g. "Saturday follows Wednesday's timetable"), label, source ENUM(academic_calendar, holiday_list, admin_override), import_batch_id |
-| `room_overrides` | id, room_id, date, start_time, end_time, kind ENUM(blocked, freed), reason, created_by. One-off bookings or cancellations |
+| `classrooms` | classroom_id PK (`CR-01`…), display_name, building, floor, venue_type ENUM(CLASSROOM, COMPUTER_LAB, SPECIALIZED_LAB, WORKSHOP, DRAWING_HALL, SEMINAR_HALL, SPORTS_OUTDOOR, NON_PHYSICAL, COMPOSITE_OTHER), is_schedulable_classroom, capacity NULL, is_verified_inventory, notes |
+| `venue_aliases` | alias_name PK (raw spelling such as `CR 1`, `C1`), canonical_classroom_id FK |
+| `faculty` | faculty_code PK (initials, e.g. `JKC`), full_name NULL, email NULL UNIQUE, department NULL, is_verified, user_id NULL FK users (set when an M0 faculty request is approved), notes. **Shared with M4** |
+| `timetable_entries` | id, term_id FK *(new)*, course, semester, section, day, time_raw, start_time NULL, end_time NULL, time_validation_status ENUM(CONFIRMED, INFERRED, UNVALIDATED), subject, faculty_code_raw, venue_raw, classroom_id NULL FK, source_file, source_row, import_batch_id |
+| `timetable_entry_faculty` | entry_id, faculty_code, role ENUM(PRIMARY, CO_TEACHER, LAB_ASSISTANT). PK(entry_id, faculty_code) |
+| `terms` *(new)* | id, name (e.g. "Odd semester 2026"), starts_on, ends_on, is_current |
+| `calendar_days` *(new)* | date PK, kind ENUM(teaching, holiday, exam, no_class, event), follows_day NULL (e.g. "Saturday follows Wednesday"), label, source ENUM(academic_calendar, holiday_list, admin_override), import_batch_id |
+| `room_overrides` *(new)* | id, classroom_id, date, start_time, end_time, kind ENUM(blocked, freed), reason, created_by |
 
-**Free-room algorithm** (in `service.ts`, one parameterised query plus some in-memory logic):
-1. Look up `calendar_days[date]`.
-   - If it is a holiday or `no_class`: all rooms are free, labelled "Holiday: <label>".
-   - If it is an exam day: show "Exam day, room use may differ" and still compute.
-2. `weekday = follows_weekday ?? weekday(date)`.
-3. Occupied = `timetable_slots` matching that weekday where `effective_from ≤ date ≤ effective_to` and `[start,end)` overlaps `[t, t+duration)`, plus overrides of kind `blocked`, minus overrides of kind `freed`.
-4. Free = active rooms minus occupied. For each free room, return `freeUntil` (the next slot start, or end of day).
-5. If the date has no calendar row, assume a teaching day **and say so** in the response (`calendarKnown: false`).
+### Free-room logic
+1. Look up `calendar_days[date]`. A holiday or `no_class` day means every room has no scheduled class, labelled with the holiday. An exam day still computes, with a warning.
+2. `day = follows_day ?? weekday(date)`. Use only the current term's entries.
+3. Occupied rooms have an entry on that day with `start_time < end of window` and `end_time > start of window` (strict, as in Harsh's §6.1), plus `blocked` overrides, minus `freed` overrides.
+4. **Only `CONFIRMED` and `INFERRED` rows count.** The response reports how many `UNVALIDATED` rows were left out.
+5. The wording is always **"No scheduled class"**, never "empty" or "vacant" (Harsh's open-world rule, §7).
 
-**API:**
+### API and contracts
 
-| Method | Path | Auth | Notes |
+| Method | Path | Auth | Returns |
 |---|---|---|---|
-| GET | `/v2/rooms/free?at=ISO&minutes=50` | 🌐 | `{ at, dayKind, calendarKnown, rooms:[{code, freeUntil}] }`. Default is now |
-| GET | `/v2/rooms/:code/day?date=` | 🌐 | That room's slots and free gaps |
-| GET | `/v2/rooms/grid?date=` | 🌐 | rooms × periods matrix for the grid view |
-| GET | `/v2/calendar?from=&to=` | 🌐 | Days with their kinds (for the UI badge) |
-| POST | `/v2/admin/import/{rooms,periods,timetable,calendar}` | 👑 | CSV upload. Returns the dry-run diff |
-| POST | `/v2/admin/import/:batchId/{apply,rollback}` | 👑 | Apply or roll back an import |
-| POST/DELETE | `/v2/admin/room-overrides` | 🛡 | Add or remove an override |
+| GET | `/v2/rooms` | 🌐 | Schedulable classrooms |
+| GET | `/v2/rooms/free?at=ISO&minutes=50` | 🌐 | Rooms with no scheduled class in the window (default: now, 50 minutes) |
+| GET | `/v2/rooms/:classroomId/day?date=` | 🌐 | That room's classes and gaps for the day |
+| GET | `/v2/rooms/grid?date=` | 🌐 | rooms × time-slots matrix for the grid view |
+| GET | `/v2/timetable?course=&semester=&section=` | 🌐 | A cohort's weekly timetable ("my timetable") |
+| GET | `/v2/timetable/cohorts` | 🌐 | The list of course/semester/section combinations, for the picker |
+| GET | `/v2/calendar?from=&to=` | 🌐 | Days and their kinds |
+| POST | `/v2/admin/import/{classrooms,timetable,calendar}` | 👑 | CSV upload → dry-run diff (M0 `runImport`) |
+| POST | `/v2/admin/import/:batchId/{apply,rollback}` | 👑 | Apply or roll back |
+| POST / DELETE | `/v2/admin/room-overrides` | 🛡 | One-off blocks or frees |
 
-**CSV formats** (Harsh collects the data in these shapes):
+Example responses (`api/test/fixtures/rooms/`):
+```jsonc
+// GET /v2/rooms/free?at=2026-12-08T10:15:00+05:30&minutes=50
+{ "at": "2026-12-08T10:15:00+05:30", "day": "Tuesday", "dayKind": "teaching", "calendarKnown": true,
+  "term": "Odd semester 2026", "timetableUpdatedAt": "2026-12-05T12:00:00+05:30",
+  "basis": { "countedSlots": 640, "excludedUnvalidatedSlots": 0 },
+  "rooms": [ { "classroomId": "CR-03", "displayName": "Classroom 03", "building": null, "floor": null,
+               "capacity": null, "freeUntil": "11:00" } ] }
+
+// GET /v2/rooms/CR-03/day?date=2026-12-08
+{ "classroomId": "CR-03", "date": "2026-12-08", "dayKind": "teaching",
+  "classes": [ { "start": "09:00", "end": "09:50", "subject": "CS24201 Data Structures", "course": "B.Tech CSE",
+                 "semester": 3, "section": "A", "facultyCodes": ["JKC"], "status": "CONFIRMED" } ],
+  "gaps": [ { "start": "09:50", "end": "11:00" } ] }
 ```
-timetable.csv : room,weekday,start,end,course_code,section,kind,faculty_email,effective_from,effective_to
-                CR-4,Mon,09:00,09:50,CS24201,A,lecture,xyz@bitmesra.ac.in,2027-01-05,2027-05-10
-calendar.csv  : date,kind,follows_weekday,label,source
-                2027-01-26,holiday,,Republic Day,holiday_list
-```
 
-**Frontend:**
-- `/#/rooms`: System 1 is one big line: **"5 rooms free now"**, with chips `CR-3 · till 11:50`, and so on.
-- One pill changes the time (a "Later today" picker); one pill switches to the grid view (System 2, with horizontal scroll on mobile).
-- The footer shows "Timetable updated <date>" and "Academic calendar: <source>".
+**Frontend (Harshita, from the approved mockup):**
+- `/#/rooms`: System 1 is one line, **"5 classrooms with no scheduled class now"**, followed by chips such as `CR-03 · till 11:00`.
+- One pill picks another time; one pill opens the grid; a cohort picker shows "my timetable".
+- The footer shows the term, when the timetable was last updated, and how many slots were excluded.
 
-**Tests:**
-- Overlap edge cases (back-to-back slots, a slot ending exactly at T).
-- Swapped weekday.
-- Holiday.
-- Effective date ranges switching mid-semester.
-- An override freeing a room.
-- A missing calendar day.
-- Importer: bad weekday, unknown room, overlapping slots in the same room (rejected in the dry run).
+**Tests:** overlap edge cases (back-to-back, a class ending exactly at T); swapped day; holiday; term switch; overrides; unknown calendar day; `UNVALIDATED` rows excluded and counted; alias mapping (`C1`, `CR 1` → `CR-01`); import is idempotent (same file twice → empty diff); every endpoint's response validates against its contract.
 
 **Goals (all must hold):**
-1. The current semester's timetable for all 15 rooms, the academic calendar and the holiday list are imported through the admin gateway, with the import batch IDs recorded.
-2. 10 spot checks (room + date + time, picked by someone other than Harsh, covering at least 3 weekdays and 1 swapped or holiday day) all match what is actually happening.
-3. All the edge-case tests listed above pass in CI.
-4. `/v2/rooms/free` answers in under 300 ms (p95) from the Mumbai host.
-5. The UI shows when the timetable was last updated and which calendar it uses.
+1. Harsh's four decisions are answered by Anant and recorded in `docs/prospero/rooms-schema.md`.
+2. All 711 rows of the current timetable, the academic calendar and the holiday list are imported through the admin gateway, and the import report matches Harsh's merge report (row counts, warnings).
+3. 10 spot checks (room + date + time, picked by someone other than Harsh, covering at least 3 weekdays and 1 holiday or swapped day) all match reality.
+4. Every endpoint above returns responses that validate against its contract, and the fixtures are committed before Harshita starts the screens.
+5. `/v2/rooms/free` answers in under 300 ms (p95) from the Mumbai host.
+6. Harshita's screens work against the live endpoints with no contract changes needed.
 
-**Depends on:** M0, M12 (import UI). Data from Harsh.
+**Depends on:** M0 (`runImport`, `requireUser`, `audit`), M12 (import screens), Anant's answers to the four decisions.
 
 ---
 
 ## M4 · Faculty finder
-**Status:** planned · **Owner:** Harsh Patidar
+**Status:** planned; uses the `faculty` codes Harsh's import already produces · **Owner:** Harsh Patidar · **Frontend:** Harshita, built against this module's contracts
 
-**Purpose:** let students see whether a faculty member is likely available right now, **only for faculty who opt in**.
+**Purpose:** let students see whether a faculty member has a class right now, **only for faculty who have verified themselves and opted in**.
 
-**Data model:**
+**Data model** (`faculty` is shared with M3):
 
 | Table | Columns |
 |---|---|
-| `faculty` | id, public_id, email UNIQUE (`@bitmesra.ac.in`), name, department, designation, cabin NULL, user_id NULL (linked on first sign-in), import_batch_id |
-| `faculty_consent` | faculty_id PK, status ENUM(none, granted, revoked), visibility ENUM(status_only, status_and_room, full_timetable), granted_at, revoked_at, consent_text_version |
-| `faculty_away` | id, faculty_id, from_at, until_at, note (≤80), e.g. "On leave", "In a meeting" |
+| `faculty_consent` | faculty_code PK FK faculty, status ENUM(none, granted, revoked), visibility ENUM(status_only, status_and_room, full_timetable), granted_at, revoked_at, consent_text_version |
+| `faculty_away` | id, faculty_code, from_at, until_at, note (≤80), e.g. "On leave", "In a meeting" |
 
-**Logic:** status at T comes from (1) `faculty_away`, (2) `timetable_slots` where `faculty_id` matches, then (3) neither. The labels are honest:
-- "In class · CR-4 · till 11:50"
+**Faculty onboarding** (uses M0, no separate flow):
+1. A faculty member signs in with institute OTP and calls M0's `POST /v2/me/role-requests { role: "faculty", facultyCode: "JKC", fullName, department }`.
+2. An admin checks that the initials belong to that person and approves. The approval grants the `faculty` role, sets `faculty.user_id`, `full_name` and `email`, and marks the record verified. This is how faculty names enter the system (Harsh's decision 4).
+3. The faculty member sees a plain-language consent screen (what is shown, to whom, how to revoke) and chooses a visibility level.
+
+**Status logic** at time T, in order: an active `faculty_away` entry; then a current-term `timetable_entry_faculty` → `timetable_entries` row overlapping T (CONFIRMED or INFERRED only); then nothing. Labels:
+- "In class · CR-04 · till 11:50"
 - "Away · until 3 pm"
 - "No class scheduled" (never "free")
 - "Outside college hours"
 
-**API:**
+**API and contracts:**
 
-| Method | Path | Auth | Notes |
+| Method | Path | Auth | Returns |
 |---|---|---|---|
-| GET | `/v2/faculty?q=&dept=` | 👤 | Only faculty with `status=granted` |
-| GET | `/v2/faculty/:publicId/status?at=` | 👤 | Respects the `visibility` setting |
+| GET | `/v2/faculty?q=&dept=` | 👤 | Only faculty with consent `granted` |
+| GET | `/v2/faculty/:facultyCode/status?at=` | 👤 | Status, limited by `visibility` |
 | GET | `/v2/faculty/me` | 🎓 | Own record, consent and away entries |
 | PUT | `/v2/faculty/me/consent` | 🎓 | `{ status, visibility }`. Audited, records the consent text version |
-| POST/DELETE | `/v2/faculty/me/away` | 🎓 | Add or remove an away entry |
-| POST | `/v2/admin/import/faculty` | 👑 | Faculty list CSV |
-| POST | `/v2/admin/faculty/:id/link-user` | 👑 | Link a faculty record to a user account |
+| POST / DELETE | `/v2/faculty/me/away` | 🎓 | Add or remove an away entry |
+| POST | `/v2/admin/import/faculty` | 👑 | Optional official directory CSV (`faculty_code, full_name, email, department`) |
 
-**Faculty onboarding:** a faculty member signs in with institute OTP. If the email matches a `faculty` row, the `faculty` role is granted automatically **only if** an admin has pre-imported that email; otherwise the request goes to the admin queue. They then see a plain-language consent screen: what is shown, to whom, how to revoke, and that it can be revoked at any time.
+Example response (`api/test/fixtures/faculty/`):
+```jsonc
+// GET /v2/faculty/JKC/status?at=2026-12-08T09:20:00+05:30   (visibility: status_and_room)
+{ "facultyCode": "JKC", "name": "<verified full name>", "department": "<dept>",
+  "status": "in_class", "label": "In class · CR-03 · till 09:50",
+  "room": "CR-03", "until": "09:50", "visibility": "status_and_room" }
+```
 
-**Frontend:** `/#/faculty` has a search box (System 1) with result cards showing the status line. Detail is shown only as far as `visibility` allows. Faculty get `/#/faculty/me` with a consent toggle and an "I'm away until…" quick action.
+**Frontend (Harshita, from the approved mockup):** `/#/faculty` has a search box (System 1) with result cards showing the status line; details appear only as far as `visibility` allows. Faculty get `/#/faculty/me` with the consent toggle and an "I'm away until…" quick action.
 
-**Security & privacy:** signed-in users only. Revoking consent removes the faculty member from every response immediately. No history of a faculty member's status is ever stored or exposed. Consent changes are audited.
+**Security & privacy:** signed-in users only. Revoking consent removes the faculty member from every response immediately. No history of anyone's status is stored or exposed. Consent changes are audited.
 
-**Tests:** a non-consenting faculty member is invisible everywhere; visibility levels are respected; away entries override the timetable; revoking consent takes effect at once.
+**Tests:** a faculty member without consent is invisible in every `/v2/faculty*` response; each visibility level shows exactly its fields; away entries override the timetable; co-taught classes (`NIS/RJA`) show for both faculty; revoking takes effect at once; responses validate against the contracts.
 
 **Goals (all must hold):**
-1. At least 5 faculty have opted in through the consent screen, and each consent row records the text version they agreed to.
-2. Across one teaching week, 10 status spot checks for those faculty match reality.
-3. A faculty member who has not consented, or has revoked consent, appears in no API response (automated test across every `/v2/faculty*` route).
-4. Each visibility level shows exactly the fields it promises (automated test).
+1. The faculty verification path (M0 request → admin approval → consent) works end to end for a real faculty member.
+2. At least 5 faculty have opted in, and each consent row records the text version agreed to.
+3. Across one teaching week, 10 status spot checks for those faculty match reality.
+4. A faculty member without consent appears in no API response (automated test across every route).
+5. Each visibility level shows exactly the fields it promises (automated test), and Harshita's screens work against the live endpoints.
 
-**Depends on:** M3 (timetable with `faculty_id`), M0, M12.
+**Depends on:** M3 (`faculty`, `timetable_entries`), M0 (`role_requests`, `requireUser`, `audit`), M12 (faculty verification queue).
 
 ---
 
 ## M5 · SGPA / CGPA calculator
-**Status:** planned · **Owner:** Harshita (UI, engine and data, end to end) · **Reviewer:** Anant
+**Status:** planned; the UI is decided during the first mockup round · **Owner:** Harshita (UI, engine and data, end to end) · **Reviewer:** Anant
+
+**Harshita's order of work:** (1) mockups with Garima for every UI part (D), (2) this calculator, (3) the classroom and faculty finder screens against Harsh's endpoints (M3, M4).
 
 **Purpose:** students choose degree → specialisation → semester, enter expected marks per subject, and see SGPA, then CGPA across semesters. A reverse mode shows what they need for a target.
 
@@ -425,6 +526,17 @@ calendar.csv  : date,kind,follows_weekday,label,source
 }
 // data/grade-scales.json  → { "bit-ug-2024": { "bands": [ { "min": 90, "grade": "…", "points": 10 }, … ], "fail": { … } } }
 ```
+**Programmes to cover** (the undergraduate programmes running at BIT Jaipur, taken from Harsh's timetable data):
+
+| Degree | Specialisations |
+|---|---|
+| B.Tech | first year (common), then AI, CSE, ECE, EEE |
+| BCA | none |
+| BBA | none |
+| B.Sc | AI & DS, Visual Communications, Animation & Multimedia |
+
+MCA, M.Sc AI & DS and Master of Animation Design also appear in the timetables. They are out of scope unless Anant adds them. The timetables list each cohort's subjects for the current semester, which is a useful cross-check of subject lists, but **credits and marks must still come from the official documents**.
+
 > **Accuracy rules for the data:**
 > - Grade bands, credits and component weights are **never assumed or copied from another college**. They come only from official BIT documents: the scheme of study and syllabus for each programme, and the academic regulations. If a programme has no document, its entry stays `"status": "pending"` and the UI says "data pending".
 > - Every subject entry carries `"source": "<document> p.<page>"`.
@@ -474,7 +586,7 @@ calendar.csv  : date,kind,follows_weekday,label,source
 
 **Frontend:**
 - The home page gets a large **"Labs & Practice"** entry (one primary button) replacing the two per-semester "LABS" buttons and the separate DSA and DSD buttons.
-- `/#/labs` has a Sem 1 / Sem 2 (/ Sem 3) segmented control and a card grid grouped as **Simulators** (DSD, DSA, and new M11 labs), **Practice** (per-subject `PracticeMode` moved here as `/#/practice/:code`), **Judge** (CS24102) and **Lab files** (existing `LabDashboard` content).
+- `/#/labs` has a Sem 1 / Sem 2 (/ Sem 3) segmented control and a card grid grouped as **Simulators** (DSD, DSA, and new M11 labs), **Practice** (per-subject `PracticeMode` moved here as `/#/practice/:code`; `?module=n` opens it with that module already selected, which is where M7's "Practice this module" button lands), **Judge** (CS24102) and **Lab files** (existing `LabDashboard` content).
 - Each subject page keeps a single shortcut line pointing to its lab and practice entries.
 - Static sub-apps keep path-based links and the trailing-slash guard. Their "back" link becomes `../#/labs`.
 
@@ -511,9 +623,27 @@ calendar.csv  : date,kind,follows_weekday,label,source
 |---|---|---|---|
 | GET | `/v2/subjects?semester=` | 🌐 | Subject list (replaces the hardcoded lists) |
 | GET | `/v2/subjects/:code` | 🌐 | Subject + modules (titles, summaries, counts per resource kind) |
-| GET | `/v2/subjects/:code/modules/:n` | 🌐 | Module + topics (each with ≤2 videos) + resources grouped by kind |
+| GET | `/v2/subjects/:code/modules/:n` | 🌐 | Everything the module page needs, in one response (shape below) |
 | GET | `/v2/subjects/:code/pyqs` | 🌐 | Parsed PYQ list (year, term) |
 | POST | `/v2/admin/import/content` | 👑 | Import from Meghana's `manifest.json` (M9). Dry run first |
+
+Module page response (`api/test/fixtures/subjects/module.json`):
+```jsonc
+// GET /v2/subjects/CS24201/modules/3
+{ "subject": { "code": "CS24201", "name": "Data Structures" },
+  "module": { "n": 3, "title": "Stacks and Queues", "summary": "…", "syllabusTopics": ["Stack ADT", "…"] },
+  "notes": { "handwritten": [ { "title": "…", "url": "…", "pages": 24, "credit": "Meghana Garg" } ],
+             "quick": [], "full": [ … ], "slides": [ … ] },        // empty kinds are omitted by the UI
+  "topics": [ { "id": 41, "title": "Infix to postfix",
+                "videos": [ { "option": 1, "title": "…", "channel": "…", "durationSec": 1260, "youtubeId": "…" } ] } ],
+  "pyq": { "questionCount": 37, "years": [2022, 2023, 2024], "papers": [ { "label": "End-sem 2024", "url": "…" } ] },
+  "practice": { "available": true, "route": "/#/practice/CS24201?module=3" },   // M6
+  "books": [ { "title": "…", "author": "…", "chapters": "Ch. 4–5", "url": "…" } ],  // books mapped to this module
+  "lab": { "registryId": "dsa", "title": "DSA visualizers" },       // M6 registry, or null
+  "prev": { "n": 2, "title": "…" }, "next": { "n": 4, "title": "…" } }
+```
+- `pyq.questionCount` and `years` come from the existing `questions` table (filtered by subject and module). `papers` are the past papers that cover the module.
+- `books` are `cur_resources` of kind `book` with this `module_id`. Books that cover the whole subject live at subject level.
 
 **Frontend:**
 - `/#/s/:code`: header (name, code, Syllabus pill) followed by **module cards as the hero**. Each card shows its number, title, a one-line summary and small counts ("4 notes · 9 videos").
@@ -522,7 +652,9 @@ calendar.csv  : date,kind,follows_weekday,label,source
 - `/#/s/:code/m/:n`: the module page.
   - **Notes tabs:** Handwritten · Quick · Full · Slides. A tab is rendered only if it has content, and the first non-empty tab is selected.
   - **Topics list:** each topic row has a "Watch · 2" pill that expands into at most two video options (title, channel, duration). One embed is open at a time, using `youtube-nocookie.com` with lazy loading (the iframe is created on click, a thumbnail shows first).
-  - **Module PYQ questions** link to practice in M6.
+  - **PYQs for this module:** question count and years, plus the past papers, with a **"Practice this module"** button that opens `/#/practice/:code?module=n` in M6.
+  - **Books for this module** (with chapters), the lab shortcut if there is one, and previous/next module links.
+  - The layout, section order, the one primary action and the video player behaviour all come from Garima's approved module-page mockup (D).
 - **No autoplay, no recommendation rails, nothing from YouTube beyond the chosen two.**
 - PDFs open in a new tab, as now. An in-app PDF viewer is out of scope for v1.
 - An offline fallback is bundled as `src/features/subjects/snapshot.json` (generated at build time), so the page renders if the API is down.
@@ -717,12 +849,12 @@ Study Material/<CODE>/
 | Screen | Role | Contents |
 |---|---|---|
 | Overview | 🛡 | Queue counts, outbox health, last import, last backup and restore drill, error rate |
-| Coordinator requests | 🛡 | Request details, identity checklist (roster match, roll number, faculty in-charge confirmation), approve or reject with a note |
+| Verification queue | 🛡 | M0 `role_requests`, filterable by role. **Coordinator:** identity checklist (club roster match, roll number, faculty in-charge confirmation). **Faculty:** initials ↔ person check. Approve or reject with a note |
 | Moderation | 🛡 | Flagged lost & found items, events taken down, auto-hidden items |
 | Clubs | 🛡/👑 | Club CRUD (rename and create are admin only), list of coordinators per club, revoke |
 | Users & roles | 👑 | Search users, see roles and history, suspend, grant or revoke (granting `admin` goes through `pending_actions`) |
-| Faculty | 👑 | Import, consent status, linking |
-| Rooms & timetable | 👑 | Import (dry run, diff, apply, rollback), overrides, calendar view |
+| Faculty | 👑 | Faculty codes from the timetable, verified or not, consent status, optional directory import |
+| Rooms & timetable | 👑 | Classroom inventory and aliases, timetable and calendar imports (dry run, diff, apply, rollback), overrides, count of `UNVALIDATED` rows |
 | Content & videos | 👑 | Content and video imports, unavailable-video queue |
 | Email | 👑 | Outbox, suppressions, the email feature flag (read-only state; flipping it needs `pending_actions`) |
 | Audit log | 👑 | Filter by actor, entity, action and date; before/after diff view; CSV export (four-eyes) |
@@ -751,9 +883,9 @@ Study Material/<CODE>/
 ---
 
 ## D · Design system & mockups
-**Status:** planned · **Owner:** Garima Sharma · **Works with:** Harshita (brand kit), Anant (reviews every mockup)
+**Status:** starting now; this comes first · **Owner:** Garima Sharma + Harshita (together) · **Reviewer:** Anant
 
-**Purpose:** one consistent, uncluttered visual language for every Prospero surface, and a reviewed mockup for every part of the UI **before** anyone builds it.
+**Purpose:** one consistent, uncluttered visual language for every Prospero surface, and a reviewed mockup for every part of the UI **before** anyone builds it. This is the first thing that happens: Mohnish's club and Lost & Found work and all of Harshita's screens wait for these mockups, so do them quickly. Round 1 is what unblocks other people.
 
 ### Deliverable 1: the brand kit (with Harshita)
 Garima and Harshita agree the kit together, since Harshita builds the first screens with it. Anant signs it off. It is one document, `docs/prospero/brand-kit.md`, plus a Figma page or Claude Artifact showing every item:
@@ -765,27 +897,50 @@ Garima and Harshita agree the kit together, since Harshita builds the first scre
 - Five do/don't pairs showing the clutter budget.
 
 ### Deliverable 2: a mockup for every UI part
-For each UI part in the table, Garima delivers, in this order (Anant sets the dates):
+For each UI part in the table, Garima and Harshita deliver, in this order (Anant sets the dates):
 1. A **hand-drawn sketch** (phone first, then desktop), photographed into `docs/prospero/mockups/<part>/`.
 2. A **Figma frame or Claude Artifact** built with the brand kit, linked from `docs/prospero/mockups/<part>/README.md`.
 3. A **review with Anant and Harshita**. Changes are made, and the outcome is written in that README as "approved <date>".
 
-| UI part | Feeds | Screens and states it must cover |
-|---|---|---|
-| Home page | M6 + all | Labs & Practice entry, "Next up" chip, signed-in and signed-out header, both themes |
-| SGPA/CGPA calculator | M5 | Programme stepper, mark entry, live SGPA, breakdown, CGPA tab, reverse mode, data pending, invalid mark |
-| Sign-in (OTP) | M0 | Email entry, wrong domain, code entry, wrong or expired code, signed in |
-| Classroom finder | M3 | Free now, pick a time, grid view, holiday, calendar unknown |
-| Clubs | M1 | Feed, club page, event page, follow, coordinator request, new event sheet, empty club |
-| Lost & Found | M2 | Lost/found list, filters, item detail (signed in and out), 3-step post sheet, resolved, expired |
-| Admin gateway | M12 | Overview, a queue, an entity page with audit history, the four-eyes approval, the typed confirm dialog |
-| Labs & Practice hub | M6 | Sem switch, card groups, "beta" and "soon" states |
-| Subject + module pages | M7 | Module cards, notes tabs (with and without content), "Watch · 2" opened and closed, PYQ and book sheets |
-| Faculty finder | M4 | Search, status card for each visibility level, faculty consent screen, away setting |
-| DSA and simulator shell | M10, M11 | Shared header, step page with player controls, reduced-motion version |
+| Round | UI part | Feeds | Screens and states it must cover |
+|---|---|---|---|
+| 1 | Home page | M6 + all | Labs & Practice entry, "Next up" chip, signed-in and signed-out header, both themes |
+| 1 | Sign-in and verification | M0 | Email entry, wrong domain, code entry, wrong or expired code, signed in, "request coordinator / faculty verification" form, pending / approved / rejected states |
+| 1 | Clubs | M1 | Feed, club page, event page, follow, coordinator request, new event sheet, empty club |
+| 1 | Lost & Found | M2 | Lost/found list, filters, item detail (signed in and out), 3-step post sheet, resolved, expired |
+| 1 | SGPA/CGPA calculator | M5 | Programme stepper, mark entry, live SGPA, breakdown, CGPA tab, reverse mode, data pending, invalid mark |
+| 1 | Classroom finder | M3 | Free now, pick a time, grid view, room day view, "my timetable" cohort picker, holiday, calendar unknown, excluded-slots footer |
+| 1 | Faculty finder | M4 | Search, status card for each visibility level, faculty consent screen, away setting |
+| 1 | Module page + video playback | M7, M8 | See the brief below; every question in it must be answered by the mockup |
+| 2 | Subject page | M7 | Module cards, Syllabus, past papers and books sheets, lab shortcut |
+| 2 | Labs & Practice hub | M6 | Sem switch, card groups, "beta" and "soon" states, per-module practice entry |
+| 2 | Admin gateway | M12 | Overview, verification queue, an entity page with audit history, the four-eyes approval, the typed confirm dialog, an import diff |
+| 2 | DSA and simulator shell | M10, M11 | Shared header, step page with player controls, reduced-motion version |
+
+### Brief: the module page and video playback (Garima)
+The module page is where students spend most of their time, so it gets the most care. The mockup must answer each of these questions, written beside the frames:
+
+**Video playback**
+1. Where does a video play: inline under its topic, in a bottom sheet (phone) or side panel (desktop), or in a small player that stays visible while the student scrolls the notes?
+2. How are the two options per topic shown (Option 1 / Option 2, with channel, duration and language), and how does a student switch between them?
+3. Only one video plays at a time. What happens to the first one when another is opened?
+4. Thumbnail first: nothing loads from YouTube until the student taps. What does the thumbnail state look like?
+5. Full screen and landscape on a phone.
+6. What a removed or unavailable video looks like.
+7. YouTube shows its own suggestions when a video ends. What do we show over or around that so the page stays clean?
+8. How a student marks a topic as done (a quiet tick, no rewards).
+
+**The module page itself**
+1. The order of the sections: syllabus topics, notes (Handwritten / Quick / Full / Slides), topics with videos, PYQs, books, lab shortcut.
+2. Which single action is primary: "Practice this module", the first notes, or the first video?
+3. **PYQs for this module:** how the question count, years and past papers are shown, and where the **"Practice this module"** button sits (it opens that module's practice in Labs & Practice).
+4. **Books for this module:** title, author and the chapters that cover the module, plus what shows when a module has no mapped books.
+5. Empty states: a module with no handwritten notes, no videos or no PYQs.
+6. Navigation: previous/next module, back to the subject, and how the student knows which module they are in.
+7. The phone layout at 360 px, where all of the above must still look uncluttered.
 
 ### How the work is checked
-- The person who will build a screen turns its approved mockup into `docs/prospero/screens/<part>.md` (Harshita for the GPA calculator; the module owner for everything else): the System 1 answer, the single primary action, the secondary pills, every state, and which tokens and components it uses.
+- The person who will build a screen turns its approved mockup into `docs/prospero/screens/<part>.md` (Harshita for the GPA calculator and the classroom and faculty finders; the module owner for everything else): the System 1 answer, the single primary action, the secondary pills, every state, and which tokens and components it uses.
 - Whoever builds the screen implements it in `bit-jaipur-src/src/ui/` and `src/styles/tokens.css`. Harshita builds the tokens and the components the GPA calculator needs.
 
 **Tokens:** keep the existing palette and fonts.
@@ -800,9 +955,10 @@ Add a spacing scale (4/8/12/16/24/32), radius tokens (8/12/20/pill), elevation (
 **Goals (all must hold):**
 1. The brand kit is agreed by Garima and Harshita and signed off by Anant before any mockup review starts.
 2. Every colour pair in the kit used for text passes WCAG AA (4.5:1, or 3:1 for large text) in both themes, with ratios written in the kit.
-3. Every UI part in the table has all three items: sketch, Figma or Artifact, and an approved review.
+3. Every UI part in the table has all three items: sketch, Figma or Artifact, and an approved review. All round 1 parts are approved before round 2 starts.
 4. Every mockup covers every state listed in its row. A missing state means the mockup is not approved.
 5. Every screen follows the clutter budget: one primary action and at most three secondary pills, checked during the review.
-6. The shipped GPA and classroom screens match their approved mockups. Differences are either fixed or recorded in the screen spec with a reason.
+6. Every question in the module page and video playback brief has a written answer in the approved mockup.
+7. The shipped GPA and classroom screens match their approved mockups. Differences are either fixed or recorded in the screen spec with a reason.
 
 **Depends on:** nothing; this starts on day one, and every screen depends on it.

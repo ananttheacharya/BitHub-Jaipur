@@ -86,7 +86,7 @@
     <g fill="#fe69b2"><circle cx="100" cy="10" r="2.4"/><circle cx="164" cy="164" r="1.8"/><circle cx="36" cy="64" r="1.4"/><circle cx="138" cy="62" r="2"/></g>
   </svg>
   <div>
-    <div class="kicker">BitHub · BIT Jaipur · Crew dossier v3</div>
+    <div class="kicker">BitHub · BIT Jaipur · Crew dossier v4</div>
     <h1>BitHub –<br><span>Prospero</span></h1>
     <p class="sub">The plan for the biggest update BitHub has had, written for the people building it: who does what, who hands what to whom, and what "done" looks like.</p>
   </div>
@@ -214,242 +214,296 @@
     <div class="card"><h4>7 · Honest data</h4><p>The faculty finder says "no class scheduled", never "free". The room finder shows when its timetable was last updated.</p></div>
     <div class="card"><h4>8 · 360 px first</h4><p>Design for a phone first: 44 px touch targets, both themes, keyboard-friendly, and the same look as the rest of BitHub.</p></div>
   </div>
-  <div class="card" style="margin-top:5mm;background:var(--paper)"><h4>No screen is built without an approved mockup</h4><p>Garima delivers a hand-drawn sketch and a Figma or Claude Artifact mockup for every UI part, then reviews it with Anant and Harshita. Building starts only once it is marked approved.</p></div>
+  <div class="card" style="margin-top:5mm;background:var(--paper)"><h4>No screen is built without an approved mockup</h4><p>Garima and Harshita deliver a hand-drawn sketch and a Figma or Claude Artifact mockup for every UI part, then review it with Anant. Building starts only once it is marked approved.</p></div>
   <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>4</span></div>
 </section>
 
-<!-- 5 · ANANT -->
+<!-- 5 · HOW WE START -->
 <section class="page">
-  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Anant Acharya</div><div class="role">Lead · integrator · the only person who opens upstream PRs</div></div>
-    <div class="as"><small>Cast as</small>Prospero</div></div>
-  <div class="mission"><b>Mission:</b> get the bedrock up (server, API, sign-in, admin gateway) with Krishna, keep every module moving, and turn finished work into clean PRs that Suraj can merge.</div>
-  <div class="grid2">
-    <div class="card"><h4>Owns</h4><ul>
-      <li><b>M0 Bedrock</b> and <b>M12 Admin gateway</b>, pair-programmed with Krishna</li>
-      <li><b>M6 Labs &amp; Practice</b>, <b>M10 DSA</b>, <b>M11 simulators</b>, with Krishna</li>
-      <li><b>M7 Subject pages</b> and <b>M9 notes intake</b> (with Claude)</li>
-      <li>Pairs on <b>M1/M2</b> with Mohnish; reviews Harshita's <b>M5</b></li></ul></div>
-    <div class="card"><h4>First tasks</h4><ul class="check">
-      <li>Send Suraj the DNS request (template in MODULES.md → M0)</li>
-      <li>With Krishna: Mumbai server + Elastic IP, legacy SQL-injection fix, <code>api/</code> skeleton with CI, hash router</li>
-      <li>Sign off the brand kit</li>
-      <li>Review the home and GPA mockups</li>
-      <li>Ask the institute about the email policy</li>
-      <li>Get Meghana's notes onto disk for M9</li></ul></div>
+  <div class="kicker">Part 1 · How we start</div>
+  <h2>Three tracks start now</h2>
+  <p class="lede">Everything is due by the end of December; Anant sets the individual deadlines. What matters here is the order: what starts today, and who is waiting on whom.</p>
+
+  <div class="grid3">
+    <div class="card" style="border-color:var(--rose)"><h4>Track A · Mockups</h4><p style="font-size:9pt;color:var(--muted);margin-bottom:2mm">Garima + Harshita</p>
+      <p>Brand kit first, then round 1 mockups: home, sign-in and verification, clubs, Lost &amp; Found, GPA, classroom finder, faculty finder, module page + video playback. <b>Quickly</b>: other people are waiting on these.</p></div>
+    <div class="card" style="border-color:var(--rose)"><h4>Track B · Accounts</h4><p style="font-size:9pt;color:var(--muted);margin-bottom:2mm">Anant + Krishna</p>
+      <p>Sign-in, accounts, and verification of coordinators and faculty, plus the platform kit that every other backend builds on. Also the server move and the legacy security fix.</p></div>
+    <div class="card" style="border-color:var(--rose)"><h4>Track C · Rooms &amp; faculty</h4><p style="font-size:9pt;color:var(--muted);margin-bottom:2mm">Harsh</p>
+      <p>His timetable data, schema and import already exist. Move them into the new API, add calendars, and build the endpoints exactly as specified, with example responses for Harshita.</p></div>
   </div>
-  <div class="card" style="margin-top:4mm"><h4>Goals for the bedrock (pass/fail)</h4><ol>
-    <li><code>/v2/health</code> returns ok over HTTPS from the Mumbai host, and the legacy API works from there too.</li>
-    <li>Sign-in (Clerk dev or self-hosted) works end to end with a real <code>@bitmesra.ac.in</code> inbox, and a non-institute address is rejected.</li>
-    <li>CI runs typecheck, lint, tests and the migration check on every PR to <code>prospero</code>, and is green.</li>
-    <li>The legacy SQL-injection and path-traversal fixes are merged and deployed, with a test for each.</li>
-    <li>The first nightly backup has landed in S3 and a restore drill is logged.</li></ol></div>
+
+  <h3>Then, as soon as the inputs are ready</h3>
+  <table>
+    <tr><th>Who</th><th>Builds</th><th>Starts when</th></tr>
+    <tr><td><b>Mohnish</b></td><td>Club postings and Lost &amp; Found: backend, then screens</td><td>The clubs and Lost &amp; Found mockups are approved <b>and</b> Track B's endpoints are live</td></tr>
+    <tr><td><b>Harshita</b></td><td>SGPA/CGPA calculator (first feature to ship), then the classroom and faculty finder screens</td><td>GPA mockup approved; then Harsh's example responses are committed</td></tr>
+    <tr><td><b>Anant + Krishna</b></td><td>Admin gateway: verification queue, imports, moderation</td><td>Track B done</td></tr>
+    <tr><td><b>Anant + Krishna</b></td><td>Videos in the API, subject and module pages, Labs &amp; Practice hub</td><td>Module page mockup approved; notes organised</td></tr>
+    <tr><td><b>Anant + Krishna</b></td><td>DSA makeover and lab simulators (Electrical first)</td><td>Labs &amp; Practice hub; round 2 mockups</td></tr>
+    <tr><td><b>Garima + Harshita</b></td><td>Round 2 mockups: subject page, Labs &amp; Practice hub, admin gateway, DSA and simulator shell</td><td>Round 1 approved</td></tr>
+  </table>
+
+  <h3>Two rules that keep the tracks from colliding</h3>
+  <div class="grid2">
+    <div class="card"><h4>One way to verify anyone</h4><p>Club coordinators and faculty are both verified through the same request-and-approve flow that Anant and Krishna are building. Nobody writes their own auth or verification.</p></div>
+    <div class="card"><h4>Contracts first</h4><p>Every endpoint has a written request and response shape, plus an example response in the repo. Frontends are built against the examples; backends are tested against the same shapes. Neither side changes one alone.</p></div>
+  </div>
   <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>5</span></div>
 </section>
 
-<!-- 6 · KRISHNA -->
+<!-- 6 · ANANT -->
 <section class="page">
-  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Krishna Maheshwari</div><div class="role">Backend engineer · pair programmer · labs, simulators and DSA</div></div>
-    <div class="as"><small>Cast as</small>Ariel</div></div>
-  <div class="mission"><b>Mission:</b> build the backend bedrock alongside Anant, bring the finished video work into the new API, and co-own everything under Labs &amp; Practice: the hub, the DSA makeover and the lab simulators.</div>
+  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Anant Acharya</div><div class="role">Lead · integrator · the only person who opens upstream PRs</div></div>
+    <div class="as"><small>Cast as</small>Prospero</div></div>
+  <div class="mission"><b>Mission:</b> with Krishna, get accounts, sign-in and verification live so Mohnish and Harsh can build on them; make the decisions others are waiting on; turn finished work into clean PRs that Suraj can merge.</div>
   <div class="grid2">
-    <div class="card"><h4>Owns, with Anant</h4><ul>
-      <li><b>M0 Bedrock</b> and <b>M12 Admin gateway</b> (pair programming)</li>
-      <li><b>M8 Lectures:</b> your curated videos move into <code>api/</code> under course codes</li>
-      <li><b>M6 Labs &amp; Practice hub</b></li>
-      <li><b>M10 DSA makeover</b> and <b>M11 lab simulators</b></li></ul></div>
+    <div class="card"><h4>Owns</h4><ul>
+      <li><b>Now:</b> M0 accounts, auth, verification and the platform kit (with Krishna)</li>
+      <li><b>Then:</b> M12 admin gateway, M7 subject and module pages, M9 notes intake</li>
+      <li>Co-owns M6 Labs &amp; Practice, M10 DSA, M11 simulators with Krishna</li>
+      <li>Reviews every mockup, Harshita's GPA data, and Mohnish's and Harsh's PRs</li></ul></div>
     <div class="card"><h4>First tasks</h4><ul class="check">
-      <li>Pair with Anant on the <code>api/</code> skeleton: auth interface, migrations, CI</li>
-      <li>Port the xlsx parser and importer into <code>api/</code>, leaving out the admin/admin seed and the JWT fallback</li>
-      <li>Add a Course Code column to the video sheets</li>
-      <li>Read the DSD simulator code (<code>core/</code> and <code>web/</code>); it is the pattern for M11</li></ul></div>
+      <li>Build the M0 endpoints with Krishna (see Krishna's page)</li>
+      <li>Answer Harsh's four data decisions, and confirm whether CR-15 exists</li>
+      <li>Send Suraj the DNS request (template in MODULES.md → M0)</li>
+      <li>Sign off the brand kit, then review each round 1 mockup</li>
+      <li>Ask the institute about the email policy</li>
+      <li>Get Meghana's notes onto disk</li></ul></div>
   </div>
   <div class="card" style="margin-top:4mm"><h4>Goals (pass/fail)</h4><ol>
-    <li><b>M8:</b> all your sheets import under course codes; re-importing gives an empty diff; progress is per user (tested); the link checker has run in production.</li>
-    <li><b>M6:</b> every existing lab, simulator and practice mode is reachable from <code>/#/labs</code>; the old DSA, DSD and LABS buttons are gone; old URLs still work.</li>
-    <li><b>M10:</b> A2Z steps 1–8 live, each with a visualizer and working problem links; reduced motion shows the stepped table.</li>
-    <li><b>M11:</b> per lab, every manual experiment has a simulation or guided page and <code>run_tests.js</code> passes. Electrical first.</li>
-    <li><b>M12:</b> guard-matrix test covers every admin route × role × MFA, and you've signed the checklist for the screens Anant wrote.</li></ol></div>
+    <li><code>/v2/health</code> returns ok over HTTPS from the Mumbai host, and the legacy API works from there too.</li>
+    <li>Sign-in works end to end with a real <code>@bitmesra.ac.in</code> inbox, and a non-institute address is rejected.</li>
+    <li>A coordinator request and a faculty request can each be made, approved and rejected through the API, with an audit row at every step.</li>
+    <li>Every platform-kit helper is tested and used in one example route that Mohnish and Harsh can copy.</li>
+    <li>CI is green on <code>prospero</code>; the legacy SQL-injection fix is deployed; the first backup and restore drill are logged.</li></ol></div>
   <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>6</span></div>
 </section>
 
-<!-- 7 · MOHNISH -->
+<!-- 7 · KRISHNA -->
 <section class="page">
-  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Mohnish Agarwal</div><div class="role">Backend and full-stack · Clubs and Lost &amp; Found</div></div>
-    <div class="as"><small>Cast as</small>Ferdinand</div></div>
-  <div class="mission"><b>Mission:</b> ship the first two features that need accounts: club postings and Lost &amp; Found, with roles, verification, uploads, email and moderation done properly.</div>
+  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Krishna Maheshwari</div><div class="role">Backend engineer · pair programmer · labs, simulators and DSA</div></div>
+    <div class="as"><small>Cast as</small>Ariel</div></div>
+  <div class="mission"><b>Mission:</b> pair with Anant on the accounts and verification backbone right now, then bring the finished video work into the API and co-own everything under Labs &amp; Practice.</div>
   <div class="grid2">
-    <div class="card"><h4>Owns</h4><ul>
-      <li><b>M1 Club postings:</b> clubs, coordinator requests, events, follows, digests</li>
-      <li><b>M2 Lost &amp; Found:</b> items, photos (EXIF stripped), expiry, reports</li>
-      <li>The API endpoints, tests and both feature UIs, built from Garima's approved mockups</li></ul></div>
-    <div class="card"><h4>First tasks</h4><ul class="check">
-      <li>Collect the list of clubs and their current coordinators and faculty in-charges</li>
-      <li>Agree the event fields with Anant (title, time, venue, poster, link)</li>
-      <li>Draft the campus location list for Lost &amp; Found</li>
-      <li>Write the migrations for <code>clubs</code>, <code>club_events</code> and <code>lf_items</code> on the skeleton</li></ul></div>
+    <div class="card"><h4>Building now, with Anant (M0)</h4><ul>
+      <li>Sign-in (Clerk, or self-hosted OTP) and <code>GET/PATCH /v2/me</code></li>
+      <li>Verification: <code>POST /v2/me/role-requests</code>, admin approve and reject</li>
+      <li>User and role admin: search, grant, revoke, suspend</li>
+      <li>Platform kit: <code>requireUser</code>, <code>validate</code>, <code>audit</code>, <code>queueEmail</code>, <code>saveImage</code>, <code>runImport</code></li></ul></div>
+    <div class="card"><h4>Then, with Anant</h4><ul>
+      <li><b>M12</b> admin gateway</li>
+      <li><b>M8</b> lectures: your videos move into the API under course codes</li>
+      <li><b>M6</b> Labs &amp; Practice hub</li>
+      <li><b>M10</b> DSA makeover and <b>M11</b> lab simulators (read the DSD simulator first; it is the pattern)</li></ul></div>
   </div>
   <div class="card" style="margin-top:4mm"><h4>Goals (pass/fail)</h4><ol>
-    <li>A real coordinator, verified once through the admin queue, posts an event and it appears immediately, with no per-event approval.</li>
-    <li>A coordinator of club A gets <code>403</code> when posting to club B (automated test).</li>
-    <li>With the email flag on in staging, a follower's digest reaches an <code>@bitmesra.ac.in</code> inbox and its unsubscribe link works without signing in.</li>
-    <li>A Lost &amp; Found photo stored in S3 has no EXIF data; anonymous API responses contain no email field.</li>
-    <li>Three reports hide an item automatically; an organizer can resolve it in the admin queue, and an audit row is written.</li></ol></div>
+    <li><b>M0:</b> the verification flow works for both coordinators and faculty, with tests for request → approve → exactly one role granted.</li>
+    <li><b>M8:</b> all your sheets import under course codes; re-importing gives an empty diff; progress is per user; the link checker has run in production.</li>
+    <li><b>M6:</b> every existing lab, simulator and practice mode is reachable from <code>/#/labs</code>, including per-module practice; old URLs still work.</li>
+    <li><b>M10:</b> A2Z steps 1–8 live with visualizers and working problem links. <b>M11:</b> per lab, every manual experiment has a page and its tests pass.</li>
+    <li><b>M12:</b> the guard-matrix test covers every admin route × role × MFA, and you've signed the checklist for the screens Anant wrote.</li></ol></div>
   <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>7</span></div>
 </section>
 
-<!-- 8 · HARSH -->
+<!-- 8 · GARIMA -->
 <section class="page">
-  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Harsh Patidar</div><div class="role">Data and backend · Classroom finder and Faculty finder</div></div>
-    <div class="as"><small>Cast as</small>The Boatswain</div></div>
-  <div class="mission"><b>Mission:</b> answer "which room is free?" and "is this faculty member in class?" correctly, from real timetable and calendar data, and never show a faculty member who hasn't agreed to it.</div>
+  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Garima Sharma</div><div class="role">Design lead · brand kit and mockups, with Harshita</div></div>
+    <div class="as"><small>Cast as</small>Miranda</div></div>
+  <div class="mission"><b>Mission:</b> get the mockups done quickly, with Harshita, so everyone has a solid idea of how Prospero looks before building. Mohnish's work and all of Harshita's screens start only after round 1 is approved.</div>
   <div class="grid2">
-    <div class="card"><h4>Owns</h4><ul>
-      <li><b>M3 Classroom finder:</b> CR-1 to CR-15, timetable, academic and holiday calendars, one-off overrides</li>
-      <li><b>M4 Faculty finder:</b> opt-in consent, visibility levels, "away until…"</li>
-      <li>The CSV formats and the dry-run imports for them</li></ul></div>
-    <div class="card"><h4>First tasks</h4><ul class="check">
-      <li>Get the current timetable for all 15 rooms, in whatever form it exists</li>
-      <li>Get the academic calendar and holiday list, including swapped days ("Saturday follows Wednesday")</li>
-      <li>Fill <code>timetable.csv</code> and <code>calendar.csv</code> (formats in MODULES.md → M3)</li>
-      <li>Write the free-room query with its edge-case tests</li></ul></div>
+    <div class="card"><h4>Brand kit (first, with Harshita)</h4><ul>
+      <li>Colour tokens, light and dark, with contrast ratios</li>
+      <li>Type scale for Advercase and Inter</li>
+      <li>Spacing, radius, motion; one icon style</li>
+      <li>Every component in every state; five do/don't pairs</li></ul></div>
+    <div class="card"><h4>For every UI part, in order</h4><ol>
+      <li>Hand-drawn sketch, phone first, photographed into <code>mockups/&lt;part&gt;/</code></li>
+      <li>Figma frame or Claude Artifact using the brand kit</li>
+      <li>Review with Anant, then marked "approved"</li></ol>
+      <p style="margin-top:2mm">A mockup missing any listed state is not approved.</p></div>
   </div>
-  <div class="card" style="margin-top:4mm"><h4>Goals (pass/fail)</h4><ol>
-    <li>This semester's timetable for all 15 rooms, the academic calendar and the holiday list are imported through the admin gateway.</li>
-    <li>10 spot checks picked by someone else (at least 3 weekdays, plus 1 holiday or swapped day) all match reality.</li>
-    <li>Edge-case tests pass: back-to-back slots, swapped weekdays, holidays, mid-semester changes, overrides, unknown days.</li>
-    <li><code>/v2/rooms/free</code> answers in under 300 ms (p95).</li>
-    <li>At least 5 faculty have opted in; a faculty member without consent appears in no API response (automated test).</li></ol></div>
+  <h3 style="margin-top:3mm">The UI parts</h3>
+  <table class="tight">
+    <tr><th>Round</th><th>UI part</th><th>Must show</th></tr>
+    <tr><td>1</td><td>Home page</td><td>Labs &amp; Practice entry, "Next up" chip, signed in and out, both themes</td></tr>
+    <tr><td>1</td><td>Sign-in + verification</td><td>Email, wrong domain, code, wrong or expired code, signed in, coordinator/faculty request, pending/approved/rejected</td></tr>
+    <tr><td>1</td><td>Clubs</td><td>Feed, club page, event, follow, coordinator request, new event, empty club</td></tr>
+    <tr><td>1</td><td>Lost &amp; Found</td><td>List, filters, item (signed in and out), 3-step post, resolved, expired</td></tr>
+    <tr><td>1</td><td>SGPA/CGPA calculator</td><td>Stepper, mark entry, live SGPA, breakdown, CGPA, reverse mode, data pending, invalid mark</td></tr>
+    <tr><td>1</td><td>Classroom finder</td><td>Free now, pick a time, grid, room day, "my timetable", holiday, calendar unknown, excluded-slots footer</td></tr>
+    <tr><td>1</td><td>Faculty finder</td><td>Search, status per visibility level, consent screen, away setting</td></tr>
+    <tr><td>1</td><td><b>Module page + video playback</b></td><td>Everything on the next page</td></tr>
+    <tr><td>2</td><td>Subject page</td><td>Module cards, Syllabus, past papers and books sheets, lab shortcut</td></tr>
+    <tr><td>2</td><td>Labs &amp; Practice hub</td><td>Sem switch, card groups, beta and soon states, per-module practice</td></tr>
+    <tr><td>2</td><td>Admin gateway</td><td>Overview, verification queue, audit history, four-eyes approval, typed confirm, import diff</td></tr>
+    <tr><td>2</td><td>DSA + simulator shell</td><td>Shared header, step page with player controls, reduced motion</td></tr>
+  </table>
+  <p style="font-size:9pt;color:var(--muted);margin-top:3mm"><b>Goals:</b> kit signed off before any mockup review · every text colour pair passes WCAG AA in both themes · every part has all three items · round 1 approved before round 2 starts · every question on the next page answered in writing · every screen within the clutter budget.</p>
   <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>8</span></div>
 </section>
 
-<!-- 9 · HARSHITA -->
+<!-- 9 · MODULE PAGE BRIEF -->
 <section class="page">
-  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Harshita</div><div class="role">SGPA / CGPA calculator, end to end</div></div>
-    <div class="as"><small>Cast as</small>Ceres</div></div>
-  <div class="mission"><b>Mission:</b> ship the SGPA/CGPA calculator as Prospero's first feature. A student picks degree (BTech, BCA, BSc, BBA) → specialisation → semester, enters expected marks, and gets an SGPA and CGPA they can trust. Also agrees the brand kit with Garima.</div>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div><h4>Decide the right UI</h4>
-      <p>With Garima: brand kit first, then the GPA mockup as a hand-drawn sketch plus a Figma or Claude Artifact. Write <code>docs/prospero/screens/gpa.md</code>: the one primary action, every input, every state (empty, partial, complete, data pending, invalid mark), mobile and desktop.</p>
-      <span class="gate">Gate: Anant, Garima and Harshita sign off before screen code is merged</span></div></div>
-    <div class="step"><div class="n">2</div><div><h4>Make it work</h4>
-      <p>Build <code>engine.js</code> (marks → grade → points → SGPA → CGPA, plus reverse mode: "what do I need?") and the <code>/#/gpa</code> screens. Everything saves locally and works offline.</p>
-      <span class="gate">Gate: engine tests pass; forward and reverse agree; 360 px + 1280 px, both themes, keyboard only</span></div></div>
-    <div class="step"><div class="n">3</div><div><h4>Collect accurate data for every degree and semester</h4>
-      <p>Credits, mark components and grade bands for BTech (every specialisation), BCA, BSc and BBA, from <b>official BIT documents only</b> (scheme of study, syllabus, academic regulations). Every number cites document and page in <code>data/SOURCES.md</code>. Nothing is guessed; missing programmes stay "data pending".</p>
-      <span class="gate">Gate: Anant checks 100% of grade bands and ≥20% of subjects against the sources</span></div></div>
+  <div class="kicker">Part 2 · Garima's brief</div>
+  <h2>The module page and video playback</h2>
+  <p class="lede">Students will spend most of their time on the module page, so it gets the most care. The mockup must answer every question below, written beside the frames, and still look uncluttered at 360 px.</p>
+  <div class="grid2">
+    <div class="card"><h4>Video playback</h4><ol>
+      <li>Where does a video play: inline under its topic, in a bottom sheet (phone) or side panel (desktop), or in a small player that stays visible while the student reads notes?</li>
+      <li>How are the two options per topic shown (channel, duration, language), and how does a student switch between them?</li>
+      <li>One video at a time: what happens to the first when another is opened?</li>
+      <li>Thumbnail first: nothing loads from YouTube until a tap. What does that look like?</li>
+      <li>Full screen and landscape on a phone.</li>
+      <li>What a removed or unavailable video looks like.</li>
+      <li>YouTube shows its own suggestions when a video ends. What do we put over or around that?</li>
+      <li>How a student marks a topic done (a quiet tick, no rewards).</li></ol></div>
+    <div class="card"><h4>The module page</h4><ol>
+      <li>Section order: syllabus topics, notes (Handwritten / Quick / Full / Slides), topics with videos, PYQs, books, lab shortcut.</li>
+      <li>Which single action is primary: "Practice this module", the first notes, or the first video?</li>
+      <li><b>PYQs for this module:</b> question count, years and past papers, and where the <b>"Practice this module"</b> button sits. It opens that module's practice in Labs &amp; Practice.</li>
+      <li><b>Books for this module:</b> title, author and the chapters that cover it, plus what shows when there are none.</li>
+      <li>Empty states: no handwritten notes, no videos, no PYQs.</li>
+      <li>Navigation: previous/next module, back to the subject, and always knowing which module you're in.</li>
+      <li>The whole thing at 360 px.</li></ol></div>
   </div>
-  <div class="card" style="margin-top:4mm"><h4>Goals (pass/fail)</h4><ol>
-    <li>Data files exist for every degree and specialisation, every semester: complete, or marked pending with the reason.</li>
-    <li>Each semester's credit total equals the total in its source document; every file passes the schema check in CI.</li>
-    <li>Three real result sheets (names removed) match the calculator's SGPA and CGPA to 2 decimals.</li>
-    <li>Reverse mode: for 10 random targets, the suggested marks reach the target in forward mode.</li>
-    <li>Live in production as the first Prospero feature.</li></ol></div>
+  <div class="card" style="margin-top:4mm;background:var(--paper)"><h4>What the page gets from the backend</h4><p>One request returns everything: module title and syllabus topics, notes grouped by kind (with credits such as "Notes by Meghana Garg"), topics each with up to two videos, the module's PYQ count, years and papers, the practice link, the books mapped to this module, the lab shortcut, and previous/next. The exact shape is in MODULES.md → M7, so the design can rely on all of it existing.</p></div>
   <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>9</span></div>
 </section>
 
-<!-- 10 · GARIMA -->
+<!-- 10 · HARSHITA -->
 <section class="page">
-  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Garima Sharma</div><div class="role">Design lead · brand kit and mockups for every UI part</div></div>
-    <div class="as"><small>Cast as</small>Miranda</div></div>
-  <div class="mission"><b>Mission:</b> decide how Prospero looks before anyone builds it. First a brand kit agreed with Harshita, then for every UI part a hand-drawn sketch <i>and</i> a Figma or Claude Artifact mockup, reviewed with Anant and Harshita.</div>
-  <div class="grid2">
-    <div class="card"><h4>Deliverable 1 · Brand kit (with Harshita)</h4><ul>
-      <li>Colour tokens, light and dark, each with hex and measured contrast ratio</li>
-      <li>Type scale for Advercase and Inter</li>
-      <li>Spacing, radius, elevation, motion; one icon style</li>
-      <li>Every v1 component in every state</li>
-      <li>Five do/don't pairs for the clutter budget</li></ul></div>
-    <div class="card"><h4>Deliverable 2 · Per UI part, in order</h4><ol>
-      <li>Hand-drawn sketch, phone first, photographed into <code>mockups/&lt;part&gt;/</code></li>
-      <li>Figma frame or Claude Artifact using the brand kit</li>
-      <li>Review with Anant and Harshita, then marked "approved &lt;date&gt;"</li></ol>
-      <p style="margin-top:2mm">A mockup missing any state from its row below is not approved.</p></div>
+  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Harshita</div><div class="role">Frontend · mockups, SGPA/CGPA calculator, classroom and faculty screens</div></div>
+    <div class="as"><small>Cast as</small>Ceres</div></div>
+  <div class="mission"><b>Mission:</b> (1) mockups with Garima, quickly; (2) ship the SGPA/CGPA calculator as Prospero's first feature, with data you can trust; (3) build the classroom and faculty finder screens on Harsh's endpoints.</div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h4>Mockups with Garima</h4>
+      <p>Brand kit, then every round 1 mockup (see Garima's page), including the GPA calculator's: one primary action, every input and state, phone and desktop.</p>
+      <span class="gate">Gate: round 1 approved by Anant</span></div></div>
+    <div class="step"><div class="n">2</div><div><h4>SGPA/CGPA calculator: build it, then fill it with accurate data</h4>
+      <p>Build <code>engine.js</code> (marks → grade → SGPA → CGPA, plus "what do I need?") and the <code>/#/gpa</code> screens. Then collect credits, mark components and grade bands for every semester of <b>B.Tech</b> (1st year, AI, CSE, ECE, EEE), <b>BCA</b>, <b>BBA</b> and <b>B.Sc</b> (AI&amp;DS, Visual Communications, Animation &amp; Multimedia), from official BIT documents only, each number cited in <code>SOURCES.md</code>.</p>
+      <span class="gate">Gate: engine tests pass · Anant checks every grade band and ≥20% of subjects</span></div></div>
+    <div class="step"><div class="n">3</div><div><h4>Classroom and faculty finder screens</h4>
+      <p>Build <code>/#/rooms</code> and <code>/#/faculty</code> from their approved mockups against Harsh's example responses, then switch to his live endpoints.</p>
+      <span class="gate">Gate: works on the live endpoints with no contract changes</span></div></div>
   </div>
-  <h3 style="margin-top:3mm">UI parts <span style="font-family:var(--body);font-size:8pt;color:var(--muted);font-weight:400">(dates set by Anant)</span></h3>
-  <table class="tight">
-    <tr><th>UI part</th><th>Must show</th></tr>
-    <tr><td>Home page</td><td>Labs &amp; Practice entry, "Next up" chip, signed in and out, both themes</td></tr>
-    <tr><td>SGPA/CGPA calculator</td><td>Stepper, mark entry, live SGPA, breakdown, CGPA, reverse mode, data pending, invalid mark</td></tr>
-    <tr><td>Sign-in (OTP)</td><td>Email, wrong domain, code, wrong or expired code, signed in</td></tr>
-    <tr><td>Classroom finder</td><td>Free now, pick a time, grid, holiday, calendar unknown</td></tr>
-    <tr><td>Clubs</td><td>Feed, club page, event, follow, coordinator request, new event, empty club</td></tr>
-    <tr><td>Lost &amp; Found</td><td>List, filters, item (signed in and out), 3-step post, resolved, expired</td></tr>
-    <tr><td>Admin gateway</td><td>Overview, a queue, entity + audit history, four-eyes approval, typed confirm</td></tr>
-    <tr><td>Labs &amp; Practice hub</td><td>Sem switch, card groups, beta and soon states</td></tr>
-    <tr><td>Subject + module pages</td><td>Module cards, notes tabs with and without content, "Watch · 2", PYQ and book sheets</td></tr>
-    <tr><td>Faculty finder</td><td>Search, status per visibility level, consent screen, away setting</td></tr>
-    <tr><td>DSA + simulator shell</td><td>Shared header, step page with player controls, reduced motion</td></tr>
-  </table>
-  <p style="font-size:9pt;color:var(--muted);margin-top:3mm"><b>Goals:</b> kit signed off before any mockup review · every text colour pair passes WCAG AA in both themes · every row delivered with all three items · every screen within the clutter budget · the shipped GPA and rooms screens match their approved mockups.</p>
+  <div class="card" style="margin-top:4mm"><h4>Goals (pass/fail)</h4><ol>
+    <li>Every programme above has data for every semester: complete, or marked pending with the reason. Credit totals match the source documents.</li>
+    <li>Three real result sheets (names removed) match the calculator to 2 decimals; reverse mode reaches 10 random targets.</li>
+    <li>The GPA calculator is the first Prospero feature live in production.</li>
+    <li>The room and faculty screens match their mockups and work on Harsh's live endpoints at 360 px and 1280 px, in both themes.</li></ol></div>
   <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>10</span></div>
 </section>
 
-<!-- 11 · OTHERS + FLOW -->
+<!-- 11 · HARSH -->
+<section class="page">
+  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Harsh Patidar</div><div class="role">Data and backend · classroom finder and faculty finder</div></div>
+    <div class="as"><small>Cast as</small>The Boatswain</div></div>
+  <div class="mission"><b>Mission:</b> finish the classroom and faculty finder backends on top of the work already done, so the endpoints behave exactly as written and Harshita's screens just work when they connect.</div>
+  <div class="grid2">
+    <div class="card"><h4>Already done (branch <code>harsh</code>)</h4><ul>
+      <li>36 timetable CSVs, every cohort this odd semester</li>
+      <li>Merge script → <code>master_timetable.csv</code>, 711 rows, one warning</li>
+      <li>Schema doc: classrooms, venue aliases, faculty codes, timetable entries, co-teaching, open-world rules</li>
+      <li>Atomic SQLite import with integrity checks</li></ul></div>
+    <div class="card"><h4>Remaining tasks</h4><ul class="check">
+      <li>Move the work into BitHub-Jaipur: <code>tools/timetable/</code> and <code>api/</code></li>
+      <li>Port the schema to MySQL (same names) and add terms, calendar days and room overrides</li>
+      <li>Port the import into the admin import endpoint</li>
+      <li>Collect the academic calendar and holiday list</li>
+      <li>Build the rooms, timetable and faculty endpoints; commit example responses for Harshita</li>
+      <li>Then the faculty finder: verification via M0, consent, away status</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:4mm"><h4>Four decisions waiting on Anant</h4>
+    <p style="font-size:9.3pt">(1) AM/PM rule for the 318 rows without it · (2) room IDs as <code>CR-01</code>… (and does CR-15 exist?) · (3) hide Campus, Online and gym venues from free-room search · (4) faculty names come from faculty verifying their own initials.</p></div>
+  <div class="card" style="margin-top:4mm"><h4>Goals (pass/fail)</h4><ol>
+    <li>The four decisions are answered and recorded; all 711 rows plus the calendars are imported through the admin gateway, matching the merge report.</li>
+    <li>10 spot checks picked by someone else (3+ weekdays, 1 holiday or swapped day) all match reality.</li>
+    <li>Every endpoint's response validates against its contract; the example responses are committed before Harshita starts.</li>
+    <li><code>/v2/rooms/free</code> answers in under 300 ms (p95); the UI wording is "no scheduled class", never "empty".</li>
+    <li>At least 5 faculty have verified and opted in; anyone without consent appears in no response.</li></ol></div>
+  <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>11</span></div>
+</section>
+
+<!-- 12 · MOHNISH -->
+<section class="page">
+  <div class="castHead"><div><div class="kicker">Part 2 · The crew</div><div class="name">Mohnish Agarwal</div><div class="role">Backend and full-stack · club postings and Lost &amp; Found</div></div>
+    <div class="as"><small>Cast as</small>Ferdinand</div></div>
+  <div class="mission"><b>Mission:</b> as soon as the clubs and Lost &amp; Found mockups are approved and the accounts endpoints are live, build both features on the shared platform kit: no separate auth, no separate verification.</div>
+  <div class="grid2">
+    <div class="card"><h4>Owns</h4><ul>
+      <li><b>M1 Club postings:</b> clubs, events, follows, digests, takedowns</li>
+      <li><b>M2 Lost &amp; Found:</b> items, photos, expiry, reports</li>
+      <li>The backend first, then both screens from the approved mockups</li></ul>
+      <p style="margin-top:2mm">Coordinators are verified through M0's shared request flow (organizer approves once); your events code only checks the coordinator role.</p></div>
+    <div class="card"><h4>Before you start, and first tasks</h4><ul class="check">
+      <li>Collect the club list with coordinators and faculty in-charges</li>
+      <li>Draft the campus location list for Lost &amp; Found</li>
+      <li>Read M0's platform kit and copy its example route</li>
+      <li>Once unblocked: migrations for <code>clubs</code>, <code>club_events</code>, <code>club_follows</code> and <code>lf_items</code></li></ul></div>
+  </div>
+  <div class="card" style="margin-top:4mm"><h4>Goals (pass/fail)</h4><ol>
+    <li>A real coordinator, verified once through the admin queue, posts an event and it appears immediately.</li>
+    <li>A coordinator of club A gets <code>403</code> when posting to club B (automated test).</li>
+    <li>With the email flag on in staging, a follower's digest reaches an <code>@bitmesra.ac.in</code> inbox and its unsubscribe link works.</li>
+    <li>A Lost &amp; Found photo in S3 has no EXIF data; anonymous responses contain no email field; three reports hide an item.</li>
+    <li>Every mutating route writes an audit row, and every response validates against its contract.</li></ol></div>
+  <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>12</span></div>
+</section>
+
+<!-- 13 · OTHERS + FLOW -->
 <section class="page">
   <div class="kicker">Part 2 · Also on board</div>
   <div class="grid3">
-    <div class="card">
-      <h4>Meghana Garg</h4>
+    <div class="card"><h4>Meghana Garg</h4>
       <p style="font-size:9pt;color:var(--muted);margin:0 0 2mm">Notes contributor · replaces Minisha</p>
-      <p><b>No active tasks right now.</b> Meghana has supplied fresh notes; Anant and Claude sort them into the new module tabs and credit them as "Notes by Meghana Garg".</p>
-    </div>
-    <div class="card">
-      <h4>Suraj &amp; Anurag</h4>
+      <p><b>No tasks right now.</b> Meghana's notes are sorted into the new module tabs by Anant and Claude, credited as "Notes by Meghana Garg".</p></div>
+    <div class="card"><h4>Suraj &amp; Anurag</h4>
       <p style="font-size:9pt;color:var(--muted);margin:0 0 2mm">Upstream maintainers of bithub.co.in</p>
-      <ul><li>Merge Jaipur PRs, batched per wave and kept small</li>
-      <li>Answer one question: can we add a few DNS records? (Yes: Clerk. No: self-hosted sign-in.)</li></ul>
-    </div>
-    <div class="card">
-      <h4>Claude</h4>
+      <ul><li>Merge Jaipur PRs, kept small</li>
+      <li>Answer: can we add a few DNS records? (Yes: Clerk. No: self-hosted sign-in.)</li></ul></div>
+    <div class="card"><h4>Claude</h4>
       <p style="font-size:9pt;color:var(--muted);margin:0 0 2mm">Orchestrator, working through Anant</p>
       <ul><li>Keeps PLAN.md and MODULES.md true</li>
-      <li>Scaffolds services and test harnesses</li>
-      <li>Reviews PRs against the module goals</li></ul>
-    </div>
+      <li>Scaffolds and writes test harnesses</li>
+      <li>Checks PRs against contracts and goals</li></ul></div>
   </div>
 
   <h3>How a change reaches students</h3>
   <table>
     <tr><th>Kind of work</th><th>Where it's built</th><th>Who reviews</th><th>How it ships</th></tr>
-    <tr><td>API, worker, admin gateway</td><td><code>BitHub-Jaipur</code>, branch <code>feat/&lt;module&gt;-…</code> → PR into <code>prospero</code></td><td>Anant or Krishna (whoever didn't write it), CI green</td><td><code>prospero</code> → <code>main</code> per wave → <code>setup-ec2.sh</code> on the Mumbai host</td></tr>
+    <tr><td>API, worker, admin gateway</td><td><code>BitHub-Jaipur</code>, branch <code>feat/&lt;module&gt;-…</code> → PR into <code>prospero</code></td><td>Anant or Krishna (whoever didn't write it), CI green</td><td><code>prospero</code> → <code>main</code> → <code>setup-ec2.sh</code> on the Mumbai host</td></tr>
     <tr><td>Frontend screens</td><td>Fork <code>BitHubv2</code>, branch <code>bit_jaipur</code>, only in <code>bit-jaipur-src/</code></td><td>Anant, then Suraj or Anurag</td><td>Build, commit both folders, cleanUrls test, then a PR to Suraj</td></tr>
-    <tr><td>Mockups</td><td>Hand-drawn + Figma or Claude Artifact in <code>docs/prospero/mockups/</code></td><td>Anant and Harshita, with Garima</td><td>Marked approved; then whoever builds it writes the screen spec</td></tr>
-    <tr><td>GPA data</td><td><code>src/features/gpa/data/</code> + <code>SOURCES.md</code></td><td>Anant checks against the source documents</td><td>Ships with the calculator</td></tr>
-    <tr><td>Notes and videos</td><td>Study Material folders and xlsx sheets</td><td><code>content-check</code>, then an admin dry-run diff</td><td>Imported through the admin gateway</td></tr>
+    <tr><td>Contracts and example responses</td><td><code>api/src/contracts/</code>, <code>api/test/fixtures/</code></td><td>Both the backend and the frontend owner</td><td>Merged before the screens are built</td></tr>
+    <tr><td>Mockups</td><td>Hand-drawn + Figma or Claude Artifact in <code>docs/prospero/mockups/</code></td><td>Anant</td><td>Marked approved; the builder writes the screen spec</td></tr>
+    <tr><td>GPA data</td><td><code>src/features/gpa/data/</code> + <code>SOURCES.md</code></td><td>Anant, against the source documents</td><td>Ships with the calculator</td></tr>
+    <tr><td>Timetable, calendar, notes, videos</td><td>CSV / folders / xlsx</td><td>Admin dry-run diff</td><td>Imported through the admin gateway</td></tr>
   </table>
-  <div class="card" style="margin-top:5mm;background:var(--paper)"><h4>What "done" means for everyone</h4><p>Every module in MODULES.md lists pass/fail goals. A module is done when every goal has been shown to Anant: by a test run, a link, a count, or a screen. Half-finished features merge behind feature flags, so nobody waits for anybody else's wave.</p></div>
-  <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>11</span></div>
+  <div class="card" style="margin-top:5mm;background:var(--paper)"><h4>What "done" means for everyone</h4><p>Every module in MODULES.md lists pass/fail goals. A module is done when every goal has been shown to Anant: by a test run, a link, a count, or a screen. Half-finished features merge behind feature flags, so nobody waits on anybody else's unfinished work.</p></div>
+  <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>13</span></div>
 </section>
 
-<!-- 12 · TIMELINE + RISKS -->
+<!-- 14 · RISKS -->
 <section class="page">
-  <div class="kicker">Part 3 · Order of work</div>
-  <h2>Everything done by the end of December</h2>
-  <p class="lede">Anant sets the individual deadlines. This table only shows the order: in each column, a task needs the ones above it.</p>
-  <div class="wave">
-    <div class="h">Stage</div><div class="h">Backend (Anant, Krishna, Mohnish, Harsh)</div><div class="h">Design + GPA (Garima, Harshita)</div><div class="h">Notes (Anant + Claude)</div>
-    <div class="w">1 · Foundations</div><div>Anant + Krishna: Mumbai server, Elastic IP, legacy security fix, <code>api/</code> skeleton and CI, sign-in on a Clerk dev instance, hash router · Harsh: timetable and calendars · Mohnish: club list</div><div>Brand kit agreed · home and GPA mockups reviewed · Harshita: GPA UI decided, data sources listed</div><div>Meghana's notes on disk; first two subjects sorted</div>
-    <div class="w">2 · First features</div><div>Rooms API (Harsh) · Clubs and Lost &amp; Found APIs (Mohnish) · email outbox, gated · admin gateway v1 (Anant + Krishna)</div><div><b>GPA calculator ships first</b> · Garima: sign-in, rooms, clubs, Lost &amp; Found, admin mockups</div><div>All Sem 1 and Sem 2 manifests</div>
-    <div class="w">3 · Better studying</div><div>Lectures integration and Labs &amp; Practice hub (Krishna + Anant) · content API · faculty finder (Harsh)</div><div>Garima: hub, subject and faculty mockups · Harshita: remaining GPA data</div><div>Notes live in the module tabs</div>
-    <div class="w">4 · Depth</div><div>DSA makeover and simulators (Krishna + Anant): Electrical, then Electronics, Physics, Chemistry</div><div>Garima: DSA and simulator shell</div><div>Ongoing</div>
-  </div>
-
-  <h3>Risks we can see coming</h3>
+  <div class="kicker">Part 3 · Risks</div>
+  <h2>Risks we can see coming</h2>
   <table>
     <tr><th>Risk</th><th>What we do about it</th></tr>
+    <tr><td>Mockups take too long and block everyone</td><td>Round 1 only covers what unblocks people; round 2 waits. Anant reviews each mockup as it arrives, not in a batch</td></tr>
+    <tr><td>Frontend and backend drift apart</td><td>Contracts and example responses are merged first; tests check real responses against them</td></tr>
     <tr><td>No DNS access</td><td>Self-hosted OTP sign-in is already designed; one file changes</td></tr>
     <tr><td>Institute says no to bulk mail</td><td>The in-app feed still works; email stays behind a flag; digests are opt-in anyway</td></tr>
     <tr><td>GPA data incomplete or inconsistent</td><td>Official sources only, cited per number; missing programmes show "data pending"; conflicts go to Anant</td></tr>
-    <tr><td>Faculty don't opt in</td><td>The faculty finder ships last and is useful even with a handful; never shown without consent</td></tr>
-    <tr><td>Messy or changing timetables</td><td>Effective dates, dry-run imports with a diff and one-click rollback, "last updated" shown</td></tr>
-    <tr><td>Slow upstream merges</td><td>Small batched PRs behind feature flags, each with a clear description</td></tr>
+    <tr><td>Timetable times without AM/PM, messy venue names</td><td>Harsh's rules: those rows stay unvalidated until the AM/PM rule is approved and are counted in the UI; aliases map every spelling to one room</td></tr>
+    <tr><td>Faculty don't verify or opt in</td><td>The faculty finder is useful even with a handful; never shown without consent</td></tr>
+    <tr><td>Slow upstream merges</td><td>Small PRs behind feature flags, each with a clear description</td></tr>
     <tr><td>YouTube videos disappear</td><td>A weekly link check hides dead videos and queues a replacement</td></tr>
     <tr><td>Spam on clubs or Lost &amp; Found</td><td>Institute-only sign-in, rate limits, flags, organizer moderation, audit log</td></tr>
   </table>
-  <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>12</span></div>
+  <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>14</span></div>
 </section>
 
-<!-- 13 · NEXT -->
+<!-- 15 · NEXT -->
 <section class="page cover">
   <div>
     <div class="kicker">What happens now</div>
@@ -457,11 +511,11 @@
     <p class="sub">Read your own page, then do the first unchecked item on it. It's done when a first-year finds a free classroom, a club gets its first followers, and somebody's water bottle comes home.</p>
   </div>
   <div class="grid2" style="color:#e9d6dc">
-    <div><div class="kicker">Read next</div><p style="font-size:10pt"><b style="color:#fffaf5">PLAN.md:</b> the master plan, decisions and timeline.<br><b style="color:#fffaf5">MODULES.md:</b> tables, endpoints, tests and pass/fail goals for every module.</p></div>
+    <div><div class="kicker">Read next</div><p style="font-size:10pt"><b style="color:#fffaf5">PLAN.md:</b> decisions, architecture and the order of work.<br><b style="color:#fffaf5">MODULES.md:</b> tables, endpoints, contracts and pass/fail goals for every module.</p></div>
     <div><div class="kicker">If something's wrong</div><p style="font-size:10pt">Tell Anant. The plan gets fixed, not ignored. A goal you can't check is a goal to rewrite.</p></div>
   </div>
-  <div class="meta"><span>BitHub – Prospero</span><span>Crew dossier v3</span><span>4 December 2026</span></div>
-  <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>13</span></div>
+  <div class="meta"><span>BitHub – Prospero</span><span>Crew dossier v4</span><span>Target: end of December 2026</span></div>
+  <div class="folio"><span>BitHub – Prospero · Crew dossier</span><span>15</span></div>
 </section>
 
 </body>

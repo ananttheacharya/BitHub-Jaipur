@@ -133,7 +133,7 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 
 **Depends on:** the DNS answer (A or B); AWS account access.
 
-### M0.1 · Legacy backend hardening (Phase 0, one PR on `main`)
+### M0.1 · Legacy backend hardening (first task, one PR on `main`)
 - Turn every interpolated query in `Backend/index.js` into a parameterised `pool.execute(sql, params)`. This covers `/api/practice/meta`, `/api/practice/questions` and `/api/practice/check`.
 - `/api/subjects/:code` must match `^[A-Z]{2}\d{5}$` and the resolved path must stay inside `Study Material`.
 - Remove the full-response `console.log` in `/api/practice/compile`.
@@ -453,7 +453,7 @@ calendar.csv  : date,kind,follows_weekday,label,source
 4. Three real result sheets (from volunteers, with names removed) give the same SGPA and CGPA as the calculator to 2 decimals.
 5. Reverse mode: for 10 random targets, putting the suggested marks back into forward mode reaches the target.
 6. It works with no network after first load, and a reload keeps the entered marks.
-7. It ships to production in Phase 1, as the first Prospero feature.
+7. It is the first Prospero feature shipped to production.
 
 **Depends on:** D (brand kit and the GPA mockup); official syllabus and regulation documents.
 
@@ -765,24 +765,24 @@ Garima and Harshita agree the kit together, since Harshita builds the first scre
 - Five do/don't pairs showing the clutter budget.
 
 ### Deliverable 2: a mockup for every UI part
-For each UI part in the table, Garima delivers, in this order:
+For each UI part in the table, Garima delivers, in this order (Anant sets the dates):
 1. A **hand-drawn sketch** (phone first, then desktop), photographed into `docs/prospero/mockups/<part>/`.
 2. A **Figma frame or Claude Artifact** built with the brand kit, linked from `docs/prospero/mockups/<part>/README.md`.
 3. A **review with Anant and Harshita**. Changes are made, and the outcome is written in that README as "approved <date>".
 
-| UI part | Feeds | Needed by | Screens and states it must cover |
-|---|---|---|---|
-| Home page | M6 + all | Phase 0, week 2 | Labs & Practice entry, "Next up" chip, signed-in and signed-out header, both themes |
-| SGPA/CGPA calculator | M5 | Phase 0, week 2 | Programme stepper, mark entry, live SGPA, breakdown, CGPA tab, reverse mode, data pending, invalid mark |
-| Sign-in (OTP) | M0 | Phase 1, week 3 | Email entry, wrong domain, code entry, wrong or expired code, signed in |
-| Classroom finder | M3 | Phase 1, week 3 | Free now, pick a time, grid view, holiday, calendar unknown |
-| Clubs | M1 | Phase 1, week 4 | Feed, club page, event page, follow, coordinator request, new event sheet, empty club |
-| Lost & Found | M2 | Phase 1, week 4 | Lost/found list, filters, item detail (signed in and out), 3-step post sheet, resolved, expired |
-| Admin gateway | M12 | Phase 1, week 5 | Overview, a queue, an entity page with audit history, the four-eyes approval, the typed confirm dialog |
-| Labs & Practice hub | M6 | Phase 2, week 7 | Sem switch, card groups, "beta" and "soon" states |
-| Subject + module pages | M7 | Phase 2, week 7 | Module cards, notes tabs (with and without content), "Watch · 2" opened and closed, PYQ and book sheets |
-| Faculty finder | M4 | Phase 2, week 8 | Search, status card for each visibility level, faculty consent screen, away setting |
-| DSA and simulator shell | M10, M11 | Phase 3, week 11 | Shared header, step page with player controls, reduced-motion version |
+| UI part | Feeds | Screens and states it must cover |
+|---|---|---|
+| Home page | M6 + all | Labs & Practice entry, "Next up" chip, signed-in and signed-out header, both themes |
+| SGPA/CGPA calculator | M5 | Programme stepper, mark entry, live SGPA, breakdown, CGPA tab, reverse mode, data pending, invalid mark |
+| Sign-in (OTP) | M0 | Email entry, wrong domain, code entry, wrong or expired code, signed in |
+| Classroom finder | M3 | Free now, pick a time, grid view, holiday, calendar unknown |
+| Clubs | M1 | Feed, club page, event page, follow, coordinator request, new event sheet, empty club |
+| Lost & Found | M2 | Lost/found list, filters, item detail (signed in and out), 3-step post sheet, resolved, expired |
+| Admin gateway | M12 | Overview, a queue, an entity page with audit history, the four-eyes approval, the typed confirm dialog |
+| Labs & Practice hub | M6 | Sem switch, card groups, "beta" and "soon" states |
+| Subject + module pages | M7 | Module cards, notes tabs (with and without content), "Watch · 2" opened and closed, PYQ and book sheets |
+| Faculty finder | M4 | Search, status card for each visibility level, faculty consent screen, away setting |
+| DSA and simulator shell | M10, M11 | Shared header, step page with player controls, reduced-motion version |
 
 ### How the work is checked
 - The person who will build a screen turns its approved mockup into `docs/prospero/screens/<part>.md` (Harshita for the GPA calculator; the module owner for everything else): the System 1 answer, the single primary action, the secondary pills, every state, and which tokens and components it uses.
@@ -798,11 +798,11 @@ Add a spacing scale (4/8/12/16/24/32), radius tokens (8/12/20/pill), elevation (
 **Component kit (v1):** `Button` (primary, secondary, quiet), `Pill` (toggle, filter, count), `Card`, `Sheet` (bottom sheet on mobile, side panel on desktop), `Tabs`, `SegmentedControl`, `Field` (text, select, date and time, file), `EmptyState`, `Skeleton`, `Toast` (unifying the two toasts that exist), `Badge` (status).
 
 **Goals (all must hold):**
-1. The brand kit is agreed by Garima and Harshita and signed off by Anant by the end of Phase 0, week 1.
+1. The brand kit is agreed by Garima and Harshita and signed off by Anant before any mockup review starts.
 2. Every colour pair in the kit used for text passes WCAG AA (4.5:1, or 3:1 for large text) in both themes, with ratios written in the kit.
-3. Every UI part in the table has all three items (sketch, Figma or Artifact, approved review) by its "needed by" date.
+3. Every UI part in the table has all three items: sketch, Figma or Artifact, and an approved review.
 4. Every mockup covers every state listed in its row. A missing state means the mockup is not approved.
 5. Every screen follows the clutter budget: one primary action and at most three secondary pills, checked during the review.
 6. The shipped GPA and classroom screens match their approved mockups. Differences are either fixed or recorded in the screen spec with a reason.
 
-**Depends on:** nothing; this starts on day one, and Phase 0 cannot finish without it.
+**Depends on:** nothing; this starts on day one, and every screen depends on it.

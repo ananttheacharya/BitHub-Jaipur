@@ -2,7 +2,8 @@
 
 > *"We are such stuff as dreams are made on."* (The Tempest, IV.i)
 
-**Status:** approved plan, v1 · **Date:** 2026-12-04 · **Scope:** BIT Jaipur app only · **Lead:** Anant Acharya
+**Status:** approved plan, v2 · **Date:** 2026-12-04 · **Scope:** BIT Jaipur app only · **Lead:** Anant Acharya
+**Target:** everything done by the end of December 2026. Individual deadlines are set by Anant, not by this document.
 **Companion docs:** [`MODULES.md`](MODULES.md) (per-module tech specs) · [`BitHub-Prospero-Dossier.pdf`](BitHub-Prospero-Dossier.pdf) (people-first version) · [`README.md`](README.md) (how to read these)
 
 Prospero is the codename for BitHub's next major update. Prospero runs his island through a crew, each with one job, and that is how this update is organised. Every module has an owner, every owner has a clear handoff, and an orchestrator (Claude, working with Anant) keeps the map current.
@@ -131,7 +132,7 @@ Prospero is the codename for BitHub's next major update. Prospero runs his islan
 | Tests | vitest + supertest against a disposable MySQL (docker in CI) | Every endpoint has a test |
 | CI | GitHub Actions: typecheck, lint, test, `drizzle-kit check` | Nothing merges red |
 
-The legacy `Backend/` is **frozen**. It gets one hardening PR in Phase 0: parameterised queries, a path-traversal guard, no response logging, and a CORS allowlist. Endpoints move to `/v2` only when a feature needs them.
+The legacy `Backend/` is **frozen**. It gets one hardening PR before any new feature ships: parameterised queries, a path-traversal guard, no response logging, and a CORS allowlist. Endpoints move to `/v2` only when a feature needs them.
 
 ### 4.3 Identity and auth: one interface, two providers
 
@@ -148,7 +149,7 @@ All routes call `requireUser({ role?, clubId? })`, which returns `{ userId, emai
 
 - **Roles always live in our DB** (`user_roles`), never in the auth provider. Granting or revoking a role is an audited admin action.
 - **Bearer tokens, not cookies.** The API host differs from the page host, so cross-site cookies would break on Safari and Firefox.
-- **Development starts on a Clerk dev instance right away.** It needs no DNS. We switch to production once Suraj answers the DNS request. If the answer is no, we build Path B in Phase 0 week 2; only `provider.ts` and the sign-in screen change.
+- **Development starts on a Clerk dev instance right away.** It needs no DNS. We switch to production once Suraj answers the DNS request. If the answer is no, we build Path B straight away; only `provider.ts` and the sign-in screen change.
 
 **Roles**
 
@@ -317,22 +318,24 @@ Study Material/<CODE>/manifest.json   ← title, author/credit, source, pages, k
   - Test under a cleanUrls emulator.
   - Then open the PR to `Suraj766325/BitHuB` master.
 - **One feature flag per module** in `src/config.js` (`FEATURES.clubs`, …), so half-finished work can merge without showing.
-- **Mockups:** for each UI part, Garima delivers a hand-drawn sketch (photographed into `docs/prospero/mockups/<part>/`) and a Figma frame or Claude Artifact, then reviews it with Anant and Harshita. Nobody builds a screen until its mockup is marked approved. Whoever builds it then writes the screen spec (`docs/prospero/screens/<part>.md`). The UI parts, deadlines and required states are listed in `MODULES.md` → D.
+- **Mockups:** for each UI part, Garima delivers a hand-drawn sketch (photographed into `docs/prospero/mockups/<part>/`) and a Figma frame or Claude Artifact, then reviews it with Anant and Harshita. Nobody builds a screen until its mockup is marked approved. Whoever builds it then writes the screen spec (`docs/prospero/screens/<part>.md`). The UI parts and their required states are listed in `MODULES.md` → D.
 - **Goals are pass/fail.** Every module in `MODULES.md` lists goals that can be checked by looking, running or counting. "Done" means every goal has been shown to Anant.
 - **Status:** each module in `MODULES.md` has a status line (`planned` → `in progress` → `in review` → `live`). Owners update it in their PRs.
 
 ---
 
-## 8. Timeline (weeks starting Mon 2026-12-07)
+## 8. Order of work
 
-| Weeks | Backend crew (Anant, Krishna, Mohnish, Harsh) | Design + GPA (Garima, Harshita) | Notes (Anant + Claude) |
+**Target: everything is done by the end of December 2026.** Anant sets individual deadlines. The table only shows each stream's tasks in **dependency order**: a task needs the ones above it in its column.
+
+| # | Backend (Anant, Krishna, Mohnish, Harsh) | Design + GPA (Garima, Harshita) | Notes (Anant + Claude) |
 |---|---|---|---|
-| **0: 1–2** | Anant + Krishna: Mumbai EC2 + Elastic IP, Node 22, legacy hardening PR, `api/` skeleton with migrations and CI, auth on a Clerk dev instance, S3 bucket, hash router. Anant: DNS request to Suraj. Harsh: collects the timetable, academic calendar and holiday list. Mohnish: club list and coordinators | Week 1: Garima + Harshita agree the brand kit. Week 2: home and GPA mockups (sketch + Figma/Artifact), reviewed. Harshita: GPA UI decided (M5 step 1), starts collecting programme data | Organise Meghana's notes once they're on disk; first two subjects with manifests |
-| **1: 3–6** | M3 rooms API + import (Harsh); M1 clubs and M2 lost & found APIs (Mohnish); email outbox, gated (Anant); M12 admin v1 (Anant + Krishna) | Harshita: M5 steps 2–3, **GPA ships first**. Garima: sign-in, rooms, clubs, lost & found and admin mockups by their dates | Manifests for all Sem 1 and Sem 2 subjects |
-| **2: 7–10** | M8 lectures integration (Krishna + Anant); M7 content API; M4 faculty API + consent (Harsh); M6 hub (Krishna + Anant) | Garima: hub, subject/module and faculty mockups. Harshita: GPA data for any programmes still pending | Notes appear in the M7 tabs |
-| **3: 11+** | M10 DSA makeover and M11 simulators (Krishna + Anant: EE, then EC, PH, CH); performance pass | Garima: DSA and simulator shell mockup | Ongoing |
+| **1. Foundations** | Anant + Krishna: Mumbai EC2 + Elastic IP, Node 22, legacy hardening PR, `api/` skeleton with migrations and CI, auth on a Clerk dev instance, S3 bucket, hash router. Anant: DNS request to Suraj. Harsh: collect the timetable, academic calendar and holiday list. Mohnish: club list and coordinators | Garima + Harshita: agree the brand kit. Garima: home and GPA mockups (sketch + Figma/Artifact), reviewed. Harshita: GPA UI decided (M5 step 1), list every programme and its source documents | Get Meghana's notes onto disk; first two subjects with manifests |
+| **2. First features** | M3 rooms API + import (Harsh); M1 clubs and M2 lost & found APIs (Mohnish); email outbox, gated (Anant); M12 admin v1 (Anant + Krishna) | Harshita: M5 steps 2–3; **GPA is the first feature to ship**. Garima: sign-in, rooms, clubs, lost & found and admin mockups | Manifests for all Sem 1 and Sem 2 subjects |
+| **3. Better studying** | M8 lectures integration (Krishna + Anant); M7 content API; M4 faculty API + consent (Harsh); M6 hub (Krishna + Anant) | Garima: hub, subject/module and faculty mockups. Harshita: GPA data for any programmes still pending | Notes appear in the M7 tabs |
+| **4. Depth** | M10 DSA makeover and M11 simulators (Krishna + Anant: EE, then EC, PH, CH); performance pass | Garima: DSA and simulator shell mockup | Ongoing |
 
-Each wave ends with **one upstream PR** per feature, after a full cleanUrls test and a mobile check.
+Each feature goes upstream as its own PR after a full cleanUrls test and a mobile check.
 
 ---
 
@@ -365,8 +368,8 @@ Each wave ends with **one upstream PR** per feature, after a full cleanUrls test
 ## 11. Immediate next actions
 - [ ] **Anant:** send Suraj the DNS request (template in `MODULES.md` → M0); ask the institute about the email policy; copy Meghana's notes onto disk for M9.
 - [ ] **Anant + Krishna (+ Claude):** Mumbai EC2, hardening PR, `api/` skeleton, hash router; replace Minisha with Meghana in `CreatorsSection`.
-- [ ] **Garima + Harshita:** agree the brand kit (`MODULES.md` → D, deliverable 1) by the end of week 1.
-- [ ] **Garima:** home and GPA mockups (hand-drawn + Figma or Claude Artifact) ready for review with Anant and Harshita in week 2.
+- [ ] **Garima + Harshita:** agree the brand kit (`MODULES.md` → D, deliverable 1).
+- [ ] **Garima:** home and GPA mockups (hand-drawn + Figma or Claude Artifact) ready for review with Anant and Harshita.
 - [ ] **Harshita:** M5 step 1 (decide the GPA UI with Garima), then list every programme and semester and find the official source document for each.
 - [ ] **Harsh:** get the CR-1 to CR-15 timetable, academic calendar and holiday list (whatever format exists).
 - [ ] **Mohnish:** list of clubs and their current coordinators; draft the club and event fields with Anant.

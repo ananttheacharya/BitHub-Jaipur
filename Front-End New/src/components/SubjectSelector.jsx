@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import CreatorsSection from './CreatorsSection';
 
-function SubjectSelector({ onSelectSubject, onBackToLanding, theme, onToggleTheme }) {
+function SubjectSelector({ onSelectSubject, onOpenCgpaCalculator, onBackToLanding, theme, onToggleTheme }) {
   const [campusDropdownOpen, setCampusDropdownOpen] = useState(false);
   const [activeSemester, setActiveSemester] = useState(1);
 
@@ -80,6 +80,30 @@ function SubjectSelector({ onSelectSubject, onBackToLanding, theme, onToggleThem
             </span>
           </button>
 
+
+          {/* CGPA Calculator Button */}
+          {onOpenCgpaCalculator && (
+            <button
+              className="campus-select-btn cgpa-nav-btn"
+              onClick={(e) => { e.stopPropagation(); onOpenCgpaCalculator(); }}
+              title="Open BIT Mesra CGPA Calculator"
+              id="open-cgpa-calculator-btn"
+            >
+              <svg className="campus-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" y1="6" x2="16" y2="6" />
+                <line x1="8" y1="10" x2="8" y2="10.01" />
+                <line x1="12" y1="10" x2="12" y2="10.01" />
+                <line x1="16" y1="10" x2="16" y2="10.01" />
+                <line x1="8" y1="14" x2="8" y2="14.01" />
+                <line x1="12" y1="14" x2="12" y2="14.01" />
+                <line x1="16" y1="14" x2="16" y2="14.01" />
+                <line x1="8" y1="18" x2="12" y2="18" />
+                <line x1="16" y1="18" x2="16" y2="18.01" />
+              </svg>
+              <span>CGPA Calculator</span>
+            </button>
+          )}
 
           {/* Campus Selector Dropdown (matches visual drawing) */}
           <div className="campus-dropdown-container" onClick={(e) => e.stopPropagation()}>

@@ -14,6 +14,7 @@ import Toast from './components/Toast';
 const SubjectSelector = lazy(() => import('./components/SubjectSelector'));
 const JaipurDashboard = lazy(() => import('./components/JaipurDashboard'));
 const LabDashboard = lazy(() => import('./components/LabDashboard'));
+const CgpaCalculator = lazy(() => import('./components/CgpaCalculator'));
 import confetti from 'canvas-confetti';
 
 /* Import campus images from the images directory */
@@ -195,7 +196,18 @@ function App() {
   // PAGE VIEW ROUTER
   const renderContent = () => {
     let content;
-    if (view === 'subject-dashboard' && selectedSubjectCode) {
+    if (view === 'cgpa-calculator') {
+      content = (
+        <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
+          <CgpaCalculator
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onBack={() => setView('subject-selector')}
+            onBackToLanding={() => setView('landing')}
+          />
+        </Suspense>
+      );
+    } else if (view === 'subject-dashboard' && selectedSubjectCode) {
       if (selectedSubjectCode.startsWith('LAB-')) {
         content = (
           <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
@@ -229,6 +241,7 @@ function App() {
               setSelectedSubjectCode(code);
               setView('subject-dashboard');
             }}
+            onOpenCgpaCalculator={() => setView('cgpa-calculator')}
             onBackToLanding={() => setView('landing')}
           />
         </Suspense>

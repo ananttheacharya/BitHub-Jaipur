@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BitHub Jaipur — Prospero UI Mockup &amp; Open Endpoints</title>
+  <title>BitHub Jaipur — Prospero Home Page Mockup</title>
   <style>
     /* ============================================================
-       BitHub Jaipur — Prospero Shared Design Tokens
-       Exact parity with Front-End New/src/index.css + dsa.css + dsd.css
+       BitHub Jaipur — Prospero Home Page Mockup
+       Shared Design Tokens (Front-End New/src/index.css + dsa/dsd)
        ============================================================ */
     @font-face {
       font-family: 'Advercase';
@@ -29,8 +29,6 @@
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
-      /* Spacing & Radii (Prospero Brand Kit) */
-      --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px;
       --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-pill: 999px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --t-fast: 150ms var(--ease-out);
@@ -51,7 +49,6 @@
       --dash-panel-shadow-hover: rgba(92, 46, 14, 0.13);
       --dash-sidebar-bg: #fcf1e5;
       --dash-sidebar-border: #f0dac5;
-      --dash-card-light-bg: #fef4e8;
 
       --accent: #c65575;
       --accent-text: #b03d60;
@@ -59,8 +56,6 @@
       --accent-ink: #ffffff;
       --accent-soft: rgba(198, 85, 117, 0.09);
       --accent-line: rgba(198, 85, 117, 0.24);
-      --brown: #8b4512;
-      --brown-hover: #a35518;
 
       --dash-toggle-bg: #e6cbb4;
       --dash-toggle-circle: #c65575;
@@ -77,13 +72,7 @@
       --journal-strap: linear-gradient(180deg, #a63d5b 0%, #7d253d 55%, #5b182a 100%);
       --journal-strap-stitch: rgba(255, 250, 245, 0.32);
 
-      /* Status Tokens (WCAG AA) */
       --good: #23743b; --good-soft: rgba(47, 138, 74, 0.12);
-      --warn: #945d0e; --warn-soft: rgba(183, 121, 31, 0.14);
-      --bad: #b52c20; --bad-soft: rgba(192, 57, 43, 0.11);
-      --info: #5d3fa8; --info-soft: rgba(122, 92, 196, 0.12);
-
-      /* Spotlight Sheen */
       --sheen: rgba(198, 85, 117, 0.09);
     }
 
@@ -98,7 +87,6 @@
       --dash-panel-shadow-hover: rgba(0, 0, 0, 0.62);
       --dash-sidebar-bg: #1c1219;
       --dash-sidebar-border: #3c2a35;
-      --dash-card-light-bg: #291b23;
 
       --accent: #fe69b2;
       --accent-text: #ff86c2;
@@ -106,13 +94,10 @@
       --accent-ink: #1c0f17;
       --accent-soft: rgba(254, 105, 178, 0.11);
       --accent-line: rgba(254, 105, 178, 0.32);
-      --brown: #e0a36b;
-      --brown-hover: #f0b883;
 
       --dash-toggle-bg: #fe69b2;
       --dash-toggle-circle: #ffffff;
 
-      /* Notebook & Journal Dark Tokens */
       --nb-margin-bg: #191017;
       --nb-margin-rule: rgba(254, 105, 178, 0.35);
       --nb-row-rule: rgba(199, 155, 230, 0.14);
@@ -125,10 +110,6 @@
       --journal-strap-stitch: rgba(28, 15, 23, 0.35);
 
       --good: #67db91; --good-soft: rgba(95, 210, 138, 0.15);
-      --warn: #f5c163; --warn-soft: rgba(243, 185, 85, 0.16);
-      --bad: #ff867a; --bad-soft: rgba(255, 122, 110, 0.15);
-      --info: #c8adff; --info-soft: rgba(183, 155, 255, 0.16);
-
       --sheen: rgba(254, 105, 178, 0.12);
     }
 
@@ -155,26 +136,20 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       background-size: 128px 128px;
     }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    button { cursor: pointer; }
-    button:disabled { cursor: not-allowed; opacity: 0.45; }
-    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
     .mono { font-family: var(--font-mono); }
     .display { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em; }
     .muted { color: var(--dash-text-muted); }
     .tabular { font-variant-numeric: tabular-nums; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
 
-    /* ============================================================
-       Mobile 360px Preview Frame Support
-       ============================================================ */
+    /* 360px Mobile Preview Frame */
     body.viewport-mobile {
       background: var(--dash-bg-solid);
       display: flex;
@@ -202,9 +177,7 @@
       flex-direction: column;
     }
 
-    /* ============================================================
-       Top Header (Matches Sketch + BitHub dash-header)
-       ============================================================ */
+    /* Header (Matches Sketch: BitHub | Home Classroom Labs Clubs L&F CGPA | Theme + LOGIN) */
     .dash-header {
       position: sticky;
       top: 0;
@@ -226,12 +199,10 @@
       background: none;
       border: none;
       padding: 4px 0;
-      text-decoration: none;
       flex-shrink: 0;
     }
     .logo-icon-wrapper {
-      width: 36px;
-      height: 36px;
+      width: 36px; height: 36px;
       border-radius: 9px;
       background: var(--accent);
       color: var(--accent-ink);
@@ -248,7 +219,6 @@
       letter-spacing: 0.4px;
       line-height: 1;
     }
-
     .top-nav {
       display: flex;
       align-items: center;
@@ -267,38 +237,23 @@
       color: var(--dash-text-muted);
       border-radius: var(--r-pill);
       white-space: nowrap;
-      transition: color var(--t-fast), background var(--t-fast);
       min-height: 44px;
       display: inline-flex;
       align-items: center;
+      transition: color var(--t-fast), background var(--t-fast);
     }
-    .nav-link:hover {
-      color: var(--dash-text-color);
-      background: var(--accent-soft);
-    }
-    .nav-link.active {
-      color: var(--dash-text-color);
-      font-weight: 700;
-    }
+    .nav-link:hover { color: var(--dash-text-color); background: var(--accent-soft); }
+    .nav-link.active { color: var(--dash-text-color); font-weight: 700; }
     .nav-link.active::after {
       content: '';
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 6px;
+      left: 14px; right: 14px; bottom: 6px;
       height: 2.5px;
       border-radius: 4px;
       background: var(--accent);
     }
+    .header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    /* BitHub Signature Sliding Theme Toggle */
     .theme-toggle-btn {
       background: none;
       border: none;
@@ -310,26 +265,22 @@
     }
     .toggle-icon { width: 19px; height: 19px; color: var(--dash-text-color); }
     .theme-toggle-slider {
-      width: 44px;
-      height: 22px;
+      width: 44px; height: 22px;
       background: var(--dash-toggle-bg);
       border-radius: 100px;
       position: relative;
       display: inline-block;
     }
     .theme-toggle-knob {
-      width: 16px;
-      height: 16px;
+      width: 16px; height: 16px;
       background: var(--dash-toggle-circle);
       border-radius: 50%;
       position: absolute;
-      top: 3px;
-      left: 3px;
+      top: 3px; left: 3px;
       transition: transform var(--t-med);
     }
     [data-theme="dark"] .theme-toggle-knob { transform: translateX(22px); }
 
-    /* Sketch-style LOGIN pill button */
     .login-btn {
       display: inline-flex;
       align-items: center;
@@ -347,12 +298,7 @@
       transition: all var(--t-fast);
       box-shadow: 0 2px 6px var(--dash-panel-shadow);
     }
-    .login-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: var(--accent-ink);
-      transform: translateY(-1px);
-    }
+    .login-btn:hover { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); transform: translateY(-1px); }
     .login-btn.signed-in {
       text-transform: none;
       letter-spacing: 0;
@@ -363,8 +309,7 @@
       color: var(--dash-text-color);
     }
     .avatar-dot {
-      width: 28px;
-      height: 28px;
+      width: 28px; height: 28px;
       border-radius: 50%;
       background: var(--accent);
       color: var(--accent-ink);
@@ -375,9 +320,7 @@
       justify-content: center;
     }
 
-    /* ============================================================
-       Shared Page Container & UI Kit (src/ui/ Parity)
-       ============================================================ */
+    /* Page Container & Shared UI Kit */
     .page-wrap {
       width: 100%;
       max-width: 1180px;
@@ -386,85 +329,35 @@
       flex: 1;
       animation: fadeUp 320ms var(--ease-out);
     }
-
-    .page-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
     .page-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
       font-weight: 700;
       line-height: 1.06;
       color: var(--dash-text-color);
     }
-    .page-sub {
-      margin-top: 6px;
-      font-size: 0.98rem;
-      color: var(--dash-text-muted);
-    }
+    .page-sub { margin-top: 6px; font-size: 0.98rem; color: var(--dash-text-muted); }
 
-    /* Buttons & Pills */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 44px;
-      padding: 0 18px;
+      min-height: 40px;
+      padding: 0 16px;
       border-radius: var(--r-md);
       border: 1px solid var(--dash-panel-border);
       background: var(--dash-panel-bg);
       color: var(--dash-text-color);
       font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
+      font-size: 0.86rem;
       box-shadow: 0 2px 8px var(--dash-panel-shadow);
       transition: transform var(--t-fast), border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
       white-space: nowrap;
     }
-    .btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px var(--dash-panel-shadow-hover);
-    }
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-    }
-    .btn.primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-    .btn.secondary {
-      background: var(--brown);
-      border-color: var(--brown);
-      color: #ffffff;
-    }
-    .btn.secondary:hover:not(:disabled) {
-      background: var(--brown-hover);
-      border-color: var(--brown-hover);
-    }
-    .btn.quiet {
-      background: transparent;
-      border-color: transparent;
-      box-shadow: none;
-      color: var(--dash-text-muted);
-    }
-    .btn.quiet:hover:not(:disabled) {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border-color: transparent;
-      transform: none;
-      box-shadow: none;
-    }
-    .btn.sm { min-height: 36px; padding: 0 12px; font-size: 0.82rem; border-radius: 10px; }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 6px 16px var(--dash-panel-shadow-hover); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
     .pill {
       display: inline-flex;
@@ -479,67 +372,9 @@
       border: 1px solid var(--accent-line);
       white-space: nowrap;
     }
-    .pill.plain {
-      background: var(--dash-sidebar-bg);
-      color: var(--dash-text-muted);
-      border-color: var(--dash-panel-border);
-    }
-    .pill.good { background: var(--good-soft); color: var(--good); border-color: transparent; }
-    .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
-    .pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
-    .pill.info { background: var(--info-soft); color: var(--info); border-color: transparent; }
-    button.pill {
-      min-height: 38px;
-      padding: 0 14px;
-      transition: all var(--t-fast);
-    }
-    button.pill:hover { border-color: var(--accent); transform: translateY(-1px); }
-    button.pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .pill.plain { background: var(--dash-sidebar-bg); color: var(--dash-text-muted); border-color: var(--dash-panel-border); }
 
-    .seg {
-      display: inline-flex;
-      flex-wrap: wrap;
-      background: var(--dash-sidebar-bg);
-      border: 1px solid var(--dash-panel-border);
-      border-radius: var(--r-md);
-      padding: 4px;
-      gap: 4px;
-    }
-    .seg-btn {
-      border: none;
-      background: none;
-      min-height: 38px;
-      padding: 0 15px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 0.86rem;
-      color: var(--dash-text-muted);
-      transition: all var(--t-fast);
-    }
-    .seg-btn:hover { color: var(--dash-text-color); }
-    .seg-btn.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
-
-    .card {
-      background: var(--dash-panel-bg);
-      border: 1px solid var(--dash-panel-border);
-      border-radius: var(--r-lg);
-      padding: 20px 22px;
-      box-shadow: 0 8px 26px var(--dash-panel-shadow);
-      position: relative;
-      overflow: hidden;
-    }
-    .card.bar::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--dash-text-muted) 100%);
-      opacity: 0.8;
-    }
-    .spotlight {
-      position: relative;
-      overflow: hidden;
-    }
+    .spotlight { position: relative; overflow: hidden; }
     .spotlight::after {
       content: '';
       position: absolute;
@@ -551,29 +386,7 @@
     }
     .spotlight:hover::after { opacity: 1; }
 
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dash-text-muted); }
-    .input, .select, .textarea {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 14px;
-      border-radius: var(--r-md);
-      border: 1.5px solid var(--dash-panel-border);
-      background: var(--dash-panel-bg);
-      color: var(--dash-text-color);
-      font-size: 0.94rem;
-      transition: border-color var(--t-fast), box-shadow var(--t-fast);
-    }
-    .input:focus, .select:focus, .textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-    .input.invalid { border-color: var(--bad); background: var(--bad-soft); }
-
-    /* ============================================================
-       HOME PAGE — SKETCH-FAITHFUL NOTEBOOK + ELASTIC LABS JOURNAL
-       ============================================================ */
+    /* HOME PAGE — SKETCH-FAITHFUL NOTEBOOK + ELASTIC LABS JOURNAL */
     .next-up-bar {
       display: flex;
       align-items: center;
@@ -596,18 +409,8 @@
       color: var(--dash-text-color);
       transition: all var(--t-fast);
     }
-    .next-up-chip:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .next-up-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-      flex-shrink: 0;
-    }
+    .next-up-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .next-up-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); flex-shrink: 0; }
 
     .home-spread {
       display: grid;
@@ -618,10 +421,7 @@
     }
 
     /* LEFT: Ring-Bound Folder-Tab Notebook */
-    .notebook-wrap {
-      position: relative;
-      padding-bottom: 34px;
-    }
+    .notebook-wrap { position: relative; padding-bottom: 34px; }
     .notebook-tabs {
       display: flex;
       align-items: flex-end;
@@ -646,10 +446,7 @@
       letter-spacing: 0.02em;
       transition: transform var(--t-fast), background var(--t-fast), color var(--t-fast);
     }
-    .nb-tab:hover:not(.active) {
-      color: var(--dash-text-color);
-      transform: translateY(-2px);
-    }
+    .nb-tab:hover:not(.active) { color: var(--dash-text-color); transform: translateY(-2px); }
     .nb-tab.active {
       background: var(--dash-panel-bg);
       color: var(--dash-text-color);
@@ -687,26 +484,17 @@
       padding: 20px 0;
     }
     .binder-hole {
-      width: 18px;
-      height: 18px;
+      width: 18px; height: 18px;
       border-radius: 50%;
       background: var(--nb-hole-bg);
       border: 1.5px solid var(--nb-hole-border);
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.14);
     }
-
     .notebook-body {
       display: flex;
       flex-direction: column;
       padding: 0 22px 18px;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0,
-          transparent 61px,
-          var(--nb-row-rule) 61px,
-          var(--nb-row-rule) 62px
-        );
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent 61px, var(--nb-row-rule) 61px, var(--nb-row-rule) 62px);
     }
     .notebook-sheet-head {
       min-height: 62px;
@@ -717,17 +505,8 @@
       padding: 12px 4px 6px;
       border-bottom: 1.5px solid var(--nb-row-rule);
     }
-    .notebook-sheet-title {
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--dash-text-color);
-    }
-
-    .nb-subject-list {
-      display: flex;
-      flex-direction: column;
-    }
+    .notebook-sheet-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; color: var(--dash-text-color); }
+    .nb-subject-list { display: flex; flex-direction: column; }
     .nb-row {
       width: 100%;
       min-height: 62px;
@@ -743,22 +522,9 @@
       transition: transform var(--t-fast), background var(--t-fast);
       border-radius: 8px;
     }
-    .nb-row:hover {
-      background: var(--accent-soft);
-      transform: translateX(4px);
-    }
-    .nb-row-idx {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent-text);
-    }
-    .nb-row-name {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--dash-text-color);
-      line-height: 1.28;
-    }
+    .nb-row:hover { background: var(--accent-soft); transform: translateX(4px); }
+    .nb-row-idx { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--accent-text); }
+    .nb-row-name { font-weight: 700; font-size: 1.02rem; color: var(--dash-text-color); line-height: 1.28; }
     .nb-row-code {
       font-family: var(--font-mono);
       font-size: 0.82rem;
@@ -770,27 +536,11 @@
       border-radius: 8px;
       white-space: nowrap;
     }
-    .nb-row-chev {
-      width: 18px;
-      height: 18px;
-      color: var(--dash-text-muted);
-      transition: transform var(--t-fast), color var(--t-fast);
-    }
-    .nb-row:hover .nb-row-chev {
-      transform: translateX(4px);
-      color: var(--accent-text);
-    }
+    .nb-row-chev { width: 18px; height: 18px; color: var(--dash-text-muted); transition: transform var(--t-fast), color var(--t-fast); }
+    .nb-row:hover .nb-row-chev { transform: translateX(4px); color: var(--accent-text); }
 
-    /* Bottom-right tucked "More courses..." sticker tag from sketch */
-    .nb-footer-row {
-      min-height: 54px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      padding-top: 12px;
-    }
+    .nb-footer-row { min-height: 54px; display: flex; align-items: flex-end; justify-content: flex-end; padding-top: 12px; }
     .more-courses-tag {
-      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -807,11 +557,7 @@
       box-shadow: 0 4px 12px var(--dash-panel-shadow);
       transition: transform var(--t-fast), border-color var(--t-fast);
     }
-    .more-courses-tag:hover {
-      transform: rotate(0deg) translateY(-2px);
-      border-style: solid;
-      border-color: var(--accent);
-    }
+    .more-courses-tag:hover { transform: rotate(0deg) translateY(-2px); border-style: solid; border-color: var(--accent); }
     .more-courses-note {
       position: absolute;
       right: 26px;
@@ -825,23 +571,20 @@
       color: var(--dash-text-muted);
     }
 
-    /* RIGHT: Hardcover Elastic-Banded LABS Journal Card */
+    /* RIGHT: Hardcover Elastic-Banded LABS Journal */
     .labs-journal {
       position: relative;
-      margin-top: 43px; /* aligns cleanly with top edge of notebook sheet below Sem 1/2 tabs */
+      margin-top: 43px;
       background: var(--dash-panel-bg);
       border: 1.5px solid var(--dash-panel-border);
       border-radius: 12px 22px 22px 12px;
       box-shadow: 0 14px 36px var(--dash-panel-shadow);
       overflow: hidden;
-      padding: 22px 46px 20px 22px; /* reserve space for vertical elastic strap */
+      padding: 22px 46px 20px 22px;
     }
-    /* Signature Vertical Elastic Strap (from sketch) */
     .journal-strap {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 16px;
+      top: 0; bottom: 0; right: 16px;
       width: 14px;
       background: var(--journal-strap);
       box-shadow: -2px 0 6px rgba(0, 0, 0, 0.14), inset 1px 0 0 var(--journal-strap-stitch), inset -1px 0 0 var(--journal-strap-stitch);
@@ -856,23 +599,9 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .labs-journal-title {
-      font-family: var(--font-display);
-      font-size: 1.9rem;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: 0.04em;
-      color: var(--dash-text-color);
-    }
-    .labs-journal-sub {
-      margin-top: 5px;
-      font-size: 0.86rem;
-      color: var(--dash-text-muted);
-    }
-    .labs-entry-list {
-      display: flex;
-      flex-direction: column;
-    }
+    .labs-journal-title { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1; letter-spacing: 0.04em; color: var(--dash-text-color); }
+    .labs-journal-sub { margin-top: 5px; font-size: 0.86rem; color: var(--dash-text-muted); }
+    .labs-entry-list { display: flex; flex-direction: column; }
     .labs-entry {
       width: 100%;
       display: grid;
@@ -888,43 +617,15 @@
       transition: background var(--t-fast), transform var(--t-fast);
     }
     .labs-entry:last-child { border-bottom: none; }
-    .labs-entry:hover {
-      background: var(--accent-soft);
-      transform: translateX(3px);
-    }
-    .labs-entry-num {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--accent-text);
-      padding-top: 2px;
-    }
-    .labs-entry-title {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--dash-text-color);
-      line-height: 1.25;
-    }
-    .labs-entry-desc {
-      margin-top: 3px;
-      font-size: 0.83rem;
-      color: var(--dash-text-muted);
-      line-height: 1.4;
-    }
-    .labs-journal-foot {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--dash-panel-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .labs-entry:hover { background: var(--accent-soft); transform: translateX(3px); }
+    .labs-entry-num { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: var(--accent-text); padding-top: 2px; }
+    .labs-entry-title { font-weight: 700; font-size: 1rem; color: var(--dash-text-color); line-height: 1.25; }
+    .labs-entry-desc { margin-top: 3px; font-size: 0.83rem; color: var(--dash-text-muted); line-height: 1.4; }
+    .labs-journal-foot { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--dash-panel-border); }
 
-    /* Home Campus Team Footer Strip */
     .team-strip {
       margin-top: 42px;
-      padding-top: 24px;
+      padding-top: 22px;
       border-top: 1px solid var(--dash-panel-border);
       display: flex;
       align-items: center;
@@ -935,160 +636,7 @@
       color: var(--dash-text-muted);
     }
 
-    /* ============================================================
-       Feature Grids & Page-Specific Layouts
-       ============================================================ */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .stack { display: flex; flex-direction: column; gap: 14px; }
-    .row-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-
-    /* System 1 Glance Banner */
-    .glance-banner {
-      background: var(--dash-panel-bg);
-      border: 1.5px solid var(--dash-panel-border);
-      border-radius: var(--r-lg);
-      padding: 20px 24px;
-      box-shadow: 0 8px 26px var(--dash-panel-shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-    .glance-banner::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 5px;
-      background: var(--accent);
-    }
-    .glance-number {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      color: var(--accent-text);
-      line-height: 1;
-    }
-
-    /* Room Chips */
-    .room-chip-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-    .room-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 46px;
-      padding: 0 16px;
-      border-radius: 14px;
-      background: var(--dash-panel-bg);
-      border: 1.5px solid var(--dash-panel-border);
-      box-shadow: 0 3px 10px var(--dash-panel-shadow);
-      transition: all var(--t-fast);
-    }
-    .room-chip:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      background: var(--accent-soft);
-    }
-    .room-chip strong { font-family: var(--font-mono); font-size: 0.94rem; }
-    .room-chip span { font-size: 0.82rem; color: var(--good); font-weight: 600; }
-
-    /* Module Video Drawer (Thumbnail-first) */
-    .topic-row {
-      border: 1px solid var(--dash-panel-border);
-      border-radius: 14px;
-      background: var(--dash-panel-bg);
-      overflow: hidden;
-    }
-    .topic-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 16px;
-    }
-    .tick-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 2px solid var(--dash-panel-border);
-      background: transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: transparent;
-      transition: all var(--t-fast);
-    }
-    .tick-btn.done {
-      background: var(--good);
-      border-color: var(--good);
-      color: #ffffff;
-    }
-    .video-drawer {
-      border-top: 1px dashed var(--dash-panel-border);
-      padding: 14px 16px;
-      background: var(--dash-sidebar-bg);
-      animation: fadeIn 180ms ease;
-    }
-    .video-poster {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      max-width: 560px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #2a1822 0%, #161124 100%);
-      color: #fdf5ef;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 18px;
-      text-align: center;
-      border: 1px solid var(--dash-panel-border);
-      overflow: hidden;
-    }
-    .play-circle {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      transition: transform var(--t-fast);
-    }
-    .play-circle:hover { transform: scale(1.07); }
-
-    /* Table */
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table.clean { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    table.clean th {
-      text-align: left;
-      padding: 10px 12px;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--dash-text-muted);
-      border-bottom: 2px solid var(--dash-panel-border);
-      white-space: nowrap;
-    }
-    table.clean td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--nb-row-rule);
-      vertical-align: middle;
-    }
-
-    /* ============================================================
-       Sheet / Modal & Floating Endpoint Inspector
-       ============================================================ */
+    /* Endpoint & Page Info Drawer */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -1101,7 +649,7 @@
     }
     .sheet-backdrop.open { display: flex; animation: fadeIn 180ms ease; }
     .sheet-panel {
-      width: min(560px, 100vw);
+      width: min(540px, 100vw);
       height: 100vh;
       background: var(--dash-panel-bg);
       border-left: 1.5px solid var(--dash-panel-border);
@@ -1109,14 +657,6 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-    }
-    .sheet-panel.center {
-      margin: auto;
-      height: auto;
-      max-height: 90vh;
-      width: min(540px, calc(100vw - 24px));
-      border-radius: 22px;
-      border: 1.5px solid var(--dash-panel-border);
     }
     .sheet-head {
       padding: 18px 22px;
@@ -1133,11 +673,10 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
     .close-btn {
-      width: 38px;
-      height: 38px;
+      width: 38px; height: 38px;
       border-radius: 50%;
       border: 1px solid var(--dash-panel-border);
       background: var(--dash-panel-bg);
@@ -1149,7 +688,6 @@
     }
     .close-btn:hover { border-color: var(--accent); color: var(--accent-text); }
 
-    /* Endpoint Cards inside Inspector */
     .ep-card {
       border: 1px solid var(--dash-panel-border);
       border-radius: 14px;
@@ -1166,12 +704,9 @@
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 6px;
-      letter-spacing: 0.04em;
+      background: var(--good-soft);
+      color: var(--good);
     }
-    .method.GET { background: var(--good-soft); color: var(--good); }
-    .method.POST { background: var(--accent-soft); color: var(--accent-text); }
-    .method.PUT, .method.PATCH { background: var(--warn-soft); color: var(--warn); }
-    .method.DELETE { background: var(--bad-soft); color: var(--bad); }
     .ep-path { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; word-break: break-all; }
     .code-box {
       font-family: var(--font-mono);
@@ -1185,7 +720,7 @@
       white-space: pre;
     }
 
-    /* Floating Non-Intrusive Mockup Inspector Dock */
+    /* Floating Non-Intrusive Inspector Dock */
     .inspector-dock {
       position: fixed;
       right: 18px;
@@ -1193,7 +728,7 @@
       z-index: 90;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--dash-panel-bg);
       border: 1.5px solid var(--dash-panel-border);
       border-radius: var(--r-pill);
@@ -1202,7 +737,7 @@
     }
     .dock-btn {
       min-height: 36px;
-      padding: 0 14px;
+      padding: 0 13px;
       border-radius: var(--r-pill);
       border: none;
       background: transparent;
@@ -1211,14 +746,13 @@
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       transition: background var(--t-fast), color var(--t-fast);
     }
     .dock-btn:hover { background: var(--accent-soft); color: var(--accent-text); }
     .dock-btn.primary-dock { background: var(--accent); color: var(--accent-ink); }
     .dock-btn.primary-dock:hover { background: var(--accent-hover); color: var(--accent-ink); }
 
-    /* Unified Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -1229,7 +763,7 @@
       color: var(--dash-panel-bg);
       padding: 10px 20px;
       border-radius: var(--r-pill);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
       opacity: 0;
@@ -1240,28 +774,15 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ============================================================
-       Responsive Breakpoints (Mobile-first 360px Support)
-       ============================================================ */
+    /* Responsive (Mobile 360px Support) */
     @media (max-width: 920px) {
       .home-spread { grid-template-columns: 1fr; }
       .labs-journal { margin-top: 0; }
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
-      .dash-header {
-        flex-wrap: wrap;
-        padding: 10px 14px;
-        gap: 8px;
-      }
-      .top-nav {
-        order: 3;
-        width: 100%;
-        border-top: 1px solid var(--dash-panel-border);
-        padding-top: 4px;
-      }
+      .dash-header { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+      .top-nav { order: 3; width: 100%; border-top: 1px solid var(--dash-panel-border); padding-top: 4px; }
       .page-wrap { padding: 18px 14px 96px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .notebook-sheet { grid-template-columns: 34px minmax(0, 1fr); }
       .binder-hole { width: 12px; height: 12px; }
       .notebook-body { padding: 0 12px 14px; }
@@ -1274,9 +795,7 @@
     body.viewport-mobile .dash-header { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
     body.viewport-mobile .top-nav { order: 3; width: 100%; border-top: 1px solid var(--dash-panel-border); padding-top: 4px; }
     body.viewport-mobile .page-wrap { padding: 16px 12px 84px; }
-    body.viewport-mobile .home-spread,
-    body.viewport-mobile .grid-2,
-    body.viewport-mobile .grid-3 { grid-template-columns: 1fr; }
+    body.viewport-mobile .home-spread { grid-template-columns: 1fr; }
     body.viewport-mobile .labs-journal { margin-top: 0; padding: 16px 34px 16px 14px; }
     body.viewport-mobile .journal-strap { right: 10px; width: 10px; }
     body.viewport-mobile .notebook-sheet { grid-template-columns: 32px minmax(0, 1fr); }
@@ -1289,9 +808,9 @@
 </head>
 <body>
   <div id="app-shell">
-    <!-- Top Bar (Exact Match to Sketch: BitHub | Home Classroom Labs Clubs L&F CGPA | Theme + LOGIN) -->
+    <!-- Top Header (Matches Reference Sketch) -->
     <header class="dash-header" id="top-header">
-      <button class="logo-container" onclick="navigate('home')" aria-label="BitHub Jaipur Home">
+      <button class="logo-container" onclick="showToast('Route: /#/ (Home — current mockup)')" aria-label="BitHub Jaipur Home">
         <span class="logo-icon-wrapper" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 19.5V15a2 2 0 0 1 2-2h14M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V17" />
@@ -1301,38 +820,43 @@
         <span class="logo-text">BitHub</span>
       </button>
 
-      <nav class="top-nav" aria-label="Primary Navigation" id="primary-nav"></nav>
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <button class="nav-link active" onclick="showToast('Active page: Home (/#/)')">Home</button>
+        <button class="nav-link" onclick="showToast('Open endpoint target: /#/rooms · GET /v2/rooms/free (mockup later)')">Classroom</button>
+        <button class="nav-link" onclick="showToast('Open endpoint target: /#/labs · Static registry + /api/practice/* (mockup later)')">Labs</button>
+        <button class="nav-link" onclick="showToast('Open endpoint target: /#/clubs · GET /v2/clubs & /v2/events (mockup later)')">Clubs</button>
+        <button class="nav-link" onclick="showToast('Open endpoint target: /#/lost-found · GET /v2/lf/items (mockup later)')">L&amp;F</button>
+        <button class="nav-link" onclick="showToast('Open endpoint target: /#/gpa · Client-side engine.js (mockup later)')">CGPA</button>
+      </nav>
 
       <div class="header-right">
         <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Light and Dark theme" title="Toggle Light / Dark Mode">
           <span id="theme-icon-slot" aria-hidden="true"></span>
           <span class="theme-toggle-slider"><span class="theme-toggle-knob"></span></span>
         </button>
-        <button class="login-btn" id="header-login-btn" onclick="openAuthModal()">LOGIN</button>
+        <button class="login-btn" id="header-login-btn" onclick="toggleSignedInPreview()" title="Toggle signed-out / signed-in header state">LOGIN</button>
       </div>
     </header>
 
-    <main class="page-wrap" id="main-view" tabindex="-1"></main>
+    <main class="page-wrap" id="main-view"></main>
   </div>
 
-  <!-- Floating Non-Intrusive Mockup Inspector Bar -->
+  <!-- Floating Non-Intrusive Mockup Controls -->
   <div class="inspector-dock" role="region" aria-label="Mockup Tools">
-    <button class="dock-btn" id="viewport-toggle-btn" onclick="toggleViewport()" title="Switch between Desktop and 360px Mobile preview">
-      360px View
-    </button>
-    <button class="dock-btn primary-dock" id="endpoints-open-btn" onclick="openEndpointDrawer()">
-      <span>API &amp; Page Info</span>
-      <span class="mono" id="ep-count-badge" style="opacity:.88"></span>
+    <button class="dock-btn" id="viewport-toggle-btn" onclick="toggleViewport()">360px View</button>
+    <button class="dock-btn primary-dock" onclick="openEndpointDrawer()">
+      <span>Home API &amp; Info</span>
+      <span class="mono" style="opacity:.88">· 4</span>
     </button>
   </div>
 
-  <!-- Slide-over Endpoint & Page Spec Drawer -->
+  <!-- Slide-over Home Page Info & Open Endpoints Drawer -->
   <div class="sheet-backdrop" id="endpoint-drawer" onclick="if(event.target===this) closeEndpointDrawer()">
-    <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Page Info and Open Endpoints">
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Home Page Info and Open Endpoints">
       <div class="sheet-head">
         <div>
-          <div class="mono" id="drawer-route" style="font-size:.78rem;color:var(--accent-text);font-weight:700"></div>
-          <h2 class="display" id="drawer-title" style="font-size:1.35rem">Page Info &amp; Endpoints</h2>
+          <div class="mono" style="font-size:.78rem;color:var(--accent-text);font-weight:700">/#/ · Home Page (Prospero Round 1)</div>
+          <h2 class="display" style="font-size:1.35rem">Home Page Info &amp; Open Endpoints</h2>
         </div>
         <button class="close-btn" onclick="closeEndpointDrawer()" aria-label="Close drawer">&times;</button>
       </div>
@@ -1340,379 +864,75 @@
     </div>
   </div>
 
-  <!-- Generic Interactive Modal (Auth, Room Day, New Event, L&F Post, Faculty Consent, Books/PYQ Sheets) -->
-  <div class="sheet-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
-    <div class="sheet-panel center" role="dialog" aria-modal="true" id="modal-panel">
-      <div class="sheet-head">
-        <div>
-          <div class="mono" id="modal-kicker" style="font-size:.75rem;color:var(--accent-text);font-weight:700"></div>
-          <h2 class="display" id="modal-title" style="font-size:1.3rem"></h2>
-        </div>
-        <button class="close-btn" onclick="closeModal()" aria-label="Close modal">&times;</button>
-      </div>
-      <div class="sheet-body" id="modal-body"></div>
-    </div>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    /* ============================================================
-       DATA: Ground-Truth Subjects, Modules, Endpoints & Fixtures
-       Aligned 1:1 with Front-End New + docs/prospero/MODULES.md
-       ============================================================ */
     const SEMESTERS = {
       1: [
-        { idx: '01', code: 'MA24101', name: 'Mathematics 1', credits: 4, lab: null, modules: [
-          { n: 1, title: 'Calculus: Limits, Continuity & Differentiability', notes: 4, videos: 6, pyqs: 18 },
-          { n: 2, title: 'Infinite Series & Convergence Tests', notes: 3, videos: 5, pyqs: 14 },
-          { n: 3, title: 'Matrices & Systems of Linear Equations', notes: 5, videos: 8, pyqs: 21 },
-          { n: 4, title: 'Multivariable Calculus & Partial Derivatives', notes: 3, videos: 6, pyqs: 16 },
-          { n: 5, title: 'Vector Calculus & Multiple Integrals', notes: 4, videos: 7, pyqs: 19 }
-        ], books: [
-          { title: "Thomas' Calculus", author: 'George B. Thomas Jr.', chapters: 'Ch. 1–4, 14–16' },
-          { title: 'Linear Algebra and Its Applications', author: 'David C. Lay', chapters: 'Ch. 1–5' }
-        ]},
-        { idx: '02', code: 'EC24101', name: 'Basics of Electronic Engineering', credits: 3, lab: { id: 'ec-lab', title: 'Electronics Lab (EC24102)', status: 'soon' }, modules: [
-          { n: 1, title: 'Semiconductor Physics & PN Junction Diodes', notes: 3, videos: 5, pyqs: 15 },
-          { n: 2, title: 'Bipolar Junction Transistors (BJTs)', notes: 4, videos: 6, pyqs: 14 },
-          { n: 3, title: 'Field Effect Transistors (MOSFETs)', notes: 3, videos: 4, pyqs: 12 },
-          { n: 4, title: 'Operational Amplifiers & Applications', notes: 4, videos: 6, pyqs: 16 },
-          { n: 5, title: 'Digital Electronics & Logic Gates', notes: 5, videos: 7, pyqs: 20 }
-        ], books: [
-          { title: 'Electronic Devices & Circuit Theory', author: 'Boylestad & Nashelsky', chapters: 'Ch. 1–6, 10' },
-          { title: 'Microelectronic Circuits', author: 'Sedra & Smith', chapters: 'Ch. 2–5' }
-        ]},
-        { idx: '03', code: 'CH24101', name: 'Chemistry', credits: 4, lab: { id: 'ch-lab', title: 'Chemistry Lab (CH24102)', status: 'soon' }, modules: [
-          { n: 1, title: 'Atomic & Molecular Structure', notes: 3, videos: 4, pyqs: 11 },
-          { n: 2, title: 'Spectroscopic Techniques & Molecular Spectroscopy', notes: 3, videos: 5, pyqs: 13 },
-          { n: 3, title: 'Thermodynamics & Chemical Equilibrium', notes: 4, videos: 6, pyqs: 15 },
-          { n: 4, title: 'Electrochemistry & Corrosion', notes: 4, videos: 5, pyqs: 14 },
-          { n: 5, title: 'Polymers & Engineering Materials', notes: 2, videos: 4, pyqs: 10 }
-        ], books: [
-          { title: 'Engineering Chemistry', author: 'Shashi Chawla', chapters: 'Units 1–5' },
-          { title: 'A Textbook of Engineering Chemistry', author: 'Jain & Jain', chapters: 'Ch. 1–9' }
-        ]},
-        { idx: '04', code: 'CE24101', name: 'Environmental Sciences', credits: 2, lab: null, modules: [
-          { n: 1, title: 'Ecology, Ecosystems & Energy Flow', notes: 3, videos: 4, pyqs: 9 },
-          { n: 2, title: 'Air Pollution & Atmospheric Chemistry', notes: 3, videos: 4, pyqs: 11 },
-          { n: 3, title: 'Water & Wastewater Treatment', notes: 4, videos: 5, pyqs: 12 },
-          { n: 4, title: 'Soil Pollution & Solid Waste Management', notes: 2, videos: 3, pyqs: 8 },
-          { n: 5, title: 'Noise Pollution & Environmental Impact Assessment', notes: 2, videos: 3, pyqs: 9 }
-        ], books: [
-          { title: 'Basic Concepts of Environmental Chemistry', author: 'D.W. Connell', chapters: 'Ch. 1–7' }
-        ]},
-        { idx: '05', code: 'ME24101', name: 'Basics of Mechanical Engineering', credits: 4, lab: { id: 'me-lab', title: 'Workshop & Drawing (ME24102 / PE24102)', status: 'live' }, modules: [
-          { n: 1, title: 'Statics: Force Systems, Equilibrium & Trusses', notes: 4, videos: 6, pyqs: 17 },
-          { n: 2, title: 'Kinematics & Kinetics of Rigid Bodies', notes: 3, videos: 5, pyqs: 13 },
-          { n: 3, title: 'Friction, Vibrations & Simple Harmonic Motion', notes: 3, videos: 4, pyqs: 12 },
-          { n: 4, title: 'Thermodynamics: IC Engines, Boilers & Heat Transfer', notes: 4, videos: 6, pyqs: 16 },
-          { n: 5, title: 'Manufacturing Processes & Engineering Materials', notes: 3, videos: 4, pyqs: 11 }
-        ], books: [
-          { title: 'A Textbook of Engineering Mechanics', author: 'R.S. Khurmi', chapters: 'Ch. 1–12' }
-        ]}
+        { idx: '01', code: 'MA24101', name: 'Mathematics 1' },
+        { idx: '02', code: 'EC24101', name: 'Basics of Electronic Engineering' },
+        { idx: '03', code: 'CH24101', name: 'Chemistry' },
+        { idx: '04', code: 'CE24101', name: 'Environmental Sciences' },
+        { idx: '05', code: 'ME24101', name: 'Basics of Mechanical Engineering' }
       ],
       2: [
-        { idx: '01', code: 'CS24101', name: 'Programming for Problem Solving', credits: 4, lab: { id: 'cs-judge', title: 'CS24102 Online Judge', status: 'live' }, modules: [
-          { n: 1, title: 'Algorithms & Flowcharts', notes: 3, videos: 4, pyqs: 10 },
-          { n: 2, title: 'C Program Structure, Variables & I/O', notes: 4, videos: 6, pyqs: 14 },
-          { n: 3, title: 'Iterative Structures, Loops & Arrays', notes: 5, videos: 8, pyqs: 20 },
-          { n: 4, title: 'Functions, Parameters & Recursion', notes: 4, videos: 7, pyqs: 18 },
-          { n: 5, title: 'Structures, Pointers & Macros', notes: 5, videos: 8, pyqs: 22 }
-        ], books: [
-          { title: 'The C Programming Language', author: 'Kernighan & Ritchie', chapters: 'Ch. 1–6' },
-          { title: 'Let Us C', author: 'Yashavant Kanetkar', chapters: 'Ch. 1–14' }
-        ]},
-        { idx: '02', code: 'MA24103', name: 'Mathematics 2', credits: 4, lab: null, modules: [
-          { n: 1, title: 'Ordinary Differential Equations of 2nd & Higher Order', notes: 4, videos: 6, pyqs: 19 },
-          { n: 2, title: 'Series Solutions & Special Functions (Bessel, Legendre)', notes: 3, videos: 5, pyqs: 14 },
-          { n: 3, title: 'Fourier Series & Separation of Variables for PDEs', notes: 4, videos: 6, pyqs: 16 },
-          { n: 4, title: 'Analytic Functions, Complex Differentiation & Integration', notes: 5, videos: 8, pyqs: 21 },
-          { n: 5, title: 'Applied Probability, Expectation & Distributions', notes: 4, videos: 6, pyqs: 17 }
-        ], books: [
-          { title: 'Advanced Engineering Mathematics', author: 'Erwin Kreyszig', chapters: 'Ch. 2, 5, 11–16' },
-          { title: 'Complex Variables and Applications', author: 'Brown & Churchill', chapters: 'Ch. 1–5' }
-        ]},
-        { idx: '03', code: 'PH24101', name: 'Physics', credits: 4, lab: { id: 'ph-lab', title: 'Physics Lab (PH24102)', status: 'soon' }, modules: [
-          { n: 1, title: 'Physical Optics & Wave Optics (Interference, Diffraction)', notes: 4, videos: 6, pyqs: 16 },
-          { n: 2, title: 'Gradient, Divergence, Curl & Electromagnetic Theory', notes: 4, videos: 7, pyqs: 18 },
-          { n: 3, title: 'Special Theory of Relativity & Lorentz Transformations', notes: 3, videos: 5, pyqs: 14 },
-          { n: 4, title: 'Black-body Radiation, Wave-Particle Duality & Quantum Mechanics', notes: 4, videos: 6, pyqs: 17 },
-          { n: 5, title: 'Lasers, Nuclear & Plasma Physics', notes: 3, videos: 4, pyqs: 12 }
-        ], books: [
-          { title: 'Concepts of Modern Physics', author: 'Arthur Beiser', chapters: 'Ch. 1–5' },
-          { title: 'Elements of Electromagnetics', author: 'Matthew N.O. Sadiku', chapters: 'Ch. 3–9' }
-        ]},
-        { idx: '04', code: 'EE24101', name: 'Basics of Electrical Engineering', credits: 3, lab: { id: 'ee-sim', title: 'Electrical Lab Simulator (EE24102)', status: 'beta' }, modules: [
-          { n: 1, title: 'DC Circuits, Mesh & Nodal Analysis, Network Theorems', notes: 5, videos: 8, pyqs: 22 },
-          { n: 2, title: 'Single-Phase AC Circuits, Phasors & Resonance', notes: 4, videos: 7, pyqs: 19 },
-          { n: 3, title: 'Transformers: Principle, Equivalent Circuit & Efficiency', notes: 4, videos: 6, pyqs: 16 },
-          { n: 4, title: 'Three-Phase AC Balanced & Unbalanced Systems', notes: 3, videos: 5, pyqs: 15 },
-          { n: 5, title: 'Magnetic Circuits, Induction & DC Machines', notes: 3, videos: 5, pyqs: 14 }
-        ], books: [
-          { title: 'A Textbook of Electrical Technology', author: 'B.L. Theraja', chapters: 'Vol. I Ch. 1–14' }
-        ]},
-        { idx: '05', code: 'BE24101', name: 'Biological Science for Engineers', credits: 2, lab: null, modules: [
-          { n: 1, title: 'Cell Structure, Classification & Biomolecules', notes: 3, videos: 4, pyqs: 11 },
-          { n: 2, title: 'Enzymes, Metabolism & Bioenergetics', notes: 3, videos: 4, pyqs: 10 },
-          { n: 3, title: 'Genetics, DNA Replication & Central Dogma', notes: 4, videos: 5, pyqs: 13 },
-          { n: 4, title: 'Microbiology & Immune Response Basics', notes: 2, videos: 3, pyqs: 9 },
-          { n: 5, title: 'Biosensors & Bio-inspired Engineering Systems', notes: 2, videos: 3, pyqs: 8 }
-        ], books: [
-          { title: 'Principles of Biochemistry', author: 'Lehninger', chapters: 'Ch. 1–6' }
-        ]}
+        { idx: '01', code: 'CS24101', name: 'Programming for Problem Solving' },
+        { idx: '02', code: 'MA24103', name: 'Mathematics 2' },
+        { idx: '03', code: 'PH24101', name: 'Physics' },
+        { idx: '04', code: 'EE24101', name: 'Basics of Electrical Engineering' },
+        { idx: '05', code: 'BE24101', name: 'Biological Science for Engineers' }
       ]
     };
 
-    const LAB_REGISTRY = [
-      { id: 'dsd', title: 'DSD Lab Simulator', code: 'EC24203', sem: 3, kind: 'simulator', status: 'live', blurb: 'Digital System Design trainer-kit & breadboard simulator · 22 experiments', href: '/bit-jaipur/dsd/' },
-      { id: 'dsa', title: 'DSA Learning & A2Z Path', code: 'CS24201', sem: 3, kind: 'simulator', status: 'live', blurb: 'Striver-style A2Z steps 1–8, visualizers, Exam Mode & LeetCode links', href: '/bit-jaipur/dsa/' },
-      { id: 'ee24102', title: 'Electrical Lab Simulator', code: 'EE24102', sem: 2, kind: 'simulator', status: 'beta', blurb: 'Modified Nodal Analysis DC/AC solver, Thevenin & RLC circuits (EXP 1–10)', href: '/bit-jaipur/ee24102/' },
-      { id: 'ec24102', title: 'Electronics Lab Simulator', code: 'EC24102', sem: 1, kind: 'simulator', status: 'soon', blurb: 'Diode, rectifier, BJT & op-amp models with oscilloscope view', href: '#' },
-      { id: 'ph24102', title: 'Physics Virtual Lab', code: 'PH24102', sem: 2, kind: 'simulator', status: 'soon', blurb: 'Guided virtual optics & mechanics observations and error tables', href: '#' },
-      { id: 'ch24102', title: 'Chemistry Virtual Lab', code: 'CH24102', sem: 1, kind: 'simulator', status: 'soon', blurb: 'Titration curves, water hardness & spectrophotometry models', href: '#' },
-      { id: 'cs24102', title: 'PPS Online Judge (C Lab)', code: 'CS24102', sem: 2, kind: 'judge', status: 'live', blurb: 'Compile & submit C programs against hidden test cases + guided exercises', href: '#/practice/CS24102' },
-      { id: 'lab-sem1', title: 'Sem 1 Practical Guides & Viva', code: 'LAB-SEM1', sem: 1, kind: 'lab-files', status: 'live', blurb: 'ME24102 Drawing, EC24102 Electronics, CH24102 Chemistry, PE24102 Workshop', href: '#/labs/sem1' },
-      { id: 'lab-sem2', title: 'Sem 2 Practical Guides & Viva', code: 'LAB-SEM2', sem: 2, kind: 'lab-files', status: 'live', blurb: 'PH24102 Physics, EE24102 Electrical, CS24102 PPS manuals & viva', href: '#/labs/sem2' },
-      { id: 'prac-ma1', title: 'MA24101 Practice Mode', code: 'MA24101', sem: 1, kind: 'practice', status: 'live', blurb: 'Module-wise PYQs & timed practice sets for Mathematics 1', href: '#/practice/MA24101' },
-      { id: 'prac-cs1', title: 'CS24101 Practice Mode', code: 'CS24101', sem: 2, kind: 'practice', status: 'live', blurb: 'Module-wise PYQs & code-tracing drills for PPS', href: '#/practice/CS24101' },
-      { id: 'prac-ee1', title: 'EE24101 Practice Mode', code: 'EE24101', sem: 2, kind: 'practice', status: 'live', blurb: 'Module-wise circuit analysis & theorem practice sets', href: '#/practice/EE24101' }
-    ];
-
-    const ROOMS_DATA = [
-      { id: 'CR-01', freeNow: false, busySubject: 'CS24201 Data Structures (CSE Sem 3)', until: '11:00', freeUntil: null, classes: [
-        { start: '09:00', end: '09:50', subject: 'MA24101 Mathematics 1', cohort: 'B.Tech 1st Yr A', faculty: 'RKS' },
-        { start: '10:00', end: '10:50', subject: 'CS24201 Data Structures', cohort: 'B.Tech CSE Sem 3', faculty: 'JKC' },
-        { start: '14:00', end: '14:50', subject: 'EC24101 Electronics', cohort: 'B.Tech 1st Yr B', faculty: 'NIS' }
-      ]},
-      { id: 'CR-02', freeNow: true, freeUntil: '11:00', classes: [
-        { start: '09:00', end: '09:50', subject: 'CE24101 Env. Sciences', cohort: 'B.Tech 1st Yr C', faculty: 'AKS' },
-        { start: '11:00', end: '11:50', subject: 'BBA201 Principles of Mgmt', cohort: 'BBA Sem 3', faculty: 'PKS' }
-      ]},
-      { id: 'CR-03', freeNow: true, freeUntil: '12:00', classes: [
-        { start: '09:00', end: '09:50', subject: 'CS24201 Data Structures', cohort: 'B.Tech AI Sem 3', faculty: 'JKC' },
-        { start: '12:00', end: '12:50', subject: 'MA24103 Mathematics 2', cohort: 'B.Tech 1st Yr D', faculty: 'RKS' }
-      ]},
-      { id: 'CR-04', freeNow: false, busySubject: 'EE24101 Basic Electrical (1st Yr B)', until: '10:50', freeUntil: null, classes: [
-        { start: '10:00', end: '10:50', subject: 'EE24101 Basic Electrical', cohort: 'B.Tech 1st Yr B', faculty: 'BKS' }
-      ]},
-      { id: 'CR-06', freeNow: true, freeUntil: '13:00', classes: [
-        { start: '14:00', end: '14:50', subject: 'BCA302 Operating Systems', cohort: 'BCA Sem 3', faculty: 'VKM' }
-      ]},
-      { id: 'CR-08', freeNow: true, freeUntil: '11:50', classes: [
-        { start: '12:00', end: '12:50', subject: 'PH24101 Physics', cohort: 'B.Tech 1st Yr A', faculty: 'DRP' }
-      ]},
-      { id: 'CR-11', freeNow: true, freeUntil: '15:00', classes: [
-        { start: '15:00', end: '15:50', subject: 'MCA104 Discrete Math', cohort: 'MCA Sem 1', faculty: 'SNG' }
-      ]}
-    ];
-
-    const FACULTY_DATA = [
-      { code: 'JKC', name: 'Dr. J. K. Choudhary', dept: 'Computer Science & Engg.', status: 'in_class', label: 'In class · CR-01 · till 10:50', room: 'CR-01', until: '10:50', visibility: 'status_and_room', schedule: ['09:00–09:50 CR-03', '10:00–10:50 CR-01', '14:00–14:50 Lab-2'] },
-      { code: 'BKS', name: 'Dr. Binay Kumar Singh', dept: 'Applied Sciences / Physics', status: 'in_class', label: 'In class · CR-04 · till 10:50', room: 'CR-04', until: '10:50', visibility: 'full_timetable', schedule: ['10:00–10:50 CR-04', '12:00–12:50 CR-08', '15:00–15:50 Seminar'] },
-      { code: 'NIS', name: 'Prof. Nisha Sharma', dept: 'Electronics & Comm.', status: 'away', label: 'Away · until 3:00 pm (Department meeting)', room: null, until: '15:00', visibility: 'status_only', schedule: null },
-      { code: 'RKS', name: 'Dr. R. K. Saini', dept: 'Mathematics', status: 'no_class', label: 'No class scheduled', room: null, until: null, visibility: 'status_and_room', schedule: null }
-    ];
-
-    const CLUBS_DATA = [
-      { slug: 'izar', name: 'IZAR — Space Tech & Astrophysics', cat: 'technical', followers: 142, following: true, desc: 'Telescope nights, orbital mechanics workshops, and rocket telemetry builds at BIT Jaipur.', nextEvent: { id: 'evt_01J9IZAR01', title: 'Saturn & Jupiter Rooftop Stargazing', date: 'Fri, 11 Dec · 7:00 PM', venue: 'RIC Rooftop Deck', body: 'Open sky-watch session with 8-inch Dobsonian telescopes. Bring your student ID.' }, past: ['Inauguration Ceremony (Oct 2026)', 'Saturn Opposition Watch (Sep 2026)'] },
-      { slug: 'acm-bitj', name: 'ACM Student Chapter', cat: 'technical', followers: 218, following: true, desc: 'Competitive programming, open-source sprints, and system design talks.', nextEvent: { id: 'evt_01J9ACM02', title: 'Winter CP Ladder Kickoff', date: 'Sat, 12 Dec · 5:00 PM', venue: 'CR-03', body: 'Div 2/3 rated practice contest + editorial walkthrough for first & second years.' }, past: ['HackJaipur 2026', 'Git & Linux Bootcamp'] },
-      { slug: 'robotics', name: 'Robotics & Automation Society', cat: 'technical', followers: 164, following: false, desc: 'Autonomous bots, PCB fabrication, and embedded C++ workshops.', nextEvent: { id: 'evt_01J9ROBO03', title: 'ESP32 & PID Line-Follower Lab', date: 'Mon, 14 Dec · 4:30 PM', venue: 'CR-06', body: 'Hands-on sensor array calibration and motor driver tuning.' }, past: ['RoboWars Auditions'] },
-      { slug: 'litsoc', name: 'Literary & Debating Society', cat: 'cultural', followers: 96, following: false, desc: 'Parliamentary debates, poetry slams, and campus editorial zines.', nextEvent: null, past: ['Freshers Debate Cup'] }
-    ];
-
-    const LF_DATA = [
-      { id: 'lf_01J9BOTTLE', kind: 'lost', title: 'Matte Black Milton Thermosteel Bottle (1L)', cat: 'bottle', loc: 'CR-03', ago: '2 h ago', status: 'open', posterName: 'Aarav Verma', posterEmail: 'btech10421.25@bitmesra.ac.in', desc: 'Left under the third-row bench after the 9 AM Data Structures lecture. Has a small IZAR sticker near the cap.' },
-      { id: 'lf_01J9IDCARD', kind: 'found', title: 'BIT Mesra Student ID Card (B.Tech 2025)', cat: 'id_card', loc: 'Library', ago: '4 h ago', status: 'open', posterName: 'Riya Malhotra', posterEmail: 'btech10218.25@bitmesra.ac.in', desc: 'Found near the second-floor reading tables. Handed a note to the librarian; email me with your roll number to collect.' },
-      { id: 'lf_01J9CALC', kind: 'lost', title: 'Casio fx-991CW Scientific Calculator', cat: 'electronics', loc: 'Canteen', ago: '1 d ago', status: 'open', posterName: 'Karan Joshi', posterEmail: 'btech10309.24@bitmesra.ac.in', desc: 'Black slide cover with initials KJ scratched lightly on the back.' },
-      { id: 'lf_01J9KEYS', kind: 'found', title: 'Hostel Room Keys on Blue Lanyard', cat: 'keys', loc: 'Main Gate', ago: '3 d ago', status: 'resolved', posterName: 'Dev Patel', posterEmail: 'bca10044.24@bitmesra.ac.in', desc: 'Two brass keys on a blue lanyard. Claimed by owner.' },
-      { id: 'lf_01J9BOOK', kind: 'lost', title: 'Spiral Notebook — MA24101 Module 3 Notes', cat: 'books', loc: 'CR-08', ago: '31 d ago', status: 'expired', posterName: 'Sneha Gupta', posterEmail: 'btech10188.25@bitmesra.ac.in', desc: 'Brown kraft cover with linear algebra matrix notes inside.' }
-    ];
-
-    const GPA_PROGRAMMES = {
-      'btech-common-1': { label: 'B.Tech · 1st Year Common · Sem 1', status: 'ready', source: 'BIT UG Regulations 2024, Scheme of Study p.4 (demo weights)', subjects: [
-        { code: 'MA24101', name: 'Mathematics 1', credits: 4, mid: 21, end: 42, ta: 22 },
-        { code: 'EC24101', name: 'Basics of Electronic Engg.', credits: 3, mid: 19, end: 39, ta: 21 },
-        { code: 'CH24101', name: 'Chemistry', credits: 4, mid: 22, end: 44, ta: 23 },
-        { code: 'CE24101', name: 'Environmental Sciences', credits: 2, mid: 23, end: 45, ta: 24 },
-        { code: 'ME24101', name: 'Basics of Mechanical Engg.', credits: 4, mid: 18, end: 37, ta: 20 }
-      ]},
-      'btech-common-2': { label: 'B.Tech · 1st Year Common · Sem 2', status: 'ready', source: 'BIT UG Regulations 2024, Scheme of Study p.5 (demo weights)', subjects: [
-        { code: 'CS24101', name: 'Programming for Problem Solving', credits: 4, mid: 23, end: 45, ta: 23 },
-        { code: 'MA24103', name: 'Mathematics 2', credits: 4, mid: 20, end: 40, ta: 21 },
-        { code: 'PH24101', name: 'Physics', credits: 4, mid: 19, end: 41, ta: 22 },
-        { code: 'EE24101', name: 'Basics of Electrical Engg.', credits: 3, mid: 18, end: 36, ta: 20 },
-        { code: 'BE24101', name: 'Biological Science for Engineers', credits: 2, mid: 22, end: 43, ta: 23 }
-      ]},
-      'btech-cse-3': { label: 'B.Tech · CSE · Sem 3', status: 'pending', source: 'Official syllabus PDF pending verification in SOURCES.md' },
-      'bca-1': { label: 'BCA · Sem 1', status: 'pending', source: 'Official BCA scheme of study pending verification in SOURCES.md' },
-      'bba-1': { label: 'BBA · Sem 1', status: 'pending', source: 'Official BBA scheme of study pending verification in SOURCES.md' },
-      'bsc-aids-1': { label: 'B.Sc · AI & Data Science · Sem 1', status: 'pending', source: 'Official B.Sc AI&DS credit table pending verification in SOURCES.md' }
-    };
-
-    const ENDPOINTS_BY_VIEW = {
-      home: {
-        route: '/#/',
-        module: 'Home Page (M6, M7, M1, M0)',
-        system1: 'Course Material notebook (Sem 1/2) + Labs journal + Next up club event chip',
-        clutter: '1 primary notebook focus · 2 folder tabs · 1 Next up chip · 1 More courses tag',
-        endpoints: [
-          { method: 'GET', path: '/v2/subjects?semester=1|2', auth: '🌐 Public', desc: 'Loads semester subject rows (falls back to bundled snapshot.json when offline).', sample: '{\n  "semester": 1,\n  "items": [\n    { "code": "MA24101", "name": "Mathematics 1", "moduleCount": 5 },\n    { "code": "EC24101", "name": "Basics of Electronic Engineering", "moduleCount": 5 }\n  ]\n}' },
-          { method: 'GET', path: '/v2/events?from=ISO&to=ISO&limit=1', auth: '🌐 Public', desc: 'Populates the single "Next up" club event chip above the fold.', sample: '{\n  "items": [{\n    "publicId": "01J9IZAR01...",\n    "clubSlug": "izar",\n    "title": "Saturn & Jupiter Rooftop Stargazing",\n    "startsAt": "2026-12-11T19:00:00+05:30"\n  }]\n}' },
-          { method: 'GET', path: '/v2/me', auth: '👤 Student', desc: 'Called once on sign-in to hydrate header account pill, roles, and pending verification requests.', sample: '{\n  "publicId": "01J9USER01...",\n  "email": "btech10101.25@bitmesra.ac.in",\n  "roles": [{ "role": "student" }]\n}' },
-          { method: 'GET', path: '/v2/health', auth: '🌐 Public', desc: 'API, DB, and email outbox lag health check.', sample: '{ "ok": true, "db": "up", "outboxLagSec": 0, "version": "2.0.0" }' }
-        ]
+    const HOME_ENDPOINTS = [
+      {
+        method: 'GET',
+        path: '/v2/subjects?semester=1|2',
+        auth: '🌐 Public',
+        desc: 'Populates the Sem 1 / Sem 2 notebook rows. Falls back to bundled snapshot.json if the API is unreachable.',
+        sample: '{\n  "semester": 1,\n  "items": [\n    { "code": "MA24101", "name": "Mathematics 1", "moduleCount": 5 },\n    { "code": "EC24101", "name": "Basics of Electronic Engineering", "moduleCount": 5 },\n    { "code": "CH24101", "name": "Chemistry", "moduleCount": 5 },\n    { "code": "CE24101", "name": "Environmental Sciences", "moduleCount": 5 },\n    { "code": "ME24101", "name": "Basics of Mechanical Engineering", "moduleCount": 5 }\n  ]\n}'
       },
-      subject: {
-        route: '/#/s/:code',
-        module: 'M7 · Subject Page Makeover',
-        system1: '5 prominent Module Cards immediately below the subject header',
-        clutter: '1 primary focus (module cards) · Syllabus pill · Past Papers & Books sheets · 1 Lab shortcut',
-        endpoints: [
-          { method: 'GET', path: '/v2/subjects/:code', auth: '🌐 Public', desc: 'Returns subject details, 5 module summaries with resource counts, syllabus path, and subject-level books.', sample: '{\n  "code": "MA24101",\n  "name": "Mathematics 1",\n  "semester": 1,\n  "syllabusUrl": "/study-material/MA24101/MA24101 Syllabus.pdf",\n  "modules": [{ "n": 1, "title": "Calculus...", "notesCount": 4, "videosCount": 6, "pyqCount": 18 }]\n}' },
-          { method: 'GET', path: '/v2/subjects/:code/pyqs', auth: '🌐 Public', desc: 'Past question papers grouped by year and exam term (MID / END).', sample: '{\n  "code": "MA24101",\n  "papers": [\n    { "year": 2025, "term": "END", "url": "/study-material/MA24101/QPA/MO-25_END.pdf" },\n    { "year": 2025, "term": "MID", "url": "/study-material/MA24101/QPA/MO-25_MID.pdf" }\n  ]\n}' }
-        ]
+      {
+        method: 'GET',
+        path: '/v2/events?from=ISO&to=ISO&limit=1',
+        auth: '🌐 Public',
+        desc: 'Feeds the single "Next up" club event chip above the fold (nearest event from followed clubs, or all clubs).',
+        sample: '{\n  "items": [{\n    "publicId": "01J9IZAR01...",\n    "clubSlug": "izar",\n    "title": "IZAR Stargazing Night",\n    "startsAt": "2026-12-11T19:00:00+05:30",\n    "venue": "RIC Rooftop"\n  }]\n}'
       },
-      module: {
-        route: '/#/s/:code/m/:n',
-        module: 'M7 + M8 · Module Page & Curated Videos',
-        system1: 'Notes tabs (Handwritten/Quick/Full/Slides) + collapsed "Watch · 2" curated topic rows',
-        clutter: '1 primary action ("Practice this module") · Notes tabs (empty kinds omitted) · Lazy youtube-nocookie embeds',
-        endpoints: [
-          { method: 'GET', path: '/v2/subjects/:code/modules/:n', auth: '🌐 Public', desc: 'Single aggregated payload: notes by kind (with credits), topics with ≤2 videos, PYQs, books, practice link, lab shortcut, prev/next.', sample: '{\n  "subject": { "code": "MA24101", "name": "Mathematics 1" },\n  "module": { "n": 1, "title": "Calculus: Limits..." },\n  "notes": { "handwritten": [{ "title": "Module 1 Class Notes", "pages": 24, "credit": "Meghana Garg" }] },\n  "topics": [{ "id": 41, "title": "L\'Hopital Rule & Indeterminate Forms", "videos": [{ "option": 1, "durationSec": 1260, "youtubeId": "dQw4w9WgXcQ" }] }],\n  "practice": { "available": true, "route": "/#/practice/MA24101?module=1" }\n}' },
-          { method: 'GET', path: '/v2/me/progress?subject=:code', auth: '👤 Student', desc: 'Returns per-user completed topic IDs (strictly isolated per user; never global).', sample: '{ "subject": "MA24101", "completedTopicIds": [41] }' },
-          { method: 'PUT', path: '/v2/me/progress/topics/:topicId', auth: '👤 Student', desc: 'Marks a topic done (quiet tick; no XP or streaks).', sample: '{ "topicId": 41, "completedAt": "2026-12-04T15:30:00+05:30" }' },
-          { method: 'DELETE', path: '/v2/me/progress/topics/:topicId', auth: '👤 Student', desc: 'Unmarks a completed topic.', sample: '{ "topicId": 41, "completed": false }' }
-        ]
+      {
+        method: 'GET',
+        path: '/v2/me',
+        auth: '👤 Student (Bearer JWT)',
+        desc: 'Hydrates the signed-in header state (@bitmesra.ac.in), user roles, and pending verification requests.',
+        sample: '{\n  "publicId": "01J9USER01...",\n  "email": "btech10101.25@bitmesra.ac.in",\n  "displayName": "Anant",\n  "roles": [{ "role": "student" }]\n}'
       },
-      labs: {
-        route: '/#/labs',
-        module: 'M6, M10, M11 · Labs & Practice Hub',
-        system1: 'Semester switch + grouped cards (Simulators, Practice, Online Judge, Lab Files)',
-        clutter: 'Segmented Sem filter · clean status pills (live / beta / soon) · trailing-slash-safe static simulator links',
-        endpoints: [
-          { method: 'GET', path: '/api/practice/meta?subject=CODE', auth: '🌐 Public (Legacy)', desc: 'Hardened parameterised SQL query returning available modules & question counts.', sample: '{ "subject": "MA24101", "totalQuestions": 88, "modules": [1,2,3,4,5] }' },
-          { method: 'GET', path: '/api/practice/questions?subject=CODE&modules=1', auth: '🌐 Public (Legacy)', desc: 'Fetches practice questions for the chosen module.', sample: '{ "items": [{ "id": 102, "module": 1, "marks": 5, "prompt": "Evaluate lim(x->0)..." }] }' },
-          { method: 'POST', path: '/api/practice/check', auth: '🌐 Public (Legacy)', desc: 'Checks submitted practice answer and returns solution.', sample: '{ "correct": true, "solution": "Apply L\'Hopital twice..." }' },
-          { method: 'POST', path: '/api/practice/compile', auth: '🌐 Public (Legacy)', desc: 'Executes C/C++/Python code for CS24102 Online Judge & DSA practice.', sample: '{ "stdout": "Hello BitHub\\n", "exitCode": 0, "timeMs": 42 }' },
-          { method: 'GET', path: '/api/cs-problems', auth: '🌐 Public (Legacy)', desc: 'Lists PPS (CS24102) lab judge problems.', sample: '{ "problems": [{ "id": 1, "title": "Matrix Multiplication", "difficulty": "Medium" }] }' }
-        ]
-      },
-      rooms: {
-        route: '/#/rooms & /#/faculty',
-        module: 'M3 Classroom Finder & M4 Faculty Finder',
-        system1: '"5 classrooms with no scheduled class now" + room chips (never "empty" or "vacant")',
-        clutter: '1 headline count + room chips · 3 secondary pills (Pick time, Grid, My Timetable) · honest footer',
-        endpoints: [
-          { method: 'GET', path: '/v2/rooms/free?at=ISO&minutes=50', auth: '🌐 Public', desc: 'Rooms with no scheduled class in window + calendar kind + excluded unvalidated slot count.', sample: '{\n  "at": "2026-12-04T10:15:00+05:30",\n  "day": "Friday",\n  "dayKind": "teaching",\n  "calendarKnown": true,\n  "term": "Odd semester 2026",\n  "basis": { "countedSlots": 711, "excludedUnvalidatedSlots": 0 },\n  "rooms": [{ "classroomId": "CR-03", "freeUntil": "12:00" }]\n}' },
-          { method: 'GET', path: '/v2/rooms/:classroomId/day?date=YYYY-MM-DD', auth: '🌐 Public', desc: 'Full day schedule and open gaps for one room.', sample: '{ "classroomId": "CR-03", "classes": [{ "start": "09:00", "end": "09:50", "subject": "CS24201" }], "gaps": [{ "start": "09:50", "end": "12:00" }] }' },
-          { method: 'GET', path: '/v2/rooms/grid?date=YYYY-MM-DD', auth: '🌐 Public', desc: 'Rooms × hourly slots matrix for grid view.', sample: '{ "date": "2026-12-04", "slots": ["09:00","10:00","11:00"], "rows": [...] }' },
-          { method: 'GET', path: '/v2/timetable?course=&semester=&section=', auth: '🌐 Public', desc: 'Cohort weekly timetable ("My Timetable" across Harsh\'s 36 cohorts).', sample: '{ "cohort": "B.Tech CSE · Sem 3 · A", "entries": [...] }' },
-          { method: 'GET', path: '/v2/faculty?q=&dept=', auth: '👤 Student (Opt-in)', desc: 'Returns ONLY faculty with consent=granted. Unconsented faculty never appear.', sample: '{ "items": [{ "facultyCode": "JKC", "name": "Dr. J. K. Choudhary", "label": "In class · CR-01 · till 10:50", "visibility": "status_and_room" }] }' },
-          { method: 'PUT', path: '/v2/faculty/me/consent', auth: '🎓 Faculty', desc: 'Grants or immediately revokes faculty finder visibility (audited).', sample: '{ "status": "granted", "visibility": "status_and_room", "consentTextVersion": "v1" }' },
-          { method: 'POST', path: '/v2/faculty/me/away', auth: '🎓 Faculty', desc: 'Sets manual away window overriding timetable.', sample: '{ "fromAt": "2026-12-04T12:00:00+05:30", "untilAt": "2026-12-04T15:00:00+05:30", "note": "Department meeting" }' }
-        ]
-      },
-      clubs: {
-        route: '/#/clubs',
-        module: 'M1 · Club Postings',
-        system1: '"This week" strip (≤3 upcoming events) + Campus Clubs card grid',
-        clutter: '1 primary action (Follow / New Event) · Category filter pills · One-time coordinator verification',
-        endpoints: [
-          { method: 'GET', path: '/v2/clubs', auth: '🌐 Public', desc: 'Lists active campus clubs with follower counts and nearest event.', sample: '{ "items": [{ "slug": "izar", "name": "IZAR — Space Tech & Astrophysics", "followerCount": 142 }] }' },
-          { method: 'GET', path: '/v2/events?from=&to=&club=', auth: '🌐 Public', desc: 'Upcoming event feed (default next 30 days).', sample: '{ "items": [{ "publicId": "01J9IZAR01", "title": "Saturn Stargazing", "venue": "RIC Rooftop" }] }' },
-          { method: 'POST', path: '/v2/clubs/:slug/follow', auth: '👤 Student', desc: 'Follows a club (DELETE to unfollow).', sample: '{ "slug": "izar", "following": true }' },
-          { method: 'POST', path: '/v2/clubs/:slug/events', auth: '🎟 Coordinator', desc: 'Publishes event immediately (no per-event approval; max 10/day).', sample: '{ "title": "Telemetry Night", "startsAt": "2026-12-18T18:30:00+05:30", "venue": "CR-03" }' },
-          { method: 'PUT', path: '/v2/me/notification-prefs', auth: '👤 Student', desc: 'Updates email cadence: off | digest_daily | digest_weekly | instant.', sample: '{ "clubEmail": "digest_weekly" }' },
-          { method: 'POST', path: '/v2/me/role-requests', auth: '👤 Student', desc: 'Requests one-time coordinator verification via M0 admin queue.', sample: '{ "role": "coordinator", "clubSlug": "izar", "position": "Secretary", "rollNo": "BTECH/10101/25" }' }
-        ]
-      },
-      lf: {
-        route: '/#/lost-found',
-        module: 'M2 · Lost & Found',
-        system1: 'Two big Lost / Found toggles + newest-first cards (photo, location, relative time)',
-        clutter: '1 primary action ("Post item") · 1 Filter pill · Anonymous contact redaction + EXIF strip',
-        endpoints: [
-          { method: 'GET', path: '/v2/lf/items?kind=&category=&location=&status=open', auth: '🌐 Public', desc: 'Paginated board — NEVER returns poster email/contact to public lists.', sample: '{ "items": [{ "publicId": "01J9BOTTLE", "kind": "lost", "title": "Milton Bottle", "locationText": "CR-03", "status": "open" }], "nextCursor": null }' },
-          { method: 'GET', path: '/v2/lf/items/:publicId', auth: '🌐 / 👤', desc: 'Item detail; posterName & posterEmail are included ONLY for signed-in @bitmesra.ac.in users.', sample: '{ "publicId": "01J9BOTTLE", "posterEmail": "btech10421.25@bitmesra.ac.in" /* omitted if anon */ }' },
-          { method: 'POST', path: '/v2/lf/items', auth: '👤 Student', desc: 'Creates post (max 5/day, auto-expires in +30 days).', sample: '{ "kind": "lost", "title": "Casio fx-991CW", "category": "electronics", "locationText": "Canteen" }' },
-          { method: 'POST', path: '/v2/media', auth: '👤 Student', desc: 'Uploads image (≤5 MB), resizes to webp, strips EXIF/GPS before saving to S3.', sample: '{ "publicId": "01J9MED01", "url": "https://bithub-media.s3.../media/uuid.webp", "exifStripped": true }' },
-          { method: 'PATCH', path: '/v2/lf/items/:publicId', auth: '👤 Owner', desc: 'Marks item resolved or renews expiry (+30 days, max 2 times).', sample: '{ "status": "resolved" }' },
-          { method: 'POST', path: '/v2/lf/items/:publicId/report', auth: '👤 Student', desc: 'Flags an item; 3 unique reports auto-hide until organizer review.', sample: '{ "reason": "spam", "note": "Duplicate post" }' }
-        ]
-      },
-      gpa: {
-        route: '/#/gpa',
-        module: 'M5 · SGPA / CGPA Calculator',
-        system1: 'Instant live SGPA figure (tabular numerals) calculated 100% client-side',
-        clutter: 'Programme stepper · Forward / CGPA / Reverse modes · Show breakdown toggle · Reset pill',
-        endpoints: [
-          { method: 'GET', path: 'Client-side: src/features/gpa/engine.js + data/*.json', auth: '🌐 Offline-First', desc: 'Zero network calls needed after first load. State persists to localStorage under gpa.v1.*.', sample: '{\n  "schemaVersion": 1,\n  "storageKey": "gpa.v1.btech-common-1",\n  "sgpa": 8.94,\n  "totalCredits": 17\n}' },
-          { method: 'PUT', path: '/v2/me/gpa (Optional v2 sync)', auth: '👤 Student', desc: 'Optional future account sync for saved multi-semester plans.', sample: '{ "schemaVersion": 1, "semesters": [{ "n": 1, "sgpa": 8.94, "credits": 17 }] }' }
-        ]
-      },
-      auth: {
-        route: '/#/auth (Login & Verification)',
-        module: 'M0 · Accounts, Auth & Verification',
-        system1: '@bitmesra.ac.in email OTP (Path A Clerk / Path B self-hosted) + shared role_requests',
-        clutter: 'Single requireUser() interface · Bearer JWT · Shared coordinator/faculty verification queue',
-        endpoints: [
-          { method: 'POST', path: '/v2/auth/otp/send', auth: '🌐 Public (Path B)', desc: 'Sends 6-digit OTP to verified @bitmesra.ac.in address (403 EMAIL_DOMAIN otherwise). Path A uses Clerk.', sample: '{ "email": "btech10101.25@bitmesra.ac.in" }' },
-          { method: 'POST', path: '/v2/auth/otp/verify', auth: '🌐 Public (Path B)', desc: 'Verifies 10-minute OTP and returns Bearer session JWT.', sample: '{ "token": "eyJhbGciOi...", "user": { "email": "btech10101.25@bitmesra.ac.in", "roles": ["student"] } }' },
-          { method: 'GET', path: '/v2/me', auth: '👤 Student', desc: 'Returns current user profile, granted roles, pending role requests, and notification prefs.', sample: '{ "publicId": "01J9USER01", "email": "btech10101.25@bitmesra.ac.in", "roles": [{ "role": "student" }] }' },
-          { method: 'POST', path: '/v2/me/role-requests', auth: '👤 Student', desc: 'Submits coordinator or faculty verification request (max 1 pending per target).', sample: '{ "role": "coordinator", "clubSlug": "izar", "position": "Secretary", "rollNo": "BTECH/10101/25" }' },
-          { method: 'DELETE', path: '/v2/me/role-requests/:id', auth: '👤 Student', desc: 'Withdraws a pending verification request.', sample: '{ "id": 12, "status": "withdrawn" }' }
-        ]
+      {
+        method: 'GET',
+        path: '/v2/health',
+        auth: '🌐 Public',
+        desc: 'Service & DB health check for status/offline detection.',
+        sample: '{ "ok": true, "db": "up", "outboxLagSec": 0, "version": "2.0.0" }'
       }
-    };
+    ];
 
-    /* ============================================================
-       APPLICATION STATE
-       ============================================================ */
+    const OUTGOING_TARGETS = [
+      { label: 'Subject row click', route: '/#/s/:code', api: 'GET /v2/subjects/:code' },
+      { label: 'LABS · 01 Practical Guides', route: '/#/labs?tab=lab-files', api: 'GET /api/subjects/:code/materials' },
+      { label: 'LABS · 02 DSD Lab', route: '/bit-jaipur/dsd/?from=bithub&theme=...', api: 'Static sub-app (trailing-slash safe)' },
+      { label: 'LABS · 03 DSA', route: '/bit-jaipur/dsa/?from=bithub&theme=...', api: 'Static sub-app + /api/practice/*' },
+      { label: 'Nav · Classroom', route: '/#/rooms (and /#/faculty)', api: 'GET /v2/rooms/free · GET /v2/faculty' },
+      { label: 'Nav · Clubs', route: '/#/clubs', api: 'GET /v2/clubs · GET /v2/events' },
+      { label: 'Nav · L&F', route: '/#/lost-found', api: 'GET /v2/lf/items' },
+      { label: 'Nav · CGPA', route: '/#/gpa', api: 'Client-side engine.js (localStorage gpa.v1.*)' },
+      { label: 'Header · LOGIN', route: '/#/auth', api: 'Clerk OTP (Path A) / POST /v2/auth/otp/* (Path B)' }
+    ];
+
     const state = {
       theme: 'light',
       mobilePreview: false,
-      view: 'home', // home | subject | module | labs | rooms | clubs | lf | gpa
       activeSem: 1,
-      selectedSubject: 'MA24101',
-      selectedModule: 1,
-      activeNoteTab: 'handwritten',
-      openVideoTopic: null,
-      videoOption: {},
-      videoPlaying: {},
-      videoSimulateDead: false,
-      completedTopics: { 1: true },
-      labsSemFilter: 'all',
-      classroomSubTab: 'rooms', // rooms | faculty
-      roomDayState: 'teaching', // teaching | holiday | unknown
-      roomViewMode: 'now', // now | grid | cohort
-      selectedCohort: 'B.Tech CSE · Sem 3 · A',
-      facultyQuery: '',
-      clubCategory: 'all',
-      clubEmptyDemo: false,
-      lfKind: 'lost',
-      lfStatus: 'open',
-      lfCategory: 'all',
-      lfLocation: 'all',
-      lfFilterOpen: false,
-      gpaProg: 'btech-common-1',
-      gpaMode: 'forward', // forward | cgpa | reverse
-      gpaShowBreakdown: false,
-      gpaTarget: 9.0,
-      gpaPrevSems: [{ label: 'Sem 1 (Completed)', credits: 17, sgpa: 8.65 }],
-      user: null, // null | { email, name, roles: ['student'], roleReq: { status, role, target } }
-      authStep: 'email', // email | wrong-domain | otp | bad-otp | account | verify-form
-      authPath: 'A'
+      signedIn: false
     };
-
-    /* ============================================================
-       HELPERS & THEME / NAV / TOAST
-       ============================================================ */
-    function esc(s) {
-      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-    function allSubjects() { return [...SEMESTERS[1], ...SEMESTERS[2]]; }
-    function findSubject(code) { return allSubjects().find(s => s.code === code) || SEMESTERS[1][0]; }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1725,7 +945,15 @@
     function toggleTheme() {
       state.theme = state.theme === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', state.theme);
-      renderHeader();
+      renderHeaderControls();
+    }
+
+    function toggleSignedInPreview() {
+      state.signedIn = !state.signedIn;
+      renderHeaderControls();
+      showToast(state.signedIn
+        ? 'Previewing signed-in header (GET /v2/me · btech10101.25@bitmesra.ac.in)'
+        : 'Previewing signed-out header (LOGIN → /#/auth)');
     }
 
     function toggleViewport() {
@@ -1735,55 +963,26 @@
       showToast(state.mobilePreview ? 'Mobile 360px preview enabled' : 'Desktop layout restored');
     }
 
-    function navigate(view, opts = {}) {
-      state.view = view;
-      if (opts.subject) state.selectedSubject = opts.subject;
-      if (opts.module) state.selectedModule = opts.module;
-      if (opts.classroomSubTab) state.classroomSubTab = opts.classroomSubTab;
-      if (opts.labsSemFilter) state.labsSemFilter = opts.labsSemFilter;
-      renderAll();
-      document.getElementById('main-view').focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderHeader() {
-      const navItems = [
-        { id: 'home', label: 'Home', match: ['home', 'subject', 'module'] },
-        { id: 'rooms', label: 'Classroom', match: ['rooms'] },
-        { id: 'labs', label: 'Labs', match: ['labs'] },
-        { id: 'clubs', label: 'Clubs', match: ['clubs'] },
-        { id: 'lf', label: 'L&F', match: ['lf'] },
-        { id: 'gpa', label: 'CGPA', match: ['gpa'] }
-      ];
-      document.getElementById('primary-nav').innerHTML = navItems.map(n => `
-        <button class="nav-link ${n.match.includes(state.view) ? 'active' : ''}" onclick="navigate('${n.id}')">${n.label}</button>
-      `).join('');
-
+    function renderHeaderControls() {
       document.getElementById('theme-icon-slot').innerHTML = state.theme === 'light'
         ? `<svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
         : `<svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
 
       const btn = document.getElementById('header-login-btn');
-      if (state.user) {
+      if (state.signedIn) {
         btn.className = 'login-btn signed-in';
-        btn.innerHTML = `<span class="avatar-dot">${state.user.name[0]}</span><span class="email-label">${state.user.email.split('@')[0]}</span>`;
+        btn.innerHTML = `<span class="avatar-dot">A</span><span class="email-label">btech10101.25</span>`;
       } else {
         btn.className = 'login-btn';
         btn.textContent = 'LOGIN';
       }
-
-      const epInfo = ENDPOINTS_BY_VIEW[state.view] || ENDPOINTS_BY_VIEW.home;
-      document.getElementById('ep-count-badge').textContent = `· ${epInfo.endpoints.length}`;
     }
 
-    /* ============================================================
-       VIEWS
-       ============================================================ */
     function renderHome() {
       const list = SEMESTERS[state.activeSem];
-      return `
+      document.getElementById('main-view').innerHTML = `
         <div class="next-up-bar">
-          <button class="next-up-chip" onclick="navigate('clubs')" title="Nearest upcoming campus club event (GET /v2/events)">
+          <button class="next-up-chip" onclick="showToast('Target: /#/events/01J9IZAR01 · GET /v2/events?limit=1')">
             <span class="next-up-dot" aria-hidden="true"></span>
             <span class="muted">Next up ·</span>
             <strong>IZAR Stargazing Night</strong>
@@ -1802,8 +1001,8 @@
           <!-- LEFT: Ring-Bound Ruled Notebook with Sem 1 / Sem 2 Folder Tabs -->
           <div class="notebook-wrap">
             <div class="notebook-tabs" role="tablist" aria-label="Semester selector">
-              <button class="nb-tab ${state.activeSem === 1 ? 'active' : ''}" role="tab" aria-selected="${state.activeSem === 1}" onclick="state.activeSem=1;renderAll()">Sem 1</button>
-              <button class="nb-tab ${state.activeSem === 2 ? 'active' : ''}" role="tab" aria-selected="${state.activeSem === 2}" onclick="state.activeSem=2;renderAll()">Sem 2</button>
+              <button class="nb-tab ${state.activeSem === 1 ? 'active' : ''}" role="tab" aria-selected="${state.activeSem === 1}" onclick="state.activeSem=1;renderHome()">Sem 1</button>
+              <button class="nb-tab ${state.activeSem === 2 ? 'active' : ''}" role="tab" aria-selected="${state.activeSem === 2}" onclick="state.activeSem=2;renderHome()">Sem 2</button>
             </div>
 
             <div class="notebook-sheet">
@@ -1824,7 +1023,7 @@
 
                 <div class="nb-subject-list">
                   ${list.map(sub => `
-                    <button class="nb-row spotlight" onclick="navigate('subject', { subject: '${sub.code}' })">
+                    <button class="nb-row spotlight" onclick="showToast('Target: /#/s/${sub.code} · GET /v2/subjects/${sub.code} (Subject mockup later)')">
                       <span class="nb-row-idx tabular">${sub.idx}</span>
                       <span class="nb-row-name">${sub.name}</span>
                       <span class="nb-row-code">${sub.code}</span>
@@ -1834,7 +1033,7 @@
                 </div>
 
                 <div class="nb-footer-row">
-                  <button class="more-courses-tag" onclick="showToast('Sem 3–8 subjects will populate from GET /v2/subjects once verified.')">
+                  <button class="more-courses-tag" onclick="showToast('More courses coming soon · GET /v2/subjects?semester=3..8')">
                     More courses...
                   </button>
                 </div>
@@ -1859,7 +1058,7 @@
             </div>
 
             <div class="labs-entry-list">
-              <button class="labs-entry" onclick="navigate('labs', { labsSemFilter: 'all' })">
+              <button class="labs-entry" onclick="showToast('Target: /#/labs?tab=lab-files · Practical guides & viva (mockup later)')">
                 <span class="labs-entry-num tabular">01</span>
                 <div>
                   <div class="labs-entry-title">Practical Guides &amp; Viva</div>
@@ -1868,7 +1067,7 @@
                 <span style="color:var(--accent-text);font-weight:700">&rsaquo;</span>
               </button>
 
-              <button class="labs-entry" onclick="navigate('labs', { labsSemFilter: 3 })">
+              <button class="labs-entry" onclick="showToast('Target: /bit-jaipur/dsd/?from=bithub&theme=${state.theme} (static simulator)')">
                 <span class="labs-entry-num tabular">02</span>
                 <div>
                   <div class="labs-entry-title">DSD Lab</div>
@@ -1877,7 +1076,7 @@
                 <span style="color:var(--accent-text);font-weight:700">&rsaquo;</span>
               </button>
 
-              <button class="labs-entry" onclick="navigate('labs', { labsSemFilter: 3 })">
+              <button class="labs-entry" onclick="showToast('Target: /bit-jaipur/dsa/?from=bithub&theme=${state.theme} (static sub-app)')">
                 <span class="labs-entry-num tabular">03</span>
                 <div>
                   <div class="labs-entry-title">DSA</div>
@@ -1888,7 +1087,7 @@
             </div>
 
             <div class="labs-journal-foot">
-              <button class="btn primary sm" style="width:100%" onclick="navigate('labs')">
+              <button class="btn primary" style="width:100%" onclick="showToast('Target: /#/labs · Labs & Practice Hub (mockup later)')">
                 Open Labs &amp; Practice Hub &rarr;
               </button>
             </div>
@@ -1896,1185 +1095,51 @@
         </section>
 
         <footer class="team-strip">
-          <span><strong>BitHub Jaipur · Prospero</strong> — Built by Anant Acharya, Krishna Maheshwari, Garima Sharma, Harshita, Harsh Patidar, Mohnish Agarwal &amp; Meghana Garg</span>
+          <span><strong>BitHub Jaipur · Prospero</strong> — Anant Acharya, Krishna Maheshwari, Garima Sharma, Harshita, Harsh Patidar, Mohnish Agarwal &amp; Meghana Garg</span>
           <span class="mono">Offline snapshot fallback ready</span>
         </footer>
       `;
     }
 
-    function renderSubject() {
-      const sub = findSubject(state.selectedSubject);
-      return `
-        <div class="between" style="margin-bottom:14px">
-          <button class="btn quiet sm" onclick="navigate('home')">&larr; Course Material</button>
-          <span class="pill plain mono">GET /v2/subjects/${sub.code}</span>
+    function openEndpointDrawer() {
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="ep-card">
+          <div style="font-size:.84rem"><strong>System 1 Glance:</strong> Ring-bound Course Material notebook (Sem 1 / Sem 2) + Elastic-banded LABS journal + single "Next up" club event chip.</div>
+          <div style="font-size:.84rem"><strong>Clutter Budget:</strong> 1 primary notebook focus · 2 semester tabs · 1 Next up chip · 1 More courses tag.</div>
+          <div style="font-size:.84rem"><strong>Required States Covered:</strong> Light &amp; Dark theme, Signed-out &amp; Signed-in header, Sem 1 &amp; Sem 2 tabs, 1280px &amp; 360px mobile layouts.</div>
         </div>
 
-        <div class="page-head">
-          <div>
-            <div class="row-wrap" style="margin-bottom:8px">
-              <span class="pill mono">${sub.code}</span>
-              <span class="pill plain">${sub.credits} Credits</span>
+        <h3 class="display" style="font-size:1.05rem">Direct Home Page Endpoints</h3>
+        ${HOME_ENDPOINTS.map(ep => `
+          <div class="ep-card">
+            <div class="ep-top">
+              <span class="method">${ep.method}</span>
+              <span class="ep-path">${ep.path}</span>
+              <span class="pill plain" style="margin-left:auto;font-size:.72rem;padding:2px 8px">${ep.auth}</span>
             </div>
-            <h1 class="page-title">${sub.name}</h1>
-            <p class="page-sub">Modules lead first — pick a module for handwritten notes, curated videos, and module PYQs.</p>
+            <p class="muted" style="font-size:.82rem">${ep.desc}</p>
+            <details>
+              <summary style="font-size:.78rem;font-weight:700;color:var(--accent-text);cursor:pointer">Sample JSON Contract</summary>
+              <pre class="code-box" style="margin-top:8px">${ep.sample.replace(/</g,'&lt;')}</pre>
+            </details>
           </div>
-          <div class="row-wrap">
-            <button class="btn sm" onclick="showToast('Opening /study-material/${sub.code}/${sub.code} Syllabus.pdf')">Syllabus PDF</button>
-            <button class="btn primary" onclick="navigate('module', { subject: '${sub.code}', module: 1 })">Open Module 1 &rarr;</button>
-          </div>
-        </div>
+        `).join('')}
 
-        <section class="grid-3" style="margin-bottom:22px">
-          ${sub.modules.map(m => `
-            <button class="card bar spotlight" style="text-align:left;display:flex;flex-direction:column;gap:10px;cursor:pointer" onclick="navigate('module', { subject: '${sub.code}', module: ${m.n} })">
-              <div class="between">
-                <span class="display" style="font-size:2rem;color:var(--accent-text);line-height:1">0${m.n}</span>
-                <span class="pill plain mono">Module ${m.n}</span>
-              </div>
-              <div style="font-weight:700;font-size:1.02rem;line-height:1.3">${m.title}</div>
-              <div class="row-wrap" style="margin-top:auto;padding-top:10px;border-top:1px dashed var(--dash-panel-border);font-size:.8rem;color:var(--dash-text-muted)">
-                <span>${m.notes} notes</span><span>&middot;</span>
-                <span>${m.videos} videos</span><span>&middot;</span>
-                <span>${m.pyqs} PYQs</span>
-              </div>
-            </button>
-          `).join('')}
-        </section>
-
-        <section class="grid-2" style="margin-bottom:18px">
-          <button class="card spotlight" style="text-align:left;cursor:pointer" onclick="openSubjectSheet('pyqs')">
-            <div class="between">
-              <div>
-                <div style="font-weight:700;font-size:1.02rem">Past Question Papers (12)</div>
-                <div class="muted" style="font-size:.85rem">MO-23, MO-24, MO-25 Mid-sem &amp; End-sem papers</div>
-              </div>
-              <span class="pill">Open &rarr;</span>
-            </div>
-          </button>
-
-          <button class="card spotlight" style="text-align:left;cursor:pointer" onclick="openSubjectSheet('books')">
-            <div class="between">
-              <div>
-                <div style="font-weight:700;font-size:1.02rem">Reference Books (${sub.books.length})</div>
-                <div class="muted" style="font-size:.85rem">${sub.books.map(b => b.title).join(' · ')}</div>
-              </div>
-              <span class="pill">Open &rarr;</span>
-            </div>
-          </button>
-        </section>
-
-        <div class="card" style="padding:14px 20px;border-style:dashed;border-color:var(--accent-line);background:var(--accent-soft)">
-          <div class="between">
-            <span style="font-weight:600;font-size:.92rem">
-              ${sub.lab ? `Lab &amp; Practice: <strong>${sub.lab.title}</strong> + ${sub.code} Practice Mode` : `Practice Shortcut: <strong>${sub.code} Module Practice Mode</strong> in Labs &amp; Practice`}
-            </span>
-            <button class="btn sm primary" onclick="navigate('labs')">Go to Labs &amp; Practice &rarr;</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderModule() {
-      const sub = findSubject(state.selectedSubject);
-      const mod = sub.modules.find(m => m.n === state.selectedModule) || sub.modules[0];
-      const notesMap = {
-        handwritten: [
-          { title: `${sub.code} M${mod.n} — Complete Class Notes`, pages: 24, credit: 'Notes by Meghana Garg' },
-          { title: `Solved Examples & Formula Sheet`, pages: 9, credit: 'Notes by Meghana Garg' }
-        ],
-        full: [
-          { title: `Department Comprehensive Notes (Module ${mod.n})`, pages: 38, credit: 'BIT Jaipur Faculty' }
-        ],
-        slides: [
-          { title: `Lecture Deck — Module ${mod.n} Overview`, pages: 42, credit: 'Classroom Slides' }
-        ]
-        // 'quick' intentionally omitted to demonstrate M7 rule: empty kinds are hidden automatically!
-      };
-      const availableTabs = Object.keys(notesMap);
-      if (!availableTabs.includes(state.activeNoteTab)) state.activeNoteTab = availableTabs[0];
-
-      const topics = [
-        { id: 1, title: `${mod.title.split(':')[0]} — Core Definitions & Theorems`, videos: [
-          { opt: 1, title: 'Intuitive Visual Proof & Worked Problems', channel: 'Gajendra Purohit', dur: '21:14', lang: 'HI/EN' },
-          { opt: 2, title: 'MIT OCW Concise Conceptual Walkthrough', channel: 'MIT OpenCourseWare', dur: '18:40', lang: 'EN' }
-        ]},
-        { id: 2, title: 'Exam-Focused Numericals & Edge Cases', videos: [
-          { opt: 1, title: '10 Most-Asked University PYQ Patterns', channel: 'Neso Academy', dur: '16:05', lang: 'EN' },
-          { opt: 2, title: 'Step-by-Step Shortcut Methods', channel: 'Gate Smashers', dur: '14:22', lang: 'HI' }
-        ]},
-        { id: 3, title: 'Applied Engineering Case Problems', videos: [
-          { opt: 1, title: 'Engineering Applications & Rapid Revision', channel: 'Tikle\'s Academy', dur: '19:30', lang: 'HI/EN' }
-        ]}
-      ];
-
-      return `
-        <div class="between" style="margin-bottom:14px">
-          <div class="row-wrap">
-            <button class="btn quiet sm" onclick="navigate('subject', { subject: '${sub.code}' })">&larr; ${sub.code}</button>
-            <span class="muted">/</span>
-            <span class="mono" style="font-size:.86rem;font-weight:700">Module ${mod.n}</span>
-          </div>
-          <div class="row-wrap" role="navigation" aria-label="Switch module">
-            ${sub.modules.map(m => `
-              <button class="pill ${m.n === mod.n ? 'active' : ''}" onclick="state.selectedModule=${m.n};state.openVideoTopic=null;renderAll()">M${m.n}</button>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="page-head">
-          <div>
-            <span class="pill" style="margin-bottom:8px">${sub.name} · Module ${mod.n} of 5</span>
-            <h1 class="page-title" style="font-size:clamp(1.6rem,3.2vw,2.4rem)">${mod.title}</h1>
-            <p class="page-sub">Single response from <code class="mono">GET /v2/subjects/${sub.code}/modules/${mod.n}</code>. Zero autoplay, thumbnail-first embeds.</p>
-          </div>
-          <button class="btn primary" onclick="showToast('Opening /#/practice/${sub.code}?module=${mod.n} in Labs & Practice')">
-            Practice this module &rarr;
-          </button>
-        </div>
-
-        <!-- 1. Notes Tabs (empty kinds automatically omitted) -->
-        <section class="card" style="margin-bottom:20px">
-          <div class="between" style="margin-bottom:14px">
-            <h2 class="display" style="font-size:1.3rem">Notes</h2>
-            <div class="seg" role="tablist">
-              ${availableTabs.map(k => `
-                <button class="seg-btn ${state.activeNoteTab === k ? 'active' : ''}" onclick="state.activeNoteTab='${k}';renderAll()">
-                  ${k[0].toUpperCase() + k.slice(1)} (${notesMap[k].length})
-                </button>
-              `).join('')}
-            </div>
-          </div>
-          <div class="grid-2">
-            ${notesMap[state.activeNoteTab].map(n => `
-              <button class="card spotlight" style="padding:14px 16px;text-align:left;cursor:pointer;background:var(--dash-sidebar-bg)" onclick="showToast('Opening PDF in new tab (/study-material/${sub.code}/MOD${mod.n}/${state.activeNoteTab}/...)')">
-                <div style="font-weight:700;font-size:.96rem">${n.title}</div>
-                <div class="between" style="margin-top:8px;font-size:.8rem;color:var(--dash-text-muted)">
-                  <span>${n.credit}</span>
-                  <span class="mono">${n.pages} pages &nearr;</span>
-                </div>
-              </button>
-            `).join('')}
-          </div>
-          <p class="muted" style="font-size:.78rem;margin-top:10px">Note: "Quick" tab is automatically omitted for this module because it has 0 quick-note files.</p>
-        </section>
-
-        <!-- 2. Curated Topics & Inline Lazy Video Playback -->
-        <section class="card" style="margin-bottom:20px">
-          <div class="between" style="margin-bottom:14px">
-            <div>
-              <h2 class="display" style="font-size:1.3rem">Syllabus Topics &amp; Curated Videos</h2>
-              <p class="muted" style="font-size:.84rem">At most 2 hand-picked options per topic. Quiet done tick (no XP/streaks).</p>
-            </div>
-            <button class="pill plain" onclick="state.videoSimulateDead=!state.videoSimulateDead;renderAll()">
-              ${state.videoSimulateDead ? 'Simulating: Unavailable Video' : 'Test Unavailable Video'}
-            </button>
-          </div>
-
-          <div class="stack">
-            ${topics.map(t => {
-              const isOpen = state.openVideoTopic === t.id;
-              const optIdx = state.videoOption[t.id] || 0;
-              const vid = t.videos[optIdx] || t.videos[0];
-              const isPlaying = !!state.videoPlaying[t.id];
-              const isDone = !!state.completedTopics[t.id];
-              return `
-                <div class="topic-row">
-                  <div class="topic-head">
-                    <div class="row-wrap" style="min-width:0;flex:1">
-                      <button class="tick-btn ${isDone ? 'done' : ''}" aria-label="Mark topic done" onclick="toggleTopicDone(${t.id})">&#10003;</button>
-                      <span style="font-weight:600;${isDone ? 'text-decoration:line-through;opacity:.7' : ''}">${t.title}</span>
-                    </div>
-                    <button class="pill ${isOpen ? 'active' : ''}" onclick="toggleTopicVideo(${t.id})">
-                      ${isOpen ? 'Close' : `Watch · ${t.videos.length}`}
-                    </button>
-                  </div>
-                  ${isOpen ? `
-                    <div class="video-drawer">
-                      <div class="between" style="margin-bottom:12px">
-                        <div class="row-wrap">
-                          ${t.videos.map((v, i) => `
-                            <button class="pill ${i === optIdx ? 'active' : ''}" onclick="state.videoOption[${t.id}]=${i};state.videoPlaying[${t.id}]=false;renderAll()">
-                              Option ${v.opt} · ${v.dur} · ${v.lang}
-                            </button>
-                          `).join('')}
-                        </div>
-                        <span class="muted" style="font-size:.8rem">${vid.channel}</span>
-                      </div>
-
-                      ${state.videoSimulateDead ? `
-                        <div class="card" style="padding:16px;border-style:dashed;border-color:var(--warn)">
-                          <strong style="color:var(--warn)">Video temporarily unavailable</strong>
-                          <p class="muted" style="font-size:.84rem;margin-top:4px">Detected by weekly oEmbed link checker and queued for admin review. ${t.videos.length > 1 ? 'Switch to Option 2 above.' : ''}</p>
-                        </div>
-                      ` : isPlaying ? `
-                        <div class="video-poster" style="background:linear-gradient(135deg,#181024,#2b1623)">
-                          <span class="pill good">Playing (youtube-nocookie.com mock)</span>
-                          <strong style="font-size:1.05rem">${vid.title}</strong>
-                          <span style="font-size:.82rem;opacity:.8">${vid.channel} · ${vid.dur} · Clean end-screen overlay hides YouTube suggestions</span>
-                          <div class="row-wrap" style="margin-top:8px">
-                            <button class="btn primary sm" onclick="toggleTopicDone(${t.id});state.videoPlaying[${t.id}]=false;renderAll()">Mark Topic Done</button>
-                            <button class="btn sm" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)" onclick="state.videoPlaying[${t.id}]=false;renderAll()">Stop</button>
-                          </div>
-                        </div>
-                      ` : `
-                        <div class="video-poster">
-                          <span class="pill plain" style="background:rgba(255,255,255,.12);color:#fdf5ef;border-color:rgba(255,255,255,.2)">Thumbnail-first · 0 YouTube iframes loaded</span>
-                          <button class="play-circle" aria-label="Load and play video" onclick="state.videoPlaying[${t.id}]=true;renderAll()">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                          </button>
-                          <strong>${vid.title}</strong>
-                          <span style="font-size:.8rem;opacity:.8">${vid.channel} · ${vid.dur} · Tap to load privacy-enhanced embed</span>
-                        </div>
-                      `}
-                    </div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </section>
-
-        <!-- 3. Module PYQs + Mapped Books -->
-        <section class="grid-2" style="margin-bottom:20px">
-          <div class="card">
-            <div class="between" style="margin-bottom:10px">
-              <h3 class="display" style="font-size:1.2rem">PYQs for Module ${mod.n}</h3>
-              <span class="pill">${mod.pyqs} questions</span>
-            </div>
-            <p class="muted" style="font-size:.86rem;margin-bottom:12px">Years covered: 2022, 2023, 2024, 2025</p>
-            <div class="row-wrap">
-              <button class="btn sm" onclick="showToast('Opening End-sem 2025 PDF')">End-sem 2025</button>
-              <button class="btn sm" onclick="showToast('Opening Mid-sem 2025 PDF')">Mid-sem 2025</button>
-              <button class="btn primary sm" onclick="showToast('Opening /#/practice/${sub.code}?module=${mod.n}')">Practice M${mod.n} &rarr;</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 class="display" style="font-size:1.2rem;margin-bottom:10px">Books Covering Module ${mod.n}</h3>
-            <div class="stack" style="gap:8px">
-              ${sub.books.map(b => `
-                <div class="between" style="padding:8px 12px;border-radius:10px;background:var(--dash-sidebar-bg);border:1px solid var(--dash-panel-border)">
-                  <div>
-                    <div style="font-weight:700;font-size:.9rem">${b.title}</div>
-                    <div class="muted" style="font-size:.78rem">${b.author} · ${b.chapters}</div>
-                  </div>
-                  <button class="btn quiet sm" onclick="showToast('Opening ${b.title} PDF')">PDF &nearr;</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </section>
-
-        <div class="between">
-          <button class="btn" ${mod.n <= 1 ? 'disabled' : ''} onclick="state.selectedModule=${Math.max(1, mod.n - 1)};state.openVideoTopic=null;renderAll()">&larr; Module ${Math.max(1, mod.n - 1)}</button>
-          <button class="btn" ${mod.n >= 5 ? 'disabled' : ''} onclick="state.selectedModule=${Math.min(5, mod.n + 1)};state.openVideoTopic=null;renderAll()">Module ${Math.min(5, mod.n + 1)} &rarr;</button>
-        </div>
-      `;
-    }
-
-    function renderLabs() {
-      const f = state.labsSemFilter;
-      const items = f === 'all' ? LAB_REGISTRY : LAB_REGISTRY.filter(x => x.sem === f);
-      const groups = [
-        { key: 'simulator', title: 'Interactive Simulators & Learning Paths' },
-        { key: 'judge', title: 'Online Judge' },
-        { key: 'practice', title: 'Per-Subject Practice Modes' },
-        { key: 'lab-files', title: 'Practical Manuals & Viva Guides' }
-      ];
-      return `
-        <div class="page-head">
-          <div>
-            <span class="pill" style="margin-bottom:8px">M6 · Labs &amp; Practice Hub</span>
-            <h1 class="page-title">Labs &amp; Practice</h1>
-            <p class="page-sub">Every lab simulator, practice mode, online judge, and manual in one place.</p>
-          </div>
-          <div class="seg" role="tablist" aria-label="Filter labs by semester">
-            ${[['all','All'],[1,'Sem 1'],[2,'Sem 2'],[3,'Sem 3']].map(([val, lbl]) => `
-              <button class="seg-btn ${f === val ? 'active' : ''}" onclick="state.labsSemFilter=${typeof val==='string'?"'all'":val};renderAll()">${lbl}</button>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="stack" style="gap:24px">
-          ${groups.map(g => {
-            const subItems = items.filter(i => i.kind === g.key);
-            if (!subItems.length) return '';
-            return `
-              <section>
-                <h2 class="display" style="font-size:1.35rem;margin-bottom:12px">${g.title}</h2>
-                <div class="grid-3">
-                  ${subItems.map(item => `
-                    <div class="card bar spotlight" style="display:flex;flex-direction:column;gap:10px">
-                      <div class="between">
-                        <span class="pill plain mono">${item.code}</span>
-                        <span class="pill ${item.status === 'live' ? 'good' : item.status === 'beta' ? 'warn' : 'plain'}">${item.status.toUpperCase()}</span>
-                      </div>
-                      <h3 style="font-size:1.05rem;font-weight:700">${item.title}</h3>
-                      <p class="muted" style="font-size:.86rem;flex:1">${item.blurb}</p>
-                      <div class="between" style="padding-top:10px;border-top:1px dashed var(--dash-panel-border)">
-                        <span class="mono muted" style="font-size:.76rem">Sem ${item.sem}</span>
-                        <button class="btn sm ${item.status === 'soon' ? '' : 'primary'}" ${item.status === 'soon' ? 'disabled' : ''} onclick="showToast('Launching ${item.title} (${item.href})')">
-                          ${item.status === 'soon' ? 'Coming soon' : 'Open →'}
-                        </button>
-                      </div>
-                    </div>
-                  `).join('')}
-                </div>
-              </section>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function renderRoomsAndFaculty() {
-      const isFaculty = state.classroomSubTab === 'faculty';
-      const freeRooms = ROOMS_DATA.filter(r => r.freeNow);
-      return `
-        <div class="page-head">
-          <div>
-            <span class="pill" style="margin-bottom:8px">${isFaculty ? 'M4 · Opt-in Faculty Finder' : 'M3 · Classroom Finder'}</span>
-            <h1 class="page-title">${isFaculty ? 'Faculty Finder' : 'Classroom Finder'}</h1>
-            <p class="page-sub">${isFaculty ? 'Only verified faculty who opted in appear here. Honest schedule status.' : 'Answered from Harsh\'s 36 cohort timetables & academic calendar.'}</p>
-          </div>
-          <div class="seg" role="tablist">
-            <button class="seg-btn ${!isFaculty ? 'active' : ''}" onclick="state.classroomSubTab='rooms';renderAll()">Classroom Finder</button>
-            <button class="seg-btn ${isFaculty ? 'active' : ''}" onclick="state.classroomSubTab='faculty';renderAll()">Faculty Finder</button>
-          </div>
-        </div>
-
-        ${!isFaculty ? `
-          <!-- Classroom Finder (M3) -->
-          <div class="glance-banner">
-            <div>
-              ${state.roomDayState === 'holiday' ? `
-                <div class="glance-number">Holiday · No Scheduled Classes</div>
-                <p class="muted" style="margin-top:6px">Calendar Day: <strong>Institute Holiday</strong> — all 14 schedulable classrooms have no scheduled classes today.</p>
-              ` : state.roomDayState === 'unknown' ? `
-                <div class="glance-number" style="color:var(--warn)">Calendar Unknown</div>
-                <p class="muted" style="margin-top:6px">Showing regular weekday schedule with warning — academic calendar not verified for this date.</p>
-              ` : `
-                <div class="glance-number">${freeRooms.length} classrooms with no scheduled class now</div>
-                <p class="muted" style="margin-top:6px">Window: <strong>Fri 10:15 – 11:05 IST</strong> · Never labelled "empty" or "vacant" (open-world rule).</p>
-              `}
-            </div>
-            <div class="row-wrap">
-              <button class="pill ${state.roomViewMode==='now'?'active':''}" onclick="state.roomViewMode='now';renderAll()">Free Now</button>
-              <button class="pill ${state.roomViewMode==='grid'?'active':''}" onclick="state.roomViewMode='grid';renderAll()">Room Grid</button>
-              <button class="pill ${state.roomViewMode==='cohort'?'active':''}" onclick="state.roomViewMode='cohort';renderAll()">My Timetable</button>
-            </div>
-          </div>
-
-          <!-- Mock State Switcher (for mockup review completeness) -->
-          <div class="row-wrap" style="margin-bottom:18px">
-            <span class="muted" style="font-size:.8rem;font-weight:700">Preview day state:</span>
-            <button class="pill ${state.roomDayState==='teaching'?'active':'plain'}" onclick="state.roomDayState='teaching';renderAll()">Teaching Day</button>
-            <button class="pill ${state.roomDayState==='holiday'?'active':'plain'}" onclick="state.roomDayState='holiday';renderAll()">Holiday</button>
-            <button class="pill ${state.roomDayState==='unknown'?'active':'plain'}" onclick="state.roomDayState='unknown';renderAll()">Calendar Unknown</button>
-          </div>
-
-          ${state.roomViewMode === 'now' ? `
-            <section class="card" style="margin-bottom:18px">
-              <div class="between" style="margin-bottom:14px">
-                <h2 class="display" style="font-size:1.25rem">No Scheduled Class (CR-01 – CR-14)</h2>
-                <button class="btn sm" onclick="showToast('Time picker: calls GET /v2/rooms/free?at=...&minutes=50')">Pick another time</button>
-              </div>
-              <div class="room-chip-grid">
-                ${ROOMS_DATA.map(r => `
-                  <button class="room-chip" onclick="openRoomDayModal('${r.id}')">
-                    <strong>${r.id}</strong>
-                    ${state.roomDayState === 'holiday'
-                      ? `<span>No scheduled class</span>`
-                      : r.freeNow
-                        ? `<span>No class · till ${r.freeUntil}</span>`
-                        : `<span style="color:var(--dash-text-muted)">In class till ${r.until}</span>`}
-                  </button>
-                `).join('')}
-              </div>
-            </section>
-          ` : state.roomViewMode === 'grid' ? `
-            <section class="card" style="margin-bottom:18px">
-              <h2 class="display" style="font-size:1.25rem;margin-bottom:12px">Rooms × Time-Slots Grid (GET /v2/rooms/grid)</h2>
-              <div class="table-wrap">
-                <table class="clean">
-                  <thead><tr><th>Room</th><th>09:00</th><th>10:00</th><th>11:00</th><th>12:00</th><th>14:00</th></tr></thead>
-                  <tbody>
-                    ${ROOMS_DATA.slice(0,5).map(r => `
-                      <tr>
-                        <td class="mono"><strong>${r.id}</strong></td>
-                        <td><span class="pill ${r.id==='CR-04'?'good':'plain'}">${r.id==='CR-04'?'No class':'Scheduled'}</span></td>
-                        <td><span class="pill ${r.freeNow?'good':'plain'}">${r.freeNow?'No class':'Scheduled'}</span></td>
-                        <td><span class="pill ${r.id==='CR-02'?'plain':'good'}">${r.id==='CR-02'?'Scheduled':'No class'}</span></td>
-                        <td><span class="pill ${r.id==='CR-03'||r.id==='CR-08'?'plain':'good'}">${r.id==='CR-03'||r.id==='CR-08'?'Scheduled':'No class'}</span></td>
-                        <td><span class="pill ${r.id==='CR-01'||r.id==='CR-06'?'plain':'good'}">${r.id==='CR-01'||r.id==='CR-06'?'Scheduled':'No class'}</span></td>
-                      </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          ` : `
-            <section class="card" style="margin-bottom:18px">
-              <div class="between" style="margin-bottom:14px">
-                <h2 class="display" style="font-size:1.25rem">My Timetable (36 Cohorts)</h2>
-                <select class="select" style="width:auto;min-width:240px" onchange="state.selectedCohort=this.value;renderAll()">
-                  ${['B.Tech CSE · Sem 3 · A','B.Tech 1st Yr · Sem 1 · A','B.Tech AI · Sem 5 · A','BCA · Sem 3 · A','BBA · Sem 1 · A','B.Sc AI&DS · Sem 1'].map(c => `<option ${state.selectedCohort===c?'selected':''}>${c}</option>`).join('')}
-                </select>
-              </div>
-              <div class="stack">
-                <div class="between" style="padding:12px 14px;border-radius:12px;background:var(--dash-sidebar-bg);border:1px solid var(--dash-panel-border)">
-                  <div><strong>09:00 – 09:50</strong> · CS24201 Data Structures</div>
-                  <span class="pill mono">CR-03 · JKC</span>
-                </div>
-                <div class="between" style="padding:12px 14px;border-radius:12px;background:var(--dash-sidebar-bg);border:1px solid var(--dash-panel-border)">
-                  <div><strong>10:00 – 10:50</strong> · EC24203 Digital System Design</div>
-                  <span class="pill mono">CR-01 · NIS</span>
-                </div>
-                <div class="between" style="padding:12px 14px;border-radius:12px;background:var(--dash-sidebar-bg);border:1px solid var(--dash-panel-border)">
-                  <div><strong>11:00 – 12:50</strong> · DSD Lab Batch A</div>
-                  <span class="pill mono">Electronics Lab · NIS</span>
-                </div>
-              </div>
-            </section>
-          `}
-
-          <footer class="card" style="padding:12px 18px;font-size:.82rem;color:var(--dash-text-muted)">
-            <div class="between">
-              <span><strong>Source:</strong> Odd semester 2026 timetable · 711 slots counted (318 AM/PM inferred) · <strong>0 unvalidated slots excluded</strong></span>
-              <span class="mono">Updated 2026-12-04</span>
-            </div>
-          </footer>
-        ` : `
-          <!-- Faculty Finder (M4) -->
-          ${!state.user ? `
-            <div class="card" style="margin-bottom:18px;border-color:var(--accent-line);background:var(--accent-soft)">
-              <div class="between">
-                <div>
-                  <strong>Sign-in required for live Faculty Finder (<code class="mono">GET /v2/faculty</code>)</strong>
-                  <p class="muted" style="font-size:.86rem">Previewing mock cards below. In production, anonymous requests return <code class="mono">401 NO_SESSION</code>.</p>
-                </div>
-                <button class="btn primary sm" onclick="openAuthModal()">Sign in (@bitmesra.ac.in)</button>
-              </div>
-            </div>
-          ` : ''}
-
-          <div class="between" style="margin-bottom:16px">
-            <input class="input" type="text" id="faculty-search-input" style="max-width:380px" placeholder="Search consented faculty by name, initials, or dept..." value="${esc(state.facultyQuery)}" oninput="state.facultyQuery=this.value;renderAll()" />
-            <button class="btn sm" onclick="openFacultyConsentModal()">Faculty Consent &amp; Away (/faculty/me)</button>
-          </div>
-
-          <div class="grid-2">
-            ${FACULTY_DATA.filter(f => !state.facultyQuery || (f.name + f.code + f.dept).toLowerCase().includes(state.facultyQuery.toLowerCase())).map(f => `
-              <div class="card spotlight">
-                <div class="between" style="margin-bottom:8px">
-                  <span class="pill plain mono">${f.code}</span>
-                  <span class="pill info mono">visibility: ${f.visibility}</span>
-                </div>
-                <h3 style="font-size:1.05rem;font-weight:700">${f.name}</h3>
-                <p class="muted" style="font-size:.84rem;margin-bottom:12px">${f.dept}</p>
-                <div class="pill ${f.status === 'no_class' ? 'good' : f.status === 'away' ? 'warn' : ''}" style="font-size:.84rem">
-                  ${f.label}
-                </div>
-                ${f.visibility === 'full_timetable' && f.schedule ? `
-                  <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--dash-panel-border);font-size:.8rem" class="muted">
-                    <strong>Today:</strong> ${f.schedule.join(' · ')}
-                  </div>
-                ` : ''}
-              </div>
-            `).join('')}
-          </div>
-        `}
-      `;
-    }
-
-    function renderClubs() {
-      const thisWeek = CLUBS_DATA.filter(c => c.nextEvent).slice(0, 3);
-      const clubs = state.clubEmptyDemo ? [] : CLUBS_DATA.filter(c => state.clubCategory === 'all' || c.cat === state.clubCategory);
-      return `
-        <div class="page-head">
-          <div>
-            <span class="pill" style="margin-bottom:8px">M1 · Club Postings</span>
-            <h1 class="page-title">Clubs &amp; Events</h1>
-            <p class="page-sub">Verified club coordinators publish directly. Follow clubs for in-app feed &amp; opt-in digests.</p>
-          </div>
-          <div class="row-wrap">
-            <button class="btn sm" onclick="openNewEventModal()">+ Post Event (Coordinator)</button>
-            <button class="btn primary sm" onclick="openAuthModal('verify-form')">I coordinate a club</button>
-          </div>
-        </div>
-
-        <!-- System 1: This Week strip (max 3) -->
-        <section style="margin-bottom:24px">
-          <div class="between" style="margin-bottom:10px">
-            <h2 class="display" style="font-size:1.3rem">This Week</h2>
-            <span class="muted" style="font-size:.82rem">Showing at most 3 upcoming events</span>
-          </div>
-          <div class="grid-3">
-            ${thisWeek.map(c => `
-              <div class="card bar spotlight" style="display:flex;flex-direction:column;gap:8px">
-                <div class="between">
-                  <span class="pill">${c.slug.toUpperCase()}</span>
-                  <span class="mono muted" style="font-size:.78rem">${c.nextEvent.venue}</span>
-                </div>
-                <strong style="font-size:1rem">${c.nextEvent.title}</strong>
-                <span class="muted" style="font-size:.84rem">${c.nextEvent.date}</span>
-                <div class="row-wrap" style="margin-top:6px">
-                  <button class="btn sm" onclick="openEventModal('${c.slug}')">Details</button>
-                  <button class="btn quiet sm" onclick="showToast('Downloaded ${c.slug}.ics calendar invite')">+ .ics</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <!-- Club Directory -->
-        <div class="between" style="margin-bottom:14px">
-          <div class="row-wrap">
-            ${['all','technical','cultural'].map(cat => `
-              <button class="pill ${state.clubCategory===cat?'active':'plain'}" onclick="state.clubCategory='${cat}';state.clubEmptyDemo=false;renderAll()">
-                ${cat[0].toUpperCase()+cat.slice(1)}
-              </button>
-            `).join('')}
-          </div>
-          <button class="pill plain" onclick="state.clubEmptyDemo=!state.clubEmptyDemo;renderAll()">
-            ${state.clubEmptyDemo ? 'Show Clubs' : 'Preview Empty State'}
-          </button>
-        </div>
-
-        ${clubs.length ? `
-          <div class="grid-2">
-            ${clubs.map(c => `
-              <div class="card spotlight" style="display:flex;flex-direction:column;gap:10px">
-                <div class="between">
-                  <span class="pill plain">${c.cat}</span>
-                  <span class="muted" style="font-size:.82rem">${c.followers} followers</span>
-                </div>
-                <h3 class="display" style="font-size:1.28rem">${c.name}</h3>
-                <p class="muted" style="font-size:.88rem;flex:1">${c.desc}</p>
-                <div class="between" style="padding-top:10px;border-top:1px dashed var(--dash-panel-border)">
-                  <span class="muted" style="font-size:.8rem">${c.nextEvent ? `Next: ${c.nextEvent.date}` : 'No upcoming events yet'}</span>
-                  <div class="row-wrap">
-                    <button class="btn sm ${c.following ? '' : 'primary'}" onclick="toggleClubFollow('${c.slug}')">
-                      ${c.following ? 'Following ✓' : 'Follow'}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : `
-          <div class="card" style="text-align:center;padding:36px 20px">
-            <h3 class="display" style="font-size:1.3rem">No events or clubs in this view</h3>
-            <p class="muted" style="margin-top:6px">Verified coordinators can publish events immediately without per-event moderation.</p>
-          </div>
-        `}
-      `;
-    }
-
-    function renderLostFound() {
-      const items = LF_DATA.filter(i =>
-        i.kind === state.lfKind &&
-        (state.lfStatus === 'all' || i.status === state.lfStatus) &&
-        (state.lfCategory === 'all' || i.cat === state.lfCategory) &&
-        (state.lfLocation === 'all' || i.loc === state.lfLocation)
-      );
-      return `
-        <div class="page-head">
-          <div>
-            <span class="pill" style="margin-bottom:8px">M2 · Lost &amp; Found</span>
-            <h1 class="page-title">Lost &amp; Found</h1>
-            <p class="page-sub">Signed-in students only to post or view contact email. All photos are EXIF/GPS stripped.</p>
-          </div>
-          <button class="btn primary" onclick="openLfPostModal()">+ Post Item</button>
-        </div>
-
-        <!-- System 1: Two big toggles + single Filter pill -->
-        <div class="between" style="margin-bottom:16px">
-          <div class="seg" role="tablist">
-            <button class="seg-btn ${state.lfKind==='lost'?'active':''}" onclick="state.lfKind='lost';renderAll()">Lost</button>
-            <button class="seg-btn ${state.lfKind==='found'?'active':''}" onclick="state.lfKind='found';renderAll()">Found</button>
-          </div>
-          <div class="row-wrap">
-            <button class="pill ${state.lfFilterOpen?'active':'plain'}" onclick="state.lfFilterOpen=!state.lfFilterOpen;renderAll()">Filter</button>
-            <select class="select" style="width:auto;min-height:38px;padding:4px 12px;font-size:.84rem" onchange="state.lfStatus=this.value;renderAll()">
-              <option value="open" ${state.lfStatus==='open'?'selected':''}>Status: Open</option>
-              <option value="resolved" ${state.lfStatus==='resolved'?'selected':''}>Status: Resolved</option>
-              <option value="expired" ${state.lfStatus==='expired'?'selected':''}>Status: Expired</option>
-              <option value="all" ${state.lfStatus==='all'?'selected':''}>Status: All</option>
-            </select>
-          </div>
-        </div>
-
-        ${state.lfFilterOpen ? `
-          <div class="card" style="margin-bottom:16px;padding:14px 18px">
-            <div class="grid-2">
-              <div class="field">
-                <label>Category</label>
-                <select class="select" onchange="state.lfCategory=this.value;renderAll()">
-                  ${['all','bottle','id_card','electronics','keys','books'].map(c => `<option value="${c}" ${state.lfCategory===c?'selected':''}>${c}</option>`).join('')}
-                </select>
-              </div>
-              <div class="field">
-                <label>Campus Location (GET /v2/lf/locations)</label>
-                <select class="select" onchange="state.lfLocation=this.value;renderAll()">
-                  ${['all','CR-03','CR-08','Library','Canteen','Main Gate'].map(l => `<option value="${l}" ${state.lfLocation===l?'selected':''}>${l}</option>`).join('')}
-                </select>
-              </div>
-            </div>
-          </div>
-        ` : ''}
-
-        <div class="stack">
-          ${items.length ? items.map(it => `
-            <button class="card spotlight" style="text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap" onclick="openLfDetailModal('${it.id}')">
-              <div style="min-width:0;flex:1">
-                <div class="row-wrap" style="margin-bottom:6px">
-                  <span class="pill ${it.kind==='lost'?'bad':'good'}">${it.kind.toUpperCase()}</span>
-                  <span class="pill plain">${it.loc}</span>
-                  <span class="pill ${it.status==='open'?'':it.status==='resolved'?'good':'warn'}">${it.status}</span>
-                </div>
-                <div style="font-weight:700;font-size:1.02rem">${it.title}</div>
-                <div class="muted" style="font-size:.83rem;margin-top:3px">${it.ago} · ${state.user ? 'Click to view @bitmesra.ac.in contact' : 'Sign in to view poster email'}</div>
-              </div>
-              <span class="pill">Inspect &rarr;</span>
-            </button>
-          `).join('') : `
-            <div class="card" style="text-align:center;padding:32px">
-              <strong class="display" style="font-size:1.2rem">No ${state.lfKind} items match this filter</strong>
-              <p class="muted" style="margin-top:6px">Try switching status to "All" to preview resolved and expired states.</p>
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    /* GPA Calculation Helpers (M5) */
-    function scoreToGrade(total) {
-      if (total >= 90) return { g: 'A+', p: 10 };
-      if (total >= 80) return { g: 'A', p: 9 };
-      if (total >= 70) return { g: 'B', p: 8 };
-      if (total >= 60) return { g: 'C', p: 7 };
-      if (total >= 50) return { g: 'D', p: 6 };
-      if (total >= 40) return { g: 'E', p: 5 };
-      return { g: 'F', p: 0 };
-    }
-
-    function computeGpa(prog) {
-      let credSum = 0, ptsSum = 0, invalid = false;
-      const rows = prog.subjects.map(s => {
-        const bad = s.mid < 0 || s.mid > 25 || s.end < 0 || s.end > 50 || s.ta < 0 || s.ta > 25 || Number.isNaN(s.mid) || Number.isNaN(s.end) || Number.isNaN(s.ta);
-        if (bad) invalid = true;
-        const tot = (Number(s.mid) || 0) + (Number(s.end) || 0) + (Number(s.ta) || 0);
-        const { g, p } = scoreToGrade(tot);
-        credSum += s.credits;
-        ptsSum += s.credits * p;
-        return { ...s, tot, g, p, bad };
-      });
-      return { sgpa: credSum ? (ptsSum / credSum) : 0, credSum, ptsSum, rows, invalid };
-    }
-
-    function renderGpa() {
-      const prog = GPA_PROGRAMMES[state.gpaProg];
-      const calc = prog.status === 'ready' ? computeGpa(prog) : null;
-      const prevCredits = state.gpaPrevSems.reduce((a, b) => a + b.credits, 0);
-      const prevWeighted = state.gpaPrevSems.reduce((a, b) => a + b.credits * b.sgpa, 0);
-      const liveCgpa = calc ? ((prevWeighted + calc.ptsSum) / (prevCredits + calc.credSum)) : 0;
-
-      return `
-        <div class="page-head">
-          <div>
-            <span class="pill" style="margin-bottom:8px">M5 · Offline-First Calculator</span>
-            <h1 class="page-title">SGPA / CGPA Calculator</h1>
-            <p class="page-sub">Runs 100% client-side with <code class="mono">localStorage</code> persistence. Zero backend needed.</p>
-          </div>
-          <div class="seg">
-            <button class="seg-btn ${state.gpaMode==='forward'?'active':''}" onclick="state.gpaMode='forward';renderAll()">Forward SGPA</button>
-            <button class="seg-btn ${state.gpaMode==='cgpa'?'active':''}" onclick="state.gpaMode='cgpa';renderAll()">CGPA</button>
-            <button class="seg-btn ${state.gpaMode==='reverse'?'active':''}" onclick="state.gpaMode='reverse';renderAll()">What do I need?</button>
-          </div>
-        </div>
-
-        <!-- Stepper -->
-        <div class="card" style="margin-bottom:18px;padding:16px 20px">
-          <div class="between">
-            <div class="field" style="flex:1;min-width:240px">
-              <label>Programme &rarr; Specialisation &rarr; Semester</label>
-              <select class="select" onchange="state.gpaProg=this.value;renderAll()">
-                ${Object.entries(GPA_PROGRAMMES).map(([k, v]) => `
-                  <option value="${k}" ${state.gpaProg===k?'selected':''}>${v.label} ${v.status==='pending'?'(Data Pending)':''}</option>
-                `).join('')}
-              </select>
-            </div>
-            <button class="btn quiet sm" onclick="resetGpa()">Reset Marks</button>
-          </div>
-          <p class="muted" style="font-size:.78rem;margin-top:8px">Citation: ${prog.source}</p>
-        </div>
-
-        ${prog.status === 'pending' ? `
-          <div class="card" style="text-align:center;padding:38px 20px;border-style:dashed;border-color:var(--warn)">
-            <span class="pill warn" style="margin-bottom:10px">DATA PENDING</span>
-            <h2 class="display" style="font-size:1.5rem">${prog.label}</h2>
-            <p class="muted" style="max-width:520px;margin:8px auto 0">Credits and grade bands are never guessed. This programme unlocks as soon as its official BIT Mesra syllabus is verified and cited in <code class="mono">SOURCES.md</code>.</p>
-          </div>
-        ` : `
-          <!-- System 1 Glance Readout -->
-          <div class="glance-banner">
-            <div>
-              <div class="muted" style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em">
-                ${state.gpaMode === 'cgpa' ? 'Projected Cumulative CGPA' : state.gpaMode === 'reverse' ? 'Target SGPA Solver' : 'Live Semester SGPA'}
-              </div>
-              <div class="glance-number tabular">
-                ${calc.invalid ? 'Invalid mark' : (state.gpaMode === 'cgpa' ? liveCgpa.toFixed(2) : calc.sgpa.toFixed(2))}
-              </div>
-              <p class="muted" style="font-size:.84rem;margin-top:4px">
-                ${calc.invalid ? 'Check highlighted red fields (Mid ≤ 25, End ≤ 50, TA ≤ 25).' : `${calc.credSum} credits · Saved to localStorage (gpa.v1.*)`}
-              </p>
-            </div>
-            <div class="row-wrap">
-              <button class="pill ${state.gpaShowBreakdown?'active':''}" onclick="state.gpaShowBreakdown=!state.gpaShowBreakdown;renderAll()">
-                ${state.gpaShowBreakdown ? 'Hide breakdown' : 'Show breakdown'}
-              </button>
-            </div>
-          </div>
-
-          ${state.gpaMode === 'reverse' ? `
-            <div class="card" style="margin-bottom:18px">
-              <div class="between" style="margin-bottom:12px">
-                <div>
-                  <h2 class="display" style="font-size:1.25rem">Reverse Mode — Required End-Sem Marks</h2>
-                  <p class="muted" style="font-size:.84rem">Given your current Mid-sem &amp; TA marks, how much do you need in End-sem (/50)?</p>
-                </div>
-                <div class="row-wrap">
-                  <label style="font-weight:700;font-size:.85rem">Target SGPA:</label>
-                  <input class="input tabular" id="gpa-target-input" style="width:92px" type="number" step="0.1" min="5" max="10" value="${state.gpaTarget}" oninput="state.gpaTarget=parseFloat(this.value)||8.5;renderAll()" />
-                </div>
-              </div>
-              <div class="stack">
-                ${prog.subjects.map(s => {
-                  const targetBandMin = state.gpaTarget >= 9.5 ? 90 : state.gpaTarget >= 8.5 ? 80 : state.gpaTarget >= 7.5 ? 70 : 60;
-                  const neededEnd = Math.max(0, targetBandMin - (s.mid + s.ta));
-                  const impossible = neededEnd > 50;
-                  return `
-                    <div class="between" style="padding:10px 14px;border-radius:12px;background:var(--dash-sidebar-bg);border:1px solid var(--dash-panel-border)">
-                      <div><strong>${s.name}</strong> <span class="mono muted" style="font-size:.8rem">${s.code}</span></div>
-                      <span class="pill ${impossible?'bad':'good'} tabular">${impossible ? `Needs ${neededEnd}/50 (above max)` : `Need ${neededEnd} / 50 in End-sem`}</span>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          ` : state.gpaMode === 'cgpa' ? `
-            <div class="card" style="margin-bottom:18px">
-              <h2 class="display" style="font-size:1.25rem;margin-bottom:10px">Previous Semesters</h2>
-              <div class="stack">
-                ${state.gpaPrevSems.map(ps => `
-                  <div class="between" style="padding:10px 14px;border-radius:12px;background:var(--dash-sidebar-bg);border:1px solid var(--dash-panel-border)">
-                    <strong>${ps.label}</strong>
-                    <span class="mono">${ps.credits} credits · SGPA <strong>${ps.sgpa.toFixed(2)}</strong></span>
-                  </div>
-                `).join('')}
-                <div class="between" style="padding:10px 14px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-line)">
-                  <strong>Current (${prog.label})</strong>
-                  <span class="mono">${calc.credSum} credits · SGPA <strong>${calc.sgpa.toFixed(2)}</strong></span>
-                </div>
-              </div>
-            </div>
-          ` : `
-            <div class="card" style="margin-bottom:18px">
-              <div class="table-wrap">
-                <table class="clean">
-                  <thead>
-                    <tr><th>Subject</th><th>Cr</th><th>Mid (/25)</th><th>End (/50)</th><th>TA (/25)</th><th>Total</th><th>Grade</th></tr>
-                  </thead>
-                  <tbody>
-                    ${calc.rows.map((r, i) => `
-                      <tr>
-                        <td><strong>${r.name}</strong><div class="mono muted" style="font-size:.76rem">${r.code}</div></td>
-                        <td class="mono">${r.credits}</td>
-                        <td><input class="input tabular ${Number.isNaN(r.mid)||r.mid<0||r.mid>25?'invalid':''}" id="gpa-in-${i}-mid" style="width:74px;min-height:36px;padding:4px 8px" type="number" value="${Number.isNaN(r.mid)?'':r.mid}" oninput="updateMark(${i},'mid',this.value)" /></td>
-                        <td><input class="input tabular ${Number.isNaN(r.end)||r.end<0||r.end>50?'invalid':''}" id="gpa-in-${i}-end" style="width:74px;min-height:36px;padding:4px 8px" type="number" value="${Number.isNaN(r.end)?'':r.end}" oninput="updateMark(${i},'end',this.value)" /></td>
-                        <td><input class="input tabular ${Number.isNaN(r.ta)||r.ta<0||r.ta>25?'invalid':''}" id="gpa-in-${i}-ta" style="width:74px;min-height:36px;padding:4px 8px" type="number" value="${Number.isNaN(r.ta)?'':r.ta}" oninput="updateMark(${i},'ta',this.value)" /></td>
-                        <td class="mono tabular"><strong>${r.tot}</strong></td>
-                        <td><span class="pill ${r.p>=8?'good':r.p>=6?'warn':'bad'}">${r.g} (${r.p})</span></td>
-                      </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          `}
-
-          ${state.gpaShowBreakdown ? `
-            <div class="card">
-              <h3 class="display" style="font-size:1.15rem;margin-bottom:10px">System 2 · Weighted Grade Breakdown</h3>
-              <p class="muted" style="font-size:.84rem">Formula: <code class="mono">SGPA = Σ(credits × points) / Σcredits = ${calc.ptsSum} / ${calc.credSum} = ${calc.sgpa.toFixed(2)}</code></p>
-            </div>
-          ` : ''}
-        `}
-      `;
-    }
-
-    /* ============================================================
-       INTERACTIVE HANDLERS & MODALS
-       ============================================================ */
-    function toggleTopicDone(id) {
-      state.completedTopics[id] = !state.completedTopics[id];
-      showToast(state.completedTopics[id] ? 'Marked done (PUT /v2/me/progress/topics/' + id + ')' : 'Unmarked (DELETE /v2/me/progress/topics/' + id + ')');
-      renderAll();
-    }
-    function toggleTopicVideo(id) {
-      // One video active at a time (Garima's brief #3)
-      state.openVideoTopic = state.openVideoTopic === id ? null : id;
-      Object.keys(state.videoPlaying).forEach(k => { if (Number(k) !== id) state.videoPlaying[k] = false; });
-      renderAll();
-    }
-    function toggleClubFollow(slug) {
-      const c = CLUBS_DATA.find(x => x.slug === slug);
-      if (!c) return;
-      c.following = !c.following;
-      c.followers += c.following ? 1 : -1;
-      showToast(c.following ? `Following ${c.name} (POST /v2/clubs/${slug}/follow)` : `Unfollowed ${c.name} (DELETE /v2/clubs/${slug}/follow)`);
-      renderAll();
-    }
-    function updateMark(idx, key, val) {
-      const prog = GPA_PROGRAMMES[state.gpaProg];
-      prog.subjects[idx][key] = val === '' ? NaN : Number(val);
-      renderAll();
-    }
-    function resetGpa() {
-      const prog = GPA_PROGRAMMES[state.gpaProg];
-      if (prog && prog.subjects) {
-        prog.subjects.forEach(s => { s.mid = 20; s.end = 40; s.ta = 20; });
-      }
-      showToast('Marks reset and cleared from localStorage (gpa.v1.*)');
-      renderAll();
-    }
-
-    function openModal(kicker, title, html) {
-      document.getElementById('modal-kicker').textContent = kicker;
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-body').innerHTML = html;
-      document.getElementById('modal-backdrop').classList.add('open');
-    }
-    function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); }
-
-    function openSubjectSheet(kind) {
-      const sub = findSubject(state.selectedSubject);
-      if (kind === 'pyqs') {
-        openModal(`GET /v2/subjects/${sub.code}/pyqs`, `${sub.code} Past Papers`, `
-          <div class="stack">
-            ${['MO-25 End-Semester','MO-25 Mid-Semester','MO-24 End-Semester','MO-24 Mid-Semester'].map(p => `
-              <div class="between" style="padding:12px 14px;border-radius:12px;background:var(--dash-sidebar-bg);border:1px solid var(--dash-panel-border)">
-                <strong>${p}</strong>
-                <button class="btn sm primary" onclick="showToast('Opening /study-material/${sub.code}/QPA/${p.replace(/ /g,'_')}.pdf')">Open PDF &nearr;</button>
-              </div>
-            `).join('')}
-          </div>
-        `);
-      } else {
-        openModal(`GET /v2/subjects/${sub.code}`, `${sub.code} Reference Books`, `
-          <div class="stack">
-            ${sub.books.map(b => `
-              <div class="between" style="padding:12px 14px;border-radius:12px;background:var(--dash-sidebar-bg);border:1px solid var(--dash-panel-border)">
-                <div><strong>${b.title}</strong><div class="muted" style="font-size:.82rem">${b.author} · ${b.chapters}</div></div>
-                <button class="btn sm" onclick="showToast('Opening ${b.title} PDF')">PDF &nearr;</button>
-              </div>
-            `).join('')}
-          </div>
-        `);
-      }
-    }
-
-    function openRoomDayModal(roomId) {
-      const r = ROOMS_DATA.find(x => x.id === roomId);
-      openModal(`GET /v2/rooms/${roomId}/day?date=2026-12-04`, `${roomId} — Full Day Schedule`, `
-        <p class="muted" style="font-size:.86rem">Showing CONFIRMED &amp; INFERRED classes for Odd semester 2026.</p>
-        <div class="stack">
-          ${r.classes.map(c => `
-            <div style="padding:12px 14px;border-radius:12px;background:var(--dash-sidebar-bg);border:1px solid var(--dash-panel-border)">
-              <div class="between"><strong>${c.start} – ${c.end}</strong><span class="pill plain mono">${c.faculty}</span></div>
-              <div style="font-weight:700;margin-top:4px">${c.subject}</div>
-              <div class="muted" style="font-size:.8rem">${c.cohort}</div>
+        <h3 class="display" style="font-size:1.05rem;margin-top:6px">Outgoing Route &amp; Endpoint Targets (Mockups Later)</h3>
+        <div class="ep-card" style="gap:10px">
+          ${OUTGOING_TARGETS.map(t => `
+            <div style="font-size:.8rem;padding-bottom:8px;border-bottom:1px dashed var(--dash-panel-border)">
+              <div><strong>${t.label}</strong> &rarr; <code class="mono" style="color:var(--accent-text)">${t.route}</code></div>
+              <div class="muted mono" style="font-size:.74rem;margin-top:2px">${t.api}</div>
             </div>
           `).join('')}
         </div>
-      `);
-    }
-
-    function openFacultyConsentModal() {
-      openModal('PUT /v2/faculty/me/consent · POST /v2/faculty/me/away', 'Faculty Self-Service (M4)', `
-        <p class="muted" style="font-size:.86rem">Faculty are invisible in every <code class="mono">/v2/faculty*</code> endpoint until they verify initials via M0 and grant explicit consent.</p>
-        <div class="field">
-          <label>Visibility Level</label>
-          <select class="select">
-            <option>status_only ("In class" / "No class scheduled")</option>
-            <option selected>status_and_room ("In class · CR-03 · till 09:50")</option>
-            <option>full_timetable (Shows today's classes)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Quick "I'm away until..." override</label>
-          <input class="input" placeholder="e.g. Until 3:00 PM — Department meeting" />
-        </div>
-        <div class="between">
-          <button class="btn quiet sm" style="color:var(--bad)" onclick="showToast('Consent revoked — immediately removed from /v2/faculty');closeModal()">Revoke Consent</button>
-          <button class="btn primary" onclick="showToast('Saved consent v1 & away status (audited)');closeModal()">Save Preferences</button>
-        </div>
-      `);
-    }
-
-    function openEventModal(slug) {
-      const c = CLUBS_DATA.find(x => x.slug === slug);
-      openModal(`GET /v2/events/${c.nextEvent.id}`, c.nextEvent.title, `
-        <div class="row-wrap"><span class="pill">${c.name}</span><span class="pill plain">${c.nextEvent.venue}</span></div>
-        <p style="font-weight:600">${c.nextEvent.date}</p>
-        <p class="muted">${c.nextEvent.body}</p>
-        <div class="between" style="padding-top:10px;border-top:1px dashed var(--dash-panel-border)">
-          <button class="btn sm" onclick="showToast('Generated client-side .ics calendar file')">Download .ics</button>
-          <button class="btn primary sm" onclick="toggleClubFollow('${c.slug}');closeModal()">${c.following ? 'Following ✓' : 'Follow Club'}</button>
-        </div>
-      `);
-    }
-
-    function openNewEventModal() {
-      openModal('POST /v2/clubs/:slug/events (🎟 Coordinator)', 'Publish Club Event', `
-        <p class="muted" style="font-size:.84rem">Verified coordinators publish immediately — no per-event approval (limit: 10 events/day).</p>
-        <div class="field"><label>Club</label><select class="select" id="new-evt-club">${CLUBS_DATA.map(c => `<option value="${c.slug}">${c.name}</option>`).join('')}</select></div>
-        <div class="field"><label>Event Title (≤120 chars)</label><input class="input" id="new-evt-title" placeholder="e.g. Winter Astrophysics Talk" /></div>
-        <div class="grid-2">
-          <div class="field"><label>Date &amp; Time</label><input class="input" id="new-evt-date" type="datetime-local" value="2026-12-18T17:00" /></div>
-          <div class="field"><label>Venue (CR Picker + Free Text)</label><select class="select" id="new-evt-venue"><option>CR-03</option><option>CR-06</option><option>Seminar Hall</option><option>RIC Rooftop</option></select></div>
-        </div>
-        <div class="field"><label>Poster Image (POST /v2/media · ≤5 MB webp)</label><input class="input" type="file" /></div>
-        <button class="btn primary" onclick="submitMockEvent()">Publish Immediately</button>
-      `);
-    }
-
-    function submitMockEvent() {
-      const slug = document.getElementById('new-evt-club')?.value || 'izar';
-      const title = (document.getElementById('new-evt-title')?.value || '').trim() || 'Winter Campus Session';
-      const venue = document.getElementById('new-evt-venue')?.value || 'CR-03';
-      const club = CLUBS_DATA.find(c => c.slug === slug);
-      if (club) {
-        club.nextEvent = { id: 'evt_01J9NEW', title: esc(title), date: 'Fri, 18 Dec · 5:00 PM', venue: esc(venue), body: 'Published directly by verified coordinator via POST /v2/clubs/' + slug + '/events.' };
-      }
-      closeModal();
-      renderAll();
-      showToast('Published to feed & queued in email_outbox (if FEATURE_CLUB_EMAIL=on)');
-    }
-
-    function openLfDetailModal(id) {
-      const it = LF_DATA.find(x => x.id === id);
-      openModal(`GET /v2/lf/items/${it.id}`, it.title, `
-        <div class="row-wrap">
-          <span class="pill ${it.kind==='lost'?'bad':'good'}">${it.kind.toUpperCase()}</span>
-          <span class="pill plain">${it.loc}</span>
-          <span class="pill plain">${it.ago}</span>
-        </div>
-        <p>${it.desc}</p>
-        <div class="card" style="padding:14px;background:var(--dash-sidebar-bg)">
-          ${state.user ? `
-            <div style="font-size:.8rem;font-weight:700;color:var(--good)">VERIFIED STUDENT CONTACT</div>
-            <div style="font-weight:700;margin-top:4px">${it.posterName}</div>
-            <div class="mono" style="font-size:.85rem">${it.posterEmail}</div>
-          ` : `
-            <div style="font-size:.84rem;font-weight:700">Contact hidden for anonymous visitors</div>
-            <p class="muted" style="font-size:.8rem;margin:4px 0 10px">Anonymous API responses omit <code class="mono">posterEmail</code> completely.</p>
-            <button class="btn primary sm" onclick="closeModal();openAuthModal()">Sign in with @bitmesra.ac.in</button>
-          `}
-        </div>
-        <div class="between">
-          <button class="btn quiet sm" style="color:var(--bad)" onclick="showToast('Flagged via POST /v2/lf/items/${it.id}/report (3 reports auto-hide)');closeModal()">Report Item</button>
-          ${it.status==='expired' ? `<button class="btn sm" onclick="showToast('Renewed +30 days via PATCH /v2/lf/items/${it.id}')">Renew +30d</button>` : `<button class="btn sm" onclick="showToast('Marked resolved via PATCH /v2/lf/items/${it.id}')">Mark Claimed</button>`}
-        </div>
-      `);
-    }
-
-    function openLfPostModal() {
-      openModal('POST /v2/lf/items (3-Step Sheet · 👤)', 'Post Lost or Found Item', `
-        <div class="row-wrap"><span class="pill active">1. What</span><span class="pill plain">2. Where &amp; When</span><span class="pill plain">3. Photo</span></div>
-        <div class="grid-2">
-          <div class="field"><label>Kind</label><select class="select" id="lf-new-kind"><option value="lost">Lost</option><option value="found">Found</option></select></div>
-          <div class="field"><label>Category</label><select class="select" id="lf-new-cat"><option>bottle</option><option>id_card</option><option>electronics</option><option>keys</option><option>books</option></select></div>
-        </div>
-        <div class="field"><label>Title (≤80 chars)</label><input class="input" id="lf-new-title" placeholder="e.g. Blue Hydro Flask water bottle" /></div>
-        <div class="field"><label>Location (GET /v2/lf/locations)</label><select class="select" id="lf-new-loc"><option>CR-03</option><option>Library</option><option>Canteen</option><option>Hostel H1</option></select></div>
-        <div class="card" style="padding:10px 12px;border-color:var(--warn);background:var(--warn-soft);font-size:.8rem">
-          <strong>Privacy guard:</strong> Do not paste phone numbers, ID card numbers, or bank card digits. Uploaded photos are automatically re-encoded to webp with EXIF &amp; GPS stripped.
-        </div>
-        <button class="btn primary" onclick="submitMockLf()">Submit Post</button>
-      `);
-    }
-
-    function submitMockLf() {
-      const kind = document.getElementById('lf-new-kind')?.value || 'lost';
-      const cat = document.getElementById('lf-new-cat')?.value || 'bottle';
-      const title = (document.getElementById('lf-new-title')?.value || '').trim() || 'Blue Hydro Flask Water Bottle';
-      const loc = document.getElementById('lf-new-loc')?.value || 'CR-03';
-      LF_DATA.unshift({
-        id: 'lf_01J9' + Date.now().toString(36).slice(-4).toUpperCase(),
-        kind, title: esc(title), cat, loc: esc(loc), ago: 'Just now', status: 'open',
-        posterName: state.user ? state.user.name : 'Verified Student',
-        posterEmail: state.user ? state.user.email : 'btech10101.25@bitmesra.ac.in',
-        desc: 'Submitted via POST /v2/lf/items (mock preview; expires in +30 days).'
-      });
-      state.lfKind = kind;
-      state.lfStatus = 'open';
-      closeModal();
-      renderAll();
-      showToast('Item posted (expires in 30 days; EXIF stripped on upload)');
-    }
-
-    function openAuthModal(forceStep) {
-      if (forceStep) state.authStep = forceStep;
-      else state.authStep = state.user ? 'account' : 'email';
-      renderAuthModalBody();
-      document.getElementById('modal-backdrop').classList.add('open');
-    }
-
-    function renderAuthModalBody() {
-      const s = state.authStep;
-      document.getElementById('modal-kicker').textContent = `M0 · Auth (${state.authPath === 'A' ? 'Path A: Clerk OTP' : 'Path B: Self-Hosted OTP'})`;
-      document.getElementById('modal-title').textContent = state.user && s === 'account' ? 'Signed-in Account' : 'Sign in & Verification';
-      const statePills = `
-        <div class="row-wrap" style="padding-bottom:10px;border-bottom:1px dashed var(--dash-panel-border)">
-          <span class="muted" style="font-size:.74rem;font-weight:700">Preview M0 states:</span>
-          ${[['email','Email'],['wrong-domain','403 Domain'],['otp','OTP Code'],['bad-otp','Expired OTP'],['account','Signed In'],['verify-form','Verify Role']].map(([k,l]) => `
-            <button class="pill ${s===k?'active':'plain'}" style="min-height:28px;font-size:.74rem;padding:0 10px" onclick="state.authStep='${k}';if('${k}'==='account'&&!state.user){state.user={name:'Anant',email:'btech10101.25@bitmesra.ac.in',roles:['student'],roleReq:{status:'pending',role:'coordinator',target:'IZAR'}};renderHeader();}renderAuthModalBody()">${l}</button>
-          `).join('')}
-        </div>
       `;
-
-      let content = '';
-      if (s === 'email' || s === 'wrong-domain') {
-        content = `
-          <div class="field">
-            <label>Institute Email (@bitmesra.ac.in only)</label>
-            <input class="input ${s==='wrong-domain'?'invalid':''}" id="auth-email-in" value="${s==='wrong-domain'?'student@gmail.com':'btech10101.25@bitmesra.ac.in'}" />
-          </div>
-          ${s === 'wrong-domain' ? `<div class="pill bad" style="white-space:normal">403 EMAIL_DOMAIN — Use your @bitmesra.ac.in email</div>` : ''}
-          <button class="btn primary" onclick="state.authStep='otp';renderAuthModalBody()">Send 6-Digit OTP &rarr;</button>
-        `;
-      } else if (s === 'otp' || s === 'bad-otp') {
-        content = `
-          <p class="muted" style="font-size:.86rem">Enter the 6-digit code sent to <strong>btech10101.25@bitmesra.ac.in</strong> (expires in 10 min).</p>
-          <div class="field">
-            <label>Verification Code</label>
-            <input class="input mono ${s==='bad-otp'?'invalid':''}" maxlength="6" value="${s==='bad-otp'?'000000':'482910'}" style="letter-spacing:.35em;font-size:1.2rem;text-align:center" />
-          </div>
-          ${s === 'bad-otp' ? `<div class="pill bad">401 INVALID_OR_EXPIRED_OTP — Code expired or incorrect. Request a new code.</div>` : ''}
-          <button class="btn primary" onclick="state.user={name:'Anant',email:'btech10101.25@bitmesra.ac.in',roles:['student'],roleReq:{status:'pending',role:'coordinator',target:'IZAR'}};state.authStep='account';renderAll();renderAuthModalBody();showToast('Signed in — Bearer JWT active')">Verify &amp; Sign In</button>
-        `;
-      } else if (s === 'verify-form') {
-        content = `
-          <p class="muted" style="font-size:.84rem">Shared M0 verification (<code class="mono">POST /v2/me/role-requests</code>) — approved once by an organizer/admin.</p>
-          <div class="field"><label>Role</label><select class="select"><option value="coordinator">Club Coordinator (M1)</option><option value="faculty">Faculty Member (M4)</option></select></div>
-          <div class="field"><label>Club Slug or Faculty Initials</label><input class="input" placeholder="e.g. izar  or  JKC" value="izar" /></div>
-          <div class="field"><label>Roll No. / Position &amp; Evidence</label><input class="input" placeholder="BTECH/10101/25 · General Secretary" /></div>
-          <button class="btn primary" onclick="state.user=state.user||{name:'Anant',email:'btech10101.25@bitmesra.ac.in',roles:['student']};state.user.roleReq={status:'pending',role:'coordinator',target:'IZAR'};state.authStep='account';renderAll();renderAuthModalBody();showToast('Submitted POST /v2/me/role-requests')">Submit Verification Request</button>
-        `;
-      } else {
-        const u = state.user || { name: 'Anant', email: 'btech10101.25@bitmesra.ac.in', roles: ['student'], roleReq: { status: 'pending', role: 'coordinator', target: 'IZAR' } };
-        const reqStatus = u.roleReq?.status || 'pending';
-        content = `
-          <div class="card" style="padding:14px;background:var(--dash-sidebar-bg)">
-            <div class="between">
-              <div><strong>${u.name}</strong><div class="mono muted" style="font-size:.8rem">${u.email}</div></div>
-              <span class="pill good">student</span>
-            </div>
-          </div>
-          <div class="card" style="padding:14px">
-            <div class="between" style="margin-bottom:8px">
-              <strong style="font-size:.9rem">Role Verification Request</strong>
-              <span class="pill ${reqStatus==='approved'?'good':reqStatus==='rejected'?'bad':'warn'}">${reqStatus.toUpperCase()}</span>
-            </div>
-            <p class="muted" style="font-size:.82rem">Coordinator for <strong>IZAR</strong> — cycle states below:</p>
-            <div class="row-wrap" style="margin-top:8px">
-              <button class="pill plain" onclick="setMockReqStatus('pending')">Pending</button>
-              <button class="pill good" onclick="setMockReqStatus('approved')">Approved</button>
-              <button class="pill bad" onclick="setMockReqStatus('rejected')">Rejected</button>
-            </div>
-          </div>
-          <div class="between">
-            <button class="btn sm" onclick="state.authStep='verify-form';renderAuthModalBody()">New Role Request</button>
-            <button class="btn quiet sm" style="color:var(--bad)" onclick="state.user=null;closeModal();renderAll();showToast('Signed out (POST /v2/auth/sign-out)')">Sign Out</button>
-          </div>
-        `;
-      }
-      document.getElementById('modal-body').innerHTML = statePills + content;
-    }
-
-    function setMockReqStatus(status) {
-      if (!state.user) state.user = { name: 'Anant', email: 'btech10101.25@bitmesra.ac.in', roles: ['student'], roleReq: { status, role: 'coordinator', target: 'IZAR' } };
-      else state.user.roleReq = { ...(state.user.roleReq || { role: 'coordinator', target: 'IZAR' }), status };
-      renderAuthModalBody();
-    }
-
-    /* ============================================================
-       OPEN ENDPOINTS & PAGE INFO DRAWER
-       ============================================================ */
-    function openEndpointDrawer(showAll = false) {
-      const info = ENDPOINTS_BY_VIEW[state.view] || ENDPOINTS_BY_VIEW.home;
-      document.getElementById('drawer-route').textContent = showAll ? 'ALL PROSPERO ENDPOINTS (M0 – M12)' : `${info.route} · ${info.module}`;
-      document.getElementById('drawer-title').textContent = showAll ? 'Full Open Endpoint Catalog' : 'Page Info & Open Endpoints';
-
-      const toggleRow = `
-        <div class="seg" style="align-self:flex-start">
-          <button class="seg-btn ${!showAll?'active':''}" onclick="openEndpointDrawer(false)">This Page (${info.endpoints.length})</button>
-          <button class="seg-btn ${showAll?'active':''}" onclick="openEndpointDrawer(true)">All Views</button>
-        </div>
-      `;
-
-      let bodyHtml = toggleRow;
-      if (!showAll) {
-        bodyHtml += `
-          <div class="card" style="padding:14px 16px;background:var(--dash-sidebar-bg)">
-            <div style="font-size:.82rem"><strong>System 1 Glance:</strong> ${info.system1}</div>
-            <div style="font-size:.82rem;margin-top:6px"><strong>Clutter Budget:</strong> ${info.clutter}</div>
-          </div>
-          ${info.endpoints.map(ep => `
-            <div class="ep-card">
-              <div class="ep-top">
-                <span class="method ${ep.method}">${ep.method}</span>
-                <span class="ep-path">${ep.path}</span>
-                <span class="pill plain" style="margin-left:auto;font-size:.72rem;padding:2px 8px">${ep.auth}</span>
-              </div>
-              <p class="muted" style="font-size:.82rem">${ep.desc}</p>
-              <details>
-                <summary style="font-size:.78rem;font-weight:700;color:var(--accent-text);cursor:pointer">Sample JSON Contract</summary>
-                <pre class="code-box" style="margin-top:8px">${ep.sample.replace(/</g,'&lt;')}</pre>
-              </details>
-            </div>
-          `).join('')}
-        `;
-      } else {
-        bodyHtml += Object.values(ENDPOINTS_BY_VIEW).map(sec => `
-          <div>
-            <div class="display" style="font-size:1.05rem;margin-bottom:8px">${sec.module} <span class="mono muted" style="font-size:.76rem">${sec.route}</span></div>
-            <div class="stack" style="gap:8px">
-              ${sec.endpoints.map(ep => `
-                <div class="ep-card" style="padding:10px 12px">
-                  <div class="ep-top">
-                    <span class="method ${ep.method}">${ep.method}</span>
-                    <span class="ep-path">${ep.path}</span>
-                    <span class="pill plain" style="margin-left:auto;font-size:.7rem;padding:2px 7px">${ep.auth}</span>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `).join('');
-      }
-
-      document.getElementById('drawer-body').innerHTML = bodyHtml;
       document.getElementById('endpoint-drawer').classList.add('open');
     }
+
     function closeEndpointDrawer() { document.getElementById('endpoint-drawer').classList.remove('open'); }
 
-    /* ============================================================
-       POINTER-REACTIVE SPOTLIGHT SHEEN (React Bits Micro-interaction)
-       ============================================================ */
     document.addEventListener('pointermove', (e) => {
       const el = e.target.closest('.spotlight');
       if (!el) return;
@@ -3084,39 +1149,11 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeModal(); closeEndpointDrawer(); }
+      if (e.key === 'Escape') closeEndpointDrawer();
     });
 
-    function renderAll() {
-      const active = document.activeElement;
-      const focusId = active && active.id && active.closest('#main-view') ? active.id : null;
-      const selStart = focusId && active.type === 'text' ? active.selectionStart : null;
-      const selEnd = focusId && active.type === 'text' ? active.selectionEnd : null;
-      renderHeader();
-      const main = document.getElementById('main-view');
-      const views = {
-        home: renderHome,
-        subject: renderSubject,
-        module: renderModule,
-        labs: renderLabs,
-        rooms: renderRoomsAndFaculty,
-        clubs: renderClubs,
-        lf: renderLostFound,
-        gpa: renderGpa
-      };
-      main.innerHTML = (views[state.view] || renderHome)();
-      if (focusId) {
-        const nextEl = document.getElementById(focusId);
-        if (nextEl) {
-          nextEl.focus({ preventScroll: true });
-          if (selStart !== null && nextEl.setSelectionRange) {
-            try { nextEl.setSelectionRange(selStart, selEnd); } catch (_) {}
-          }
-        }
-      }
-    }
-
-    renderAll();
+    renderHeaderControls();
+    renderHome();
   </script>
 </body>
 </html>

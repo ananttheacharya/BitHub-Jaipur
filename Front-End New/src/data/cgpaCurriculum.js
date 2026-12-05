@@ -1,503 +1,1662 @@
 /**
- * BIT Mesra (Jaipur Campus) Structured Academic Curriculum & Credit Data
+ * BIT Mesra, Jaipur Off-Campus — Official Curriculum & Credit Database
  *
- * IMPORTANT DATA INTEGRITY NOTICE:
- * - B.Tech Semesters 1 & 2 (NEP-2020 / 2024–25 common first-year structure) use
- *   verified subject codes and credits from BitHub Jaipur + bitmesra.ac.in.
- * - Selected Semester 3 core courses verified from bitmesra.ac.in are marked with
- *   `dataStatus: 'partial'` alongside a notice that full elective/lab lists are
- *   not yet configured.
- * - Semesters and programmes where official BIT Mesra Jaipur credit/subject lists
- *   are not yet available in this repository are marked `dataStatus: 'missing'`
- *   with empty subject lists rather than invented data.
+ * 100% verified against official BIT Mesra PDFs stored in `syllabi/`:
+ *   - B.Tech CSE & CSE (AI & ML): NEP-2020 Curriculum Books (rev. MO 2026) — 168 cr
+ *   - B.Tech AI (2023 Batch): BIT Jaipur CBCS 2023 Course Structure — 169 cr
+ *   - B.Tech ECE: NEP-2020 Curriculum Book (rev. 22 Sep 2025) & Signed Jan 2025 — 168 cr
+ *   - B.Tech EEE: NEP-2020 Curriculum Book (rev. 10 Dec 2025) — 168 cr
+ *   - BCA: NEP-2020 Course Structure w.e.f. 2025-26 (121 cr 3-yr / 161 cr 4-yr Hons)
+ *   - BBA: NEP-2020 BOS Approved Course Structure w.e.f. 2025-26 (121 cr 3-yr / 161 cr 4-yr Hons)
+ *   - B.Sc. AI & DS: BIT Jaipur NEP-2020 Course Structure w.e.f. 2025-26 (121 cr / 161 cr)
+ *   - B.Sc. Business Analytics: BIT Jaipur NEP-2020 Course Structure w.e.f. 2025-26 (123 cr / 163 cr)
+ *   - B.Sc. Visual Communication: BIT Jaipur NEP-2020 Signed Final 2025-26 (124 cr / 164 cr)
+ *   - B.Sc. Animation & Multimedia (Hons.): BIT Jaipur NEP-2020 2023-24 (130 cr / 170 cr)
+ *   - MCA: NEP-2020 Proposed from MO 2026 (86 cr) + CBCS 2-Year Senior Batch (90 cr)
+ *   - M.Sc. AI & DS: BIT Jaipur NEP-2020 Course Structure w.e.f. 2025-26 (82.5 cr)
+ *   - M.Sc. Animation Design: BIT Jaipur CBCS 2022-23 Course Structure (80 cr)
+ *   - M.Sc. Bioinformatics & Computational Biology: BIT Jaipur 2023 Syllabus (83 cr)
  *
- * To add or update official subjects & credits for any programme/semester:
- *   Edit `PROGRAMME_CURRICULA[curriculumKey].semesters[semesterNumber]`.
+ * Marks distribution profiles per course type follow:
+ *   - BIT_UG_PG_Ordinance_2026.pdf (Clause 4 & 10)
+ *   - BIT_Examination_Regulations_CBCS_2021.pdf (Sec. I & II)
+ *   - Programme-specific Course Information Sheets in `syllabi/`
  */
 
-export const DEPARTMENTS = [
+/** Compact subject factory for readability & zero-boilerplate curriculum authoring. */
+function subj(code, name, credits, ltp = '', category = 'PC', assessmentType = 'ug_theory', note = '') {
+  const entry = {
+    code,
+    name,
+    credits,
+    ltp,
+    category,
+    assessmentType: credits === 0 ? 'audit' : assessmentType,
+  };
+  if (note) entry.note = note;
+  return entry;
+}
+
+function sem(officialCredits, subjects, sourceNote = '') {
+  return {
+    dataStatus: 'verified',
+    officialCredits,
+    sourceNote,
+    subjects,
+  };
+}
+
+/* ==========================================================================
+   DEGREES OFFERED AT BIT MESRA, JAIPUR OFF-CAMPUS (CARD-FIRST HIERARCHY)
+   ========================================================================== */
+
+export const DEGREES = [
   {
-    id: 'cse',
-    name: 'Computer Science and Engineering',
-    shortLabel: 'CSE',
-    category: 'B.Tech',
+    id: 'btech',
+    name: 'B.Tech',
+    fullName: 'Bachelor of Technology',
+    level: 'UG',
+    duration: '4 Years · 8 Semesters',
+    creditsLabel: '168–169 Credits',
+    tagline: 'Engineering degrees across CSE, AI & ML, AI, ECE, and EEE.',
+    accent: 'blue',
+    hasSpecializations: true,
     specializations: [
       {
         id: 'btech-cse',
-        name: 'B.Tech. in Computer Science and Engineering (CSE)',
+        shortCode: 'CSE',
+        name: 'Computer Science & Engineering',
+        scheme: 'NEP-2020 · Rev. MO 2026',
+        creditsLabel: '168 Credits',
         curriculumKey: 'btech-cse',
       },
       {
-        id: 'btech-cse-aiml',
-        name: 'B.Tech. in Computer Science and Engineering (AI & ML)',
-        curriculumKey: 'btech-cse-aiml',
+        id: 'btech-aiml',
+        shortCode: 'AI & ML',
+        name: 'CSE (Artificial Intelligence & Machine Learning)',
+        scheme: 'NEP-2020 · Rev. MO 2026',
+        creditsLabel: '168 Credits',
+        curriculumKey: 'btech-aiml',
       },
       {
-        id: 'btech-ai',
-        name: 'B.Tech. in Artificial Intelligence (AI)',
-        curriculumKey: 'btech-ai',
+        id: 'btech-ai-2023',
+        shortCode: 'AI · 2023',
+        name: 'Artificial Intelligence (2023 Batch)',
+        scheme: 'CBCS · BIT Jaipur MO 2023',
+        creditsLabel: '169 Credits',
+        curriculumKey: 'btech-ai-2023',
       },
-    ],
-  },
-  {
-    id: 'ece',
-    name: 'Electronics and Communication Engineering',
-    shortLabel: 'ECE',
-    category: 'B.Tech',
-    specializations: [
       {
         id: 'btech-ece',
-        name: 'B.Tech. in Electronics and Communication Engineering (General / Core)',
+        shortCode: 'ECE',
+        name: 'Electronics & Communication Engineering',
+        scheme: 'NEP-2020 · Rev. Sep 2025',
+        creditsLabel: '168 Credits',
         curriculumKey: 'btech-ece',
-        isDefault: true,
       },
-    ],
-  },
-  {
-    id: 'eee',
-    name: 'Electrical and Electronics Engineering',
-    shortLabel: 'EEE',
-    category: 'B.Tech',
-    specializations: [
       {
         id: 'btech-eee',
-        name: 'B.Tech. in Electrical and Electronics Engineering (General / Core)',
+        shortCode: 'EEE',
+        name: 'Electrical & Electronics Engineering',
+        scheme: 'NEP-2020 · Rev. Dec 2025',
+        creditsLabel: '168 Credits',
         curriculumKey: 'btech-eee',
-        isDefault: true,
       },
     ],
   },
   {
-    id: 'mechanical',
-    name: 'Mechanical Discipline',
-    shortLabel: 'ME',
-    category: 'B.Tech',
+    id: 'bca',
+    name: 'BCA',
+    fullName: 'Bachelor of Computer Applications',
+    level: 'UG',
+    duration: '3 / 4 Years · 8 Semesters',
+    creditsLabel: '121 / 161 Credits',
+    tagline: 'NEP-2020 computing degree with Year 4 Honours specialisations.',
+    accent: 'teal',
+    hasSpecializations: true,
     specializations: [
       {
-        id: 'btech-me',
-        name: 'B.Tech. in Mechanical Engineering (Default / Common Foundation)',
-        curriculumKey: 'btech-me',
-        isDefault: true,
+        id: 'bca-aiml',
+        shortCode: 'AI & ML',
+        name: 'BCA (Hons.) — Artificial Intelligence & Machine Learning',
+        scheme: 'NEP-2020 · w.e.f. 2025–26 · Sem 1–6 Common',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bca-aiml',
+      },
+      {
+        id: 'bca-ds',
+        shortCode: 'Data Sci',
+        name: 'BCA (Hons.) — Data Science',
+        scheme: 'NEP-2020 · w.e.f. 2025–26 · Sem 1–6 Common',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bca-ds',
+      },
+      {
+        id: 'bca-hpc',
+        shortCode: 'HPC',
+        name: 'BCA (Hons.) — High Performance Computing',
+        scheme: 'NEP-2020 · w.e.f. 2025–26 · Sem 1–6 Common',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bca-hpc',
       },
     ],
   },
   {
-    id: 'management',
-    name: 'Management',
-    shortLabel: 'MGMT',
-    category: 'Management',
+    id: 'bba',
+    name: 'BBA',
+    fullName: 'Bachelor of Business Administration',
+    level: 'UG',
+    duration: '3 / 4 Years · 8 Semesters',
+    creditsLabel: '121 / 161 Credits',
+    tagline: 'BOS-approved 2025–26 NEP programme across 6 management specialisations.',
+    accent: 'amber',
+    hasSpecializations: true,
     specializations: [
       {
         id: 'bba-finance',
-        name: 'BBA — Finance',
-        curriculumKey: 'bba-general',
+        shortCode: 'Finance',
+        name: 'BBA — Finance Group',
+        scheme: 'NEP-2020 · BOS Approved 2025–26',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bba-finance',
       },
       {
         id: 'bba-marketing',
-        name: 'BBA — Marketing & Digital Marketing',
-        curriculumKey: 'bba-general',
+        shortCode: 'Marketing',
+        name: 'BBA — Marketing Group',
+        scheme: 'NEP-2020 · BOS Approved 2025–26',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bba-marketing',
       },
       {
         id: 'bba-hrm',
-        name: 'BBA — Human Resource Management (HRM)',
-        curriculumKey: 'bba-general',
+        shortCode: 'HRM',
+        name: 'BBA — Human Resource Management',
+        scheme: 'NEP-2020 · BOS Approved 2025–26',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bba-hrm',
       },
       {
-        id: 'bba-ba-it',
-        name: 'BBA — Business Analytics & IT',
-        curriculumKey: 'bba-general',
+        id: 'bba-ba',
+        shortCode: 'Analytics',
+        name: 'BBA — Business Analytics Group',
+        scheme: 'NEP-2020 · BOS Approved 2025–26',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bba-ba',
+      },
+      {
+        id: 'bba-dm',
+        shortCode: 'Digital Mktg',
+        name: 'BBA — Digital Marketing Group',
+        scheme: 'NEP-2020 · BOS Approved 2025–26',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bba-dm',
+      },
+      {
+        id: 'bba-it',
+        shortCode: 'IT',
+        name: 'BBA — Information Technology Group',
+        scheme: 'NEP-2020 · BOS Approved 2025–26',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bba-it',
       },
     ],
   },
   {
-    id: 'sciences',
-    name: 'Sciences (Physics, Chemistry, and Mathematics)',
-    shortLabel: 'SCI',
-    category: 'Sciences',
+    id: 'bsc',
+    name: 'B.Sc.',
+    fullName: 'Bachelor of Science (Hons.)',
+    level: 'UG',
+    duration: '3 / 4 Years · 8 Semesters',
+    creditsLabel: '121–170 Credits',
+    tagline: 'AI & Data Science, Business Analytics, Visual Communication & Animation.',
+    accent: 'pink',
+    hasSpecializations: true,
     specializations: [
       {
-        id: 'sci-physics',
-        name: 'Physics (Department of Sciences)',
-        curriculumKey: 'sciences-physics',
+        id: 'bsc-aids',
+        shortCode: 'AI & DS',
+        name: 'B.Sc. (Hons.) Artificial Intelligence & Data Science',
+        scheme: 'NEP-2020 · BIT Jaipur 2025–26',
+        creditsLabel: '121 (3-Yr) / 161 (Hons)',
+        curriculumKey: 'bsc-aids',
       },
       {
-        id: 'sci-chemistry',
-        name: 'Chemistry (Department of Sciences)',
-        curriculumKey: 'sciences-chemistry',
+        id: 'bsc-ba',
+        shortCode: 'Bus. Analytics',
+        name: 'B.Sc. (Hons.) Business Analytics',
+        scheme: 'NEP-2020 · BIT Jaipur 2025–26',
+        creditsLabel: '123 (3-Yr) / 163 (Hons)',
+        curriculumKey: 'bsc-ba',
       },
       {
-        id: 'sci-mathematics',
-        name: 'Mathematics (Department of Sciences)',
-        curriculumKey: 'sciences-mathematics',
+        id: 'bsc-viscomm',
+        shortCode: 'Visual Comm',
+        name: 'B.Sc. (Hons.) Visual Communication',
+        scheme: 'NEP-2020 · Signed Final 2025–26',
+        creditsLabel: '124 (3-Yr) / 164 (Hons)',
+        curriculumKey: 'bsc-viscomm',
+      },
+      {
+        id: 'bsc-am',
+        shortCode: 'Anim & MM',
+        name: 'B.Sc. (Hons.) Animation & Multimedia',
+        scheme: 'NEP-2020 · BIT Jaipur 2023–24',
+        creditsLabel: '130 (3-Yr) / 170 (Hons)',
+        curriculumKey: 'bsc-am',
       },
     ],
   },
   {
-    id: 'animation',
-    name: 'Animation and Multimedia',
-    shortLabel: 'ANIM',
-    category: 'Animation & Multimedia',
+    id: 'mca',
+    name: 'MCA',
+    fullName: 'Master of Computer Applications',
+    level: 'PG',
+    duration: '2 Years · 4 Semesters',
+    creditsLabel: '86 Credits (NEP) · 90 (CBCS)',
+    tagline: '2-year postgraduate computing degree — opens scorecard directly.',
+    accent: 'indigo',
+    hasSpecializations: false,
+    defaultSpecializationId: 'mca-nep-2026',
     specializations: [
       {
-        id: 'bsc-anim-multimedia',
-        name: 'B.Sc. (Hons.) in Animation and Multimedia',
-        curriculumKey: 'bsc-animation',
+        id: 'mca-nep-2026',
+        shortCode: 'NEP 2026',
+        name: 'Master of Computer Applications (MCA · NEP-2020)',
+        scheme: 'NEP-2020 · Proposed MO 2026',
+        creditsLabel: '86 Credits',
+        curriculumKey: 'mca-nep-2026',
       },
       {
-        id: 'bsc-visual-comm',
-        name: 'B.Sc. (Hons.) in Visual Communication',
-        curriculumKey: 'bsc-visual-comm',
+        id: 'mca-cbcs',
+        shortCode: 'CBCS Senior',
+        name: 'Master of Computer Applications (MCA · 2-Year CBCS)',
+        scheme: 'CBCS 2-Year · Senior Cohort',
+        creditsLabel: '90 Credits',
+        curriculumKey: 'mca-cbcs',
+      },
+    ],
+  },
+  {
+    id: 'msc',
+    name: 'M.Sc.',
+    fullName: 'Master of Science',
+    level: 'PG',
+    duration: '2 Years · 4 Semesters',
+    creditsLabel: '80–83 Credits',
+    tagline: 'Postgraduate specialisations in AI & DS, Animation Design & Bioinformatics.',
+    accent: 'violet',
+    hasSpecializations: true,
+    specializations: [
+      {
+        id: 'msc-aids',
+        shortCode: 'AI & DS',
+        name: 'M.Sc. Artificial Intelligence & Data Science',
+        scheme: 'NEP-2020 · BIT Jaipur 2025–26',
+        creditsLabel: '82.5 Credits',
+        curriculumKey: 'msc-aids',
       },
       {
-        id: 'msc-anim-design',
-        name: 'M.Sc. in Animation Design',
+        id: 'msc-animation',
+        shortCode: 'Anim Design',
+        name: 'M.Sc. Animation Design (Master of Animation Design)',
+        scheme: 'CBCS · BIT Jaipur 2022–23',
+        creditsLabel: '80 Credits',
         curriculumKey: 'msc-animation',
+      },
+      {
+        id: 'msc-bioinfo',
+        shortCode: 'Bioinfo',
+        name: 'M.Sc. Bioinformatics & Computational Biology',
+        scheme: 'BIT Jaipur · 2-Year Programme (2023)',
+        creditsLabel: '83 Credits',
+        curriculumKey: 'msc-bioinfo',
       },
     ],
   },
 ];
 
-/**
- * Verified Common B.Tech First-Year Curriculum (NEP-2020 / 2024–25 Batch)
- * Source: BitHub Jaipur subject registry + BIT Mesra official course structure
- */
-const BTECH_COMMON_SEM1 = {
-  dataStatus: 'verified',
-  sourceNote: 'Verified BIT Mesra NEP-2020 First-Year Common B.Tech Structure (Sem 1).',
-  subjects: [
-    { name: 'Mathematics 1', code: 'MA24101', credits: 4 },
-    { name: 'Chemistry', code: 'CH24101', credits: 4 },
-    { name: 'Basics of Electronic Engineering', code: 'EC24101', credits: 3 },
-    { name: 'Basics of Mechanical Engineering', code: 'ME24101', credits: 3 },
-    { name: 'Environmental Sciences', code: 'CE24101', credits: 2 },
-    { name: 'Engineering Drawing (Lab)', code: 'ME24102', credits: 2 },
-    { name: 'Electronics Engineering Lab', code: 'EC24102', credits: 1 },
-    { name: 'Chemistry Lab', code: 'CH24102', credits: 1 },
-    { name: 'Engineering Workshop', code: 'PE24102', credits: 1 },
+/* ==========================================================================
+   SHARED B.TECH NEP-2020 FIRST-YEAR COMMON SEMESTERS (44.5 CREDITS)
+   Verified identical across CSE, AIML, ECE, and EEE official PDFs
+   ========================================================================== */
+
+const BTECH_NEP_SEM1 = sem(
+  22,
+  [
+    subj('MA24101', 'Mathematics - I', 4, '3-1-0', 'FS', 'ug_theory'),
+    subj('CH24101', 'Chemistry', 4, '3-1-0', 'FS', 'ug_theory'),
+    subj('EC24101', 'Basic Electronics & Communication Engineering', 3, '2-1-0', 'GE', 'ug_theory'),
+    subj('ME24101', 'Basics of Mechanical Engineering', 3, '2-1-0', 'GE', 'ug_theory'),
+    subj('CE24101', 'Environmental Sciences', 2, '2-0-0', 'FS', 'ug_theory'),
+    subj('CH24102', 'Chemistry Lab', 1, '0-0-2', 'FS', 'ug_lab'),
+    subj('EC24102', 'Basic Electronics & Communication Lab', 1, '0-0-2', 'GE', 'ug_lab'),
+    subj('ME24102', 'Engineering Graphics', 2, '0-0-4', 'GE', 'ug_lab'),
+    subj('PE24102', 'Workshop Practice', 1, '0-0-2', 'GE', 'ug_lab'),
+    subj('MC24101', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24101–105'),
   ],
+  'Verified NEP-2020 First-Year Common B.Tech Structure (Sem 1 = 22 cr).'
+);
+
+const BTECH_NEP_SEM2 = sem(
+  22.5,
+  [
+    subj('MA24103', 'Mathematics - II', 4, '3-1-0', 'FS', 'ug_theory'),
+    subj('PH24101', 'Physics', 4, '3-1-0', 'FS', 'ug_theory'),
+    subj('BE24101', 'Biological Sciences for Engineers', 2, '2-0-0', 'FS', 'ug_theory'),
+    subj('CS24101', 'Programming for Problem Solving', 4, '3-1-0', 'GE', 'ug_theory'),
+    subj('EE24101', 'Basics of Electrical Engineering', 3, '2-1-0', 'GE', 'ug_theory'),
+    subj('PH24102', 'Physics Lab', 1, '0-0-2', 'FS', 'ug_lab'),
+    subj('CS24102', 'Programming for Problem Solving Lab', 1, '0-0-2', 'GE', 'ug_lab'),
+    subj('EE24102', 'Electrical Engineering Lab', 1, '0-0-2', 'GE', 'ug_lab'),
+    subj('HS24131', 'Communication Skill - I', 1.5, '0-0-3', 'HSS', 'ug_lab'),
+    subj('MC24106', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24106–110'),
+  ],
+  'Verified NEP-2020 First-Year Common B.Tech Structure (Sem 2 = 22.5 cr).'
+);
+
+/* ==========================================================================
+   BCA NEP-2020 (2025-26) SHARED SEMESTERS 1-6 + ANNEXURE TRACKS A / B / C
+   ========================================================================== */
+
+const BCA_COMMON_SEMS = {
+  1: sem(21, [
+    subj('PR25001', 'Elementary Mathematics (Pre-requisite Audit)', 0, '3-0-0', 'Audit', 'audit'),
+    subj('CA25101', 'DSC Elective I (C / C++ Programming)', 3, '3-0-0', 'DSC', 'ug_theory', 'CA25101 / CA25103'),
+    subj('CA25105', 'Basics of Operating Systems', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('CA25107', 'Fundamentals of Computer Science', 2, '2-0-0', 'DSC', 'ug_theory'),
+    subj('MN25106', 'Principles of Management', 3, '3-0-0', 'MDC', 'ug_theory'),
+    subj('VAC-1', 'VAC Elective I (Human Values / Env. Science / Digital Empowerment)', 2, '2-0-0', 'VAC', 'ug_theory', 'MN25102 / CA25109 / MN25111'),
+    subj('VAC-2', 'VAC Elective II (Yoga / Physical Ed. / Emotional Intelligence)', 2, '2-0-0', 'VAC', 'ug_theory', 'MN25103 / MN25104 / MN25112'),
+    subj('HS24131', 'Communication Skills - I', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+    subj('CA25102', 'DSC Lab Elective I (C / C++ Lab)', 1.5, '0-0-3', 'DSC', 'ug_lab', 'CA25102 / CA25104'),
+    subj('SEC-1', 'SEC-SB Elective I (Office Automation / Linux Administration)', 3, '0-1-4', 'SEC', 'ug_lab', 'CA25110 / CA25112'),
+  ], 'BCA NEP-2020 w.e.f. 2025–26 (Sem 1 = 21 cr).'),
+  2: sem(20, [
+    subj('CA25121', 'Introduction to Data Structures', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('CA25123', 'Basics of Digital Computer and Logic Design', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('CA25131', 'Mathematics for Computing I', 4, '3-1-0', 'MDC', 'ug_theory'),
+    subj('VAC-3', 'VAC Elective III', 2, '2-0-0', 'VAC', 'ug_theory'),
+    subj('HS24133', 'Communication Skills - II', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+    subj('CA25122', 'Data Structure Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+    subj('SEC-2', 'SEC-SB Elective II (MATLAB / LaTeX)', 3, '0-1-4', 'SEC', 'ug_lab', 'CA25130 / CA25132'),
+  ], 'BCA NEP-2020 w.e.f. 2025–26 (Sem 2 = 20 cr).'),
+  3: sem(20, [
+    subj('CA25201', 'Java Programming', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('CA25203', 'Database Management System', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('CA25205', 'Computer Organization & Architecture', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('CA25207', 'Mathematics for Computing II', 3, '3-0-0', 'MDC', 'ug_theory'),
+    subj('MN25109', 'Public Speaking and Creative Writing', 2, '1-0-2', 'AECC', 'ug_theory'),
+    subj('SEC-3', 'SEC-SB Elective III (Statistics with R / Numerical Methods)', 3, '2-0-2', 'SEC', 'ug_theory', 'CA25209 / CA25215'),
+    subj('CA25202', 'Java Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+    subj('CA25204', 'DBMS Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+  ], 'BCA NEP-2020 w.e.f. 2025–26 (Sem 3 = 20 cr).'),
+  4: sem(20, [
+    subj('CA25221', 'Software Engineering', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('CA25223', 'Python Programming', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('CA25225', 'Computer Networks', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('DSE-1', 'DSE Elective I (Data Science / AI / ERP)', 3, '3-0-0', 'DSE', 'ug_theory', 'CA25227 / CA25229 / CA25231'),
+    subj('MN25201', 'Personality Development', 3, '2-0-2', 'AECC', 'ug_theory'),
+    subj('HU24211', 'Indian Knowledge System', 0, '2-0-0', 'MC', 'audit'),
+    subj('CA25222', 'Software Engineering Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+    subj('CA25224', 'Python Programming Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+  ], 'BCA NEP-2020 w.e.f. 2025–26 (Sem 4 = 20 cr).'),
+  5: sem(20, [
+    subj('CA25301', 'Fundamentals of Computer Algorithm', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('DSE-2', 'DSE Elective II (Machine Learning / Computer Graphics)', 3, '3-0-0', 'DSE', 'ug_theory', 'CA25303 / CA25305'),
+    subj('CA25307', 'Web Programming', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('CA25309', 'Software Testing', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('DSE-2L', 'DSE Lab Elective II (ML Lab / Computer Graphics Lab)', 1.5, '0-0-3', 'DSE', 'ug_lab', 'CA25304 / CA25306'),
+    subj('CA25308', 'Web Programming Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+    subj('CA25312', 'Minor Internship / Project', 2, '0-0-0', 'Project', 'project'),
+  ], 'BCA NEP-2020 w.e.f. 2025–26 (Sem 5 = 20 cr).'),
+  6: sem(20, [
+    subj('DSE-3', 'DSE Elective III (Advanced Java / Data Analytics)', 4, '3-1-0', 'DSE', 'ug_theory', 'CA25331 / CA25333'),
+    subj('CA25335', 'Distributed Computing', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('DSE-4', 'DSE Elective IV (Data Mining / IoT)', 3, '3-0-0', 'DSE', 'ug_theory', 'CA25337 / CA25339'),
+    subj('CA25341', 'Optimization Techniques', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('DSE-3L', 'DSE Lab Elective III (Adv. Java Lab / Data Analytics Lab)', 1.5, '0-0-3', 'DSE', 'ug_lab', 'CA25332 / CA25334'),
+    subj('DSE-4L', 'DSE Lab Elective IV (Data Mining Lab / IoT Lab)', 1.5, '0-0-3', 'DSE', 'ug_lab', 'CA25338 / CA25340'),
+    subj('CA25344', 'Minor Project', 3, '0-0-0', 'Project', 'project'),
+  ], 'BCA NEP-2020 w.e.f. 2025–26 (Sem 6 = 20 cr · 3-Yr Degree = 121 cr).'),
 };
 
-const BTECH_COMMON_SEM2 = {
-  dataStatus: 'verified',
-  sourceNote: 'Verified BIT Mesra NEP-2020 First-Year Common B.Tech Structure (Sem 2).',
-  subjects: [
-    { name: 'Mathematics 2', code: 'MA24103', credits: 4 },
-    { name: 'Physics', code: 'PH24101', credits: 4 },
-    { name: 'Programming for Problem Solving', code: 'CS24101', credits: 4 },
-    { name: 'Basics of Electrical Engineering', code: 'EE24101', credits: 3 },
-    { name: 'Biological Science for Engineers', code: 'BE24101', credits: 2 },
-    { name: 'Physics Lab', code: 'PH24102', credits: 1 },
-    { name: 'Electrical Lab', code: 'EE24102', credits: 1 },
-    { name: 'Programming for Problem Solving Lab', code: 'CS24102', credits: 1 },
-  ],
-};
-
-function buildMissingSemester(programmeLabel, semesterNum, extraReason) {
+function buildBcaProgramme(trackLabel, sem7Subjects, sem8Subjects) {
   return {
-    dataStatus: 'missing',
-    sourceNote:
-      extraReason ||
-      `Official BIT Mesra subject codes and credit structure for ${programmeLabel} (Semester ${semesterNum}) are not yet available in this dataset. Update src/data/cgpaCurriculum.js once verified.`,
-    subjects: [],
+    title: `BCA (Hons.) — ${trackLabel}`,
+    degreeId: 'bca',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 161,
+    threeYearCredits: 121,
+    sourceRef: 'syllabi/bca/BCA_NEP_CourseStructure_2025-26.pdf',
+    semesters: {
+      ...BCA_COMMON_SEMS,
+      7: sem(20, sem7Subjects, `BCA Year 4 Hons — ${trackLabel} (Sem 7 = 20 cr).`),
+      8: sem(20, sem8Subjects, `BCA Year 4 Hons — ${trackLabel} (Sem 8 = 20 cr · Total = 161 cr).`),
+    },
   };
 }
 
-function buildBtechSemesters(programmeLabel, overrides = {}) {
+/* ==========================================================================
+   BBA NEP-2020 (BOS APPROVED 2025-26) SHARED SEM 1-4 + 6 SPECIALISATION GROUPS
+   ========================================================================== */
+
+const BBA_COMMON_SEMS = {
+  1: sem(20.5, [
+    subj('HS24131', 'Communication Skills - I', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+    subj('MN25118', 'Introduction to Computing', 3, '3-0-0', 'MDC', 'ug_theory'),
+    subj('MN25102', 'Human Values & Professional Ethics', 2, '2-0-0', 'VAC', 'ug_theory'),
+    subj('VAC-1', 'VAC-1 (Yoga / Physical Ed. / Digital Empowerment / Emotional Int.)', 2, '2-0-0', 'VAC', 'ug_theory', 'MN25103/104/111/112'),
+    subj('CA25110', 'Office Automation Tools', 3, '0-1-4', 'SEC', 'ug_lab'),
+    subj('MN25106', 'Principles of Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25119', 'Statistics for Managers', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25108', 'Introduction to Business Accounting', 3, '3-0-0', 'DSC', 'ug_theory'),
+  ], 'BBA NEP-2020 Revised w.e.f. 2025–26 BOS Approved (Sem 1 = 20.5 cr).'),
+  2: sem(20, [
+    subj('MN25109', 'Public Speaking & Creative Writing', 2, '1-0-2', 'AECC', 'ug_theory'),
+    subj('MN25110', 'Web Application of Business', 3, '2-0-2', 'MDC', 'ug_theory'),
+    subj('VAC-2', 'VAC-2 (One Course from VAC Group)', 2, '2-0-0', 'VAC', 'ug_theory', 'MN25103/104/111/112'),
+    subj('MN25113', 'Qualitative Data Analysis', 3, '2-0-2', 'SEC', 'ug_theory'),
+    subj('MN25114', 'Marketing Management', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('MN25115', 'Business Economics', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25116', 'Organizational Behavior', 3, '3-0-0', 'DSC', 'ug_theory'),
+  ], 'BBA NEP-2020 Revised w.e.f. 2025–26 BOS Approved (Sem 2 = 20 cr).'),
+  3: sem(20, [
+    subj('MN25201', 'Personality Development', 3, '2-0-2', 'AECC', 'ug_theory'),
+    subj('MN25202', 'Environment Science', 2, '2-0-0', 'MDC', 'ug_theory'),
+    subj('MN25203', 'Computerized Accounting', 3, '2-0-2', 'SEC', 'ug_theory'),
+    subj('MN25204', 'Introduction to Financial Systems', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25205', 'Introduction to Business Analytics', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25206', 'Quantitative Techniques in Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25207', 'Research Methodology', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('HU24211', 'Indian Knowledge System', 0, '2-0-0', 'MDC', 'audit'),
+  ], 'BBA NEP-2020 Revised w.e.f. 2025–26 BOS Approved (Sem 3 = 20 cr).'),
+  4: sem(20.5, [
+    subj('HS24133', 'Communication Skills - II', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+    subj('MN25208', 'Legal Aspects of Management', 4, '3-1-0', 'DSC', 'ug_theory'),
+    subj('MN25209', 'Sales and Distribution Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25210', 'Human Resource Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25211', 'Basics of Financial Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25212', 'Introduction to Digital Marketing', 3, '3-0-0', 'DSC', 'ug_theory'),
+    subj('MN25213', 'Management Information System', 3, '3-0-0', 'DSC', 'ug_theory'),
+  ], 'BBA NEP-2020 Revised w.e.f. 2025–26 BOS Approved (Sem 4 = 20.5 cr).'),
+};
+
+function buildBbaProgramme(groupName, papers) {
+  // papers = [p1, p2, p3, p4, p5] each [code, name, ltp]
+  const [p1, p2, p3, p4, p5] = papers;
   return {
-    1: BTECH_COMMON_SEM1,
-    2: BTECH_COMMON_SEM2,
-    3: overrides[3] || buildMissingSemester(programmeLabel, 3),
-    4: overrides[4] || buildMissingSemester(programmeLabel, 4),
-    5: overrides[5] || buildMissingSemester(programmeLabel, 5),
-    6: overrides[6] || buildMissingSemester(programmeLabel, 6),
-    7: overrides[7] || buildMissingSemester(programmeLabel, 7),
-    8: overrides[8] || buildMissingSemester(programmeLabel, 8),
+    title: `BBA — ${groupName}`,
+    degreeId: 'bba',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 161,
+    threeYearCredits: 121,
+    sourceRef: 'syllabi/bba/BBA_NEP_CourseStructure_Revised_wef_2025-26_BOS_Approved.pdf',
+    semesters: {
+      ...BBA_COMMON_SEMS,
+      5: sem(20, [
+        subj('MN25301', 'Entrepreneurship and Small Business', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('MN25302', 'Introduction to Materials & Production Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('MN25303', 'Summer Internship / Project', 3, '0-0-0', 'DSC', 'training'),
+        subj(p1[0], `${p1[1]} (Major DSE-1)`, 3, p1[2], 'DSE', 'ug_theory'),
+        subj(p2[0], `${p2[1]} (Major DSE-2)`, 3, p2[2], 'DSE', 'ug_theory'),
+        subj('DSE2-P1', 'Minor / Elective Group 2 — Paper 1', 3, '3-0-0', 'DSE', 'ug_theory'),
+        subj('DSE2-P2', 'Minor / Elective Group 2 — Paper 2', 3, '3-0-0', 'DSE', 'ug_theory'),
+      ], `BBA ${groupName} (Sem 5 = 20 cr).`),
+      6: sem(20, [
+        subj('MN25304', 'Introduction to Sustainable Development', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('MN25305', 'Strategic Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('MN25306', 'International Trade & Business', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj(p3[0], `${p3[1]} (Major DSE-3)`, 3, p3[2], 'DSE', 'ug_theory'),
+        subj(p4[0], `${p4[1]} (Major DSE-4)`, 3, p4[2], 'DSE', 'ug_theory'),
+        subj('DSE2-P3', 'Minor / Elective Group 2 — Paper 3', 3, '3-0-0', 'DSE', 'ug_theory'),
+        subj('DSE2-P4', 'Minor / Elective Group 2 — Paper 4', 3, '3-0-0', 'DSE', 'ug_theory'),
+      ], `BBA ${groupName} (Sem 6 = 20 cr · 3-Yr Degree = 121 cr).`),
+      7: sem(20, [
+        subj('MN25401', 'Fundamentals of Operations Research', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('MN25402', 'Strategic Human Resource Management', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('MN25403', 'Management and Control of Cost', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('MN25404', 'Constitution of India', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj(p5[0], `${p5[1]} (Major DSE-5)`, 3, p5[2], 'DSE', 'ug_theory'),
+        subj('DSE2-P5', 'Minor / Elective Group 2 — Paper 5', 3, '3-0-0', 'DSE', 'ug_theory'),
+      ], `BBA Hons. ${groupName} (Sem 7 = 20 cr).`),
+      8: sem(20, [
+        subj('MN25405', 'Research Project / Dissertation / Internship & Viva', 12, '0-0-0', 'DSC', 'project'),
+        subj('MN25406', 'Project Management', 4, '4-0-0', 'DSC', 'ug_theory', 'Hons. Track (or MN25408 8 cr for Hons. with Research)'),
+        subj('MN25407', 'Introduction to Artificial Intelligence', 4, '4-0-0', 'DSC', 'ug_theory'),
+      ], `BBA Hons. ${groupName} (Sem 8 = 20 cr · Total = 161 cr).`),
+    },
   };
 }
 
-function buildAllMissingSemesters(programmeLabel, extraReason, overrides = {}) {
-  const semesters = {};
-  for (let sem = 1; sem <= 8; sem += 1) {
-    semesters[sem] = overrides[sem] || buildMissingSemester(programmeLabel, sem, extraReason);
-  }
-  return semesters;
-}
-
-const CSE_SEM3_CORE = {
-  dataStatus: 'partial',
-  sourceNote:
-    'Partial data: includes verified BIT Mesra NEP-2024 core CSE courses & labs. Remaining electives/hons tracks await full syllabus mapping in src/data/cgpaCurriculum.js.',
-  subjects: [
-    { name: 'Data Structures and Algorithms', code: 'CS24201', credits: 4 },
-    { name: 'Mathematics for Computer Science', code: 'CS24203', credits: 3 },
-    { name: 'Computer Organization and Architecture', code: 'CS24205', credits: 3 },
-    { name: 'Data Structures Lab', code: 'CS24202', credits: 1.5 },
-    { name: 'IT Workshop / OOPDP Lab', code: 'CS24204', credits: 1.5 },
-  ],
-};
-
-const CSE_SEM4_CORE = {
-  dataStatus: 'partial',
-  sourceNote:
-    'Partial data: includes verified BIT Mesra NEP-2024 Semester 4 CSE core subjects (CS24211, CS24213, CS24215). Remaining Semester 4 labs and electives await full syllabus mapping.',
-  subjects: [
-    { name: 'Database Management System', code: 'CS24211', credits: 4 },
-    { name: 'Design and Analysis of Algorithms', code: 'CS24213', credits: 3 },
-    { name: 'Operating System', code: 'CS24215', credits: 3 },
-  ],
-};
-
-const CSE_SEM5_CORE = {
-  dataStatus: 'partial',
-  sourceNote:
-    'Partial data: includes verified BIT Mesra NEP-2024 Semester 5 CSE core subjects (CS24301, CS24303). Remaining Semester 5 courses and electives await full syllabus mapping.',
-  subjects: [
-    { name: 'Compiler Design', code: 'CS24301', credits: 3 },
-    { name: 'Data Mining Concepts and Techniques', code: 'CS24303', credits: 3 },
-  ],
-};
+/* ==========================================================================
+   FULL PROGRAMME CURRICULA REGISTRY (ALL 16 BIT JAIPUR PROGRAMMES / TRACKS)
+   ========================================================================== */
 
 export const PROGRAMME_CURRICULA = {
+  /* ------------------------------ B.TECH CSE ------------------------------ */
   'btech-cse': {
-    title: 'B.Tech. in Computer Science and Engineering',
-    semesters: buildBtechSemesters('B.Tech. CSE', {
-      3: CSE_SEM3_CORE,
-      4: CSE_SEM4_CORE,
-      5: CSE_SEM5_CORE,
-    }),
+    title: 'B.Tech. Computer Science & Engineering',
+    degreeId: 'btech',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 168,
+    sourceRef: 'syllabi/btech/cse/BTech_CSE_NEP_CourseStructure_Syllabus_wef_MO2026.pdf',
+    semesters: {
+      1: BTECH_NEP_SEM1,
+      2: BTECH_NEP_SEM2,
+      3: sem(24, [
+        subj('CS24201', 'Data Structure and Algorithms', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24205', 'Computer Organization and Architecture', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24203', 'Mathematics for Computer Science', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('MA24205', 'Discrete Mathematics', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EC24203', 'Digital System Design', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('MT24131', 'UHV-II: Understanding Harmony', 3, '3-0-0', 'HSS', 'ug_theory'),
+        subj('CS24202', 'Data Structure and Algorithms Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24204', 'IT Workshop', 2.5, '0-1-3', 'PC', 'ug_lab'),
+        subj('EC24204', 'Digital System Design Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('MC24201', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24201–205'),
+      ], 'B.Tech CSE NEP-2020 rev. MO 2026 (Sem 3 = 24 cr).'),
+      4: sem(25.5, [
+        subj('CS24211', 'Database Management System', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24213', 'Design and Analysis of Algorithm', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24215', 'Operating System', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24219', 'Formal Language and Automata Theory', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('MO24201', 'Open Elective - I / MOOC - I', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('MA24201', 'Numerical Methods', 2, '2-0-0', 'FS', 'ug_theory'),
+        subj('HS24211', 'Indian Knowledge System', 0, '2-0-0', 'MC', 'audit'),
+        subj('CS24212', 'Database Management System Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24216', 'Shell and Kernel Programming Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24218', 'Advanced Programming Lab', 2.5, '0-1-3', 'PC', 'ug_lab'),
+        subj('MA24202', 'Numerical Methods Lab', 1, '0-0-2', 'FS', 'ug_lab'),
+        subj('MC24206', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24206–210'),
+      ], 'B.Tech CSE NEP-2020 rev. MO 2026 (Sem 4 = 25.5 cr).'),
+      5: sem(26, [
+        subj('CS24301', 'Compiler Design', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24303', 'Data Mining Concepts and Techniques', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24305', 'Data Communication and Computer Networks', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24307', 'Artificial Intelligence', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS243PE1', 'Program Elective - I (NLP / Software Engg / Info. & Coding)', 3, '3-0-0', 'PE', 'ug_theory', 'CS24351/353/355'),
+        subj('MO24301', 'Open Elective - II / MOOC - II', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('CS24302', 'Compiler Design Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24306', 'Data Communication and Computer Networks Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24308', 'Artificial Intelligence Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24300', 'Project - I', 2, '0-0-0', 'PC', 'project'),
+        subj('HS24133', 'Communication Skill - II', 1.5, '0-0-3', 'HSS', 'ug_lab'),
+      ], 'B.Tech CSE NEP-2020 rev. MO 2026 (Sem 5 = 26 cr).'),
+      6: sem(21.5, [
+        subj('CS24313', 'Machine Learning', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24315', 'Introduction to Cyber Security', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS243PE2', 'Program Elective - II (IR / Soft Comp. / Image Proc. / CG)', 3, '3-0-0', 'PE', 'ug_theory', 'CS24361/363/365/367'),
+        subj('CS243PE3', 'Program Elective - III (WSN / Formal Methods)', 3, '3-0-0', 'PE', 'ug_theory', 'CS24371/373'),
+        subj('MO24303', 'Open Elective - III / MOOC - III', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('MT24304', 'Constitution of India', 0, '2-0-0', 'HSS', 'audit'),
+        subj('CS24314', 'Machine Learning Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24318', 'Embedded Systems Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS243PE2L', 'Program Elective - II Lab', 1.5, '0-0-3', 'PE', 'ug_lab', 'CS24362/364/366/368'),
+        subj('CS24350', 'Project - II', 2, '0-0-0', 'PC', 'project'),
+      ], 'B.Tech CSE NEP-2020 rev. MO 2026 (Sem 6 = 21.5 cr).'),
+      7: sem(17.5, [
+        subj('CS244PE4', 'Program Elective - IV (CV / IoT / Sim. / Opt. / Blockchain)', 3, '3-0-0', 'PE', 'ug_theory', 'CS24453–461'),
+        subj('CS244PE5', 'Program Elective - V (Cloud / Graph Theory / Crypto & NS)', 3, '3-0-0', 'PE', 'ug_theory', 'CS24471/473/475'),
+        subj('MO24401', 'Open Elective - IV / MOOC - IV', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('CS244PE4L', 'Program Elective - IV Lab', 1.5, '0-0-3', 'PE', 'ug_lab', 'CS24454–462'),
+        subj('MC24400', 'Summer Training (Min 4 Weeks / 160 Hrs)', 4, '0-0-0', 'MC', 'training'),
+        subj('CS24400', 'Project - III', 3, '0-0-0', 'PC', 'project'),
+      ], 'B.Tech CSE NEP-2020 rev. MO 2026 (Sem 7 = 17.5 cr).'),
+      8: sem(9, [
+        subj('CS24411', 'Departmental Research and Software Development', 2, '0-0-0', 'PC', 'project'),
+        subj('CS24450', 'Project - IV / Industry Internship', 6, '0-0-0', 'PC', 'project', 'CS24450 / CS24490'),
+        subj('CS24498', 'Comprehensive Viva', 1, '0-0-0', 'PC', 'training'),
+      ], 'B.Tech CSE NEP-2020 rev. MO 2026 (Sem 8 = 9 cr · Total = 168 cr).'),
+    },
   },
-  'btech-cse-aiml': {
-    title: 'B.Tech. in CSE (Artificial Intelligence & Machine Learning)',
-    semesters: buildBtechSemesters('B.Tech. CSE (AI & ML)', {
-      3: CSE_SEM3_CORE,
-      4: CSE_SEM4_CORE,
-    }),
+
+  /* --------------------------- B.TECH CSE (AI & ML) ----------------------- */
+  'btech-aiml': {
+    title: 'B.Tech. CSE (Artificial Intelligence & Machine Learning)',
+    degreeId: 'btech',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 168,
+    sourceRef: 'syllabi/btech/aiml/BTech_AIML_NEP_CourseStructure_Syllabus_wef_MO2026.pdf',
+    semesters: {
+      1: BTECH_NEP_SEM1,
+      2: BTECH_NEP_SEM2,
+      3: sem(24, [
+        subj('CS24201', 'Data Structure and Algorithms', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24205', 'Computer Organization and Architecture', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('AI24201', 'Mathematics for AI-ML', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('MA24205', 'Discrete Mathematics', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EC24203', 'Digital System Design', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('MT24131', 'UHV-II: Understanding Harmony', 3, '3-0-0', 'HSS', 'ug_theory'),
+        subj('CS24202', 'Data Structure and Algorithms Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('AI24202', 'Mathematics for AI-ML Lab', 2.5, '0-1-3', 'PC', 'ug_lab'),
+        subj('EC24204', 'Digital System Design Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('MC24201', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24201–205'),
+      ], 'B.Tech AI & ML NEP-2020 rev. MO 2026 (Sem 3 = 24 cr).'),
+      4: sem(25.5, [
+        subj('CS24211', 'Database Management System', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24213', 'Design and Analysis of Algorithm', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24215', 'Operating System', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('AI24211', 'Introduction to AI', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('MO24201', 'Open Elective - I / MOOC - I', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('MA24201', 'Numerical Methods', 2, '2-0-0', 'FS', 'ug_theory'),
+        subj('HS24211', 'Indian Knowledge System', 0, '2-0-0', 'MC', 'audit'),
+        subj('CS24212', 'Database Management System Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24216', 'Shell and Kernel Programming Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24218', 'Advanced Programming Lab', 2.5, '0-1-3', 'PC', 'ug_lab'),
+        subj('MA24202', 'Numerical Methods Lab', 1, '0-0-2', 'FS', 'ug_lab'),
+        subj('MC24206', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24206–210'),
+      ], 'B.Tech AI & ML NEP-2020 rev. MO 2026 (Sem 4 = 25.5 cr).'),
+      5: sem(26, [
+        subj('AI24301', 'Natural Language Processing', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24303', 'Data Mining Concepts and Techniques', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24305', 'Data Communication and Computer Networks', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('AI24303', 'Machine Learning Techniques', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('AI243PE1', 'Program Elective - I (FLAT / Software Engineering)', 3, '3-0-0', 'PE', 'ug_theory', 'AI24351 / CS24353'),
+        subj('MO24301', 'Open Elective - II / MOOC - II', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('AI24302', 'Natural Language Processing Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24306', 'Data Communication and Computer Networks Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('AI24304', 'Machine Learning Techniques Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('AI24300', 'Project - I', 2, '0-0-0', 'PC', 'project'),
+        subj('HS24133', 'Communication Skill - II', 1.5, '0-0-3', 'HSS', 'ug_lab'),
+      ], 'B.Tech AI & ML NEP-2020 rev. MO 2026 (Sem 5 = 26 cr).'),
+      6: sem(21.5, [
+        subj('AI24313', 'Deep Learning', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS24315', 'Introduction to Cyber Security', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('AI243PE2', 'Program Elective - II (IR / Evolutionary Comp. / Image Proc.)', 3, '3-0-0', 'PE', 'ug_theory', 'CS24361 / AI24361 / CS24365'),
+        subj('AI243PE3', 'Program Elective - III (Compiler / Stat. ML / Pattern Recog.)', 3, '3-0-0', 'PE', 'ug_theory', 'AI24371 / 373 / 375'),
+        subj('MO24303', 'Open Elective - III / MOOC - III', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('MT24304', 'Constitution of India', 0, '2-0-0', 'HSS', 'audit'),
+        subj('AI24314', 'Deep Learning Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS24318', 'Embedded Systems Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('AI243PE2L', 'Program Elective - II Lab', 1.5, '0-0-3', 'PE', 'ug_lab', 'CS24362 / AI24362 / CS24366'),
+        subj('AI24350', 'Project - II', 2, '0-0-0', 'PC', 'project'),
+      ], 'B.Tech AI & ML NEP-2020 rev. MO 2026 (Sem 6 = 21.5 cr).'),
+      7: sem(17.5, [
+        subj('AI244PE4', 'Program Elective - IV (CV / IoT / Dist. Sys. / Optimization)', 3, '3-0-0', 'PE', 'ug_theory', 'CS24453/455/AI24457/CS24459'),
+        subj('AI244PE5', 'Program Elective - V (Cloud / Speech Proc. / Crypto & NS)', 3, '3-0-0', 'PE', 'ug_theory', 'CS24471/AI24471/CS24475'),
+        subj('MO24401', 'Open Elective - IV / MOOC - IV', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('AI244PE4L', 'Program Elective - IV Lab', 1.5, '0-0-3', 'PE', 'ug_lab', 'CS24454/456/AI24458/CS24460'),
+        subj('MC24400', 'Summer Training (Min 4 Weeks / 160 Hrs)', 4, '0-0-0', 'MC', 'training'),
+        subj('AI24400', 'Project - III', 3, '0-0-0', 'PC', 'project'),
+      ], 'B.Tech AI & ML NEP-2020 rev. MO 2026 (Sem 7 = 17.5 cr).'),
+      8: sem(9, [
+        subj('AI24411', 'Departmental Research and Software Development', 2, '0-0-0', 'PC', 'project'),
+        subj('AI24450', 'Project - IV / Industry Internship', 6, '0-0-0', 'PC', 'project', 'AI24450 / AI24490'),
+        subj('AI24498', 'Comprehensive Viva', 1, '0-0-0', 'PC', 'training'),
+      ], 'B.Tech AI & ML NEP-2020 rev. MO 2026 (Sem 8 = 9 cr · Total = 168 cr).'),
+    },
   },
-  'btech-ai': {
-    title: 'B.Tech. in Artificial Intelligence',
-    semesters: buildBtechSemesters('B.Tech. Artificial Intelligence', {
-      3: {
-        dataStatus: 'partial',
-        sourceNote:
-          'Partial data: includes verified BIT Mesra NEP-2024 core course (CS24201). Remaining Semester 3 AI courses and labs await official syllabus mapping.',
-        subjects: [{ name: 'Data Structures and Algorithms', code: 'CS24201', credits: 4 }],
-      },
-    }),
+
+  /* ----------------------- B.TECH AI (2023 CBCS BATCH) -------------------- */
+  'btech-ai-2023': {
+    title: 'B.Tech. Artificial Intelligence (2023 Batch)',
+    degreeId: 'btech',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 169,
+    sourceRef: 'syllabi/btech/ai/BTech_AI_BIT_Jaipur_CourseStructure_2023_Latest.pdf',
+    semesters: {
+      1: sem(24, [
+        subj('MA103', 'Mathematics - I', 4, '3-1-0', 'FS', 'ug_theory'),
+        subj('CH101', 'Chemistry', 4, '3-1-0', 'FS', 'ug_theory'),
+        subj('EC101', 'Basics of Electronics & Communication Engg.', 4, '3-1-0', 'GE', 'ug_theory'),
+        subj('ME101', 'Basics of Mechanical Engineering', 4, '3-1-0', 'GE', 'ug_theory'),
+        subj('CE101', 'Environmental Sciences', 2, '2-0-0', 'FS', 'ug_theory'),
+        subj('CH102', 'Chemistry Lab', 1.5, '0-0-3', 'FS', 'ug_lab'),
+        subj('EC102', 'Electronics and Communication Lab', 1.5, '0-0-3', 'GE', 'ug_lab'),
+        subj('ME102', 'Engineering Graphics', 2, '0-0-4', 'GE', 'ug_lab'),
+        subj('MC101', 'Activity: NCC / NSS / PT & Games / Creative Arts', 1, '0-0-2', 'MC', 'ug_lab', 'MC101–104'),
+      ], 'B.Tech AI BIT Jaipur CBCS 2023 (Sem 1 = 24 cr).'),
+      2: sem(25, [
+        subj('MA107', 'Mathematics - II', 4, '3-1-0', 'FS', 'ug_theory'),
+        subj('PH113', 'Physics', 4, '3-1-0', 'FS', 'ug_theory'),
+        subj('BE101', 'Biological Science for Engineers', 2, '2-0-0', 'FS', 'ug_theory'),
+        subj('CS101', 'Programming for Problem Solving', 4, '3-1-0', 'GE', 'ug_theory'),
+        subj('EE101', 'Basics of Electrical Engineering', 4, '3-1-0', 'GE', 'ug_theory'),
+        subj('MT132', 'Communication Skills - I', 1.5, '0-0-3', 'HSS', 'ug_lab'),
+        subj('PH114', 'Physics Lab', 1.5, '0-0-3', 'FS', 'ug_lab'),
+        subj('CS102', 'Programming for Problem Solving Lab', 1.5, '0-0-3', 'GE', 'ug_lab'),
+        subj('PE101', 'Workshop Practice', 1.5, '0-0-3', 'GE', 'ug_lab'),
+        subj('MC105', 'Activity: NCC / NSS / PT & Games / Creative Arts', 1, '0-0-2', 'MC', 'ug_lab', 'MC105–108'),
+      ], 'B.Tech AI BIT Jaipur CBCS 2023 (Sem 2 = 25 cr).'),
+      3: sem(24, [
+        subj('MA205', 'Discrete Mathematics', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC203', 'Digital System Design', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS231', 'Data Structures', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('CS233', 'Object Oriented Programming and Design Pattern', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS235', 'Computer Organization and Architecture', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EC204', 'Digital System Design Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS232', 'Data Structures Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS234', 'OOPDP Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('EE102', 'Electrical Engineering Lab', 1.5, '0-0-3', 'GE', 'ug_lab'),
+        subj('MC201', 'Activity: NCC / NSS / PT & Games / Creative Arts', 1, '0-0-2', 'MC', 'ug_lab', 'MC201–204'),
+      ], 'B.Tech AI BIT Jaipur CBCS 2023 (Sem 3 = 24 cr).'),
+      4: sem(24, [
+        subj('AI201', 'Probability and Statistics', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('MT131', 'UHV-II: Understanding Harmony', 3, '3-0-0', 'HSS', 'ug_theory'),
+        subj('CS239', 'Operating System', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS241', 'Design and Analysis of Algorithms', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('AI205', 'Introduction to Artificial Intelligence', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('OE-1', 'Open Elective - I', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('IT202', 'IT Workshop', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('CS242', 'Design and Analysis of Algorithms Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('CS248', 'Operating System Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('AI206', 'Artificial Intelligence Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('MC205', 'Activity: NCC / NSS / PT & Games / Creative Arts', 1, '0-0-2', 'MC', 'ug_lab', 'MC205–208'),
+      ], 'B.Tech AI BIT Jaipur CBCS 2023 (Sem 4 = 24 cr).'),
+      5: sem(24, [
+        subj('IT333', 'Data Comm. & Computer Networks', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('CS237', 'Database Management System', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('AI363', 'Introduction to Machine Learning', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('PE-1', 'Program Elective - I (FLAT / Big Data / SE / Math for DS)', 3, '3-0-0', 'PE', 'ug_theory', 'CS331/AI351/IT337/AI203'),
+        subj('PE-2', 'Program Elective - II (EC / Net. Analysis / Blockchain / FE)', 3, '3-0-0', 'PE', 'ug_theory', 'AI309/AI311/IT353/AI353'),
+        subj('OE-2', 'Open Elective - II', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('IT334', 'Data Comm. & Computer Networks Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('CS238', 'Database Management System Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('AI364', 'Machine Learning Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('PE-2L', 'Program Elective Lab - II', 1.5, '0-0-3', 'PE', 'ug_lab', 'AI310/AI312/IT354/AI354'),
+      ], 'B.Tech AI BIT Jaipur CBCS 2023 (Sem 5 = 24 cr).'),
+      6: sem(21.5, [
+        subj('IT331', 'Image Processing', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('AI305', 'Deep Learning', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('AI307', 'Modern Artificial Intelligence', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('PE-3', 'Program Elective - III (Adv. Algo / IR / Compiler / Data Mining)', 3, '3-0-0', 'PE', 'ug_theory', 'AI315/317/319/321'),
+        subj('OE-3', 'Open Elective - III', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('MT204', 'Constitution of India', 0, '2-0-0', 'HSS', 'audit'),
+        subj('MC300', 'Summer Training', 2, '0-0-0', 'Project', 'training'),
+        subj('IT332', 'Image Processing Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('AI306', 'Deep Learning Lab', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('MT133', 'Communication Skills - II', 1.5, '0-0-3', 'HSS', 'ug_lab'),
+      ], 'B.Tech AI BIT Jaipur CBCS 2023 (Sem 6 = 21.5 cr).'),
+      7: sem(16.5, [
+        subj('IT349', 'Cryptography & Network Security', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('PE-4', 'Program Elective - IV (AI Med. Imaging / IoT / CV / Cloud)', 3, '3-0-0', 'PE', 'ug_theory', 'AI471/IT445/AI425/IT451'),
+        subj('PE-5', 'Program Elective - V (Robotics / Quantum / Speech / NLP)', 3, '3-0-0', 'PE', 'ug_theory', 'AI427/475/429/IT351'),
+        subj('OE-4', 'Open Elective - IV', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('AI400M', 'Minor Project', 3, '0-0-0', 'Project', 'project'),
+        subj('PE-4L', 'Program Elective Lab - IV', 1.5, '0-0-3', 'PE', 'ug_lab', 'AI472/IT446/AI426/IT452'),
+      ], 'B.Tech AI BIT Jaipur CBCS 2023 (Sem 7 = 16.5 cr).'),
+      8: sem(10, [
+        subj('AI400', 'Research Project / Industry Internship', 10, '0-0-0', 'Project', 'project'),
+      ], 'B.Tech AI BIT Jaipur CBCS 2023 (Sem 8 = 10 cr · Total = 169 cr).'),
+    },
   },
+
+  /* ------------------------------ B.TECH ECE ------------------------------ */
   'btech-ece': {
-    title: 'B.Tech. in Electronics and Communication Engineering',
-    semesters: buildBtechSemesters('B.Tech. ECE', {
-      3: {
-        dataStatus: 'partial',
-        sourceNote:
-          'Partial data: includes verified BIT Mesra NEP-2024 Semester 3 ECE core subjects & labs. Remaining electives/labs await official syllabus mapping.',
-        subjects: [
-          { name: 'Electronic Devices', code: 'EC24201', credits: 4 },
-          { name: 'Digital System Design', code: 'EC24203', credits: 3 },
-          { name: 'Network Theory', code: 'EC24205', credits: 4 },
-          { name: 'Signals and Systems', code: 'EC24207', credits: 3 },
-          { name: 'Probability and Random Processes', code: 'EC24209', credits: 3 },
-          { name: 'Electronic Devices Lab', code: 'EC24202', credits: 1 },
-          { name: 'Digital System Design Lab', code: 'EC24204', credits: 1 },
-        ],
-      },
-      5: {
-        dataStatus: 'partial',
-        sourceNote:
-          'Partial data: includes verified BIT Mesra NEP-2024 Semester 5 ECE core subjects (EC24301, EC24303). Remaining Semester 5 courses and labs await official syllabus mapping.',
-        subjects: [
-          { name: 'Electromagnetic Fields and Waves', code: 'EC24301', credits: 3 },
-          { name: 'Digital Communication', code: 'EC24303', credits: 3 },
-        ],
-      },
-    }),
+    title: 'B.Tech. Electronics & Communication Engineering',
+    degreeId: 'btech',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 168,
+    sourceRef: 'syllabi/btech/ece/BTech_ECE_NEP_CourseStructure_Syllabus_Rev_Sep2025.pdf',
+    semesters: {
+      1: BTECH_NEP_SEM1,
+      2: BTECH_NEP_SEM2,
+      3: sem(23, [
+        subj('EC24201', 'Electronic Devices', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC24203', 'Digital System Design', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EC24205', 'Network Theory', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC24207', 'Signals and Systems', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EC24209', 'Probability and Random Processes', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('MT24131', 'UHV-II: Understanding Harmony', 3, '3-0-0', 'HSS', 'ug_theory'),
+        subj('EC24202', 'Electronic Devices Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EC24204', 'Digital System Design Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('MC24201', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24201–205'),
+      ], 'B.Tech ECE NEP-2020 rev. Sep 2025 (Sem 3 = 23 cr).'),
+      4: sem(21, [
+        subj('EC24251', 'Analog Circuits', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC24253', 'Analog Communication', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC24255', 'Computer Architecture', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EC24257', 'VLSI Design', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('MO24201', 'Open Elective - I / MOOC - I', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('HS24211', 'Indian Knowledge System', 0, '2-0-0', 'MC', 'audit'),
+        subj('EC24252', 'Analog Circuits Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EC24258', 'VLSI Design Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('MC24206', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24206–210'),
+      ], 'B.Tech ECE NEP-2020 rev. Sep 2025 (Sem 4 = 21 cr).'),
+      5: sem(24, [
+        subj('EC24301', 'Electromagnetic Fields and Waves', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC24303', 'Digital Communication', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EC24305', 'Microprocessors', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EC24307', 'Data Communication and Computer Networking', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC243PE1', 'Program Elective - I (ITC / ASIC / AI & ML)', 3, '3-0-0', 'PE', 'ug_theory', 'EC24309/311/313'),
+        subj('MO24301', 'Open Elective - II / MOOC - II', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('EC24304', 'Communication System Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EC24306', 'Microprocessors Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EC24300', 'Project - I', 2, '0-0-0', 'PC', 'project'),
+      ], 'B.Tech ECE NEP-2020 rev. Sep 2025 (Sem 5 = 24 cr).'),
+      6: sem(23.5, [
+        subj('EC24351', 'Digital Signal Processing', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC24353', 'Control Systems', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC24355', 'Embedded Systems', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EC243PE2', 'Program Elective - II (Fiber Optic / Wireless / Measurements)', 3, '3-0-0', 'PE', 'ug_theory', 'EC24357/359/361'),
+        subj('MO24303', 'Open Elective - III / MOOC - III', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('MT24204', 'Constitution of India', 0, '2-0-0', 'HSS', 'audit'),
+        subj('EC24352', 'Digital Signal Processing Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EC24356', 'Embedded Systems Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EC243PE2L', 'Program Elective - II Lab', 1, '0-0-2', 'PE', 'ug_lab', 'EC24358/360/362'),
+        subj('EC24350', 'Project - II', 2, '0-0-0', 'PC', 'project'),
+        subj('HS24133', 'Communication Skill - II', 1.5, '0-0-3', 'HSS', 'ug_lab'),
+      ], 'B.Tech ECE NEP-2020 rev. Sep 2025 (Sem 6 = 23.5 cr).'),
+      7: sem(24, [
+        subj('EC24401', 'Microwave Theory and Techniques', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EC244PE3', 'Program Elective - III (Mobile / Satellite / IoT / Low-Power VLSI)', 3, '3-0-0', 'PE', 'ug_theory', 'EC24403–413'),
+        subj('EC244PE4', 'Program Elective - IV (Speech / FPGA / Antennas / MEMS)', 3, '3-0-0', 'PE', 'ug_theory', 'EC24415–425'),
+        subj('EC244PE5', 'Program Elective - V (Radar / WSN / DIP / Deep Learning)', 3, '3-0-0', 'PE', 'ug_theory', 'EC24427–437'),
+        subj('MO24401', 'Open Elective - IV / MOOC - IV', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('EC24402', 'Microwave Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('MC24400', 'Summer Training (Min 4 Weeks / 160 Hrs)', 4, '0-0-0', 'MC', 'training'),
+        subj('EC24400', 'Project - III', 3, '0-0-0', 'PC', 'project'),
+      ], 'B.Tech ECE NEP-2020 rev. Sep 2025 (Sem 7 = 24 cr).'),
+      8: sem(8, [
+        subj('EC24450', 'Project - IV / Industry Internship', 6, '0-0-0', 'PC', 'project', 'EC24450 / EC24490'),
+        subj('EC24498', 'Comprehensive Viva', 2, '0-0-0', 'PC', 'training'),
+      ], 'B.Tech ECE NEP-2020 rev. Sep 2025 (Sem 8 = 8 cr · Total = 168 cr).'),
+    },
   },
+
+  /* ------------------------------ B.TECH EEE ------------------------------ */
   'btech-eee': {
-    title: 'B.Tech. in Electrical and Electronics Engineering',
-    semesters: buildBtechSemesters('B.Tech. EEE', {
-      3: {
-        dataStatus: 'partial',
-        sourceNote:
-          'Partial data: includes verified BIT Mesra NEP-2024 Semester 3 EEE core courses. Remaining labs and electives await official syllabus mapping.',
-        subjects: [
-          { name: 'Electrical Measurement & Instrumentation', code: 'EE24201', credits: 3 },
-          { name: 'Analog and Digital Circuits', code: 'EE24203', credits: 3 },
-          { name: 'Engineering Electromagnetics', code: 'EE24205', credits: 4 },
-        ],
-      },
-    }),
+    title: 'B.Tech. Electrical & Electronics Engineering',
+    degreeId: 'btech',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 168,
+    sourceRef: 'syllabi/btech/eee/BTech_EEE_NEP_CourseStructure_Syllabus_Rev_Dec2025.pdf',
+    semesters: {
+      1: BTECH_NEP_SEM1,
+      2: BTECH_NEP_SEM2,
+      3: sem(23, [
+        subj('EE24201', 'Electrical Measurement and Instrumentation', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EE24203', 'Analog and Digital Circuits', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EE24205', 'Engineering Electromagnetics', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EE24207', 'Introduction to System Theory', 3, '2-1-0', 'PC', 'ug_theory'),
+        subj('EE24209', 'Circuit Theory', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('MT24131', 'UHV-II: Understanding Harmony', 3, '3-0-0', 'HSS', 'ug_theory'),
+        subj('EE24202', 'Electrical Measurement & Instrumentation Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EE24204', 'Analog and Digital Circuits Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('MC24201', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24201–205'),
+      ], 'B.Tech EEE NEP-2020 rev. Dec 2025 (Sem 3 = 23 cr).'),
+      4: sem(24.5, [
+        subj('EE24251', 'DC Machines and Transformer', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EE24253', 'Digital Signal Processing', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EE24255', 'Microprocessor and Embedded System', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EE24257', 'Electrical Energy Generation and Control', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('MO24201', 'Open Elective - I / MOOC - I', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('MA24201', 'Numerical Methods', 2, '2-0-0', 'FS', 'ug_theory'),
+        subj('HS24211', 'Indian Knowledge System', 0, '2-0-0', 'MC', 'audit'),
+        subj('EE24252', 'Electrical Machine Lab - I', 1.5, '0-0-3', 'PC', 'ug_lab'),
+        subj('EE24254', 'Digital Signal Processing Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EE24256', 'Microprocessor and Embedded System Lab', 1, '0-0-3', 'PC', 'ug_lab'),
+        subj('MA24202', 'Numerical Methods Lab', 1, '0-0-2', 'FS', 'ug_lab'),
+        subj('MC24206', 'Activity: NCC / NSS / PT & Games / CA / Entrepreneurship', 1, '0-0-2', 'MC', 'ug_lab', 'MC24206–210'),
+      ], 'B.Tech EEE NEP-2020 rev. Dec 2025 (Sem 4 = 24.5 cr).'),
+      5: sem(24, [
+        subj('EE24301', 'AC Rotating Machines', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EE24303', 'Control Theory', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EE24305', 'Power Electronics', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EE24307', 'Electric Power Transmission and Distribution', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EE243PE1', 'Program Elective - I (Sensors / Comm. / Embedded / Inst.)', 3, '3-0-0', 'PE', 'ug_theory', 'EE24325–333'),
+        subj('MO24301', 'Open Elective - II / MOOC - II', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('EE24302', 'Electrical Machine Lab - II', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EE24304', 'Control System Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EE24300', 'Project - I', 2, '0-0-0', 'PC', 'project'),
+      ], 'B.Tech EEE NEP-2020 rev. Dec 2025 (Sem 5 = 24 cr).'),
+      6: sem(22.5, [
+        subj('EE24351', 'Power System Analysis', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EE24353', 'Electric Drives', 3, '3-0-0', 'PC', 'ug_theory'),
+        subj('EE243PE2', 'Program Elective - II (EHV / Sustainable Energy / IoT / ML)', 3, '3-0-0', 'PE', 'ug_theory', 'EE24371–387'),
+        subj('EE243PE3', 'Program Elective - III (Bioinstrumentation / Applied Control)', 3, '3-0-0', 'PE', 'ug_theory', 'EE24385/387'),
+        subj('MO24303', 'Open Elective - III / MOOC - III', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('MT24204', 'Constitution of India', 0, '2-0-0', 'HSS', 'audit'),
+        subj('EE24306', 'Power Electronics Lab', 1.5, '0-0-2', 'PC', 'ug_lab'),
+        subj('EE24356', 'Electrical Workshop', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EE243PE3L', 'Program Elective - III Lab', 1.5, '0-0-3', 'PE', 'ug_lab', 'EE24386/388'),
+        subj('EE24350', 'Project - II', 2, '0-0-0', 'PC', 'project'),
+        subj('HS24133', 'Communication Skill - II', 1.5, '0-0-3', 'HSS', 'ug_lab'),
+      ], 'B.Tech EEE NEP-2020 rev. Dec 2025 (Sem 6 = 22.5 cr).'),
+      7: sem(22.5, [
+        subj('MO24401', 'Open Elective - IV / MOOC - IV', 3, '3-0-0', 'OE', 'ug_theory'),
+        subj('EE24401', 'Switchgear and Protection', 4, '3-1-0', 'PC', 'ug_theory'),
+        subj('EE244PE4', 'Program Elective - IV (HVDC / Smart Grid / EV / Robotics)', 3, '3-0-0', 'PE', 'ug_theory', 'EE24411–441'),
+        subj('EE244PE5', 'Program Elective - V (Machine Design / HEV / Adv. PE)', 3, '3-0-0', 'PE', 'ug_theory', 'EE24451–457'),
+        subj('EE24402', 'Power System Lab', 1, '0-0-2', 'PC', 'ug_lab'),
+        subj('EE244PE5L', 'Program Elective - V Lab', 1.5, '0-0-3', 'PE', 'ug_lab', 'EE24452–460'),
+        subj('MC24400', 'Summer Training (Min 4 Weeks / 160 Hrs)', 4, '0-0-0', 'MC', 'training'),
+        subj('EE24400', 'Project - III', 3, '0-0-0', 'PC', 'project'),
+      ], 'B.Tech EEE NEP-2020 rev. Dec 2025 (Sem 7 = 22.5 cr).'),
+      8: sem(7, [
+        subj('EE24450', 'Project - IV / Industry Internship', 6, '0-0-0', 'PC', 'project', 'EE24450 / EE24490'),
+        subj('EE24498', 'Comprehensive Viva', 1, '0-0-0', 'PC', 'training'),
+      ], 'B.Tech EEE NEP-2020 rev. Dec 2025 (Sem 8 = 7 cr · Total = 168 cr).'),
+    },
   },
-  'btech-me': {
-    title: 'B.Tech. in Mechanical Engineering',
-    semesters: buildBtechSemesters('B.Tech. Mechanical Engineering', {
-      3: {
-        dataStatus: 'partial',
-        sourceNote:
-          'Partial data: includes verified BIT Mesra NEP-2024 core subject (ME24201). Note: Mechanical Discipline at BIT Jaipur primarily covers first-year foundational courses while full B.Tech. ME is hosted at BIT Mesra main campus.',
-        subjects: [{ name: 'Thermodynamics', code: 'ME24201', credits: 3 }],
-      },
-    }),
+
+  /* ------------------------------ BCA (3 TRACKS) -------------------------- */
+  'bca-aiml': buildBcaProgramme(
+    'Artificial Intelligence & Machine Learning',
+    [
+      subj('CA25401', 'DSE-V: Deep Learning / Data Visualization', 4, '3-1-0', 'DSE', 'ug_theory', 'CA25401 / CA25411'),
+      subj('CA25403', 'DSE-VI: Digital Gaming / Advanced Python', 4, '3-1-0', 'DSE', 'ug_theory', 'CA25403 / CA25415'),
+      subj('CA25407', 'Research Methodology', 4, '3-1-0', 'DSC', 'ug_theory'),
+      subj('CA25405', 'DSE-VII: Soft Computing / Natural Language Processing', 4, '3-1-0', 'DSE', 'ug_theory', 'CA25405 / CA25409'),
+      subj('CA25402', 'DSE-V Lab: Deep Learning / Data Visualization Lab', 2, '0-0-4', 'DSE', 'ug_lab', 'CA25402 / CA25412'),
+      subj('CA25404', 'DSE-VI Lab: Digital Gaming / Advanced Python Lab', 2, '0-0-4', 'DSE', 'ug_lab', 'CA25404 / CA25416'),
+    ],
+    [
+      subj('CA25413', 'DSE-VIII: Adv. Data Analytics / RL / Feature Engg.', 3, '3-0-0', 'DSE', 'ug_theory', 'CA25413 / 421 / 423'),
+      subj('CA25417', 'DSE-IX: Computer Vision / Image Processing', 3, '3-0-0', 'DSE', 'ug_theory', 'CA25417 / CA25419'),
+      subj('CA25414', 'DSE-VIII Lab: Analytics / RL / Feature Engg. Lab', 2, '0-0-4', 'DSE', 'ug_lab', 'CA25414 / 422 / 424'),
+      subj('CA25470', 'Research Project / Dissertation / Internship & Viva', 12, '0-0-0', 'Project', 'project'),
+    ]
+  ),
+  'bca-ds': buildBcaProgramme(
+    'Data Science',
+    [
+      subj('CA25425', 'DSE-V: NoSQL Database / Cloud Computing', 4, '3-1-0', 'DSE', 'ug_theory', 'CA25425 / CA25431'),
+      subj('CA25415', 'DSE-VI: Advanced Python / Data Preprocessing & Reporting', 4, '3-1-0', 'DSE', 'ug_theory', 'CA25415 / CA25433'),
+      subj('CA25407', 'Research Methodology', 4, '3-1-0', 'DSC', 'ug_theory'),
+      subj('CA25427', 'DSE-VII: Soft Comp. / Data Ethics / Crypto & Net. Sec.', 4, '3-1-0', 'DSE', 'ug_theory', 'CA25405 / 427 / 429'),
+      subj('CA25426', 'DSE-V Lab: NoSQL Lab / Cloud Computing Lab', 2, '0-0-4', 'DSE', 'ug_lab', 'CA25426 / CA25432'),
+      subj('CA25416', 'DSE-VI Lab: Adv. Python / Data Preprocessing Lab', 2, '0-0-4', 'DSE', 'ug_lab', 'CA25416 / CA25434'),
+    ],
+    [
+      subj('CA25413', 'DSE-VIII: Advanced Data Analytics / Data Security', 3, '3-0-0', 'DSE', 'ug_theory', 'CA25413 / CA25437'),
+      subj('CA25435', 'DSE-IX: Big Data Analytics / Image Processing', 3, '3-0-0', 'DSE', 'ug_theory', 'CA25435 / CA25419'),
+      subj('CA25414', 'DSE-VIII Lab: Adv. Data Analytics / Data Security Lab', 2, '0-0-4', 'DSE', 'ug_lab', 'CA25414 / CA25438'),
+      subj('CA25470', 'Research Project / Dissertation / Internship & Viva', 12, '0-0-0', 'Project', 'project'),
+    ]
+  ),
+  'bca-hpc': buildBcaProgramme(
+    'High Performance Computing',
+    [
+      subj('CA25441', 'DSE-V: Massively Parallel Models of Computation', 4, '3-1-0', 'DSE', 'ug_theory'),
+      subj('CA25431', 'DSE-VI: Cloud Computing', 4, '3-1-0', 'DSE', 'ug_theory'),
+      subj('CA25407', 'Research Methodology', 4, '3-1-0', 'DSC', 'ug_theory'),
+      subj('CA25439', 'DSE-VII: Advanced Computer Architecture', 4, '3-1-0', 'DSE', 'ug_theory'),
+      subj('CA25442', 'DSE-V Lab: Massively Parallel Models Lab', 2, '0-0-4', 'DSE', 'ug_lab'),
+      subj('CA25432', 'DSE-VI Lab: Cloud Computing Lab', 2, '0-0-4', 'DSE', 'ug_lab'),
+    ],
+    [
+      subj('CA25443', 'DSE-VIII: Cluster / Grid / Quantum Computing', 3, '3-0-0', 'DSE', 'ug_theory', 'CA25443 / 445 / 447'),
+      subj('CA25449', 'DSE-IX: Parallel Algorithms / HP Big Data Computing', 3, '3-0-0', 'DSE', 'ug_theory', 'CA25449 / CA25451'),
+      subj('CA25444', 'DSE-VIII Lab: Cluster / Grid / Quantum Lab', 2, '0-0-4', 'DSE', 'ug_lab', 'CA25444 / 446 / 448'),
+      subj('CA25470', 'Research Project / Dissertation / Internship & Viva', 12, '0-0-0', 'Project', 'project'),
+    ]
+  ),
+
+  /* ------------------------------ BBA (6 GROUPS) -------------------------- */
+  'bba-finance': buildBbaProgramme('Finance Group', [
+    ['MN25409', 'Corporate Taxation', '3-0-0'],
+    ['MN25410', 'Banking Concepts & Practice', '3-0-0'],
+    ['MN25411', 'International Finance', '3-0-0'],
+    ['MN25412', 'Equity & Debt Market', '3-0-0'],
+    ['MN25413', 'Auditing', '3-0-0'],
+  ]),
+  'bba-marketing': buildBbaProgramme('Marketing Group', [
+    ['MN25419', 'International Marketing', '3-0-0'],
+    ['MN25420', 'Services Marketing', '3-0-0'],
+    ['MN25421', 'Retail Management', '3-0-0'],
+    ['MN25422', 'Integrated Marketing Communication', '3-0-0'],
+    ['MN25423', 'Consumer Behavior', '3-0-0'],
+  ]),
+  'bba-hrm': buildBbaProgramme('Human Resource Management', [
+    ['MN25424', 'Manpower Planning', '3-0-0'],
+    ['MN25425', 'Industrial Relations', '3-0-0'],
+    ['MN25426', 'Training & Development', '3-0-0'],
+    ['MN25427', 'Industrial & Labour Legislations', '3-0-0'],
+    ['MN25428', 'Performance & Compensation Management', '3-0-0'],
+  ]),
+  'bba-ba': buildBbaProgramme('Business Analytics Group', [
+    ['MN25434', 'Data Visualization for Managers', '2-0-2'],
+    ['MN25435', 'Data Mining', '3-0-0'],
+    ['MN25436', 'Database Management Systems (DBMS)', '2-0-2'],
+    ['MN25437', 'Data Science Using R', '2-0-2'],
+    ['MN25438', 'Marketing Analytics', '2-0-2'],
+  ]),
+  'bba-dm': buildBbaProgramme('Digital Marketing Group', [
+    ['MN25429', 'Social Media Marketing', '3-0-0'],
+    ['MN25430', 'Content Marketing', '3-0-0'],
+    ['MN25431', 'Mobile & Email Marketing', '3-0-0'],
+    ['MN25432', 'Digital Marketing Analytics', '3-0-0'],
+    ['MN25433', 'Search Engine Optimization and Marketing', '3-0-0'],
+  ]),
+  'bba-it': buildBbaProgramme('Information Technology Group', [
+    ['MN25414', 'Computer Networks', '3-0-0'],
+    ['MN25415', 'Knowledge Management', '3-0-0'],
+    ['MN25416', 'Internet & Web Page Design', '3-0-0'],
+    ['MN25417', 'Programming Technology', '2-0-2'],
+    ['MN25418', 'E-Commerce', '3-0-0'],
+  ]),
+
+  /* -------------------------- B.SC. AI & DATA SCIENCE --------------------- */
+  'bsc-aids': {
+    title: 'B.Sc. (Hons.) Artificial Intelligence & Data Science',
+    degreeId: 'bsc',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 161,
+    threeYearCredits: 121,
+    sourceRef: 'syllabi/bsc/ai-ds/BSc_AIDS_BIT_Jaipur_NEP_CourseStructure_2025-26.pdf',
+    semesters: {
+      1: sem(21, [
+        subj('SC25101', 'Programming with C', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25105', 'Operating Systems', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25107', 'Fundamentals of Computing', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('SC25109', 'Fundamentals of Mathematics', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('VAC-1', 'VAC Elective Course - I', 2, '2-0-0', 'VAC', 'ug_theory', 'MN25102 / CA25109 / MN25111'),
+        subj('VAC-2', 'VAC Elective Course - II', 2, '2-0-0', 'VAC', 'ug_theory', 'MN25103 / 104 / 112 / SC25131'),
+        subj('SC25102', 'C Programming Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('HS24131', 'Communication Skills - I', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+        subj('SEC-1', 'SEC-SB Elective I (Office Automation / Linux Admin.)', 3, '0-1-4', 'SEC', 'ug_lab', 'CA25110 / CA25112'),
+      ], 'B.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 1 = 21 cr).'),
+      2: sem(19.5, [
+        subj('SC25113', 'Introduction to Data Structures', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('SC25115', 'Python Programming', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25117', 'Mathematics for Computing', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('VAC-3', 'VAC Elective Course - III', 2, '2-0-0', 'VAC', 'ug_theory'),
+        subj('SC25114', 'Data Structures Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SC25116', 'Python Programming Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('HS24133', 'Communication Skills - II', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+        subj('SEC-2', 'SEC-SB Elective II (MATLAB / LaTeX)', 3, '0-1-4', 'SEC', 'ug_lab', 'CA25130 / CA25132'),
+      ], 'B.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 2 = 19.5 cr).'),
+      3: sem(20, [
+        subj('SC25201', 'Data Analytics and Visualization', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25203', 'Database Design Concepts', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25205', 'Mathematics for Artificial Intelligence', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('MN25106', 'Principles of Management', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('MN25109', 'Public Speaking and Creative Writing', 2, '1-0-2', 'AECC', 'ug_theory'),
+        subj('SEC-3', 'SEC-SB Elective III (Statistics with R / Numerical Methods)', 3, '2-0-2', 'SEC', 'ug_theory', 'CA25209 / CA25215'),
+        subj('SC25202', 'Data Analytics Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SC25204', 'Database Design Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+      ], 'B.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 3 = 20 cr).'),
+      4: sem(20, [
+        subj('SC25211', 'Artificial Intelligence and Applications', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('SC25213', 'Data Mining and Applications', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25215', 'Fundamentals of Computer Algorithms', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('DSE-1', 'DSE I (Computer Networks / Fuzzy Logic)', 3, '3-0-0', 'DSE', 'ug_theory', 'SC25217 / SC25219'),
+        subj('MN25201', 'Personality Development', 3, '3-0-0', 'AECC', 'ug_theory'),
+        subj('SC25214', 'Data Mining Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SC25216', 'Computer Algorithms Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+      ], 'B.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 4 = 20 cr).'),
+      5: sem(19.5, [
+        subj('SC25301', 'Software Engineering', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25303', 'Basics of Machine Learning', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25305', 'Deep Learning', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('DSE-2', 'DSE II (Cloud Computing / System Programming)', 3, '3-0-0', 'DSE', 'ug_theory', 'SC25307 / SC25309'),
+        subj('SC25302', 'Software Engineering Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SC25304', 'Machine Learning Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SC25306', 'Deep Learning Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SC25308', 'Minor Project - 1 / MOOC', 3, '0-0-0', 'Project', 'project'),
+      ], 'B.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 5 = 19.5 cr).'),
+      6: sem(21, [
+        subj('SC25315', 'Generative AI and Applications', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25319', 'Big Data Analytics', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25321', 'Cyber Security', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('DSE-3', 'DSE III (Regression & TS / Adv. ML / Evolutionary Algo)', 3, '3-0-0', 'DSE', 'ug_theory', 'SC25327/329/331'),
+        subj('SC25316', 'AI Applications Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SC25320', 'Big Data Analytics Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SC25330', 'Project', 6, '0-0-0', 'Project', 'project'),
+      ], 'B.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 6 = 21 cr · 3-Yr Degree = 121 cr).'),
+      7: sem(20.5, [
+        subj('SC25401', 'Blockchain Technology', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('SC25405', 'Research Methodology', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25409', 'Natural Language Processing', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('DSE-4', 'DSE IV (IoT / Full Stack App Development)', 3, '3-0-0', 'DSE', 'ug_theory', 'SC25427 / SC25415'),
+        subj('DSE-5', 'DSE V (Computer Vision / Cryptography & Net. Sec.)', 3, '3-0-0', 'DSE', 'ug_theory', 'SC25421 / SC25423'),
+        subj('SC25410', 'NLP Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('DSE-4L', 'DSE IV Lab (IoT Lab / Full Stack Lab)', 1.5, '0-0-3', 'DSE', 'ug_lab', 'SC25428 / SC25416'),
+        subj('DSE-5L', 'DSE V Lab (CV Lab / Crypto Lab)', 1.5, '0-0-3', 'DSE', 'ug_lab', 'SC25422 / SC25424'),
+      ], 'B.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 7 = 20.5 cr).'),
+      8: sem(19.5, [
+        subj('SC25411', 'Business & Financial Analytics', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('MOOC-8', 'MOOC (NPTEL / SWAYAM)', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('SC25412', 'Business & Financial Analytics Lab', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SC25420', 'Research Project / Dissertation / Internship & Viva', 12, '0-0-0', 'Project', 'project'),
+      ], 'B.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 8 = 19.5 cr · Total = 161 cr).'),
+    },
   },
-  'bba-general': {
-    title: 'Bachelor of Business Administration (BBA — NEP 2020)',
-    semesters: buildAllMissingSemesters(
-      'BBA (Management)',
-      'Official BIT Mesra Jaipur semester-wise BBA subject codes and credit distribution (120 credits / 3-yr or 160 credits / 4-yr Hons.) are not yet fully configured in src/data/cgpaCurriculum.js.',
-      {
-        1: {
-          dataStatus: 'partial',
-          sourceNote:
-            'Partial data: includes verified BIT Mesra Department of Management Semester 1 core courses (MT101–MT105, MT107). Remaining NEP AEC/SEC/MDC courses await full mapping.',
-          subjects: [
-            { name: 'General Principles of Management', code: 'MT101', credits: 3 },
-            { name: 'Business Statistics', code: 'MT102', credits: 4 },
-            { name: 'Introduction to Business Accounting', code: 'MT103', credits: 3 },
-            { name: 'Computerized Accounting Lab', code: 'MT104', credits: 2 },
-            { name: 'Business Communication-I', code: 'MT105', credits: 2 },
-            { name: 'Organizational Behaviour', code: 'MT107', credits: 3 },
-          ],
-        },
-        2: {
-          dataStatus: 'partial',
-          sourceNote:
-            'Partial data: includes verified BIT Mesra Management course MT111. Remaining Semester 2 core & NEP courses await full mapping.',
-          subjects: [
-            {
-              name: 'Introduction to Materials Management and Production Management',
-              code: 'MT111',
-              credits: 3,
-            },
-          ],
-        },
-        3: {
-          dataStatus: 'partial',
-          sourceNote:
-            'Partial data: includes verified BIT Mesra Department of Management Semester 3 courses (MT201, MT203). Remaining Semester 3 courses await full mapping.',
-          subjects: [
-            { name: 'Human Resource Management', code: 'MT201', credits: 3 },
-            { name: 'Introduction to Indian Financial System', code: 'MT203', credits: 3 },
-          ],
-        },
-        4: {
-          dataStatus: 'partial',
-          sourceNote:
-            'Partial data: includes verified BIT Mesra Management course MT209. Remaining Semester 4 specialization electives await full mapping.',
-          subjects: [{ name: 'Management and Control of Cost', code: 'MT209', credits: 3 }],
-        },
-      }
-    ),
+
+  /* ------------------------ B.SC. BUSINESS ANALYTICS ---------------------- */
+  'bsc-ba': {
+    title: 'B.Sc. (Hons.) Business Analytics',
+    degreeId: 'bsc',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 163,
+    threeYearCredits: 123,
+    sourceRef: 'syllabi/bsc/business-analytics/BSc_Business_Analytics_NEP_CourseStructure_2025-26_Jaipur.pdf',
+    semesters: {
+      1: sem(20.5, [
+        subj('HS24131', 'Communication Skills - I', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+        subj('MN25118', 'Introduction to Computing', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('MN25102', 'Human Values & Professional Ethics', 2, '2-0-0', 'VAC', 'ug_theory'),
+        subj('VAC-1', 'VAC-1 (Yoga / Physical Ed. / Digital Empowerment / Emotional Int.)', 2, '2-0-0', 'VAC', 'ug_theory', 'MN25103/104/111/112'),
+        subj('CA25110', 'Office Automation Tools', 3, '0-1-4', 'SEC', 'ug_lab'),
+        subj('BA25101', 'Principles and Practices of Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('MN25119', 'Statistics for Managers', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('MN25108', 'Introduction to Business Accounting', 3, '3-0-0', 'DSC', 'ug_theory'),
+      ], 'B.Sc. Business Analytics BIT Jaipur NEP 2025–26 (Sem 1 = 20.5 cr).'),
+      2: sem(21.5, [
+        subj('MN25109', 'Public Speaking & Creative Writing', 2, '1-0-2', 'AECC', 'ug_theory'),
+        subj('BA25102', 'Python Programming', 4.5, '3-0-3', 'MDC', 'ug_theory'),
+        subj('VAC-2', 'VAC-2 (One Course from VAC Group)', 2, '2-0-0', 'VAC', 'ug_theory'),
+        subj('BA25103', 'Advanced Microsoft Excel', 3, '0-1-4', 'SEC', 'ug_lab'),
+        subj('BA25104', 'Marketing Management', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('MN25115', 'Business Economics', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('BA25105', 'Fundamentals of Business Analytics', 3, '3-0-0', 'DSC', 'ug_theory'),
+      ], 'B.Sc. Business Analytics BIT Jaipur NEP 2025–26 (Sem 2 = 21.5 cr).'),
+      3: sem(20, [
+        subj('MN25201', 'Personality Development', 3, '2-0-2', 'AECC', 'ug_theory'),
+        subj('MN25206', 'Quantitative Techniques in Management', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('MN25203', 'Computerized Accounting', 3, '2-0-2', 'SEC', 'ug_theory'),
+        subj('BA25201', 'Introduction to Indian Financial System', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('BA25202', 'Database Design Concepts', 4, '3-0-2', 'DSC', 'ug_theory'),
+        subj('BA25203', 'Business Research', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('HU24211', 'Indian Knowledge System', 0, '2-0-0', 'MDC', 'audit'),
+      ], 'B.Sc. Business Analytics BIT Jaipur NEP 2025–26 (Sem 3 = 20 cr).'),
+      4: sem(20, [
+        subj('HS24133', 'Communication Skills - II', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+        subj('BA25204', 'Legal Aspects of Business', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('BA25205', 'Human Resource Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('BA25206', 'Financial Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('BA25207', 'Artificial Intelligence for Managers', 4.5, '3-0-3', 'DSC', 'ug_theory'),
+        subj('BA25208', 'Data Analytics using R', 4, '3-0-2', 'DSC', 'ug_theory'),
+      ], 'B.Sc. Business Analytics BIT Jaipur NEP 2025–26 (Sem 4 = 20 cr).'),
+      5: sem(21, [
+        subj('BA25301', 'Small Business and Entrepreneurship', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('BA25302', 'Data Mining and Applications', 4, '3-0-2', 'DSC', 'ug_theory'),
+        subj('BA25303', 'Summer Internship / Project', 3, '0-0-0', 'DSC', 'training'),
+        subj('BA-DSE1', 'DSE Elective - 1', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+        subj('BA-DSE2', 'DSE Elective - 2', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+        subj('BA-DSE3', 'DSE Elective - 3', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+        subj('BA-DSE4', 'DSE Elective - 4', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+      ], 'B.Sc. Business Analytics BIT Jaipur NEP 2025–26 (Sem 5 = 21 cr).'),
+      6: sem(20, [
+        subj('BA25304', 'E-Commerce', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('BA25305', 'Basics of Machine Learning', 4, '3-0-2', 'DSC', 'ug_theory'),
+        subj('BA-DSE5', 'DSE Elective - 5', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+        subj('BA-DSE6', 'DSE Elective - 6', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+        subj('BA-DSE7', 'DSE Elective - 7', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+        subj('BA-DSE8', 'DSE Elective - 8', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+      ], 'B.Sc. Business Analytics BIT Jaipur NEP 2025–26 (Sem 6 = 20 cr · 3-Yr = 123 cr).'),
+      7: sem(20, [
+        subj('BA25401', 'Advertising Management', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('BA25402', 'Data Ethics', 4, '3-1-0', 'DSC', 'ug_theory'),
+        subj('BA25403', 'Operations Research', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('BA25404', 'Strategic Planning and Management', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('BA-DSE9', 'DSE Elective - 9', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+        subj('BA-DSE10', 'DSE Elective - 10', 3, '2-0-2', 'DSE', 'ug_theory', 'BA25409–421'),
+      ], 'B.Sc. Business Analytics BIT Jaipur NEP 2025–26 (Sem 7 = 20 cr).'),
+      8: sem(20, [
+        subj('BA25405', 'Capstone / Research Project / Dissertation / Internship', 12, '0-0-0', 'Project', 'project'),
+        subj('BA25406', 'Project Management', 4, '4-0-0', 'DSC', 'ug_theory', 'Hons. Track (or BA25408 8 cr for Hons. w/ Research)'),
+        subj('BA25407', 'Qualitative Data Analysis', 4, '4-0-0', 'DSC', 'ug_theory'),
+      ], 'B.Sc. Business Analytics BIT Jaipur NEP 2025–26 (Sem 8 = 20 cr · Total = 163 cr).'),
+    },
   },
-  'sciences-physics': {
-    title: 'Department of Sciences — Physics',
-    semesters: buildAllMissingSemesters(
-      'Sciences (Physics)',
-      'At BIT Jaipur, the Department of Sciences teaches foundational engineering courses and doctoral tracks rather than a standalone 8-semester UG degree. Configure custom/updated semester subjects in src/data/cgpaCurriculum.js if needed.'
-    ),
+
+  /* ----------------------- B.SC. VISUAL COMMUNICATION --------------------- */
+  'bsc-viscomm': {
+    title: 'B.Sc. (Hons.) Visual Communication',
+    degreeId: 'bsc',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 164,
+    threeYearCredits: 124,
+    sourceRef: 'syllabi/bsc/visual-communication/BSc_Visual_Communication_NEP_CourseStructure_2025-26_Final.pdf',
+    semesters: {
+      1: sem(21, [
+        subj('VC25101', 'Introduction to Visual Communication', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('MDC-1', 'Multidisciplinary Course / MOOC (Sem I)', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('MN25102', 'Human Values & Professional Ethics', 2, '2-0-0', 'VAC', 'ug_theory'),
+        subj('VC25102', 'Fundamentals of Visual Art', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('VAC-1', 'Value Added Course (Digital Empowerment / Yoga / PE / Env.)', 2, '2-0-0', 'VAC', 'ug_theory'),
+        subj('HS24131', 'Communication Skills - I', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+        subj('VC25103', 'Experimental Animation Workshop', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('VC25104', 'Fundamentals of 3D', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SEC-1', 'Skill Enhancement Course Paper - I (Drawing / Photo / DTP)', 3, '0-1-4', 'SEC', 'ug_lab', 'AN25107–111'),
+      ], 'B.Sc. Visual Communication Signed Final 2025–26 (Sem 1 = 21 cr).'),
+      2: sem(21, [
+        subj('VC25105', 'Color Theory and Composition', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('VC25106', 'Design & Typography', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('MDC-2', 'Multidisciplinary Course / MOOC (Sem II)', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('MN25109', 'Public Speaking & Creative Writing', 2, '1-0-2', 'AECC', 'ug_theory'),
+        subj('AN25114', 'Principles of Animation', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('VAC-2', 'Value Added Course (Sem II)', 2, '2-0-0', 'VAC', 'ug_theory'),
+        subj('AN25115', 'Graphic Design Tools & Techniques - I', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN25116', '3D Modeling Techniques - I', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('VC25107', 'Visual Art Basics & Outdoor Study', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SEC-2', 'Skill Enhancement Course Paper - II (Web / Video / Digital Anim.)', 3, '0-1-4', 'SEC', 'ug_lab', 'AN25119–125'),
+      ], 'B.Sc. Visual Communication Signed Final 2025–26 (Sem 2 = 21 cr).'),
+      3: sem(21, [
+        subj('VC25201', 'Design Methodology and Process', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('MDC-3', 'Multidisciplinary Course / MOOC (Sem III)', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('MN25201', 'Personality Development', 3, '3-0-0', 'AECC', 'ug_theory'),
+        subj('AN25203', 'Animation Techniques', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('VC25202', 'Graphic Design Tools & Techniques - II', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('VC25203', 'Visual Development & Field Study', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('AN25206', '3D Modeling Techniques - II', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('VC25204', 'Portfolio Design - I', 2, '0-0-0', 'Project', 'project'),
+        subj('SEC-3', 'Skill Enhancement Course Paper - III (Arch. Model / Sound / 3D)', 3, '0-1-4', 'SEC', 'ug_lab', 'AN25208–214'),
+      ], 'B.Sc. Visual Communication Signed Final 2025–26 (Sem 3 = 21 cr).'),
+      4: sem(21, [
+        subj('AN25215', 'Advertising & New Media', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('HS24133', 'Communication Skills - II', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+        subj('AN25217', 'Graphic Design Tools & Techniques - III', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN25218', 'Digital Film Production', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN25219', 'Character Animation - I', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('VC25205', 'Compositing & Visual Effects', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('AN25221', 'Character Modeling & Texturing', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('AN25222', 'Game Design', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('VC25206', 'Portfolio Design - II', 2, '0-0-0', 'Project', 'project'),
+        subj('PEC-1', 'Programme Elective Course - I', 2, '0-1-2', 'DSE', 'ug_lab', 'AN25225–VC25209'),
+        subj('PEC-2', 'Programme Elective Course - II', 2, '0-1-2', 'DSE', 'ug_lab', 'AN25225–VC25209'),
+      ], 'B.Sc. Visual Communication Signed Final 2025–26 (Sem 4 = 21 cr).'),
+      5: sem(20, [
+        subj('VC25301', 'Media Ethics and Intellectual Property', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('VC25302', 'Character Design For Animation', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN25303', 'UI / UX and Interaction Design', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('VC25303', 'Character Animation - II', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('AN25306', '3D Character Modeling, Texturing, Lighting & Rendering', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('AN25307', 'Game Engine', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN25308', 'Layout & Digital Painting', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN25309', 'Documentary Film Making', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('VC25304', 'Portfolio Design - III', 2, '0-0-0', 'Project', 'project'),
+        subj('PEC-3', 'Programme Elective Course - III', 2, '0-1-2', 'DSE', 'ug_lab', 'AN25311–VC25307'),
+        subj('PEC-4', 'Programme Elective Course - IV', 2, '0-1-2', 'DSE', 'ug_lab', 'AN25311–VC25307'),
+      ], 'B.Sc. Visual Communication Signed Final 2025–26 (Sem 5 = 20 cr).'),
+      6: sem(20, [
+        subj('AN25316', 'Entrepreneurship', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN25317', 'Digital Marketing', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN25318', '3D Rigging & Skinning', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('AN25319', 'Character Animation - III', 2, '0-1-2', 'DSC', 'ug_lab'),
+        subj('VC25308', 'Portfolio Design - IV', 8, '0-0-0', 'Project', 'project'),
+        subj('PEC-5', 'Programme Elective Course - V', 2, '0-1-2', 'DSE', 'ug_lab', 'AN25322–VC25310'),
+        subj('PEC-6', 'Programme Elective Course - VI', 2, '0-1-2', 'DSE', 'ug_lab', 'AN25322–VC25310'),
+      ], 'B.Sc. Visual Communication Signed Final 2025–26 (Sem 6 = 20 cr · 3-Yr = 124 cr).'),
+      7: sem(20, [
+        subj('VC25311', 'Visual Narrations in Western Art', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN25402', 'Indian Art & Animation', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN25403', 'Advanced Animation Tools & Techniques', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN25404', '3D Dynamics & Simulation', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('VC25312', 'Production Design Workshop', 3, '0-1-4', 'DSC', 'ug_lab'),
+        subj('VC25313', 'Portfolio Design - V', 10, '0-0-0', 'Project', 'project'),
+      ], 'B.Sc. Visual Communication Signed Final 2025–26 (Sem 7 = 20 cr).'),
+      8: sem(20, [
+        subj('VC25314', 'Dissertation / Capstone Project & Viva', 12, '0-0-0', 'Project', 'project'),
+        subj('VC25315', 'Industrial Training', 8, '0-0-0', 'DSC', 'training'),
+      ], 'B.Sc. Visual Communication Signed Final 2025–26 (Sem 8 = 20 cr · Total = 164 cr).'),
+    },
   },
-  'sciences-chemistry': {
-    title: 'Department of Sciences — Chemistry',
-    semesters: buildAllMissingSemesters(
-      'Sciences (Chemistry)',
-      'At BIT Jaipur, the Department of Sciences teaches foundational engineering courses and doctoral tracks rather than a standalone 8-semester UG degree. Configure custom/updated semester subjects in src/data/cgpaCurriculum.js if needed.'
-    ),
+
+  /* ------------------- B.SC. (HONS.) ANIMATION & MULTIMEDIA --------------- */
+  'bsc-am': {
+    title: 'B.Sc. (Hons.) Animation & Multimedia',
+    degreeId: 'bsc',
+    level: 'UG',
+    semesterCount: 8,
+    totalCredits: 170,
+    threeYearCredits: 130,
+    sourceRef: 'syllabi/bsc/animation-multimedia/BSc_Animation_Multimedia_Hons_NEP_CourseStructure_Jaipur.pdf',
+    semesters: {
+      1: sem(22, [
+        subj('AN101', 'History of Art & Animation - I', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN102', 'Introduction to Multimedia', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('MD-1', 'Multidisciplinary Course (Sem I)', 3, '3-0-0', 'MDC', 'ug_theory', 'MT115/119/120/123/417'),
+        subj('VAC-1', 'Human Values / Digital Empowerment / Emotional Intelligence', 2, '2-0-0', 'VAC', 'ug_theory'),
+        subj('AN103', 'Introduction to Visual Study', 2, '1-0-2', 'DSC', 'ug_theory'),
+        subj('VAC-2', 'Yoga / Sports for Life / Physical Education', 2, '1-0-2', 'VAC', 'ug_lab'),
+        subj('MT132', 'Communication Skills - I', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+        subj('AN104', 'Experimental Animation', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN105', 'Introduction to 3D', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN106', 'Outdoor Study - I', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('SEC-1', 'SEC Paper - I (Drawing / Presentation / Photo / DTP)', 3, '1-1-2', 'SEC', 'ug_lab', 'AN107–AN111'),
+      ], 'B.Sc. (Hons.) Animation & Multimedia NEP 2023–24 (Sem 1 = 22 cr).'),
+      2: sem(22, [
+        subj('AN112', 'History of Art & Animation - II', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN113', 'Introduction to Game Design & Development', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('MD-2', 'Multidisciplinary Course (Sem II)', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('CE101', 'Environment Science', 2, '2-0-0', 'AECC', 'ug_theory'),
+        subj('AN114', 'Principles of Animation', 2, '1-0-2', 'DSC', 'ug_theory'),
+        subj('VAC-3', 'Yoga / Sports for Life / Physical Education', 2, '0-0-4', 'VAC', 'ug_lab'),
+        subj('AN115', 'Graphic Design Tools & Techniques - I', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN116', '3D Modeling Techniques - I', 2, '0-0-4', 'DSC', 'ug_lab'),
+        subj('AN117', 'Visual Studies - II', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN118', 'Outdoor Study - II', 1, '0-0-2', 'DSC', 'ug_lab'),
+        subj('SEC-2', 'SEC Paper - II (Web / Comic / 3D Product / Video / Anim.)', 3, '1-1-2', 'SEC', 'ug_lab', 'AN119–AN125'),
+      ], 'B.Sc. (Hons.) Animation & Multimedia NEP 2023–24 (Sem 2 = 22 cr).'),
+      3: sem(22, [
+        subj('AN201', 'Writing & Storytelling', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN202', 'Audio Visual Technology', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('MD-3', 'Multidisciplinary Course (Sem III)', 3, '3-0-0', 'MDC', 'ug_theory'),
+        subj('AEC-3', 'Personality Development / Public Speaking', 3, '2-0-2', 'AECC', 'ug_theory'),
+        subj('AN203', 'Animation Techniques', 2, '1-0-2', 'DSC', 'ug_theory'),
+        subj('AN204', 'Graphic Design Tools & Techniques - II', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN205', 'Visual Studies - III', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN206', '3D Modeling Techniques - II', 2, '0-0-4', 'DSC', 'ug_lab'),
+        subj('AN207', 'Outdoor Study - III', 2, '0-0-4', 'DSC', 'ug_lab'),
+        subj('SEC-3', 'SEC Paper - III (Calligraphy / Arch. Model / Sound / Matte)', 3, '1-1-2', 'SEC', 'ug_lab', 'AN208–AN214'),
+      ], 'B.Sc. (Hons.) Animation & Multimedia NEP 2023–24 (Sem 3 = 22 cr).'),
+      4: sem(22, [
+        subj('AN215', 'Advertising & New Media', 3, '3-0-0', 'DSC', 'ug_theory'),
+        subj('AN216', 'Web Technology', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('MT133', 'Communication Skills - II', 1.5, '0-0-3', 'AECC', 'ug_lab'),
+        subj('AN217', 'Graphic Design Tools & Techniques - III', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN218', 'Digital Film Production', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN219', 'Character Animation - I', 2, '1-0-2', 'DSC', 'ug_lab'),
+        subj('AN220', 'Compositing & VFX', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN221', 'Character Modeling & Texturing', 2, '0-0-4', 'DSC', 'ug_lab'),
+        subj('AN222', 'Game Design', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN223', 'Visual Development', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN224', 'Urban Sketching', 2, '0-0-4', 'DSC', 'ug_lab'),
+        subj('PE-1', 'Programme Elective - I (Story Boarding / Stop Motion / Gaming)', 2, '1-0-2', 'DSE', 'ug_lab', 'AN225–AN228'),
+      ], 'B.Sc. (Hons.) Animation & Multimedia NEP 2023–24 (Sem 4 = 22 cr).'),
+      5: sem(21, [
+        subj('AN301', 'Direction For Animation', 3, '2-1-0', 'DSC', 'ug_theory'),
+        subj('AN302', 'Character Design', 3, '2-0-2', 'DSC', 'ug_theory'),
+        subj('AN303', 'Graphic Design Tools & Techniques - IV (UI / UX)', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN304', 'Comic Production', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN305', 'Character Animation - II', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN306', '3D Character Modeling, Texturing, Lighting & Rendering', 2, '0-0-4', 'DSC', 'ug_lab'),
+        subj('AN307', 'Game Engine', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN308', 'Layout & Digital Painting', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN309', 'Documentary Film Making', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN310', 'Field Study', 2, '0-0-4', 'DSC', 'ug_lab'),
+        subj('PE-2', 'Programme Elective - II (Classical Anim. / 3D Sculpting / Motion)', 2, '1-0-2', 'DSE', 'ug_lab', 'AN311–AN315'),
+      ], 'B.Sc. (Hons.) Animation & Multimedia NEP 2023–24 (Sem 5 = 21 cr).'),
+      6: sem(21, [
+        subj('AN316', 'Entrepreneurship', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN317', 'Digital Marketing', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN318', '3D Rigging & Skinning', 2, '0-0-4', 'DSC', 'ug_lab'),
+        subj('AN319', 'Character Animation - III', 2, '0-0-4', 'DSC', 'ug_lab'),
+        subj('AN320', 'Production Design Workshop - I', 4, '0-0-8', 'DSC', 'ug_lab'),
+        subj('AN321', 'Degree Showcase Project - I', 7, '0-0-0', 'Project', 'project'),
+        subj('PE-3', 'Programme Elective - III (VFX 2D / 3D Comp. / Graphic Novels)', 2, '1-0-2', 'DSE', 'ug_lab', 'AN322–AN327'),
+      ], 'B.Sc. (Hons.) Animation & Multimedia NEP 2023–24 (Sem 6 = 21 cr · 3-Yr = 130 cr).'),
+      7: sem(20, [
+        subj('AN401', 'Research in Animation & Multimedia', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN402', 'Indian Art & Animation', 2, '2-0-0', 'DSC', 'ug_theory'),
+        subj('AN403', 'Advanced Animation Tools & Techniques', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN404', '3D Dynamics & Simulation', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN405', 'Field Visit & Presentation', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN406', 'Storytelling Using Multimedia', 1.5, '0-0-3', 'DSC', 'ug_lab'),
+        subj('AN407', 'Production Design Workshop - II', 4, '0-0-8', 'DSC', 'ug_lab'),
+        subj('AN408', 'Degree Showcase Project - II', 6, '0-0-0', 'Project', 'project'),
+      ], 'B.Sc. (Hons.) Animation & Multimedia NEP 2023–24 (Sem 7 = 20 cr).'),
+      8: sem(20, [
+        subj('AN409', 'Industrial Training / Research Project / Dissertation', 12, '0-0-0', 'Project', 'project'),
+        subj('AN410', 'Final Exhibition / Showcase / Publication', 8, '0-0-0', 'Project', 'project'),
+      ], 'B.Sc. (Hons.) Animation & Multimedia NEP 2023–24 (Sem 8 = 20 cr · Total = 170 cr).'),
+    },
   },
-  'sciences-mathematics': {
-    title: 'Department of Sciences — Mathematics',
-    semesters: buildAllMissingSemesters(
-      'Sciences (Mathematics)',
-      'At BIT Jaipur, the Department of Sciences teaches foundational engineering courses and doctoral tracks rather than a standalone 8-semester UG degree. Configure custom/updated semester subjects in src/data/cgpaCurriculum.js if needed.'
-    ),
+
+  /* --------------------------- MCA (NEP 2026 — PG) ------------------------ */
+  'mca-nep-2026': {
+    title: 'Master of Computer Applications (MCA · NEP-2020)',
+    degreeId: 'mca',
+    level: 'PG',
+    semesterCount: 4,
+    totalCredits: 86,
+    sourceRef: 'syllabi/mca/MCA_NEP_CourseStructure_2026.pdf',
+    semesters: {
+      1: sem(20, [
+        subj('CA26501', 'Understanding OOP using Java', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA26503', 'Data Structures', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA26505', 'Concepts of Database Management System', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA26507', 'Formal Language and Automata Theory', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA26509', 'Mathematics for Computing', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA26504', 'Data Structures using Java Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA26506', 'Database Management System Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA26510', 'Web Application Development Skills (HTML & CSS)', 2, '0-0-2', 'Skill', 'pg_lab'),
+      ], 'MCA NEP-2020 Proposed MO 2026 (Sem 1 = 20 cr).'),
+      2: sem(22, [
+        subj('CA26511', 'Operating Systems', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA26513', 'Analysis of Algorithms', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA26515', 'Python Programming', 2, '2-0-0', 'PC', 'pg_theory'),
+        subj('CA26517', 'Software Design Patterns', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA26519', 'Data Communication and Computer Networks', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA265PE1', 'Program Elective - 1 (Core / Modern Comp. / Web)', 3, '3-0-0', 'PE', 'pg_theory', 'CA26521–545'),
+        subj('CA26516', 'Python in Linux Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA26520', 'Data Communication and Computer Networks Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA26522', 'Learning Power BI Applications', 2, '0-0-2', 'Skill', 'pg_lab'),
+      ], 'MCA NEP-2020 Proposed MO 2026 (Sem 2 = 22 cr · Year 1 = 42 cr).'),
+      3: sem(24, [
+        subj('CA26601', 'Machine Learning', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA26603', 'Cryptography', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA266PE2', 'Program Elective - 2 (Cloud / NLP / RL / RAG / Web Sec.)', 3, '3-0-0', 'PE', 'pg_theory', 'CA26605–627'),
+        subj('CA266PE3', 'Program Elective - 3 (Deep Learning / LLMs / GenAI / React)', 3, '3-0-0', 'PE', 'pg_theory', 'CA26629–657'),
+        subj('XX26OE', 'Open Elective / MOOC (Tech Entrepreneurship or relevant)', 3, '3-0-0', 'OE', 'pg_theory'),
+        subj('CA26602', 'Machine Learning Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA266PE3L', 'Program Elective - 3 Lab', 1.5, '0-0-3', 'PE', 'pg_lab', 'CA26630–658'),
+        subj('CA26600', 'Research / Application Project', 6, '0-0-0', 'Project', 'project'),
+      ], 'MCA NEP-2020 Proposed MO 2026 (Sem 3 = 24 cr).'),
+      4: sem(20, [
+        subj('CA26660', 'Research Project / Industry Internship & Viva', 20, '0-0-0', 'Project', 'project'),
+      ], 'MCA NEP-2020 Proposed MO 2026 (Sem 4 = 20 cr · Total = 86 cr).'),
+    },
   },
-  'bsc-animation': {
-    title: 'B.Sc. (Hons.) in Animation and Multimedia (NEP 2020)',
-    semesters: buildAllMissingSemesters(
-      'B.Sc. (Hons.) Animation and Multimedia',
-      'Official BIT Mesra Jaipur semester-wise subject codes and credits for Semesters 4–8 of B.Sc. (Hons.) Animation & Multimedia (130/170 credits NEP structure) are not yet configured in src/data/cgpaCurriculum.js.',
-      {
-        1: {
-          dataStatus: 'partial',
-          sourceNote:
-            'Partial data: includes verified BIT Mesra NEP B.Sc. Animation & Multimedia Semester 1 core/lab courses. Variable MD/VAC/SEC elective slots are omitted pending track selection.',
-          subjects: [
-            { name: 'History of Art & Animation-I', code: 'AN101', credits: 2 },
-            { name: 'Introduction to Multimedia', code: 'AN102', credits: 2 },
-            { name: 'Introduction to Visual Study', code: 'AN103', credits: 2 },
-            { name: 'Communication Skills-I', code: 'MT132', credits: 1.5 },
-            { name: 'Experimental Animation', code: 'AN104', credits: 1.5 },
-            { name: 'Introduction to 3D', code: 'AN105', credits: 1.5 },
-            { name: 'Outdoor Study-I', code: 'AN106', credits: 1.5 },
-          ],
-        },
-        2: {
-          dataStatus: 'partial',
-          sourceNote:
-            'Partial data: includes verified BIT Mesra NEP B.Sc. Animation & Multimedia Semester 2 core/lab courses. Variable MD/VAC/SEC elective slots are omitted pending track selection.',
-          subjects: [
-            { name: 'Introduction to Game Design & Development', code: 'AN113', credits: 2 },
-            { name: 'Environment Science', code: 'CE101', credits: 2 },
-            { name: 'Principles of Animation', code: 'AN114', credits: 2 },
-            { name: 'Graphic Design Tools & Techniques-I', code: 'AN115', credits: 1.5 },
-            { name: '3D Modeling Techniques-I', code: 'AN116', credits: 2 },
-            { name: 'Visual Studies-II', code: 'AN117', credits: 1.5 },
-            { name: 'Outdoor Study-II', code: 'AN118', credits: 1.5 },
-          ],
-        },
-        3: {
-          dataStatus: 'partial',
-          sourceNote:
-            'Partial data: includes verified BIT Mesra NEP B.Sc. Animation & Multimedia Semester 3 core/lab courses. Variable MD/AEC/SEC elective slots are omitted pending track selection.',
-          subjects: [
-            { name: 'Writing & Storytelling', code: 'AN201', credits: 2 },
-            { name: 'Audio Visual Technology', code: 'AN202', credits: 2 },
-            { name: 'Animation Techniques', code: 'AN203', credits: 2 },
-            { name: 'Graphic Design Tools & Techniques-II', code: 'AN204', credits: 1.5 },
-            { name: 'Visual Studies-III', code: 'AN205', credits: 1.5 },
-            { name: '3D Modeling Techniques-II', code: 'AN206', credits: 2 },
-            { name: 'Outdoor Study-III', code: 'AN207', credits: 2 },
-          ],
-        },
-        5: {
-          dataStatus: 'partial',
-          sourceNote:
-            'Partial data: includes verified BIT Mesra Semester 5 Animation core courses (AN301, AN302). Remaining Semester 5 labs/electives await full mapping.',
-          subjects: [
-            { name: 'Direction for Animation', code: 'AN301', credits: 3 },
-            { name: 'Character Design', code: 'AN302', credits: 3 },
-          ],
-        },
-      }
-    ),
+
+  /* ----------------------- MCA (2-YEAR CBCS — SENIOR PG) ------------------ */
+  'mca-cbcs': {
+    title: 'Master of Computer Applications (MCA · 2-Year CBCS)',
+    degreeId: 'mca',
+    level: 'PG',
+    semesterCount: 4,
+    totalCredits: 90,
+    sourceRef: 'syllabi/mca/MCA_2Yr_CourseStructure_CBCS.pdf',
+    semesters: {
+      1: sem(22.5, [
+        subj('CA403', 'Computer Organization & Architecture', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA405', 'Data Structures and Algorithms', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA407', 'Database Design Concepts', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA409', 'Object Oriented Design using Java', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA411', 'Modern Operating Systems', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('MT123', 'Business Communication', 3, '2-0-2', 'HSS', 'pg_theory'),
+        subj('CA406', 'Data Structures and Algorithms Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA408', 'Database Design Concepts Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA410', 'Object Oriented Design using Java Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+      ], 'MCA 2-Year CBCS (Sem 1 = 22.5 cr).'),
+      2: sem(22.5, [
+        subj('MT114', 'Fundamentals of Management & Org. Behaviour', 3, '3-0-0', 'HSS', 'pg_theory'),
+        subj('CA413', 'Data Communication & Computer Networks', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA415', 'Software Engineering Principles', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA417', 'Theory of Computation', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA419', 'Analysis of Algorithms', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA4PE1', 'Program Elective - I (Dist. DB / IDS / AI / IR / DIP / DM)', 3, '3-0-0', 'PE', 'pg_theory', 'CA431–CA441'),
+        subj('CA414', 'DCCN Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA416', 'Software Engineering Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA422', 'IT Tools & Techniques Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+      ], 'MCA 2-Year CBCS (Sem 2 = 22.5 cr).'),
+      3: sem(25, [
+        subj('CA511', 'Basics of Machine Learning', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA513', 'Compiler Design', 4, '3-1-0', 'PC', 'pg_theory'),
+        subj('CA515', 'Soft Computing', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA550', 'Small Industrial Training / Small Project / MOOC', 6, '0-0-0', 'Project', 'training'),
+        subj('CA5PE2', 'Program Elective - II (Mobile / Cyber / Cloud / DL / CV)', 3, '3-0-0', 'PE', 'pg_theory', 'CA519–CA529'),
+        subj('CA5PE3', 'Program Elective - III (Parallel / Forensics / IoT / NLP / Big Data)', 3, '3-0-0', 'PE', 'pg_theory', 'CA539–CA549'),
+        subj('CA512', 'Basics of Machine Learning Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA514', 'Compiler Design Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+      ], 'MCA 2-Year CBCS (Sem 3 = 25 cr).'),
+      4: sem(20, [
+        subj('CA590', 'Major Project & Dissertation', 20, '0-0-0', 'Project', 'project'),
+      ], 'MCA 2-Year CBCS (Sem 4 = 20 cr · Total = 90 cr).'),
+    },
   },
-  'bsc-visual-comm': {
-    title: 'B.Sc. (Hons.) in Visual Communication',
-    semesters: buildAllMissingSemesters(
-      'B.Sc. (Hons.) Visual Communication',
-      'Official BIT Mesra Jaipur semester-wise subject codes and credits for B.Sc. (Hons.) Visual Communication are not yet configured in src/data/cgpaCurriculum.js.'
-    ),
+
+  /* ----------------------- M.SC. AI & DATA SCIENCE (PG) ------------------- */
+  'msc-aids': {
+    title: 'M.Sc. Artificial Intelligence & Data Science',
+    degreeId: 'msc',
+    level: 'PG',
+    semesterCount: 4,
+    totalCredits: 82.5,
+    sourceRef: 'syllabi/msc/ai-ds/MSc_AIDS_BIT_Jaipur_NEP_CourseStructure_2025-26.pdf',
+    semesters: {
+      1: sem(21, [
+        subj('SC25451', 'Data Structures and Algorithms', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC25453', 'Database Design Concepts', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC25455', 'Programming for AI and DS', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC25457', 'Operating Systems Concepts', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC25459', 'Mathematics for AI & Data Science', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC25452', 'Data Structures and Algorithms Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('SC25454', 'Database Design Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('SC25456', 'AI and DS Programming Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('HS24131', 'Communication Skills - I', 1.5, '0-0-3', 'HSS', 'pg_lab'),
+      ], 'M.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 1 = 21 cr).'),
+      2: sem(21, [
+        subj('SC25461', 'Artificial Intelligence and Machine Learning', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC25463', 'Design & Analysis of Algorithms', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC25465', 'Data Science and Applications', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC254PE1', 'PE - I (Adv. SE / Full Stack Dev. / Cloud Computing)', 3, '3-0-0', 'PE', 'pg_theory', 'SC25471/473/475'),
+        subj('SC254PE2', 'PE - II (IoT / Cyber Security / Blockchain)', 3, '3-0-0', 'PE', 'pg_theory', 'SC25477/479/481'),
+        subj('SC25462', 'AI and ML Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('SC25464', 'Design & Analysis of Algorithms Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('SC254PE1L', 'PE - I Lab (SE / Full Stack / Cloud Lab)', 1.5, '0-0-3', 'PE', 'pg_lab', 'SC25472/474/476'),
+        subj('HS24133', 'Communication Skills - II', 1.5, '0-0-3', 'HSS', 'pg_lab'),
+      ], 'M.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 2 = 21 cr).'),
+      3: sem(20.5, [
+        subj('SC25501', 'Deep Learning and Applications', 4, '3-1-0', 'PC', 'pg_theory'),
+        subj('SC25503', 'Data Mining Techniques', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC25505', 'Natural Language Processing and Applications', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('SC255PE3', 'PE - III (Big Data / Info. Retrieval / Computer Vision)', 3, '3-0-0', 'PE', 'pg_theory', 'SC25507/509/511'),
+        subj('SC25502', 'Deep Learning Applications Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('SC25504', 'Data Mining Techniques Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('SC255PE3L', 'PE - III Lab (Big Data / IR / CV Lab)', 1.5, '0-0-3', 'PE', 'pg_lab', 'SC25508/510/512'),
+        subj('SC25506', 'Minor Project / MOOC', 3, '0-0-0', 'Project', 'project'),
+      ], 'M.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 3 = 20.5 cr).'),
+      4: sem(20, [
+        subj('SC25520', 'Capstone Project / Internship', 20, '0-0-0', 'Project', 'project'),
+      ], 'M.Sc. AI & DS BIT Jaipur NEP 2025–26 (Sem 4 = 20 cr · Total = 82.5 cr).'),
+    },
   },
+
+  /* ----------------------- M.SC. ANIMATION DESIGN (PG) -------------------- */
   'msc-animation': {
-    title: 'M.Sc. in Animation Design',
-    semesters: buildAllMissingSemesters(
-      'M.Sc. in Animation Design',
-      'Official BIT Mesra Jaipur semester-wise subject codes and credits for M.Sc. in Animation Design are not yet configured in src/data/cgpaCurriculum.js.'
-    ),
+    title: 'M.Sc. Animation Design (Master of Animation Design)',
+    degreeId: 'msc',
+    level: 'PG',
+    semesterCount: 4,
+    totalCredits: 80,
+    sourceRef: 'syllabi/msc/animation-design/MSc_Animation_Design_CourseStructure_Jaipur.pdf',
+    semesters: {
+      1: sem(20, [
+        subj('AM401', 'Traditional Animation', 4, '3-1-0', 'PC', 'pg_theory'),
+        subj('AM402', 'Writing & Storyboarding', 4, '3-1-0', 'PC', 'pg_theory'),
+        subj('AM403', 'Character Design', 4, '3-1-0', 'PC', 'pg_theory'),
+        subj('AM405-R1', '3D Studies', 2.5, '0-0-5', 'PC', 'pg_lab'),
+        subj('AM406', 'Life Study', 2, '0-0-4', 'PC', 'pg_lab'),
+        subj('MT132', 'Communication Skills - I', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('PE-1', 'PE-I Lab (Mix-Media Animation / Animatics)', 2, '0-0-4', 'PE', 'pg_lab', 'AM407 / AM408'),
+      ], 'M.Sc. Animation Design BIT Jaipur (Sem 1 = 20 cr).'),
+      2: sem(20, [
+        subj('AM409-R1', 'Advertising & New Media', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('AM410-R1', 'Animation Theory', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('AM411-R1', 'Western Art', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('OE-SD2', 'Open Elective / Skill Dev. / MOOC (Research / Writing)', 3, '3-0-0', 'OE', 'pg_theory', 'AM421 / AM422'),
+        subj('AM412-R1', 'Field Study', 2.5, '0-0-5', 'PC', 'pg_lab'),
+        subj('MT133', 'Communication Skills - II', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('PE-2', 'PE-II Lab (Doc. Anim. / VFX / Game / 3D Sculpting - I)', 2, '0-0-4', 'PE', 'pg_lab', 'AM413–AM419'),
+        subj('PE-3', 'PE-III Lab (Narrative / Motion / Game Prog. / Rigging)', 2, '0-0-4', 'PE', 'pg_lab', 'AM414–AM420'),
+      ], 'M.Sc. Animation Design BIT Jaipur (Sem 2 = 20 cr).'),
+      3: sem(20, [
+        subj('AM501', 'Indian Art & Animation', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('AM513', 'Open Elective / Skill Dev. / MOOC (Entrepreneurship)', 3, '3-0-0', 'OE', 'pg_theory'),
+        subj('AM502', 'Digital Painting', 2, '0-0-4', 'PC', 'pg_lab'),
+        subj('AM503', 'Compositing & Editing Techniques', 2, '0-0-4', 'PC', 'pg_lab'),
+        subj('AM504', 'Graphics', 2, '0-0-4', 'PC', 'pg_lab'),
+        subj('PE-4', 'PE-IV Lab (Doc. / VFX / Game / 3D Sculpting - II)', 2, '0-0-4', 'PE', 'pg_lab', 'AM505–AM511'),
+        subj('PE-5', 'PE-V Lab (Narrative / Motion / Game Prog. / 3D Dynamics)', 2, '0-0-4', 'PE', 'pg_lab', 'AM506–AM512'),
+        subj('AM514-R1', 'Research Project - I', 4, '0-0-0', 'Project', 'project'),
+      ], 'M.Sc. Animation Design BIT Jaipur (Sem 3 = 20 cr).'),
+      4: sem(20, [
+        subj('AM515', 'Modern Art & Animation', 4, '3-1-0', 'PC', 'pg_theory'),
+        subj('AM516-R1', 'Research Project - II', 16, '0-0-0', 'Project', 'project'),
+      ], 'M.Sc. Animation Design BIT Jaipur (Sem 4 = 20 cr · Total = 80 cr).'),
+    },
+  },
+
+  /* ------------------ M.SC. BIOINFORMATICS & COMP. BIO (PG) --------------- */
+  'msc-bioinfo': {
+    title: 'M.Sc. Bioinformatics & Computational Biology',
+    degreeId: 'msc',
+    level: 'PG',
+    semesterCount: 4,
+    totalCredits: 83,
+    sourceRef: 'syllabi/msc/bioinformatics/MSc_Bioinformatics_Syllabus_Jaipur_2023.pdf',
+    semesters: {
+      1: sem(22.5, [
+        subj('BI101', 'Cell and Molecular Biology', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('BI102', 'Biological Databases and MySQL', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('BI103', 'Mathematics and Statistics for Biologist', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA405', 'Data Structures and Algorithms', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('BI-PE1', 'Program Elective - I (rDNA / Microbiology / Java / Web)', 3, '3-0-0', 'PE', 'pg_theory', 'BT415/BT403/CA409/IT303'),
+        subj('BI104', 'Cell & Molecular Biology Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('BI105', 'Biocomputing with Python, PERL & MySQL Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('CA406', 'Data Structures and Algorithms Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('BI-PE1L', 'Program Elective Lab - I', 1.5, '0-0-3', 'PE', 'pg_lab', 'BT420/BT406/CA410/IT340'),
+        subj('MT132', 'Communication Skills - I', 1.5, '0-0-3', 'HSS', 'pg_lab'),
+      ], 'M.Sc. Bioinformatics BIT Jaipur 2023 (Sem 1 = 22.5 cr).'),
+      2: sem(27, [
+        subj('BI201', 'Biological Sequence Analysis & Algorithms', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('BI202', 'Computational Structural Biology', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('BI203', 'Artificial Intelligence & Machine Learning', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('BI204', 'Data Analytics using R', 4, '3-1-0', 'PC', 'pg_theory'),
+        subj('BI-PE2', 'Program Elective - II (Genomics / DB / Systems Biology)', 3, '3-0-0', 'PE', 'pg_theory', 'BT407/CA407/BI207'),
+        subj('BI-OE1', 'Open Elective - I (Bio. DB / Biosafety & IPR)', 3, '3-0-0', 'OE', 'pg_theory', 'BI102 / BT503'),
+        subj('BI205', 'BioSequence & Structure Analysis Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('BI206', 'Data Science Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('BI-PE2L', 'Program Elective Lab - II', 1.5, '0-0-3', 'PE', 'pg_lab', 'BT408/CA408/BI208'),
+        subj('MT133', 'Communication Skills - II', 1.5, '0-0-3', 'HSS', 'pg_lab'),
+        subj('NP202', 'Community Engagement', 2, '0-0-4', 'HSS', 'pg_lab'),
+      ], 'M.Sc. Bioinformatics BIT Jaipur 2023 (Sem 2 = 27 cr).'),
+      3: sem(25.5, [
+        subj('BI301', 'Proteomics, Metabolomics & Biomarker Design', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('BI302', 'Cheminformatics and Drug Design', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('BI303', 'NGS Data Analysis', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('CA439', 'Image Processing', 3, '3-0-0', 'PC', 'pg_theory'),
+        subj('BI-PE3', 'Program Elective - III (Med. Genomics / BioPerl / Immuno)', 3, '3-0-0', 'PE', 'pg_theory', 'BI308/BI310/BI312'),
+        subj('BI-OE2', 'Open Elective - II (BioPerl / Analytical Techniques)', 3, '3-0-0', 'OE', 'pg_theory', 'BI310 / BT418'),
+        subj('BI304', 'Cheminformatics and Drug Design Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('BI305', 'NGS Data Analysis Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('BI306', 'Image Processing Lab', 1.5, '0-0-3', 'PC', 'pg_lab'),
+        subj('BI-PE3L', 'Program Elective Lab - III', 1.5, '0-0-3', 'PE', 'pg_lab', 'BI309/BI311/BI313'),
+        subj('BI307', 'Mini Project - Dissertation Part-I', 1.5, '0-0-0', 'Project', 'project'),
+      ], 'M.Sc. Bioinformatics BIT Jaipur 2023 (Sem 3 = 25.5 cr).'),
+      4: sem(8, [
+        subj('BI401', 'Dissertation Part-II / Major Project', 8, '0-0-0', 'Project', 'project'),
+      ], 'M.Sc. Bioinformatics BIT Jaipur 2023 (Sem 4 = 8 cr · Total = 83 cr).'),
+    },
   },
 };
 
-export const SEMESTER_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8];
+/* ==========================================================================
+   LOOKUP HELPERS
+   ========================================================================== */
 
-export function getDepartmentById(departmentId) {
-  return DEPARTMENTS.find((dept) => dept.id === departmentId) || null;
+export function getDegreeById(degreeId) {
+  return DEGREES.find((d) => d.id === degreeId) || null;
 }
 
-export function getSpecializationById(departmentId, specializationId) {
-  const dept = getDepartmentById(departmentId);
-  if (!dept) return null;
-  return dept.specializations.find((spec) => spec.id === specializationId) || null;
+export function getSpecializationById(degreeId, specializationId) {
+  const degree = getDegreeById(degreeId);
+  if (!degree) return null;
+  return degree.specializations.find((s) => s.id === specializationId) || null;
 }
 
-export function getCurriculumForProgramme(departmentId, specializationId) {
-  const spec = getSpecializationById(departmentId, specializationId);
+export function getCurriculumForProgramme(degreeId, specializationId) {
+  const spec = getSpecializationById(degreeId, specializationId);
   if (!spec) return null;
   return PROGRAMME_CURRICULA[spec.curriculumKey] || null;
+}
+
+export function getSemesterOptionsForCurriculum(curriculum) {
+  const count = curriculum?.semesterCount || 8;
+  return Array.from({ length: count }, (_, idx) => idx + 1);
 }

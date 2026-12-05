@@ -1,19 +1,16 @@
 /**
- * CGPA Persistence Adapter
+ * CGPA Persistence Adapter (v2 — Component-Split + Degree/Specialisation + Past SGPA)
  *
- * Currently stores student marks, semester snapshots, and active programme selection
- * in browser `localStorage`, namespaced by account/user scope (`local` by default).
- *
- * Ready for Firebase Integration:
- * When Firebase Auth + Firestore are added, swap `readStore` / `writeStore` to read/write
- * `users/{uid}/cgpa_profiles/{programmeKey}` using `firebaseAuth.currentUser.uid`.
+ * Persists student component marks, quick totals, relative letter grades, manual past-semester
+ * SGPAs, and active degree/specialisation selection in browser `localStorage`, namespaced by
+ * user scope (`local` until Prospero M0 `/v2/me/gpa` account sync is live).
  */
 
-const STORAGE_PREFIX = 'bithub_cgpa_v1';
+const STORAGE_PREFIX = 'bithub_cgpa_v2';
 const SELECTION_KEY = `${STORAGE_PREFIX}:active_selection`;
 
-function buildProgrammeKey(departmentId, specializationId, userId = 'local') {
-  return `${STORAGE_PREFIX}:${userId}:${departmentId}:${specializationId}`;
+function buildProgrammeKey(degreeId, specializationId, userId = 'local') {
+  return `${STORAGE_PREFIX}:${userId}:${degreeId}:${specializationId}`;
 }
 
 export function loadActiveSelection() {
@@ -23,10 +20,13 @@ export function loadActiveSelection() {
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === 'object') {
       return {
-        departmentId: parsed.departmentId || '',
+        degreeId: parsed.degreeId || '',
         specializationId: parsed.specializationId || '',
         semester: Number(parsed.semester) || 1,
         scorecardOpen: Boolean(parsed.scorecardOpen),
+        inputMode: ['components', 'total', 'grade'].includes(parsed.inputMode)
+          ? parsed.inputMode
+          : 'components',
       };
     }
   } catch (err) {
@@ -43,51 +43,78 @@ export function saveActiveSelection(selection) {
   }
 }
 
-export function loadProgrammeMarks(departmentId, specializationId, userId = 'local') {
-  if (!departmentId || !specializationId) return {};
+export function loadProgrammeState(degreeId, specializationId, userId = 'local') {
+  const empty = { entriesBySemester: {}, manualSgpaBySemester: {} };
+  if (!degreeId || !specializationId) return empty;
   try {
-    const key = buildProgrammeKey(departmentId, specializationId, userId);
+    const key = buildProgrammeKey(degreeId, specializationId, userId);
     const raw = window.localStorage.getItem(key);
-    if (!raw) return {};
+    if (!raw) return empty;
     const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === 'object' && parsed.marksBySemester) {
-      return parsed.marksBySemester;
+    if (parsed && typeof parsed === 'object') {
+      return {
+        entriesBySemester:
+          parsed.entriesBySemester && typeof parsed.entriesBySemester === 'object'
+            ? parsed.entriesBySemester
+            : {},
+        manualSgpaBySemester:
+          parsed.manualSgpaBySemester && typeof parsed.manualSgpaBySemester === 'object'
+            ? parsed.manualSgpaBySemester
+            : {},
+      };
     }
   } catch (err) {
-    console.warn('Unable to load saved CGPA marks:', err);
+    console.warn('Unable to load saved CGPA state:', err);
   }
-  return {};
+  return empty;
 }
 
-export function saveProgrammeMarks(
-  departmentId,
+export function saveProgrammeState(
+  degreeId,
   specializationId,
-  marksBySemester,
+  { entriesBySemester = {}, manualSgpaBySemester = {} },
   summaryMeta = {},
   userId = 'local'
 ) {
-  if (!departmentId || !specializationId) return;
+  if (!degreeId || !specializationId) return;
   try {
-    const key = buildProgrammeKey(departmentId, specializationId, userId);
+    const key = buildProgrammeKey(degreeId, specializationId, userId);
     const payload = {
-      departmentId,
+      degreeId,
       specializationId,
-      marksBySemester,
+      entriesBySemester,
+      manualSgpaBySemester,
       summaryMeta,
       updatedAt: new Date().toISOString(),
     };
     window.localStorage.setItem(key, JSON.stringify(payload));
   } catch (err) {
-    console.warn('Unable to save CGPA marks:', err);
+    console.warn('Unable to save CGPA state:', err);
   }
 }
 
-export function clearProgrammeMarks(departmentId, specializationId, userId = 'local') {
-  if (!departmentId || !specializationId) return;
+export function clearProgrammeState(degreeId, specializationId, userId = 'local') {
+  if (!degreeId || !specializationId) return;
   try {
-    const key = buildProgrammeKey(departmentId, specializationId, userId);
+    const key = buildProgrammeKey(degreeId, specializationId, userId);
     window.localStorage.removeItem(key);
   } catch (err) {
-    console.warn('Unable to clear saved CGPA marks:', err);
+    console.warn('Unable to clear saved CGPA state:', err);
   }
+}
+
+/** Lightweight peek at saved CGPA badge for specialization cards without loading full entries. */
+export function getSavedSummaryForProgramme(degreeId, specializationId, userId = 'local') {
+  if (!degreeId || !specializationId) return null;
+  try {
+    const raw = window.localStorage.getItem(buildProgrammeKey(degreeId, specializationId, userId));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.summaryMeta?.includedSemestersCount > 0) {
+      return parsed.summaryMeta;
+    }
+  } catch {
+    return null;
+  }
+  return null;
 }

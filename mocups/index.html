@@ -821,12 +821,12 @@
       </button>
 
       <nav class="top-nav" aria-label="Primary Navigation">
-        <button class="nav-link active" onclick="showToast('Active page: Home (/#/)')">Home</button>
-        <button class="nav-link" onclick="showToast('Open endpoint target: /#/rooms · GET /v2/rooms/free (mockup later)')">Classroom</button>
-        <button class="nav-link" onclick="showToast('Open endpoint target: /#/labs · Static registry + /api/practice/* (mockup later)')">Labs</button>
-        <button class="nav-link" onclick="showToast('Open endpoint target: /#/clubs · GET /v2/clubs & /v2/events (mockup later)')">Clubs</button>
-        <button class="nav-link" onclick="showToast('Open endpoint target: /#/lost-found · GET /v2/lf/items (mockup later)')">L&amp;F</button>
-        <button class="nav-link" onclick="showToast('Open endpoint target: /#/gpa · Client-side engine.js (mockup later)')">CGPA</button>
+        <a class="nav-link active" href="./index.html">Home</a>
+        <a class="nav-link" href="./subject-learn.html">Classroom</a>
+        <a class="nav-link" href="./labs.html">Labs</a>
+        <a class="nav-link" href="./clubs.html">Clubs</a>
+        <a class="nav-link" href="./lost-found.html">L&amp;F</a>
+        <button class="nav-link" onclick="showToast('Open endpoint target: /#/gpa · Client-side engine.js (implemented in Front-End New)')">CGPA</button>
       </nav>
 
       <div class="header-right">
@@ -834,7 +834,7 @@
           <span id="theme-icon-slot" aria-hidden="true"></span>
           <span class="theme-toggle-slider"><span class="theme-toggle-knob"></span></span>
         </button>
-        <button class="login-btn" id="header-login-btn" onclick="toggleSignedInPreview()" title="Toggle signed-out / signed-in header state">LOGIN</button>
+        <a class="login-btn" id="header-login-btn" href="./auth.html" title="Open Sign-in mockup">LOGIN</a>
       </div>
     </header>
 
@@ -1023,7 +1023,7 @@
 
                 <div class="nb-subject-list">
                   ${list.map(sub => `
-                    <button class="nb-row spotlight" onclick="showToast('Target: /#/s/${sub.code} · GET /v2/subjects/${sub.code} (Subject mockup later)')">
+                    <button class="nb-row spotlight" onclick="${sub.code === 'MA24101' ? "window.location.href='./subject-learn.html'" : `showToast('Target: /#/s/${sub.code} · GET /v2/subjects/${sub.code} (see Mathematics 1 for learning mockup)')`}">
                       <span class="nb-row-idx tabular">${sub.idx}</span>
                       <span class="nb-row-name">${sub.name}</span>
                       <span class="nb-row-code">${sub.code}</span>
@@ -1058,7 +1058,7 @@
             </div>
 
             <div class="labs-entry-list">
-              <button class="labs-entry" onclick="showToast('Target: /#/labs?tab=lab-files · Practical guides & viva (mockup later)')">
+              <button class="labs-entry" onclick="window.location.href='./labs.html'">
                 <span class="labs-entry-num tabular">01</span>
                 <div>
                   <div class="labs-entry-title">Practical Guides &amp; Viva</div>
@@ -1067,7 +1067,7 @@
                 <span style="color:var(--accent-text);font-weight:700">&rsaquo;</span>
               </button>
 
-              <button class="labs-entry" onclick="showToast('Target: /bit-jaipur/dsd/?from=bithub&theme=${state.theme} (static simulator)')">
+              <button class="labs-entry" onclick="window.location.href='./lab-detail.html?lab=dsd'">
                 <span class="labs-entry-num tabular">02</span>
                 <div>
                   <div class="labs-entry-title">DSD Lab</div>
@@ -1076,7 +1076,7 @@
                 <span style="color:var(--accent-text);font-weight:700">&rsaquo;</span>
               </button>
 
-              <button class="labs-entry" onclick="showToast('Target: /bit-jaipur/dsa/?from=bithub&theme=${state.theme} (static sub-app)')">
+              <button class="labs-entry" onclick="window.location.href='./lab-detail.html?lab=dsa'">
                 <span class="labs-entry-num tabular">03</span>
                 <div>
                   <div class="labs-entry-title">DSA</div>
@@ -1087,7 +1087,7 @@
             </div>
 
             <div class="labs-journal-foot">
-              <button class="btn primary" style="width:100%" onclick="showToast('Target: /#/labs · Labs & Practice Hub (mockup later)')">
+              <button class="btn primary" style="width:100%" onclick="window.location.href='./labs.html'">
                 Open Labs &amp; Practice Hub &rarr;
               </button>
             </div>

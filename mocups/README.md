@@ -10,7 +10,15 @@ Modeled directly on [`home-reference-sketch.jpg`](./home-reference-sketch.jpg) u
 
 | File | Purpose |
 |---|---|
-| [`index.html`](./index.html) | Self-contained interactive **Home Page** mockup with Light/Dark theme toggle, Signed-out/Signed-in header preview, `Sem 1` / `Sem 2` notebook tabs, 360px Mobile preview toggle, and **Home API & Info** endpoint drawer. |
+| [`index.html`](./index.html) | Interactive **Home Page** mockup with Light/Dark theme toggle, `Sem 1` / `Sem 2` notebook tabs, 360px Mobile preview toggle, **Home API & Info** endpoint drawer, and navigation links to all mockup screens. |
+| [`labs.html`](./labs.html) | **Labs Page** mockup (`Practical Guides & Viva`, clickable `Labs - Sem 1` & `Labs - Sem 2` categories, and interactive lab links). |
+| [`lab-detail.html`](./lab-detail.html) | **Individual Lab Page** mockup supporting `DSD` (`?lab=dsd`) and `DSA` (`?lab=dsa`) with illustrated thumbnail preview, resources list, and interactive **Open Simulations** modal. |
+| [`subject-learn.html`](./subject-learn.html) | **Video Player / Subject Learning Page** (`Mathematics 1 · MA24101`) with module/topic sidebar, completion checkmarks, `2/8` progress tracking, **Practice Module** preview, full video player controls, and selectable video cards. |
+| [`clubs.html`](./clubs.html) | **Clubs & Events Page** with top-right **Clubs View** (asymmetrical Bento grid for Coding, Music, XYZ, ABC, and IZAR clubs) / **Calendar View** toggle, month navigation, club filter, and date event popup. |
+| [`lost-found.html`](./lost-found.html) | **Report a Lost or Found Item Page** with `Item Lost` / `Item Found` toggle, validated fields, `JPG`/`PNG` up to `100 MB` photo upload preview, and frontend-only sample reports feed. |
+| [`auth.html`](./auth.html) | **Sign-in Page** mockup with Email ID, Password show/hide eye toggle, Forgot Password UI feedback, and transition to OTP verification. |
+| [`verify.html`](./verify.html) | **Verification Page** mockup with 6-digit OTP inputs, Backspace/paste handling, **Resend Code** 30s countdown timer, and clear error/success states. |
+| [`shared/`](./shared/) | Shared BitHub design tokens & shell ([`mockup-shell.css`](./shared/mockup-shell.css), [`mockup-shell.js`](./shared/mockup-shell.js), and [`mock-data.js`](./shared/mock-data.js)). |
 | [`PAGES.md`](./PAGES.md) | Home page UI specification: header chrome, ring-bound Course Material notebook, elastic-banded LABS journal, clutter budget, required states, and outgoing route stubs. |
 | [`ENDPOINTS.md`](./ENDPOINTS.md) | Open endpoints directly called by the Home page plus clearly defined target routes/endpoints wired from each Home button and nav link. |
 | [`home-reference-sketch.jpg`](./home-reference-sketch.jpg) | Hand-drawn notebook reference sketch for the Home page. |

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BitHub Jaipur — Verification Code Mockup</title>
+  <link rel="stylesheet" href="./shared/mockup-shell.css" />
+  <style>
+    .auth-stage {
+      min-height: calc(100vh - 140px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0 40px;
+    }
+    .verify-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+    .otp-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+      margin: 4px 0;
+    }
+    .otp-box {
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1.5px solid var(--dash-panel-border);
+      background: var(--dash-sidebar-bg);
+      color: var(--dash-text-color);
+      outline: none;
+      transition: border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+    }
+    .otp-box:focus {
+      border-color: var(--accent);
+      background: var(--dash-panel-bg);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .otp-box.error {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .otp-box.verified {
+      border-color: var(--good);
+      background: var(--good-soft);
+    }
+
+    .verify-feedback {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+    }
+    .verify-feedback.error { display: block; background: var(--danger-soft); color: var(--danger); }
+    .verify-feedback.success { display: block; background: var(--good-soft); color: var(--good); }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+    .resend-btn:disabled {
+      color: var(--dash-text-muted);
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <header class="dash-header" id="top-header"></header>
+
+    <main class="page-wrap">
+      <div class="auth-stage">
+        <div style="width:100%;max-width:460px;">
+          <a class="back-nav-link" href="./auth.html">&larr; Back to Sign In</a>
+        </div>
+
+        <section class="card verify-card spotlight" aria-label="Account Verification">
+          <div style="width:62px;height:62px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--accent-line);display:flex;align-items:center;justify-content:center;color:var(--accent-text);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </div>
+
+          <div>
+            <h1 class="display" style="font-size:1.75rem;">Verify Your Account</h1>
+            <p class="muted" style="font-size:.9rem;margin-top:6px;" id="otp-sent-msg">
+              A 6-digit verification code has been sent to your email.
+            </p>
+          </div>
+
+          <form onsubmit="handleVerifyOtp(event)" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;" novalidate>
+            <div class="otp-grid" id="otp-grid" role="group" aria-label="Six digit verification code">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+            </div>
+
+            <div class="verify-feedback" id="verify-feedback" role="alert"></div>
+
+            <div>
+              <button type="button" class="resend-btn" id="resend-btn" onclick="resendCode()" disabled>
+                Resend Code in 00:30
+              </button>
+            </div>
+
+            <button type="submit" class="btn dark" style="width:100%;min-height:46px;font-size:.95rem;">
+              Verify &rarr;
+            </button>
+          </form>
+
+          <p class="muted" style="font-size:.78rem;">
+            UI Mockup Only &middot; Demo code <code class="mono" style="color:var(--accent-text);font-weight:700;">123456</code> passes verification; any other code demonstrates error feedback.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./shared/mockup-shell.js"></script>
+  <script>
+    initMockupShell('verify');
+
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get('email') || sessionStorage.getItem('bithub_mockup_email') || 'student@bitmesra.ac.in';
+    document.getElementById('otp-sent-msg').innerHTML =
+      `A six-digit verification code has been sent to <strong>${email.replace(/</g, '&lt;')}</strong>.`;
+
+    const boxes = Array.from(document.querySelectorAll('.otp-box'));
+    const feedback = document.getElementById('verify-feedback');
+
+    boxes.forEach((box, idx) => {
+      box.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val.slice(-1);
+        box.classList.remove('error', 'verified');
+        feedback.className = 'verify-feedback';
+        if (val && idx < boxes.length - 1) {
+          boxes[idx + 1].focus();
+        }
+      });
+
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) {
+          boxes[idx - 1].focus();
+        }
+      });
+
+      box.addEventListener('paste', (e) => {
+        const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+        if (!pasted) return;
+        e.preventDefault();
+        pasted.split('').forEach((ch, i) => {
+          if (boxes[i]) boxes[i].value = ch;
+        });
+        const focusIdx = Math.min(pasted.length, boxes.length - 1);
+        boxes[focusIdx].focus();
+      });
+    });
+
+    function handleVerifyOtp(e) {
+      e.preventDefault();
+      const code = boxes.map((b) => b.value).join('');
+      boxes.forEach((b) => b.classList.remove('error', 'verified'));
+
+      if (code.length < 6) {
+        boxes.forEach((b) => {
+          if (!b.value) b.classList.add('error');
+        });
+        feedback.className = 'verify-feedback error';
+        feedback.textContent = 'Incomplete code: please enter all 6 digits.';
+        return;
+      }
+
+      if (code !== '123456') {
+        boxes.forEach((b) => b.classList.add('error'));
+        feedback.className = 'verify-feedback error';
+        feedback.textContent = 'Incorrect verification code. Try 123456 for the verified UI preview.';
+        return;
+      }
+
+      boxes.forEach((b) => b.classList.add('verified'));
+      feedback.className = 'verify-feedback success';
+      feedback.textContent = 'Verification successful! Account preview unlocked (UI mockup only).';
+      showToast('Verified! (Mockup state)');
+    }
+
+    let secondsLeft = 30;
+    let timerId = null;
+    function startCountdown() {
+      clearInterval(timerId);
+      secondsLeft = 30;
+      const btn = document.getElementById('resend-btn');
+      btn.disabled = true;
+      btn.textContent = `Resend Code in 00:${String(secondsLeft).padStart(2, '0')}`;
+
+      timerId = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0) {
+          clearInterval(timerId);
+          btn.disabled = false;
+          btn.textContent = 'Resend Code';
+        } else {
+          btn.textContent = `Resend Code in 00:${String(secondsLeft).padStart(2, '0')}`;
+        }
+      }, 1000);
+    }
+
+    function resendCode() {
+      boxes.forEach((b) => {
+        b.value = '';
+        b.classList.remove('error', 'verified');
+      });
+      feedback.className = 'verify-feedback';
+      boxes[0].focus();
+      startCountdown();
+      showToast(`Sample 6-digit code resent to ${email}`);
+    }
+
+    startCountdown();
+  </script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BitHub Jaipur — Subject Video Learning Mockup</title>
+  <link rel="stylesheet" href="./shared/mockup-shell.css" />
+  <style>
+    .learn-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      width: 170px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--dash-panel-border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 240ms ease;
+    }
+
+    .learn-layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Module Sidebar */
+    .module-sidebar {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .module-group {
+      border: 1px solid var(--dash-panel-border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--dash-sidebar-bg);
+    }
+    .module-group-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 8px 10px;
+    }
+    .topic-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dash-text-muted);
+      transition: all var(--t-fast);
+    }
+    .topic-btn:hover { background: var(--dash-panel-bg); color: var(--dash-text-color); }
+    .topic-btn.active {
+      background: var(--dash-panel-bg);
+      border-color: var(--accent-line);
+      color: var(--dash-text-color);
+      font-weight: 700;
+      box-shadow: 0 4px 12px var(--dash-panel-shadow);
+    }
+    .topic-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .topic-check.done { background: var(--good-soft); color: var(--good); }
+    .topic-check.todo { background: var(--dash-panel-border); color: var(--dash-text-muted); }
+
+    /* Video Player Area */
+    .player-column { display: flex; flex-direction: column; gap: 20px; }
+    .player-card { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #171a21;
+      border: 1px solid var(--dash-panel-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .video-stage.theater {
+      position: fixed;
+      inset: 16px;
+      z-index: 200;
+      aspect-ratio: auto;
+      height: calc(100vh - 32px);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+    }
+    .chalkboard-surface {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 30% 25%, #232833 0%, #151820 100%);
+      color: #f8fafc;
+      text-align: center;
+    }
+    .chalk-equation {
+      font-family: 'Georgia', serif;
+      font-size: clamp(1.2rem, 2.8vw, 2rem);
+      letter-spacing: 0.03em;
+      color: #f1f5f9;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+    .big-play-btn {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(15, 18, 25, 0.72);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      transition: transform var(--t-fast), background var(--t-fast);
+    }
+    .big-play-btn:hover { transform: scale(1.06); background: var(--accent); border-color: var(--accent); }
+
+    .video-controls-bar {
+      background: rgba(12, 14, 20, 0.92);
+      color: #ffffff;
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .scrub-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 5px;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ctrl-btn:hover { background: var(--accent); }
+
+    .speed-popover {
+      position: absolute;
+      right: 14px;
+      bottom: 54px;
+      background: var(--dash-panel-bg);
+      color: var(--dash-text-color);
+      border: 1.5px solid var(--dash-panel-border);
+      border-radius: 12px;
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 130px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      z-index: 20;
+    }
+    .speed-popover.open { display: flex; }
+    .speed-opt {
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .speed-opt:hover, .speed-opt.active { background: var(--accent-soft); color: var(--accent-text); }
+
+    .player-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Selectable Video Cards Below Player */
+    .other-videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .video-thumb-card {
+      background: var(--dash-panel-bg);
+      border: 1.5px solid var(--dash-panel-border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform var(--t-fast), border-color var(--t-fast);
+    }
+    .video-thumb-card:hover, .video-thumb-card.active {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .mini-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #202534, #141720);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-family: Georgia, serif;
+      font-size: 0.86rem;
+      padding: 10px;
+      text-align: center;
+    }
+    .duration-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 900px) {
+      .learn-layout { grid-template-columns: 1fr; }
+    }
+    body.viewport-mobile .learn-layout { grid-template-columns: 1fr; }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <header class="dash-header" id="top-header"></header>
+
+    <main class="page-wrap">
+      <a class="back-nav-link" href="./index.html">&larr; Back to Home</a>
+
+      <div class="learn-top-bar">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="pill mono" id="subject-code-pill">MA24101</span>
+            <span class="muted" style="font-size:.86rem" id="breadcrumb-text"></span>
+          </div>
+          <h1 class="page-title" id="active-topic-heading" style="margin-top:6px;">Limits &amp; Continuity</h1>
+        </div>
+
+        <div class="progress-summary">
+          <div style="text-align:right;">
+            <div style="font-size:.82rem;font-weight:700" id="progress-label">2/8 topics completed</div>
+            <div class="progress-track" style="margin-top:4px;">
+              <div class="progress-fill" id="progress-bar-fill" style="width:25%"></div>
+            </div>
+          </div>
+          <button class="btn primary" onclick="openPracticeModal()">Practice Module &rarr;</button>
+        </div>
+      </div>
+
+      <section class="learn-layout">
+        <!-- Sidebar: Module-wise Topic Navigation -->
+        <aside class="card module-sidebar" aria-label="Module Topic Navigation" id="module-sidebar"></aside>
+
+        <!-- Main Video Player & Selectable Video Cards -->
+        <div class="player-column">
+          <article class="card player-card">
+            <div class="video-stage" id="video-stage">
+              <div class="chalkboard-surface" onclick="togglePlay()">
+                <div>
+                  <div class="mono" style="font-size:.76rem;color:#fca5a5;margin-bottom:8px" id="player-sub-badge">MA24101 · Video Lecture</div>
+                  <div class="chalk-equation" id="chalk-equation">lim (x -> 0)  sin(x) / x  =  1</div>
+                  <div style="font-size:.86rem;color:#cbd5e1;margin-top:10px" id="player-author-line"></div>
+                </div>
+                <button class="big-play-btn" id="center-play-btn" type="button" aria-label="Play or Pause Video" onclick="event.stopPropagation(); togglePlay()">
+                  &#9654;
+                </button>
+              </div>
+
+              <div class="video-controls-bar">
+                <input type="range" min="0" max="100" value="18" class="scrub-range" id="video-scrubber" aria-label="Video progress bar" oninput="scrubVideo(this.value)" />
+                <div class="controls-row">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <button class="ctrl-btn" onclick="togglePlay()" id="bar-play-btn">&#9654; Play</button>
+                    <button class="ctrl-btn" onclick="prevTopic()">&larr; Previous</button>
+                    <button class="ctrl-btn" onclick="nextTopic()">Next &rarr;</button>
+                    <span class="mono tabular" style="font-size:.78rem;opacity:.9" id="time-display">03:20 / 18:45</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <button class="ctrl-btn" onclick="toggleSpeedMenu()" aria-label="Playback Settings">&#9881; <span id="speed-label">1x</span></button>
+                    <button class="ctrl-btn" onclick="toggleTheaterFullscreen()" aria-label="Toggle Fullscreen">&#x26F6; Fullscreen</button>
+                  </div>
+                </div>
+
+                <div class="speed-popover" id="speed-popover" role="menu" aria-label="Playback Speed Options">
+                  <div class="muted" style="font-size:.72rem;font-weight:700;padding:4px 8px;">Playback Speed</div>
+                  <button class="speed-opt" onclick="setSpeed(0.75)">0.75x</button>
+                  <button class="speed-opt active" onclick="setSpeed(1)">1x (Normal)</button>
+                  <button class="speed-opt" onclick="setSpeed(1.25)">1.25x</button>
+                  <button class="speed-opt" onclick="setSpeed(1.5)">1.5x</button>
+                  <button class="speed-opt" onclick="setSpeed(2)">2x</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-actions-bar">
+              <div>
+                <h2 style="font-size:1.1rem;font-weight:700" id="video-title-text"></h2>
+                <p class="muted" style="font-size:.84rem" id="video-author-text"></p>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn dark" id="mark-complete-btn" onclick="toggleTopicComplete()">Mark Topic Complete &check;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Below Video Player: Selectable Video Cards -->
+          <section aria-label="More Module Videos">
+            <h2 class="display" style="font-size:1.25rem;">Module Video Lectures</h2>
+            <div class="other-videos-grid" id="video-cards-grid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Practice Module Preview Modal -->
+  <div class="modal-backdrop" id="practice-modal" onclick="if(event.target===this) closePracticeModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Practice Module Preview">
+      <div class="modal-head">
+        <div>
+          <span class="pill mono">MA24101 · Practice Mode</span>
+          <h2 class="display" style="font-size:1.35rem;margin-top:6px">Quick Module Practice</h2>
+        </div>
+        <button class="close-btn" onclick="closePracticeModal()" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-weight:600;margin-bottom:12px">Evaluate: lim<sub>x&rarr;0</sub> (sin 3x) / x</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+        <button class="btn" onclick="checkPracticeAns(this, false)">A) 0</button>
+        <button class="btn" onclick="checkPracticeAns(this, false)">B) 1</button>
+        <button class="btn" onclick="checkPracticeAns(this, true)">C) 3</button>
+        <button class="btn" onclick="checkPracticeAns(this, false)">D) &infin;</button>
+      </div>
+      <div id="practice-feedback" class="muted" style="font-size:.86rem;">Select an option to preview instant practice feedback.</div>
+    </div>
+  </div>
+
+  <script src="./shared/mockup-shell.js"></script>
+  <script src="./shared/mock-data.js"></script>
+  <script>
+    initMockupShell('subject');
+
+    const { subjectLearning } = window.BITHUB_MOCK_DATA;
+    const allTopics = subjectLearning.modules.flatMap((m) =>
+      m.topics.map((t) => ({ ...t, moduleId: m.id, moduleTitle: m.title }))
+    );
+
+    let activeTopicId = 't3';
+    let isPlaying = false;
+    let progressPct = 18;
+    let playbackSpeed = 1;
+    let playTimer = null;
+    const openModules = new Set(['mod1', 'mod2']);
+
+    function parseSec(mmss) {
+      const [m, s] = mmss.split(':').map(Number);
+      return m * 60 + s;
+    }
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderLearningPage() {
+      const activeIdx = allTopics.findIndex((t) => t.id === activeTopicId);
+      const activeTopic = allTopics[activeIdx] || allTopics[0];
+      const completedCount = allTopics.filter((t) => t.completed).length;
+      const pct = Math.round((completedCount / allTopics.length) * 100);
+
+      document.getElementById('subject-code-pill').textContent = subjectLearning.subjectCode;
+      document.getElementById('breadcrumb-text').textContent =
+        `${subjectLearning.subjectName} > ${activeTopic.moduleTitle} > Topic ${activeIdx + 1} of ${allTopics.length}`;
+      document.getElementById('active-topic-heading').textContent = activeTopic.title;
+      document.getElementById('progress-label').textContent = `${completedCount}/${allTopics.length} topics completed`;
+      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+
+      // Sidebar
+      document.getElementById('module-sidebar').innerHTML = subjectLearning.modules
+        .map((mod) => {
+          const isOpen = openModules.has(mod.id);
+          return `
+          <div class="module-group">
+            <button class="module-group-head" onclick="toggleModuleGroup('${mod.id}')">
+              <span>${mod.title} · <span class="muted" style="font-weight:500">${mod.subtitle}</span></span>
+              <span>${isOpen ? '&#9662;' : '&#9656;'}</span>
+            </button>
+            ${
+              isOpen
+                ? `<div class="topic-list">
+                    ${mod.topics
+                      .map(
+                        (t) => `
+                      <button class="topic-btn ${t.id === activeTopicId ? 'active' : ''}" onclick="selectTopic('${t.id}')">
+                        <span>${t.title}</span>
+                        <span class="topic-check ${t.completed ? 'done' : 'todo'}">${t.completed ? '&check;' : '&bull;'}</span>
+                      </button>
+                    `
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+        })
+        .join('');
+
+      // Video area
+      document.getElementById('chalk-equation').textContent = activeTopic.equation;
+      document.getElementById('player-author-line').textContent = `${activeTopic.videoTitle} — ${activeTopic.author}`;
+      document.getElementById('video-title-text').textContent = activeTopic.videoTitle;
+      document.getElementById('video-author-text').textContent = `${activeTopic.author} · Duration ${activeTopic.duration}`;
+
+      const markBtn = document.getElementById('mark-complete-btn');
+      markBtn.textContent = activeTopic.completed ? 'Completed ✓ (Undo)' : 'Mark Topic Complete ✓';
+      markBtn.className = activeTopic.completed ? 'btn primary' : 'btn dark';
+
+      updateTimeReadout();
+
+      // Below player selectable video cards
+      document.getElementById('video-cards-grid').innerHTML = allTopics
+        .slice(0, 6)
+        .map(
+          (t) => `
+          <button class="video-thumb-card spotlight ${t.id === activeTopicId ? 'active' : ''}" onclick="selectTopic('${t.id}')">
+            <div class="mini-thumb">
+              <span>${t.equation}</span>
+              <span class="duration-badge">${t.duration}</span>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:.92rem">${t.videoTitle}</div>
+              <div class="muted" style="font-size:.78rem;margin-top:3px">${t.author}</div>
+            </div>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function updateTimeReadout() {
+      const activeTopic = allTopics.find((t) => t.id === activeTopicId) || allTopics[0];
+      const total = parseSec(activeTopic.duration);
+      const current = Math.round((progressPct / 100) * total);
+      document.getElementById('time-display').textContent = `${fmtTime(current)} / ${activeTopic.duration}`;
+      document.getElementById('video-scrubber').value = progressPct;
+    }
+
+    function toggleModuleGroup(modId) {
+      if (openModules.has(modId)) openModules.delete(modId);
+      else openModules.add(modId);
+      renderLearningPage();
+    }
+
+    function selectTopic(id) {
+      activeTopicId = id;
+      progressPct = 0;
+      renderLearningPage();
+    }
+
+    function prevTopic() {
+      const idx = allTopics.findIndex((t) => t.id === activeTopicId);
+      if (idx > 0) selectTopic(allTopics[idx - 1].id);
+      else showToast('Already at the first topic');
+    }
+
+    function nextTopic() {
+      const idx = allTopics.findIndex((t) => t.id === activeTopicId);
+      if (idx < allTopics.length - 1) selectTopic(allTopics[idx + 1].id);
+      else showToast('Reached the end of Mathematics 1 topics');
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      document.getElementById('center-play-btn').innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';
+      document.getElementById('bar-play-btn').innerHTML = isPlaying ? '&#10074;&#10074; Pause' : '&#9654; Play';
+      clearInterval(playTimer);
+      if (isPlaying) {
+        playTimer = setInterval(() => {
+          progressPct = progressPct >= 100 ? 0 : Math.min(100, progressPct + 1 * playbackSpeed);
+          updateTimeReadout();
+        }, 700);
+      }
+    }
+
+    function scrubVideo(val) {
+      progressPct = Number(val);
+      updateTimeReadout();
+    }
+
+    function toggleSpeedMenu() {
+      document.getElementById('speed-popover').classList.toggle('open');
+    }
+
+    function setSpeed(speed) {
+      playbackSpeed = speed;
+      document.getElementById('speed-label').textContent = `${speed}x`;
+      document.querySelectorAll('.speed-opt').forEach((el) => {
+        el.classList.toggle('active', el.textContent.startsWith(`${speed}x`));
+      });
+      document.getElementById('speed-popover').classList.remove('open');
+      showToast(`Playback speed set to ${speed}x`);
+    }
+
+    function toggleTheaterFullscreen() {
+      const stage = document.getElementById('video-stage');
+      stage.classList.toggle('theater');
+    }
+
+    function toggleTopicComplete() {
+      const topic = allTopics.find((t) => t.id === activeTopicId);
+      if (!topic) return;
+      topic.completed = !topic.completed;
+      // Update source module item
+      subjectLearning.modules.forEach((m) => {
+        const found = m.topics.find((item) => item.id === activeTopicId);
+        if (found) found.completed = topic.completed;
+      });
+      renderLearningPage();
+      showToast(topic.completed ? `Marked "${topic.title}" complete` : `Marked "${topic.title}" incomplete`);
+    }
+
+    function openPracticeModal() {
+      document.getElementById('practice-modal').classList.add('open');
+    }
+    function closePracticeModal() {
+      document.getElementById('practice-modal').classList.remove('open');
+    }
+    function checkPracticeAns(btn, isCorrect) {
+      const fb = document.getElementById('practice-feedback');
+      fb.innerHTML = isCorrect
+        ? '<strong style="color:var(--good)">Correct!</strong> Since lim<sub>x&rarr;0</sub> (sin 3x / 3x) &times; 3 = 1 &times; 3 = 3.'
+        : '<strong style="color:var(--danger)">Try again.</strong> Multiply numerator &amp; denominator by 3 to match sin(u)/u.';
+    }
+
+    renderLearningPage();
+  </script>
+</body>
+</html>

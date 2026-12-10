@@ -1,0 +1,21 @@
+{
+  "facultyCode": "ABT",
+  "fullName": "Sample Faculty ABT",
+  "department": "Sample Department",
+  "email": "faculty.sample@example.com",
+  "consent": {
+    "status": "granted",
+    "visibility": "status_and_room",
+    "grantedAt": "2026-12-05T09:00:00+05:30",
+    "revokedAt": null,
+    "consentTextVersion": "v1"
+  },
+  "away": [
+    {
+      "id": "01SAMPLEAWAYENTRY00000001",
+      "fromAt": "2026-12-09T09:00:00+05:30",
+      "untilAt": "2026-12-09T15:00:00+05:30",
+      "note": "On leave"
+    }
+  ]
+}

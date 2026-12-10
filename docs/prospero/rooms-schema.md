@@ -1,5 +1,10 @@
 # Classroom Finder — Relational Database Schema Design
 
+> **Status, December 2026.** Sections 3 to 9 below describe the original SQLite prototype and are kept for
+> reference. The MySQL version is `api/src/db/schema/rooms.ts` (Drizzle). Where the two differ, the decisions
+> in section 11 and the Drizzle file win.
+
+
 This document specifies the database architecture, schema design, entity relationships, query patterns, and data integrity rules for the **Classroom Finder** application.
 
 ---
@@ -469,3 +474,22 @@ Think of the database as three distinct reference binders in a university admini
 - Then it looks at the *Master Timetable Ledger* for any entry that matches `CR-01` on `Monday` whose time covers `10:15`.
 - If no class is scheduled, the application reports: *"No scheduled lecture found in the timetable."*
 - Because each ledger entry preserves the original filename and line number, anyone can trace any search result directly back to the original professor's spreadsheet!
+
+---
+
+## 11. Decisions recorded (December 2026)
+
+Made by Harsh from knowledge of the campus and the data. Shared with Anant for sign-off in the pull request.
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Times without AM/PM (318 rows) | 8:00 to 11:59 = AM, 12:xx = PM, 1:00 to 7:59 = PM. These rows are `INFERRED` and count in availability. Rows with AM/PM written out are `CONFIRMED` (393). With this rule all 711 rows parse and every end time is after its start time. This replaces the `UNVALIDATED` handling described in section 6, which now applies only to rows that cannot be read at all (currently none) |
+| 2 | Room IDs | `CR-01` onwards, two digits. `C3`, `C 3`, `C-3`, `CR 3`, `CR03` and `CR-03` are all the same room (confirmed by Harsh). 72 spellings map to CR-01..CR-14 in `tools/timetable/data/venue_aliases.csv`. This replaces the "keep `C-01..C-14` separate" choice from the prototype. CR-15 is a new room that was not in this timetable and is added to `classrooms` by hand. |
+| 3 | Non-classroom venues | `Campus`, `Online`, gym and outdoor venues are `is_schedulable_classroom = 0` and are left out of free-room search. Labs are reachable only through the room-day view. The gym is open 9 to 5 daily and closed 1 to 2 (put in its `notes`). |
+| 4 | Faculty full names | The timetable files hold initials only (60 distinct codes). Names are not guessed. They come from faculty verifying through the M0 request flow, or from a directory collected in person when college reopens. A teacher appears in the faculty finder only after verifying and opting in. |
+| 5 | Semesters | Next semester is a new row in `terms` plus a fresh import of its CSVs. Nothing is rebuilt. |
+
+**Still open:**
+- Composite venues such as `OD/CR 04` and `GYM / Outdoor / OD2 / CR 05` (9 rows). Proposed: count the named classroom as busy, because the honest answer is "might be in use". Currently they do not block any room.
+- What `CL13`, `CL-2`, `CL-3` and `CLab1` are (computer labs or classroom spellings). Left out of the room list until confirmed.
+- Spelling-only lab variants to merge later: `LAB 2` / `LAB 02`, `LAB 3` / `LAB3`, `EL-2` / `EL2`, `EL3` / `EL-3`, `ED Hall` / `ED HALL`, `MAD CL` / `MADCL`.

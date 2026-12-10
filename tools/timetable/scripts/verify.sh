@@ -11,6 +11,8 @@ FAIL=0
 echo "== setting up checker in a temp folder (needs internet, ~30s)"
 ( cd "$TMP" && npm init -y >/dev/null && npm i --silent zod drizzle-orm typescript vitest @types/node ) || { echo "FAIL: could not install"; exit 1; }
 cp -R "$ROOT/api" "$TMP/api"
+mkdir -p "$TMP/tools/timetable/data"
+cp -R "$ROOT/tools/timetable/data/processed" "$ROOT/tools/timetable/data/venue_aliases.csv" "$TMP/tools/timetable/data/"
 cat > "$TMP/tsconfig.json" <<'JSON'
 {"compilerOptions":{"target":"ES2022","module":"NodeNext","moduleResolution":"NodeNext","strict":true,"noEmit":true,"skipLibCheck":true,"types":["node"]},"include":["api/src/**/*.ts","api/test/**/*.ts"]}
 JSON

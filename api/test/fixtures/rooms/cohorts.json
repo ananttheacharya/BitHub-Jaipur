@@ -1,0 +1,184 @@
+{
+  "cohorts": [
+    {
+      "course": "B.Sc. Animation and Multimedia",
+      "semester": 5,
+      "section": null
+    },
+    {
+      "course": "B.Tech 1st Year",
+      "semester": 1,
+      "section": "A"
+    },
+    {
+      "course": "B.Tech 1st Year",
+      "semester": 1,
+      "section": "B"
+    },
+    {
+      "course": "B.Tech 1st Year",
+      "semester": 1,
+      "section": "C"
+    },
+    {
+      "course": "B.Tech 1st Year",
+      "semester": 1,
+      "section": "D"
+    },
+    {
+      "course": "B.Tech AI",
+      "semester": 3,
+      "section": "C"
+    },
+    {
+      "course": "B.Tech AI",
+      "semester": 5,
+      "section": "C"
+    },
+    {
+      "course": "B.Tech AI",
+      "semester": 7,
+      "section": "C"
+    },
+    {
+      "course": "B.Tech CSE",
+      "semester": 3,
+      "section": "A"
+    },
+    {
+      "course": "B.Tech CSE",
+      "semester": 3,
+      "section": "B"
+    },
+    {
+      "course": "B.Tech CSE",
+      "semester": 5,
+      "section": "A"
+    },
+    {
+      "course": "B.Tech CSE",
+      "semester": 5,
+      "section": "B"
+    },
+    {
+      "course": "B.Tech CSE",
+      "semester": 7,
+      "section": "A"
+    },
+    {
+      "course": "B.Tech CSE",
+      "semester": 7,
+      "section": "B"
+    },
+    {
+      "course": "B.Tech ECE",
+      "semester": 3,
+      "section": null
+    },
+    {
+      "course": "B.Tech ECE",
+      "semester": 5,
+      "section": null
+    },
+    {
+      "course": "B.Tech ECE",
+      "semester": 7,
+      "section": null
+    },
+    {
+      "course": "B.Tech EEE",
+      "semester": 3,
+      "section": null
+    },
+    {
+      "course": "B.Tech EEE",
+      "semester": 5,
+      "section": null
+    },
+    {
+      "course": "B.Tech EEE",
+      "semester": 7,
+      "section": null
+    },
+    {
+      "course": "BBA",
+      "semester": 1,
+      "section": null
+    },
+    {
+      "course": "BBA",
+      "semester": 3,
+      "section": null
+    },
+    {
+      "course": "BBA",
+      "semester": 5,
+      "section": null
+    },
+    {
+      "course": "BCA",
+      "semester": 1,
+      "section": null
+    },
+    {
+      "course": "BCA",
+      "semester": 3,
+      "section": null
+    },
+    {
+      "course": "BCA",
+      "semester": 5,
+      "section": null
+    },
+    {
+      "course": "BSc AI&DS",
+      "semester": 1,
+      "section": null
+    },
+    {
+      "course": "BSc AI&DS",
+      "semester": 3,
+      "section": null
+    },
+    {
+      "course": "BSc. Visual Communications",
+      "semester": 1,
+      "section": null
+    },
+    {
+      "course": "BSc. Visual Communications",
+      "semester": 3,
+      "section": null
+    },
+    {
+      "course": "MCA",
+      "semester": 1,
+      "section": null
+    },
+    {
+      "course": "MCA",
+      "semester": 3,
+      "section": null
+    },
+    {
+      "course": "MSc (AI & DS)",
+      "semester": 1,
+      "section": null
+    },
+    {
+      "course": "MSc (AI & DS)",
+      "semester": 3,
+      "section": null
+    },
+    {
+      "course": "Master of Animation Design",
+      "semester": 1,
+      "section": null
+    },
+    {
+      "course": "Master of Animation Design",
+      "semester": 3,
+      "section": null
+    }
+  ]
+}

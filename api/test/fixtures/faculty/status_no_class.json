@@ -1,0 +1,11 @@
+{
+  "facultyCode": "ABM",
+  "name": "Sample Faculty ABM",
+  "department": "Sample Department",
+  "at": "2026-12-08T09:20:00+05:30",
+  "state": "no_class",
+  "label": "No class scheduled",
+  "visibility": "status_and_room",
+  "room": null,
+  "until": null
+}

@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-08T15:15:00+05:30",
+  "day": "Tuesday",
+  "dayKind": "teaching",
+  "label": null,
+  "warning": null,
+  "calendarKnown": true,
+  "term": "Odd semester 2026",
+  "timetableUpdatedAt": "2026-12-05T12:00:00+05:30",
+  "basis": {
+    "countedSlots": 711,
+    "excludedUnvalidatedSlots": 0
+  },
+  "rooms": [
+    {
+      "classroomId": "CR-04",
+      "displayName": "Classroom 04",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-08",
+      "displayName": "Classroom 08",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-12",
+      "displayName": "Classroom 12",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-14",
+      "displayName": "Classroom 14",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    }
+  ]
+}

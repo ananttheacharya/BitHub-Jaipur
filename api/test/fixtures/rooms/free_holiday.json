@@ -1,0 +1,128 @@
+{
+  "at": "2026-12-25T15:15:00+05:30",
+  "day": "Friday",
+  "dayKind": "holiday",
+  "label": "Christmas (sample)",
+  "warning": null,
+  "calendarKnown": true,
+  "term": "Odd semester 2026",
+  "timetableUpdatedAt": "2026-12-05T12:00:00+05:30",
+  "basis": {
+    "countedSlots": 711,
+    "excludedUnvalidatedSlots": 0
+  },
+  "rooms": [
+    {
+      "classroomId": "CR-01",
+      "displayName": "Classroom 01",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-02",
+      "displayName": "Classroom 02",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-03",
+      "displayName": "Classroom 03",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-04",
+      "displayName": "Classroom 04",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-05",
+      "displayName": "Classroom 05",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-06",
+      "displayName": "Classroom 06",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-07",
+      "displayName": "Classroom 07",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-08",
+      "displayName": "Classroom 08",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-09",
+      "displayName": "Classroom 09",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-10",
+      "displayName": "Classroom 10",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-11",
+      "displayName": "Classroom 11",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-12",
+      "displayName": "Classroom 12",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-13",
+      "displayName": "Classroom 13",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    },
+    {
+      "classroomId": "CR-14",
+      "displayName": "Classroom 14",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "freeUntil": null
+    }
+  ]
+}

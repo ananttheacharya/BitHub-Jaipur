@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "facultyCode": "ABT",
+      "name": "Sample Faculty ABT",
+      "department": "Sample Department",
+      "at": "2026-12-08T09:20:00+05:30",
+      "state": "in_class",
+      "label": "In class · CR-09 · till 09:50",
+      "visibility": "status_and_room",
+      "room": "CR-09",
+      "until": "09:50"
+    },
+    {
+      "facultyCode": "ABM",
+      "name": "Sample Faculty ABM",
+      "department": "Sample Department",
+      "at": "2026-12-08T09:20:00+05:30",
+      "state": "no_class",
+      "label": "No class scheduled",
+      "visibility": "status_and_room",
+      "room": null,
+      "until": null
+    },
+    {
+      "facultyCode": "SAMPLE2",
+      "name": "Sample Faculty SAMPLE2",
+      "department": "Sample Department",
+      "at": "2026-12-08T09:20:00+05:30",
+      "state": "in_class",
+      "label": "In class",
+      "visibility": "status_only"
+    }
+  ]
+}

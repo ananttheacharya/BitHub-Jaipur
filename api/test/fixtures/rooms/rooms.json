@@ -1,0 +1,116 @@
+{
+  "rooms": [
+    {
+      "classroomId": "CR-01",
+      "displayName": "Classroom 01",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-02",
+      "displayName": "Classroom 02",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-03",
+      "displayName": "Classroom 03",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-04",
+      "displayName": "Classroom 04",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-05",
+      "displayName": "Classroom 05",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-06",
+      "displayName": "Classroom 06",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-07",
+      "displayName": "Classroom 07",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-08",
+      "displayName": "Classroom 08",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-09",
+      "displayName": "Classroom 09",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-10",
+      "displayName": "Classroom 10",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-11",
+      "displayName": "Classroom 11",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-12",
+      "displayName": "Classroom 12",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-13",
+      "displayName": "Classroom 13",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    },
+    {
+      "classroomId": "CR-14",
+      "displayName": "Classroom 14",
+      "building": null,
+      "floor": null,
+      "capacity": null,
+      "venueType": "CLASSROOM"
+    }
+  ]
+}

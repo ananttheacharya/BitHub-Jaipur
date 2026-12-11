@@ -491,5 +491,5 @@ Made by Harsh from knowledge of the campus and the data. Shared with Anant for s
 
 **Still open:**
 - Composite venues such as `OD/CR 04` and `GYM / Outdoor / OD2 / CR 05` (9 rows). Proposed: count the named classroom as busy, because the honest answer is "might be in use". Currently they do not block any room.
-- What `CL13`, `CL-2`, `CL-3` and `CLab1` are (computer labs or classroom spellings). Left out of the room list until confirmed.
+- Decided Dec 2026 (Harsh): `CL-2`, `CL-3` and `CLab1` are computer labs (not classrooms, left out of the room list). `CL13` does not exist as a lab; its 10 rows are lecture subjects, so it is read as a typo of `CR13` and mapped to CR-13 in `venue_aliases.csv`. To confirm with the BSc AI&DS class in person.
 - Spelling-only lab variants to merge later: `LAB 2` / `LAB 02`, `LAB 3` / `LAB3`, `EL-2` / `EL2`, `EL3` / `EL-3`, `ED Hall` / `ED HALL`, `MAD CL` / `MADCL`.

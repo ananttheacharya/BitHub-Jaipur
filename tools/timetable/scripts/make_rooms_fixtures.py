@@ -7,7 +7,7 @@ Harshita builds screens against believable data.
 Rules used here (the ones MODULES.md M3 proposes; decisions pending with Anant):
   - times with no AM/PM: 8:00-11:59 = AM, 12:xx = PM, 1:00-7:59 = PM  -> INFERRED
   - times with AM/PM written out                                    -> CONFIRMED
-  - venue spellings C3, C 3, CR3, CR 03, CR-03 -> CR-03 (rooms 1..14 only)
+  - venue spellings come from data/venue_aliases.csv (C3, C 3, CR3, CR 03, CR-03 -> CR-03)
   - only CR-01..CR-14 are searchable classrooms (CR-15 to be added by hand)
 
 Run from tools/timetable:  python3 scripts/make_rooms_fixtures.py
@@ -60,11 +60,22 @@ def parse_time(raw: str):
             "CONFIRMED" if explicit else "INFERRED")
 
 
+def _load_aliases():
+    """venue_aliases.csv is the single source of truth for room-name spellings (same file the API uses)."""
+    exact, loose = {}, {}
+    with open(HERE / "data" / "venue_aliases.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            exact[" ".join(r["alias_name"].split()).upper()] = r["canonical_classroom_id"].strip()
+            loose[re.sub(r"[^A-Z0-9]", "", r["alias_name"].upper())] = r["canonical_classroom_id"].strip()
+    return exact, loose
+
+
+_EXACT, _LOOSE = _load_aliases()
+
+
 def room_id(venue: str):
-    m = re.fullmatch(r"(?:CR|C)[\s-]*0*(\d{1,2})", venue.strip(), re.I)
-    if m and int(m.group(1)) in ROOM_NUMBERS:
-        return f"CR-{int(m.group(1)):02d}"
-    return None
+    return (_EXACT.get(" ".join(venue.split()).upper())
+            or _LOOSE.get(re.sub(r"[^A-Z0-9]", "", venue.upper())))
 
 
 def mins(hhmm: str) -> int:

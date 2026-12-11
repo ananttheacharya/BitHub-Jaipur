@@ -15,8 +15,11 @@ describe("room name matching", () => {
     expect(resolveVenue("C10", index).rooms).toEqual(["CR-10"]);
     expect(resolveVenue("C14", index).rooms).toEqual(["CR-14"]);
   });
+  it("CL13 is read as CR-13 (a typo of CR13; lecture subjects, not a lab)", () => {
+    for (const s of ["CL13", "CL 13", "CL-13"]) expect(resolveVenue(s, index).rooms, s).toEqual(["CR-13"]);
+  });
   it("labs, gym and unknown names are not classrooms", () => {
-    for (const s of ["VFX Lab", "A&M CR", "Chem Lab / Mech. Ws", "Online", "Campus", ""]) {
+    for (const s of ["VFX Lab", "CL-2", "CL-3", "CLab1", "A&M CR", "Chem Lab / Mech. Ws", "Online", "Campus", ""]) {
       expect(resolveVenue(s, index).rooms, s).toEqual([]);
     }
   });

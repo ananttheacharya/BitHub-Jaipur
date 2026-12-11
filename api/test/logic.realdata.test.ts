@@ -25,8 +25,8 @@ describe("real timetable", () => {
     expect(entries.filter((e) => e.status === "INFERRED")).toHaveLength(318);
     expect(entries.filter((e) => e.status === "UNVALIDATED")).toHaveLength(0);
   });
-  it("502 rows land in a CR room", () => {
-    expect(entries.filter((e) => e.roomIds.length > 0)).toHaveLength(502);
+  it("512 rows land in a CR room (502 plus 10 CL13 rows read as CR-13)", () => {
+    expect(entries.filter((e) => e.roomIds.length > 0)).toHaveLength(512);
   });
   it("free rooms Tuesday 15:15 for 50 min equals the example response", () => {
     const f = fx("free.json");

@@ -118,3 +118,44 @@ export function roomDay(inp: RoomDayInput): RoomDayResult {
   if (cur < close) gaps.push({ start: fromMinutes(cur), end: COLLEGE_END });
   return { classroomId: inp.classroomId, date: inp.date, dayKind: d.dayKind, label: d.label, classes, gaps };
 }
+
+export interface GridInput {
+  termId: string;
+  termName: string;
+  timetableUpdatedAt: string;
+  entries: Entry[];
+  rooms: RoomInfo[];
+  calendar: CalendarRow[];
+  overrides?: RoomOverride[];
+  date: string;
+}
+
+/** One row per room, one cell per hour from 09:00 to 19:00. A cell is "class" if any class touches that hour. */
+export function roomGrid(inp: GridInput) {
+  const d = resolveDay(inp.date, inp.calendar);
+  const { counted } = countable(inp.entries, inp.termId);
+  const todays = d.classesRun ? counted.filter((e) => e.day === d.day) : [];
+  const first = toMinutes(COLLEGE_START) / 60;
+  const last = toMinutes(COLLEGE_END) / 60;
+  const hours: number[] = [];
+  for (let h = first; h < last; h++) hours.push(h);
+  const slots = hours.map((h) => ({ start: fromMinutes(h * 60), end: fromMinutes((h + 1) * 60) }));
+  const blocks = (inp.overrides ?? []).filter((o) => o.date === inp.date);
+  return {
+    date: inp.date, day: d.day, dayKind: d.dayKind, label: d.label,
+    term: inp.termName, timetableUpdatedAt: inp.timetableUpdatedAt, slots,
+    rooms: inp.rooms.map((room) => ({
+      classroomId: room.classroomId,
+      displayName: room.displayName,
+      cells: hours.map((h) => {
+        const hit = todays.find((e) => e.roomIds.includes(room.classroomId)
+          && overlaps(toMinutes(e.start), toMinutes(e.end), h * 60, (h + 1) * 60));
+        if (hit) return { state: "class" as const, subject: hit.subject };
+        const blk = blocks.find((o) => o.classroomId === room.classroomId
+          && overlaps(toMinutes(o.start), toMinutes(o.end), h * 60, (h + 1) * 60));
+        if (blk) return { state: "class" as const, subject: blk.reason ?? "Room not available" };
+        return { state: "no_class" as const, subject: null };
+      }),
+    })),
+  };
+}

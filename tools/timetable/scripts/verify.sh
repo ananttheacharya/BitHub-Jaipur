@@ -9,7 +9,7 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 FAIL=0
 
 echo "== setting up checker in a temp folder (needs internet, ~30s)"
-( cd "$TMP" && npm init -y >/dev/null && npm i --silent zod drizzle-orm typescript vitest @types/node ) || { echo "FAIL: could not install"; exit 1; }
+( cd "$TMP" && npm init -y >/dev/null && npm i --silent zod drizzle-orm mysql2 express@5 typescript vitest supertest @types/node @types/express @types/supertest ) || { echo "FAIL: could not install"; exit 1; }
 cp -R "$ROOT/api" "$TMP/api"
 mkdir -p "$TMP/tools/timetable/data"
 cp -R "$ROOT/tools/timetable/data/processed" "$ROOT/tools/timetable/data/venue_aliases.csv" "$TMP/tools/timetable/data/"

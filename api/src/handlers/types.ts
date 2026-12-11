@@ -25,7 +25,6 @@ export function parseOr400<S extends z.ZodTypeAny>(schema: S, input: unknown):
 
 export interface Ctx {
   now: () => Date;
-  newId: () => string;
   /** Record a sensitive change (consent, away notes). The skeleton's audit log plugs in here. */
   audit: (event: { actor: string; action: string; target: string; detail?: unknown }) => void;
 }

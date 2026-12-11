@@ -7,8 +7,7 @@ import { entry } from "./helpers";
 // 2026-12-08 is a Tuesday. "now" = 09:20 college time.
 const NOW = "2026-12-08T09:20:00+05:30";
 const events: Array<{ actor: string; action: string; target: string; detail?: unknown }> = [];
-let counter = 0;
-const ctx: h.Ctx = { now: () => new Date(NOW), newId: () => `ID${++counter}`, audit: (e) => events.push(e) };
+const ctx: h.Ctx = { now: () => new Date(NOW), audit: (e) => events.push(e) };
 
 const rooms = h.memoryRoomsRepo({
   term: { id: "T1", name: "Test term", updatedAt: "2026-12-05T12:00:00+05:30" }, rooms: [], calendar: [],

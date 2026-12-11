@@ -28,11 +28,14 @@ export interface RoomInfo {
   capacity: number | null;
 }
 
-/** A one-off block on a room (maintenance, exam seating). Counts as busy. */
+/** A one-off change to a room on one date.
+ *  blocked (default): the room is busy then (maintenance, exam seating).
+ *  freed: the room's scheduled classes that overlap this window are cancelled (class called off). */
 export interface RoomOverride {
   classroomId: string;
   date: string;
   start: string;
   end: string;
+  kind?: "blocked" | "freed";
   reason: string | null;
 }

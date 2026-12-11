@@ -20,7 +20,7 @@ const repo = h.memoryRoomsRepo({
   entries: prepareEntries(raw, index, "T", { compositeCountsAsBusy: false }), // same rule as the Python generator
   calendar: fx("calendar.json").days,
 });
-const ctx: h.Ctx = { now: () => new Date("2026-12-08T09:45:00Z"), newId: () => "id", audit: () => {} };
+const ctx: h.Ctx = { now: () => new Date("2026-12-08T09:45:00Z"), audit: () => {} };
 const isErr = (r: h.Result<unknown>) => "error" in (r.body as object);
 
 describe("rooms handlers equal the example responses", () => {

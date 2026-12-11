@@ -111,6 +111,18 @@ describe("freeRooms", () => {
       const r = freeRooms(base({ overrides: [{ classroomId: "CR-03", date: "2026-12-09", start: "10:00", end: "12:00", reason: null }] }));
       expect(ids(r)).toContain("CR-03");
     });
+    it("a 'freed' override cancels the class it overlaps: the room is listed again", () => {
+      const classes = [entry({ start: "10:00", end: "10:50", roomIds: ["CR-01"] })];
+      const freed = [{ classroomId: "CR-01", date: "2026-12-08", start: "10:00", end: "10:50", kind: "freed" as const, reason: "Class cancelled" }];
+      expect(ids(freeRooms(base({ entries: classes })))).not.toContain("CR-01");
+      expect(ids(freeRooms(base({ entries: classes, overrides: freed })))).toContain("CR-01");
+    });
+    it("a 'freed' override on another date or room changes nothing", () => {
+      const classes = [entry({ start: "10:00", end: "10:50", roomIds: ["CR-01"] })];
+      const other = [{ classroomId: "CR-01", date: "2026-12-09", start: "10:00", end: "10:50", kind: "freed" as const, reason: null },
+        { classroomId: "CR-02", date: "2026-12-08", start: "10:00", end: "10:50", kind: "freed" as const, reason: null }];
+      expect(ids(freeRooms(base({ entries: classes, overrides: other })))).not.toContain("CR-01");
+    });
     it("outside college hours returns no rooms and says why", () => {
       for (const time of ["08:30", "19:00", "21:00"]) {
         const r = freeRooms(base({ time }));
@@ -148,6 +160,12 @@ describe("roomDay", () => {
   it("a one-off block shows up as busy time", () => {
     const r = roomDay({ ...inp([]), overrides: [{ classroomId: "CR-01", date: "2026-12-08", start: "13:00", end: "14:00", reason: null }] });
     expect(r.gaps).toEqual([{ start: "09:00", end: "13:00" }, { start: "14:00", end: "19:00" }]);
+  });
+  it("a freed override removes that class from the day and opens the gap", () => {
+    const freed = [{ classroomId: "CR-01", date: "2026-12-08", start: "11:00", end: "11:50", kind: "freed" as const, reason: null }];
+    const r = roomDay({ ...inp(), overrides: freed });
+    expect(r.classes.map((c) => c.subject)).toEqual(["First"]); // "Second" and "Overlapping" both overlap 11:00-11:50
+    expect(r.gaps).toEqual([{ start: "09:50", end: "19:00" }]);
   });
   it("matches the API contract", () => {
     expect(roomDayResponse.safeParse(roomDay(inp())).success).toBe(true);

@@ -96,8 +96,8 @@ export async function postAway(fac: FacultyRepo, user: User | null, body: unknow
   const b = parseOr400(f.awayBody, body);
   if (!b.ok) return b.res;
   if (Date.parse(b.data.untilAt) <= ctx.now().getTime()) return fail(400, "AWAY_IN_PAST", "The away period has already ended.");
-  const entry = { id: ctx.newId(), fromAt: b.data.fromAt, untilAt: b.data.untilAt, note: b.data.note ?? null };
-  await fac.addAway(own.rec.person.facultyCode, entry);
+  const away = { fromAt: b.data.fromAt, untilAt: b.data.untilAt, note: b.data.note ?? null };
+  const entry = { id: await fac.addAway(own.rec.person.facultyCode, away), ...away };
   ctx.audit({ actor: user!.userId, action: "faculty.away.added", target: own.rec.person.facultyCode,
     detail: { id: entry.id, fromAt: entry.fromAt, untilAt: entry.untilAt } });
   return ok(entry, 201);

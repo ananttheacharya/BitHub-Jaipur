@@ -28,6 +28,7 @@ export interface FacultyRepo {
   listFaculty(): Promise<FacultyRecord[]>;
   getByCode(code: string): Promise<FacultyRecord | null>;
   saveConsent(code: string, consent: StoredConsent): Promise<void>;
-  addAway(code: string, away: Away & { id: string }): Promise<void>;
+  /** Stores the away note and returns its id (the database picks it). */
+  addAway(code: string, away: Away): Promise<string>;
   removeAway(code: string, id: string): Promise<boolean>;
 }

@@ -6200,3 +6200,462 @@ body::after {
   font-size: 0.74rem;
 }
 
+/* ============================================================
+   Classroom Finder (M3) & Faculty Finder (M4) Styles
+   ============================================================ */
+
+.finder-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.finder-tab-btn {
+  background: var(--dash-panel-bg);
+  border: 1px solid var(--dash-panel-border);
+  border-radius: 50px;
+  padding: 10px 18px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dash-text-muted);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.finder-tab-btn:hover {
+  border-color: var(--dash-active-module-bg);
+  color: var(--dash-text-color);
+  transform: translateY(-1px);
+}
+
+.finder-tab-btn.active {
+  background: var(--dash-active-module-bg);
+  border-color: var(--dash-active-module-bg);
+  color: var(--dash-active-module-text);
+  box-shadow: 0 4px 14px rgba(198, 85, 117, 0.22);
+}
+
+.finder-controls-card {
+  gap: 1rem;
+  padding: 1.4rem 1.8rem;
+}
+
+.finder-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.finder-search-span {
+  grid-column: span 2;
+}
+
+.finder-text-input {
+  width: 100%;
+  background: var(--dash-select-bg);
+  border: 1px solid var(--dash-select-border);
+  color: var(--dash-text-color);
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.finder-text-input:focus {
+  border-color: var(--dash-active-module-bg);
+}
+
+.finder-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.finder-results-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--dash-text-color);
+}
+
+.finder-meta-muted {
+  font-size: 0.8rem;
+  color: var(--dash-text-muted);
+}
+
+.finder-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+
+.finder-room-card {
+  padding: 1.35rem 1.45rem;
+  gap: 1rem;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.finder-room-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--dash-active-module-bg);
+}
+
+.finder-room-card.is-free {
+  border-color: rgba(46, 204, 113, 0.35);
+}
+
+.finder-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.finder-card-title {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dash-text-color);
+  margin-top: 6px;
+}
+
+.finder-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.finder-status-pill.status-free,
+.finder-status-pill.state-in-class {
+  background: rgba(46, 204, 113, 0.14);
+  color: #1f8a4c;
+}
+
+.finder-status-pill.status-busy,
+.finder-status-pill.state-no-class {
+  background: rgba(139, 92, 67, 0.12);
+  color: var(--dash-text-muted);
+}
+
+.finder-status-pill.state-away {
+  background: rgba(231, 76, 60, 0.12);
+  color: #c62828;
+}
+
+.finder-status-pill.state-outside {
+  background: rgba(100, 116, 139, 0.14);
+  color: var(--dash-text-muted);
+}
+
+[data-theme="dark"] .finder-status-pill.status-free,
+[data-theme="dark"] .finder-status-pill.state-in-class {
+  color: #67db91;
+}
+
+[data-theme="dark"] .finder-status-pill.state-away {
+  color: #ff8a80;
+}
+
+.finder-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--dash-panel-border);
+  border-bottom: 1px solid var(--dash-panel-border);
+  padding: 10px 0;
+}
+
+.finder-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--dash-text-color);
+}
+
+.finder-detail-lbl {
+  color: var(--dash-text-muted);
+  font-weight: 600;
+}
+
+.finder-card-action {
+  padding: 11px 14px;
+  border-radius: 12px;
+}
+
+.finder-faculty-status-box {
+  background: rgba(198, 85, 117, 0.05);
+  border: 1px solid var(--dash-panel-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.88rem;
+  color: var(--dash-text-color);
+}
+
+.finder-state-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.finder-error-card {
+  border-left: 4px solid var(--dash-active-module-bg);
+}
+
+.finder-state-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(231, 76, 60, 0.12);
+  color: #c62828;
+}
+
+.finder-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.finder-fallback-btn {
+  padding: 10px 18px;
+  font-size: 0.84rem;
+  text-transform: none;
+  letter-spacing: 0.2px;
+}
+
+.finder-basis-footer {
+  padding: 1.15rem 1.5rem;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+}
+
+/* Daily Grid Table */
+.finder-grid-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.finder-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+}
+
+.finder-grid-table th,
+.finder-grid-table td {
+  border: 1px solid var(--dash-panel-border);
+  padding: 8px 10px;
+  text-align: left;
+  min-width: 112px;
+}
+
+.finder-grid-table th {
+  background: var(--dash-sidebar-bg);
+  color: var(--dash-text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.finder-grid-sticky-col {
+  position: sticky;
+  left: 0;
+  background: var(--dash-panel-bg);
+  z-index: 2;
+  min-width: 135px !important;
+}
+
+.finder-grid-room-link {
+  background: none;
+  border: none;
+  color: var(--dash-text-color);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-body);
+}
+
+.finder-grid-room-link:hover strong {
+  color: var(--dash-active-module-bg);
+}
+
+.finder-grid-room-link span {
+  font-size: 0.72rem;
+  color: var(--dash-text-muted);
+}
+
+.finder-grid-cell.cell-busy {
+  background: rgba(198, 85, 117, 0.08);
+  color: var(--dash-text-color);
+  font-weight: 600;
+}
+
+.finder-grid-cell.cell-free {
+  color: var(--dash-text-muted);
+  text-align: center;
+  opacity: 0.65;
+}
+
+/* Cohort Timetable & Room Day Rows */
+.finder-timetable-days {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.finder-day-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.finder-timetable-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--dash-select-bg);
+  border: 1px solid var(--dash-panel-border);
+  flex-wrap: wrap;
+}
+
+.finder-tt-time {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dash-active-module-bg);
+  min-width: 112px;
+}
+
+.finder-tt-main {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.9rem;
+  color: var(--dash-text-color);
+}
+
+.finder-tt-sub {
+  font-size: 0.78rem;
+  color: var(--dash-text-muted);
+}
+
+.finder-slot-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.finder-slot-badge.status-confirmed {
+  background: rgba(46, 204, 113, 0.14);
+  color: #1f8a4c;
+}
+
+.finder-slot-badge.status-inferred {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+.finder-slot-badge.status-unvalidated {
+  background: rgba(231, 76, 60, 0.14);
+  color: #c62828;
+}
+
+[data-theme="dark"] .finder-slot-badge.status-confirmed { color: #67db91; }
+[data-theme="dark"] .finder-slot-badge.status-inferred { color: #fbbf24; }
+[data-theme="dark"] .finder-slot-badge.status-unvalidated { color: #ff8a80; }
+
+/* Modal helpers */
+.finder-modal-container {
+  max-height: 86vh;
+}
+
+.finder-modal-body {
+  padding: 1.25rem 1.8rem 1.8rem;
+  overflow-y: auto;
+}
+
+.finder-gaps-box {
+  background: var(--dash-sidebar-bg);
+  border: 1px solid var(--dash-panel-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.finder-gaps-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.finder-detail-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--dash-sidebar-bg);
+  border: 1px solid var(--dash-panel-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+@media (max-width: 768px) {
+  .finder-search-span {
+    grid-column: span 1;
+  }
+
+  .finder-controls-card {
+    padding: 1.15rem;
+  }
+
+  .finder-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finder-modal-body {
+    padding: 1rem 1.2rem 1.4rem;
+  }
+}
+
+.force-mobile-mode .finder-search-span {
+  grid-column: span 1;
+}
+
+.force-mobile-mode .finder-cards-grid {
+  grid-template-columns: 1fr;
+}
+
+

@@ -1,0 +1,31 @@
+{
+  "facultyCode": "ABT",
+  "name": "Sample Faculty ABT",
+  "department": "Sample Department",
+  "at": "2026-12-08T09:20:00+05:30",
+  "state": "in_class",
+  "label": "In class · CR-09 · till 09:50",
+  "visibility": "full_timetable",
+  "room": "CR-09",
+  "until": "09:50",
+  "today": [
+    {
+      "start": "09:00",
+      "end": "09:50",
+      "subject": "Artificial Intelligence",
+      "room": "CR-09",
+      "course": "B.Tech CSE",
+      "semester": 5,
+      "section": "B"
+    },
+    {
+      "start": "11:00",
+      "end": "12:50",
+      "subject": "Machine Learning Lab",
+      "room": null,
+      "course": "BCA",
+      "semester": 5,
+      "section": null
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "facultyCode": "ABT",
+  "name": "Sample Faculty ABT",
+  "department": "Sample Department",
+  "at": "2026-12-08T09:20:00+05:30",
+  "state": "in_class",
+  "label": "In class",
+  "visibility": "status_only"
+}

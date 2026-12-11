@@ -1,0 +1,297 @@
+{
+  "course": "B.Tech CSE",
+  "semester": 5,
+  "section": "A",
+  "term": "Odd semester 2026",
+  "timetableUpdatedAt": "2026-12-05T12:00:00+05:30",
+  "entries": [
+    {
+      "day": "Monday",
+      "start": "09:00",
+      "end": "10:50",
+      "subject": "Personality Development",
+      "facultyCodes": [
+        "PKM"
+      ],
+      "classroomId": "CR-06",
+      "venueRaw": "CR-06",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Monday",
+      "start": "13:00",
+      "end": "13:50",
+      "subject": "Compiler Design",
+      "facultyCodes": [
+        "MMA"
+      ],
+      "classroomId": "CR-11",
+      "venueRaw": "CR 11",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Monday",
+      "start": "14:00",
+      "end": "14:50",
+      "subject": "Data Mining Concepts and Techniques",
+      "facultyCodes": [
+        "SEG"
+      ],
+      "classroomId": "CR-11",
+      "venueRaw": "CR 11",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Monday",
+      "start": "15:00",
+      "end": "15:50",
+      "subject": "Data Communication & Computer Networks",
+      "facultyCodes": [
+        "NJS"
+      ],
+      "classroomId": "CR-11",
+      "venueRaw": "CR 11",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Monday",
+      "start": "16:00",
+      "end": "16:50",
+      "subject": "Software Engineering",
+      "facultyCodes": [
+        "PYG"
+      ],
+      "classroomId": "CR-11",
+      "venueRaw": "CR 11",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Tuesday",
+      "start": "11:00",
+      "end": "11:50",
+      "subject": "Software Engineering",
+      "facultyCodes": [
+        "PYG"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR 12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Tuesday",
+      "start": "12:00",
+      "end": "12:50",
+      "subject": "Communication Skill-II",
+      "facultyCodes": [
+        "RTP"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR-12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Tuesday",
+      "start": "13:00",
+      "end": "13:50",
+      "subject": "Compiler Design",
+      "facultyCodes": [
+        "MMA"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR 12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Tuesday",
+      "start": "14:00",
+      "end": "14:50",
+      "subject": "Artificial Intelligence",
+      "facultyCodes": [
+        "GTP"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR 12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Tuesday",
+      "start": "17:00",
+      "end": "17:50",
+      "subject": "Personality Development",
+      "facultyCodes": [
+        "PKM"
+      ],
+      "classroomId": "CR-06",
+      "venueRaw": "CR-06",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Wednesday",
+      "start": "10:00",
+      "end": "10:50",
+      "subject": "Artificial Intelligence",
+      "facultyCodes": [
+        "GTP"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR 12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Wednesday",
+      "start": "11:00",
+      "end": "11:50",
+      "subject": "Data Communication & Computer Networks",
+      "facultyCodes": [
+        "NJS"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR 12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Wednesday",
+      "start": "12:00",
+      "end": "12:50",
+      "subject": "Communication Skill-II",
+      "facultyCodes": [
+        "RTP"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR-12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Wednesday",
+      "start": "13:00",
+      "end": "13:50",
+      "subject": "Data Mining Concepts and Techniques",
+      "facultyCodes": [
+        "SEG"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR 12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Wednesday",
+      "start": "15:00",
+      "end": "16:50",
+      "subject": "Compiler Design Lab",
+      "facultyCodes": [
+        "MMA"
+      ],
+      "classroomId": null,
+      "venueRaw": "LAB 2",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Thursday",
+      "start": "09:00",
+      "end": "09:50",
+      "subject": "Personality Development",
+      "facultyCodes": [
+        "PKM"
+      ],
+      "classroomId": "CR-07",
+      "venueRaw": "CR-07",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Thursday",
+      "start": "10:00",
+      "end": "10:50",
+      "subject": "Compiler Design",
+      "facultyCodes": [
+        "MMA"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR 12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Thursday",
+      "start": "11:00",
+      "end": "11:50",
+      "subject": "Artificial Intelligence",
+      "facultyCodes": [
+        "GTP"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR 12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Thursday",
+      "start": "12:00",
+      "end": "12:50",
+      "subject": "Data Communication & Computer Networks",
+      "facultyCodes": [
+        "NJS"
+      ],
+      "classroomId": "CR-12",
+      "venueRaw": "CR 12",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Thursday",
+      "start": "13:00",
+      "end": "15:50",
+      "subject": "Data Communication & Computer Networks Lab",
+      "facultyCodes": [
+        "NJS"
+      ],
+      "classroomId": null,
+      "venueRaw": "LAB 2",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Friday",
+      "start": "10:00",
+      "end": "10:50",
+      "subject": "Communication Skill-II",
+      "facultyCodes": [
+        "RTP"
+      ],
+      "classroomId": "CR-06",
+      "venueRaw": "CR-06",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Friday",
+      "start": "11:00",
+      "end": "11:50",
+      "subject": "Data Mining Concepts and Techniques",
+      "facultyCodes": [
+        "SEG"
+      ],
+      "classroomId": "CR-06",
+      "venueRaw": "CR 06",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Friday",
+      "start": "12:00",
+      "end": "12:50",
+      "subject": "Software Engineering",
+      "facultyCodes": [
+        "PYG"
+      ],
+      "classroomId": "CR-07",
+      "venueRaw": "CR 7",
+      "status": "CONFIRMED"
+    },
+    {
+      "day": "Friday",
+      "start": "14:00",
+      "end": "16:50",
+      "subject": "Artificial Intelligence Lab",
+      "facultyCodes": [
+        "GTP"
+      ],
+      "classroomId": null,
+      "venueRaw": "LAB 2",
+      "status": "CONFIRMED"
+    }
+  ]
+}

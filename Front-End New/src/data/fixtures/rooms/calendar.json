@@ -1,0 +1,29 @@
+{
+  "term": "Odd semester 2026",
+  "days": [
+    {
+      "date": "2026-12-07",
+      "kind": "teaching",
+      "label": null,
+      "followsDay": null
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "teaching",
+      "label": null,
+      "followsDay": null
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "teaching",
+      "label": "Saturday follows Wednesday (sample)",
+      "followsDay": "Wednesday"
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "holiday",
+      "label": "Christmas (sample)",
+      "followsDay": null
+    }
+  ]
+}

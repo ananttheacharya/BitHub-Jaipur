@@ -1,7 +1,15 @@
 import { useState, useEffect } from 'react';
 import CreatorsSection from './CreatorsSection';
 
-function SubjectSelector({ onSelectSubject, onOpenCgpaCalculator, onBackToLanding, theme, onToggleTheme }) {
+function SubjectSelector({
+  onSelectSubject,
+  onOpenCgpaCalculator,
+  onOpenClassroomFinder,
+  onOpenFacultyFinder,
+  onBackToLanding,
+  theme,
+  onToggleTheme,
+}) {
   const [campusDropdownOpen, setCampusDropdownOpen] = useState(false);
   const [activeSemester, setActiveSemester] = useState(1);
 
@@ -346,6 +354,55 @@ function SubjectSelector({ onSelectSubject, onOpenCgpaCalculator, onBackToLandin
               <polyline points="9 18 15 12 9 6" />
             </svg>
           </a>
+
+          {onOpenClassroomFinder && (
+            <button
+              type="button"
+              className="subject-selection-btn labs-btn-accent dsd-entry-btn"
+              onClick={onOpenClassroomFinder}
+              id="btn-classroom-finder"
+            >
+              <div className="dsd-entry-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+                </svg>
+              </div>
+              <div className="btn-content-left">
+                <span className="btn-primary-title dsd-entry-title">CLASSROOMS</span>
+                <span className="btn-secondary-code">Classroom Finder (M3) · free rooms, daily room grid &amp; cohort timetables</span>
+              </div>
+              <div className="labs-indicator-dot" />
+              <svg className="btn-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          )}
+
+          {onOpenFacultyFinder && (
+            <button
+              type="button"
+              className="subject-selection-btn labs-btn-accent dsd-entry-btn"
+              onClick={onOpenFacultyFinder}
+              id="btn-faculty-finder"
+            >
+              <div className="dsd-entry-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <div className="btn-content-left">
+                <span className="btn-primary-title dsd-entry-title">FACULTY</span>
+                <span className="btn-secondary-code">Faculty Finder (M4) · consented teacher status, room &amp; today&rsquo;s schedule</span>
+              </div>
+              <div className="labs-indicator-dot" />
+              <svg className="btn-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          )}
         </section>
       </main>
 

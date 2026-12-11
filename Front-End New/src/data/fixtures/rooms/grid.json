@@ -1,0 +1,696 @@
+{
+  "date": "2026-12-08",
+  "day": "Tuesday",
+  "dayKind": "teaching",
+  "label": null,
+  "term": "Odd semester 2026",
+  "timetableUpdatedAt": "2026-12-05T12:00:00+05:30",
+  "slots": [
+    {
+      "start": "09:00",
+      "end": "10:00"
+    },
+    {
+      "start": "10:00",
+      "end": "11:00"
+    },
+    {
+      "start": "11:00",
+      "end": "12:00"
+    },
+    {
+      "start": "12:00",
+      "end": "13:00"
+    },
+    {
+      "start": "13:00",
+      "end": "14:00"
+    },
+    {
+      "start": "14:00",
+      "end": "15:00"
+    },
+    {
+      "start": "15:00",
+      "end": "16:00"
+    },
+    {
+      "start": "16:00",
+      "end": "17:00"
+    },
+    {
+      "start": "17:00",
+      "end": "18:00"
+    },
+    {
+      "start": "18:00",
+      "end": "19:00"
+    }
+  ],
+  "rooms": [
+    {
+      "classroomId": "CR-01",
+      "displayName": "Classroom 01",
+      "cells": [
+        {
+          "state": "class",
+          "subject": "Human Values & Professional Ethics"
+        },
+        {
+          "state": "class",
+          "subject": "Introduction to Business Accounting"
+        },
+        {
+          "state": "class",
+          "subject": "Statistics for Managers"
+        },
+        {
+          "state": "class",
+          "subject": "Entrepreneurship and Small Business"
+        },
+        {
+          "state": "class",
+          "subject": "Introduction to Computing"
+        },
+        {
+          "state": "class",
+          "subject": "Maths for AI (SC25205)"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "Communications Skill-I"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-02",
+      "displayName": "Classroom 02",
+      "cells": [
+        {
+          "state": "class",
+          "subject": "Introduction to Materials Management & Production Management"
+        },
+        {
+          "state": "class",
+          "subject": "Soft Computing"
+        },
+        {
+          "state": "class",
+          "subject": "Basics of Machine Learning"
+        },
+        {
+          "state": "class",
+          "subject": "Introduction to Business Analytics"
+        },
+        {
+          "state": "class",
+          "subject": "Research Methodology"
+        },
+        {
+          "state": "class",
+          "subject": "Quantitative Techniques in Management"
+        },
+        {
+          "state": "class",
+          "subject": "Environment Science"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-03",
+      "displayName": "Classroom 03",
+      "cells": [
+        {
+          "state": "class",
+          "subject": "EC24205 - Network Theory"
+        },
+        {
+          "state": "class",
+          "subject": "EC24203 - Digital System Design"
+        },
+        {
+          "state": "class",
+          "subject": "EC24209 - Probability and Random Processes"
+        },
+        {
+          "state": "class",
+          "subject": "EC24207 - Signals and Systems"
+        },
+        {
+          "state": "class",
+          "subject": "EE24301 - AC Rotating Machines"
+        },
+        {
+          "state": "class",
+          "subject": "EC24201 - Electronic Devices"
+        },
+        {
+          "state": "class",
+          "subject": "MT24131 - UHV-II Understanding Harmony"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-04",
+      "displayName": "Classroom 04",
+      "cells": [
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "EE24303 - Control Theory"
+        },
+        {
+          "state": "class",
+          "subject": "Operating Systems Concepts"
+        },
+        {
+          "state": "class",
+          "subject": "Compiler Design"
+        },
+        {
+          "state": "class",
+          "subject": "Mobile & Email Marketing"
+        },
+        {
+          "state": "class",
+          "subject": "Concepts of Database Management System"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-05",
+      "displayName": "Classroom 05",
+      "cells": [
+        {
+          "state": "class",
+          "subject": "Mathematics-I (MA24101)"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "MT24131 - UHV-II Understanding Harmony"
+        },
+        {
+          "state": "class",
+          "subject": "Chemistry (CH24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Environmental Sciences (CE24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Basics Electronics and Communication Engineering (EC24101)"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "FLAT"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-06",
+      "displayName": "Classroom 06",
+      "cells": [
+        {
+          "state": "class",
+          "subject": "Environmental Science (CE24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Basic Mechanical Engineering (ME24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Basic Electronics & Communication Engineering (EC24101)"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "Internet of Things (IoT)"
+        },
+        {
+          "state": "class",
+          "subject": "EC24203 - Digital System Design"
+        },
+        {
+          "state": "class",
+          "subject": "Discrete Mathematics"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "Personality Development"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-07",
+      "displayName": "Classroom 07",
+      "cells": [
+        {
+          "state": "class",
+          "subject": "Chemistry (CH24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Mathematics-I (MA24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Basics Electronics and Communication Engineering (EC24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Basics of Mechanical Engineering (ME24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Mathematics for Computing II"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "Web Programming"
+        },
+        {
+          "state": "class",
+          "subject": "Software Testing"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-08",
+      "displayName": "Classroom 08",
+      "cells": [
+        {
+          "state": "class",
+          "subject": "Mathematics-I (MA24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Chemistry (CH24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Environmental Sciences (CE24101)"
+        },
+        {
+          "state": "class",
+          "subject": "Basics Electronics and Communication Engineering (EC24101)"
+        },
+        {
+          "state": "class",
+          "subject": "EC427 - ASIC Design"
+        },
+        {
+          "state": "class",
+          "subject": "Equity & Debt Market"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-09",
+      "displayName": "Classroom 09",
+      "cells": [
+        {
+          "state": "class",
+          "subject": "Artificial Intelligence"
+        },
+        {
+          "state": "class",
+          "subject": "Communication Skill-II"
+        },
+        {
+          "state": "class",
+          "subject": "Data Communication & Computer Networks"
+        },
+        {
+          "state": "class",
+          "subject": "Compiler Design"
+        },
+        {
+          "state": "class",
+          "subject": "Natural Language Processing"
+        },
+        {
+          "state": "class",
+          "subject": "Frontend Design"
+        },
+        {
+          "state": "class",
+          "subject": "Cloud Computing"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-10",
+      "displayName": "Classroom 10",
+      "cells": [
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "ECE5: EC24301 / EEE3: EE24205 - Electromagnetic Fields and Waves"
+        },
+        {
+          "state": "class",
+          "subject": "EC24305 - Microprocessors"
+        },
+        {
+          "state": "class",
+          "subject": "EC24307 - Data Communication and Computer Networking"
+        },
+        {
+          "state": "class",
+          "subject": "Database Management System"
+        },
+        {
+          "state": "class",
+          "subject": "Java Programming"
+        },
+        {
+          "state": "class",
+          "subject": "Computer Organization & Architecture"
+        },
+        {
+          "state": "class",
+          "subject": "EC423 - Biomedical Electronics & Signal Processing"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-11",
+      "displayName": "Classroom 11",
+      "cells": [
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "EC24203 - Digital System Design"
+        },
+        {
+          "state": "class",
+          "subject": "Data Structures and Algorithms"
+        },
+        {
+          "state": "class",
+          "subject": "Computer Organization and Architecture"
+        },
+        {
+          "state": "class",
+          "subject": "Mathematics for AI-ML"
+        },
+        {
+          "state": "class",
+          "subject": "Computer Organization and Architecture"
+        },
+        {
+          "state": "class",
+          "subject": "Data Structures and Algorithms"
+        },
+        {
+          "state": "class",
+          "subject": "Discrete Mathematics"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-12",
+      "displayName": "Classroom 12",
+      "cells": [
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "Computer Organization and Architecture"
+        },
+        {
+          "state": "class",
+          "subject": "Software Engineering"
+        },
+        {
+          "state": "class",
+          "subject": "Communication Skill-II"
+        },
+        {
+          "state": "class",
+          "subject": "Compiler Design"
+        },
+        {
+          "state": "class",
+          "subject": "Artificial Intelligence"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-13",
+      "displayName": "Classroom 13",
+      "cells": [
+        {
+          "state": "class",
+          "subject": "Data Analytics (SC25201)"
+        },
+        {
+          "state": "class",
+          "subject": "Programming and Problem-Solving using C / Programming with C"
+        },
+        {
+          "state": "class",
+          "subject": "Fundamentals of Computer Science"
+        },
+        {
+          "state": "class",
+          "subject": "Basics of Operating Systems"
+        },
+        {
+          "state": "class",
+          "subject": "Fundamentals of Computer Algorithm"
+        },
+        {
+          "state": "class",
+          "subject": "Fundamentals of Mathematics/Elementary Mathematics"
+        },
+        {
+          "state": "class",
+          "subject": "DSA"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    },
+    {
+      "classroomId": "CR-14",
+      "displayName": "Classroom 14",
+      "cells": [
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "class",
+          "subject": "Programming for AI and DS"
+        },
+        {
+          "state": "class",
+          "subject": "EE24307 - Electrical Power Transmission and Distribution"
+        },
+        {
+          "state": "class",
+          "subject": "EE24305 - Power Electronics"
+        },
+        {
+          "state": "class",
+          "subject": "Mathematics for AI & Data Science"
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        },
+        {
+          "state": "no_class",
+          "subject": null
+        }
+      ]
+    }
+  ]
+}

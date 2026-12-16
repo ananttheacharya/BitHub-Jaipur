@@ -270,11 +270,22 @@ function App() {
       } else {
         content = (
           <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
-            <JaipurDashboard 
+            <JaipurDashboard
+              key={selectedSubjectCode}
               subjectCode={selectedSubjectCode}
-              theme={theme} 
-              onToggleTheme={toggleTheme} 
-              onBack={() => setView('subject-selector')} 
+              theme={theme}
+              onToggleTheme={toggleTheme}
+              onBack={() => setView('subject-selector')}
+              headerSlot={
+                <ProsperoHeader
+                  activeRoute="home"
+                  theme={theme}
+                  onToggleTheme={toggleTheme}
+                  onNavigate={handleProsperoNavigate}
+                  onBackToLanding={() => setView('landing')}
+                  onComingSoon={showToast}
+                />
+              }
             />
           </Suspense>
         );

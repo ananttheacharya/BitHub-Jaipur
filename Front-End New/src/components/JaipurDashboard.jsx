@@ -1,6 +1,6 @@
-import { useState, useCallback, useRef, useEffect, lazy, Suspense } from 'react';
+import { useState, useCallback, useRef, useEffect, useMemo, lazy, Suspense } from 'react';
+import { partitionModuleNotes } from '../utils/moduleNotes';
 const PracticeMode = lazy(() => import('./PracticeMode'));
-import CreatorsSection from './CreatorsSection';
 
 // ============================================================
 // LOCAL REFERENCE BOOKS REGISTRY (MANUAL HIGH-FIDELITY BOOK DATA)
@@ -460,62 +460,49 @@ const renderSubjectIcon = (code) => {
   }
 };
 
-function JaipurDashboard({ subjectCode, theme, onToggleTheme, onBack }) {
-  // Retrieve specific subject dataset or fallback safely to Mathematics-1
-  const subjectData = SUBJECTS_REGISTRY[subjectCode] || SUBJECTS_REGISTRY["MA24101"];
+function encodePathSegments(relPath) {
+  return String(relPath || '')
+    .split('/')
+    .filter(Boolean)
+    .map(encodeURIComponent)
+    .join('/');
+}
 
-  // Detect real mobile screen
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+function getModuleSubtitle(mod) {
+  const raw = String(mod?.title || mod?.name || '').trim();
+  const stripped = raw.replace(/^module[\s-]*\d+\s*[:–—-]\s*/i, '').trim();
+  return stripped || raw;
+}
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+function JaipurDashboard({ subjectCode, theme, onToggleTheme, onBack, headerSlot }) {
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+  const subjectData = SUBJECTS_REGISTRY[subjectCode] || SUBJECTS_REGISTRY.MA24101;
+  const isLab = subjectCode.startsWith('LAB');
 
-  // Mobile drawer trigger states
-  const [mobileBooksOpen, setMobileBooksOpen] = useState(false);
-  const [mobilePyqsOpen, setMobilePyqsOpen] = useState(false);
-  const [mobilePracticeOpen, setMobilePracticeOpen] = useState(false);
+  // Expanded module in the centered 5-module list (null = clean collapsed overview)
+  const [expandedModuleId, setExpandedModuleId] = useState(null);
+  // Secondary sheet: 'papers' | 'books' | 'practice' | null
+  const [activeSheet, setActiveSheet] = useState(null);
 
-  // Page / Content States
-  const [activeModule, setActiveModule] = useState(subjectData.modules[0].id);
+  // Dynamic files & practice metadata from backend
+  const [subjectFiles, setSubjectFiles] = useState(null);
+  const [filesLoading, setFilesLoading] = useState(true);
+  const [filesError, setFilesError] = useState(false);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  const [practiceMeta, setPracticeMeta] = useState(null);
+  const [selectedPracticeModules, setSelectedPracticeModules] = useState(['mod1']);
   const [selectedDifficulties, setSelectedDifficulties] = useState(['easy', 'medium', 'hard']);
   const [selectedMarks, setSelectedMarks] = useState([]);
   const [selectedYears, setSelectedYears] = useState([]);
-  
-  // Practice Meta Data from DB
-  const [practiceMeta, setPracticeMeta] = useState(null);
-
-  // Practice Mode Dropdowns
-  const [modulesDropdownOpen, setModulesDropdownOpen] = useState(false);
-  const [selectedPracticeModules, setSelectedPracticeModules] = useState(['mod1']);
-
-  // Filters for Previous Year Papers
-  const [yearFilter, setYearFilter] = useState('All');
-  const [termFilter, setTermFilter] = useState('All'); // 'All', 'Mid Term', 'End Term'
-  const [solvedFilter, setSolvedFilter] = useState('All'); // 'All', 'Solved', 'Unsolved'
-  
-  // Dropdown UI states for filter selectors
-  const [yearDropdownOpen, setYearDropdownOpen] = useState(false);
-  const [termDropdownOpen, setTermDropdownOpen] = useState(false);
-  const [solvedDropdownOpen, setSolvedDropdownOpen] = useState(false);
-
-  // Active campus selection dropdown state
-  const [campusDropdownOpen, setCampusDropdownOpen] = useState(false);
-
-  // Practice View State
   const [isPracticing, setIsPracticing] = useState(false);
 
-  // Dynamic Subject Files from Backend
-  const [subjectFiles, setSubjectFiles] = useState(null);
+  // PYQ filters inside the Past Papers sheet
+  const [yearFilter, setYearFilter] = useState('All');
+  const [termFilter, setTermFilter] = useState('All');
+  const [solvedFilter, setSolvedFilter] = useState('All');
 
-  // Multiple Notes Selector Modal State
-  const [activeNotesModal, setActiveNotesModal] = useState(null);
-
-  // Interaction feedback states (Toasts/Alerts)
+  // Transient toast
   const [toastMessage, setToastMessage] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
   const toastTimerRef = useRef(null);
@@ -524,42 +511,8 @@ function JaipurDashboard({ subjectCode, theme, onToggleTheme, onBack }) {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setToastMessage(msg);
     setToastVisible(true);
-    toastTimerRef.current = setTimeout(() => {
-      setToastVisible(false);
-    }, 2800);
+    toastTimerRef.current = setTimeout(() => setToastVisible(false), 2600);
   }, []);
-
-  // Update active module when subjectCode changes
-  useEffect(() => {
-    setActiveModule(subjectData.modules[0].id);
-    setSelectedPracticeModules(['mod1']);
-    setIsPracticing(false);
-    setPracticeMeta(null);
-    
-    // Fetch dynamic files from backend
-    fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/api/subjects/${subjectCode}/materials`)
-      .then(res => res.json())
-      .then(data => {
-        if (!data.error) setSubjectFiles(data);
-      })
-      .catch(err => console.error("Failed to fetch materials:", err));
-
-    // Fetch Practice Meta
-    fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/api/practice/meta?subject=${subjectCode}`)
-      .then(res => res.json())
-      .then(data => {
-        if (!data.error) {
-          setPracticeMeta(data);
-          if (data.years) setSelectedYears(data.years.map(String));
-          if (data.marks) setSelectedMarks(data.marks);
-          if (data.difficulties) {
-             const diffs = data.difficulties.filter(Boolean).map(d => d.toLowerCase());
-             if (diffs.length > 0) setSelectedDifficulties(diffs);
-          }
-        }
-      })
-      .catch(err => console.error("Failed to fetch practice meta:", err));
-  }, [subjectCode, subjectData]);
 
   useEffect(() => {
     return () => {
@@ -567,109 +520,200 @@ function JaipurDashboard({ subjectCode, theme, onToggleTheme, onBack }) {
     };
   }, []);
 
-  // Practice Selection functions
-  const togglePracticeModule = (modId) => {
-    setSelectedPracticeModules(prev => 
-      prev.includes(modId) 
-        ? prev.filter(id => id !== modId) 
-        : [...prev, modId]
-    );
+  // Close open secondary sheet on Escape
+  useEffect(() => {
+    if (!activeSheet) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveSheet(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeSheet]);
+
+  // Fetch subject study materials & practice metadata
+  useEffect(() => {
+    const controller = new AbortController();
+    let cancelled = false;
+
+    (async () => {
+      await Promise.resolve();
+      if (cancelled) return;
+      setFilesLoading(true);
+      setFilesError(false);
+
+      try {
+        const res = await fetch(
+          `${apiBase}/api/subjects/${encodeURIComponent(subjectCode)}/materials`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!cancelled) {
+          if (data && !data.error) setSubjectFiles(data);
+          else setFilesError(true);
+        }
+      } catch (err) {
+        if (!cancelled && err.name !== 'AbortError') {
+          setFilesError(true);
+        }
+      } finally {
+        if (!cancelled) setFilesLoading(false);
+      }
+    })();
+
+    fetch(`${apiBase}/api/practice/meta?subject=${encodeURIComponent(subjectCode)}`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data || data.error) return;
+        setPracticeMeta(data);
+        if (Array.isArray(data.years)) setSelectedYears(data.years.map(String));
+        if (Array.isArray(data.marks)) setSelectedMarks(data.marks);
+        if (Array.isArray(data.difficulties)) {
+          const diffs = data.difficulties.filter(Boolean).map((d) => d.toLowerCase());
+          if (diffs.length > 0) setSelectedDifficulties(diffs);
+        }
+      })
+      .catch(() => {
+        // Silent fallback: Practice sheet remains usable with default options
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [apiBase, subjectCode, reloadTick]);
+
+  // Pre-partition notes for every module
+  const modulePartitions = useMemo(() => {
+    return subjectData.modules.map((mod, index) => {
+      const modKey = `MOD${index + 1}`;
+      const raw = subjectFiles?.notes?.[modKey] || subjectFiles?.notes?.[modKey.toLowerCase()] || null;
+      return {
+        mod,
+        index,
+        modKey,
+        title: getModuleSubtitle(mod),
+        notes: partitionModuleNotes(raw, { subjectCode, modKey, apiBase }),
+      };
+    });
+  }, [subjectData.modules, subjectFiles, subjectCode, apiBase]);
+
+  // Normalize reference books
+  const referenceBooks = useMemo(() => {
+    const subjectRegistry = REFERENCE_BOOKS_REGISTRY[subjectCode] || [];
+    if (Array.isArray(subjectFiles?.referenceBooks)) {
+      return subjectFiles.referenceBooks.map((item, i) => {
+        const isObj = typeof item === 'object' && item !== null;
+        const filename = isObj ? item.filename || '' : String(item || '');
+        const matched = subjectRegistry.find((b) => b.filename === filename);
+        return {
+          id: `ref-${i}`,
+          filename,
+          title: (isObj && item.title) || matched?.title || filename.replace(/\.pdf$/i, '').replace(/_/g, ' '),
+          author: (isObj && item.author) || matched?.author || 'Department',
+          tags: (isObj && item.tags) || matched?.tags || [],
+          url: `${apiBase}/study-material/${encodeURIComponent(subjectCode)}/${encodePathSegments(filename)}`,
+        };
+      });
+    }
+    return (subjectData.books || []).map((b, i) => ({
+      id: b.id || `book-${i}`,
+      filename: b.filename || null,
+      title: b.title,
+      author: b.author || 'Department',
+      tags: b.tags || [],
+      url: b.filename
+        ? `${apiBase}/study-material/${encodeURIComponent(subjectCode)}/${encodePathSegments(b.filename)}`
+        : null,
+    }));
+  }, [subjectFiles, subjectCode, subjectData.books, apiBase]);
+
+  // Normalize previous year papers
+  const dynamicPapers = useMemo(() => {
+    if (!Array.isArray(subjectFiles?.qpa)) return subjectData.papers || [];
+    const qpaFolder = subjectFiles?.qpaFolder || 'QPA';
+    return subjectFiles.qpa.map((filename, i) => {
+      let year = '2024';
+      let term = 'Mid Term';
+      const match = filename.match(/(SP|MO)-(\d{2})_(MID|END)/i);
+      if (match) {
+        year = `20${match[2]}`;
+        term = match[3].toUpperCase() === 'MID' ? 'Mid Term' : 'End Term';
+      } else {
+        const altMatch = filename.match(/\((MID|END)_(SP|MO)(\d{2})\)/i);
+        if (altMatch) {
+          term = altMatch[1].toUpperCase() === 'MID' ? 'Mid Term' : 'End Term';
+          year = `20${altMatch[3]}`;
+        }
+      }
+      return {
+        id: `qpa-${i}`,
+        year,
+        term,
+        solved: false,
+        filename,
+        url: `${apiBase}/study-material/${encodeURIComponent(subjectCode)}/${encodeURIComponent(qpaFolder)}/${encodePathSegments(filename)}`,
+      };
+    });
+  }, [subjectFiles, subjectData.papers, subjectCode, apiBase]);
+
+  const availableYears = useMemo(
+    () => [...new Set(dynamicPapers.map((p) => p.year))].sort((a, b) => b.localeCompare(a)),
+    [dynamicPapers]
+  );
+
+  const filteredPapers = useMemo(
+    () =>
+      dynamicPapers.filter((paper) => {
+        if (yearFilter !== 'All' && paper.year !== yearFilter) return false;
+        if (termFilter !== 'All' && paper.term !== termFilter) return false;
+        if (solvedFilter === 'Solved' && !paper.solved) return false;
+        if (solvedFilter === 'Unsolved' && paper.solved) return false;
+        return true;
+      }),
+    [dynamicPapers, yearFilter, termFilter, solvedFilter]
+  );
+
+  const syllabusUrl = subjectFiles?.syllabus
+    ? `${apiBase}/study-material/${encodeURIComponent(subjectCode)}/${encodePathSegments(subjectFiles.syllabus)}`
+    : null;
+
+  const toggleItem = (setter, value) => {
+    setter((prev) => (prev.includes(value) ? prev.filter((x) => x !== value) : [...prev, value]));
   };
 
   const handleStartPractice = () => {
     if (selectedPracticeModules.length === 0) {
-      showToast("Please select at least one module for practice!");
+      showToast('Select at least one module to start.');
       return;
     }
     if (selectedDifficulties.length === 0) {
-      showToast("Please select at least one difficulty level!");
+      showToast('Select at least one difficulty level.');
       return;
     }
     if (selectedMarks.length === 0) {
-      showToast("Please select at least one marks bracket!");
+      showToast('Select at least one marks bracket.');
       return;
     }
     if (selectedYears.length === 0) {
-      showToast("Please select at least one exam year!");
+      showToast('Select at least one exam year.');
       return;
     }
-
-    showToast(`Starting Practice Mode session!`);
+    setActiveSheet(null);
     setIsPracticing(true);
   };
 
-  // Parse QPA files into the format expected by the UI
-  const dynamicPapers = subjectFiles?.qpa ? subjectFiles.qpa.map((filename, i) => {
-    // filename format: SP-25_END.pdf
-    let year = "2024";
-    let term = "Mid Term";
-    
-    // Quick regex to extract from SP-25_END or MO-24_MID
-    const match = filename.match(/(SP|MO)-(\d{2})_(MID|END)/i);
-    if (match) {
-      year = "20" + match[2];
-      term = match[3].toUpperCase() === "MID" ? "Mid Term" : "End Term";
-    } else {
-      // Handle MA24103 MAQPA format: (END_SP22), (MID_SP23), etc.
-      const altMatch = filename.match(/\((MID|END)_(SP|MO)(\d{2})\)/i);
-      if (altMatch) {
-        term = altMatch[1].toUpperCase() === "MID" ? "Mid Term" : "End Term";
-        year = "20" + altMatch[3];
-      }
-    }
-
-    return {
-      id: `qpa-${i}`,
-      year,
-      term,
-      solved: false, // Default to false for QPA
-      filename
-    };
-  }) : subjectData.papers;
-
-  // Filter Previous Year Papers
-  const filteredPapers = dynamicPapers.filter(paper => {
-    const matchYear = yearFilter === 'All' || paper.year === yearFilter;
-    const matchTerm = termFilter === 'All' || paper.term === termFilter;
-    const matchSolved = solvedFilter === 'All' || 
-      (solvedFilter === 'Solved' && paper.solved) || 
-      (solvedFilter === 'Unsolved' && !paper.solved);
-    return matchYear && matchTerm && matchSolved;
-  });
-
-  // Compute available years dynamically from papers data
-  const availableYears = [...new Set(dynamicPapers.map(p => p.year))].sort((a, b) => b - a);
-
-  const handleDownloadPaper = (filename) => {
-    // Use the actual QPA folder name from backend (handles MAQPA for MA24103)
-    const qpaFolder = subjectFiles?.qpaFolder || 'QPA';
-    window.open(`${import.meta.env.VITE_API_BASE_URL || ''}/study-material/${subjectCode}/${qpaFolder}/${filename}`, '_blank');
-  };
-
-  const handleDownloadBook = (filename) => {
-    window.open(`${import.meta.env.VITE_API_BASE_URL || ''}/study-material/${subjectCode}/${filename}`, '_blank');
-  };
-
-  const handleResetFilters = () => {
-    setYearFilter('All');
-    setTermFilter('All');
-    setSolvedFilter('All');
-    showToast("Filters Reset! Viewing all papers.");
-  };
-
-  // Close dropdowns on outside click helper
-  const closeAllDropdowns = () => {
-    setModulesDropdownOpen(false);
-    setYearDropdownOpen(false);
-    setTermDropdownOpen(false);
-    setSolvedDropdownOpen(false);
-    setCampusDropdownOpen(false);
+  const openPracticeForModule = (modIndex) => {
+    setSelectedPracticeModules([`mod${modIndex + 1}`]);
+    setActiveSheet('practice');
   };
 
   if (isPracticing) {
     return (
-      <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
-        <PracticeMode 
+      <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner" /></div>}>
+        <PracticeMode
           subjectCode={subjectCode}
           selectedModules={selectedPracticeModules}
           difficulties={selectedDifficulties}
@@ -683,1218 +727,656 @@ function JaipurDashboard({ subjectCode, theme, onToggleTheme, onBack }) {
     );
   }
 
-  if (isMobile) {
-    return (
-      <div className="mobile-dashboard-root" id="mobile-dashboard-root">
-        {/* Toast popup */}
-        <div className={`dashboard-toast ${toastVisible ? 'dashboard-toast--visible' : ''}`} id="mobile-dashboard-toast">
-          {toastMessage}
-        </div>
-
-        {/* 1. Header */}
-        <header className="mobile-dash-header">
-          <button className="mobile-back-btn" onClick={onBack}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-            <span>Back</span>
-          </button>
-          
-          <div className="mobile-header-title-box">
-            <span className="mobile-code-badge">{subjectData.code}</span>
-            <h2 className="mobile-subject-title">{subjectData.name}</h2>
-          </div>
-
-          <button 
-            className="mobile-theme-toggle"
-            onClick={(e) => { e.stopPropagation(); onToggleTheme(); }}
-            title="Toggle theme"
-          >
-            {theme === 'light' ? (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{width: 20, height: 20}}>
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{width: 20, height: 20}}>
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            )}
-          </button>
-        </header>
-
-        {/* 2. Main Content Area */}
-        <div className="mobile-dash-scroll-container">
-          {/* Notes Section: Primary Option */}
-          <section className="mobile-notes-section">
-            <div className="mobile-section-header">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="section-icon">
-                <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-              </svg>
-              <h3>{subjectCode.startsWith('LAB') ? 'Experiments / Practicals' : 'Study Notes'}</h3>
-            </div>
-
-            <div className="mobile-modules-list">
-              {subjectData.modules.map((mod, index) => {
-                const modKey = `MOD${index + 1}`;
-                const modFiles = subjectFiles?.notes?.[modKey] || [];
-                return (
-                  <button
-                    key={mod.id}
-                    className="mobile-module-row-btn"
-                    onClick={() => {
-                      if (modFiles.length === 1) {
-                        window.open(`${import.meta.env.VITE_API_BASE_URL || ''}/study-material/${subjectCode}/${modKey}/${modFiles[0]}`, '_blank');
-                      } else if (modFiles.length > 1) {
-                        setActiveNotesModal({
-                          modKey,
-                          modTitle: mod.title,
-                          files: modFiles
-                        });
-                      } else {
-                        showToast(`No notes uploaded yet for ${mod.name}`);
-                      }
-                    }}
-                  >
-                    <div className="mobile-mod-left">
-                      <div className="mobile-mod-number-icon">{index + 1}</div>
-                      <div className="mobile-mod-texts">
-                        <span className="mobile-mod-name">{mod.name}</span>
-                        <span className="mobile-mod-title-detail">{mod.title}</span>
-                      </div>
-                    </div>
-                    <div className="mobile-mod-right">
-                      {modFiles.length > 0 ? (
-                        <span className="mobile-mod-file-badge">{modFiles.length} file{modFiles.length > 1 ? 's' : ''}</span>
-                      ) : (
-                        <span className="mobile-mod-empty-badge">Empty</span>
-                      )}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="chevron-icon">
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Syllabus Button below the primary Notes list */}
-          <section className="mobile-syllabus-section">
-            <button 
-              className="mobile-syllabus-main-btn"
-              onClick={() => {
-                if (subjectFiles?.syllabus) {
-                  window.open(`${import.meta.env.VITE_API_BASE_URL || ''}/study-material/${subjectCode}/${subjectFiles.syllabus}`, '_blank');
-                } else {
-                  showToast("Syllabus PDF not found on server.");
-                }
-              }}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="btn-icon">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-              </svg>
-              <span>{subjectCode.startsWith('LAB') ? 'VIEW LAB MANUAL / INFO' : 'VIEW SUBJECT SYLLABUS'}</span>
-            </button>
-          </section>
-
-          {/* Action Zone - Bottom Stack */}
-          <section className="mobile-actions-zone">
-            {/* View Reference Books and Materials */}
-            <button className="mobile-action-card-btn" onClick={() => setMobileBooksOpen(true)}>
-              <div className="mobile-action-left">
-                <div className="mobile-action-icon-bg maroon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M4 19.5V15a2 2 0 0 1 2-2h14" />
-                    <path d="M20 17v-4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2Z" />
-                    <path d="M12 6V2h8v4" />
-                  </svg>
-                </div>
-                <div className="mobile-action-titles">
-                  <h4>{subjectCode.startsWith('LAB') ? 'Lab Manuals & Practical Guides' : 'Reference Books & Materials'}</h4>
-                  <p>Access textbook PDFs and guides</p>
-                </div>
-              </div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="chevron-right">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-
-            {/* View PYQs */}
-            <button className="mobile-action-card-btn" onClick={() => setMobilePyqsOpen(true)}>
-              <div className="mobile-action-left">
-                <div className="mobile-action-icon-bg purple">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14 2 14 8 20 8" />
-                  </svg>
-                </div>
-                <div className="mobile-action-titles">
-                  <h4>{subjectCode.startsWith('LAB') ? 'Previous Practical Papers' : 'View Previous Year Papers (PYQs)'}</h4>
-                  <p>Solved & unsolved exam papers</p>
-                </div>
-              </div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="chevron-right">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-
-            {/* Start Practice Mode */}
-            <button className="mobile-action-card-btn start-practice" onClick={() => setMobilePracticeOpen(true)}>
-              <div className="mobile-action-left">
-                <div className="mobile-action-icon-bg pink">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <circle cx="12" cy="12" r="10" />
-                    <circle cx="12" cy="12" r="6" />
-                    <circle cx="12" cy="12" r="2" />
-                  </svg>
-                </div>
-                <div className="mobile-action-titles">
-                  <h4>{subjectCode.startsWith('LAB') ? 'Start Lab Viva Mode' : 'Start Practice Mode'}</h4>
-                  <p>Interactive questions & answers session</p>
-                </div>
-              </div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="chevron-right">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          </section>
-        </div>
-
-        {/* ==========================================
-            MOBILE BOTTOM SHEETS / DRAWERS
-            ========================================== */}
-
-        {/* 1. Reference Books Bottom Sheet */}
-        {mobileBooksOpen && (
-          <div className="mobile-bottom-sheet-overlay" onClick={() => setMobileBooksOpen(false)}>
-            <div className="mobile-bottom-sheet-panel" onClick={(e) => e.stopPropagation()}>
-              <div className="mobile-sheet-drag-handle" />
-              <div className="mobile-sheet-header">
-                <h3>{subjectCode.startsWith('LAB') ? 'Practical Guides' : 'Reference Books'}</h3>
-                <button className="mobile-sheet-close-btn" onClick={() => setMobileBooksOpen(false)}>Close</button>
-              </div>
-              <div className="mobile-sheet-body scrollable">
-                <div className="mobile-books-list">
-                  {(subjectFiles?.referenceBooks ? subjectFiles.referenceBooks.map((item, i) => {
-                    const filename = typeof item === 'object' && item !== null ? (item.filename || '') : item;
-                    const titleVal = typeof item === 'object' && item !== null ? item.title : undefined;
-                    const authorVal = typeof item === 'object' && item !== null ? item.author : undefined;
-                    const tagsVal = typeof item === 'object' && item !== null ? item.tags : undefined;
-                    const subjectRegistry = REFERENCE_BOOKS_REGISTRY[subjectCode];
-                    const matchedBook = subjectRegistry?.find(b => b.filename === filename);
-                    return {
-                      id: `ref-${i}`,
-                      title: titleVal || matchedBook?.title || filename.replace('.pdf', '').replace(/_/g, ' '),
-                      author: authorVal || matchedBook?.author || 'Unknown Author',
-                      tags: tagsVal || matchedBook?.tags || ['Reference Book'],
-                      size: 'PDF',
-                      filename: filename
-                    };
-                  }) : subjectData.books).map(book => (
-                    <div 
-                      key={book.id} 
-                      className="mobile-book-item"
-                      onClick={() => {
-                        handleDownloadBook(book.filename || book.title);
-                        setMobileBooksOpen(false);
-                      }}
-                    >
-                      <div className="book-item-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="pdf-icon">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                          <polyline points="14 2 14 8 20 8" />
-                        </svg>
-                        <div className="book-item-info">
-                          <span className="book-title">{book.title}</span>
-                          <span className="book-author">by {book.author || 'Department'}</span>
-                        </div>
-                      </div>
-                      <span className="download-badge">OPEN</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 2. PYQs Bottom Sheet */}
-        {mobilePyqsOpen && (
-          <div className="mobile-bottom-sheet-overlay" onClick={() => setMobilePyqsOpen(false)}>
-            <div className="mobile-bottom-sheet-panel" onClick={(e) => e.stopPropagation()}>
-              <div className="mobile-sheet-drag-handle" />
-              <div className="mobile-sheet-header">
-                <h3>{subjectCode.startsWith('LAB') ? 'Practical Papers' : 'Previous Year Papers (PYQs)'}</h3>
-                <button className="mobile-sheet-close-btn" onClick={() => setMobilePyqsOpen(false)}>Close</button>
-              </div>
-              
-              {/* Filters for PYQs */}
-              <div className="mobile-pyq-filters">
-                <div className="mobile-filter-selectors-grid">
-                  <div className="filter-group">
-                    <label>Year</label>
-                    <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)}>
-                      <option value="All">All Years</option>
-                      {availableYears.map(y => (
-                        <option key={y} value={y}>{y}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="filter-group">
-                    <label>Term</label>
-                    <select value={termFilter} onChange={(e) => setTermFilter(e.target.value)}>
-                      <option value="All">All Terms</option>
-                      <option value="Mid Term">Mid Term</option>
-                      <option value="End Term">End Term</option>
-                    </select>
-                  </div>
-
-                  <div className="filter-group">
-                    <label>Status</label>
-                    <select value={solvedFilter} onChange={(e) => setSolvedFilter(e.target.value)}>
-                      <option value="All">All Status</option>
-                      <option value="Solved">Solved</option>
-                      <option value="Unsolved">Unsolved</option>
-                    </select>
-                  </div>
-                </div>
-                <button className="mobile-pyq-reset-btn" onClick={handleResetFilters}>Reset Filters</button>
-              </div>
-
-              <div className="mobile-sheet-body scrollable">
-                <div className="mobile-pyqs-list">
-                  {filteredPapers.length > 0 ? (
-                    filteredPapers.map(paper => (
-                      <div 
-                        key={paper.id} 
-                        className="mobile-pyq-item"
-                        onClick={() => {
-                          handleDownloadPaper(paper.filename);
-                          setMobilePyqsOpen(false);
-                        }}
-                      >
-                        <div className="pyq-item-left">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="pdf-icon">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
-                          </svg>
-                          <div className="pyq-item-info">
-                            <span className="pyq-title">{subjectData.name}</span>
-                            <span className="pyq-sub">{paper.term || 'Lab'} • {paper.year}</span>
-                          </div>
-                        </div>
-                        <span className={`solved-badge ${paper.solved ? 'solved' : 'unsolved'}`}>
-                          {paper.solved ? 'Solved' : 'Unsolved'}
-                        </span>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="mobile-pyqs-empty">
-                      <p>No papers match filters.</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 3. Practice Config Bottom Sheet */}
-        {mobilePracticeOpen && (
-          <div className="mobile-bottom-sheet-overlay" onClick={() => setMobilePracticeOpen(false)}>
-            <div className="mobile-bottom-sheet-panel" onClick={(e) => e.stopPropagation()}>
-              <div className="mobile-sheet-drag-handle" />
-              <div className="mobile-sheet-header">
-                <h3>{subjectCode.startsWith('LAB') ? 'Viva Mode Config' : 'Practice Mode Config'}</h3>
-                <button className="mobile-sheet-close-btn" onClick={() => setMobilePracticeOpen(false)}>Close</button>
-              </div>
-
-              <div className="mobile-sheet-body scrollable practice-config-body">
-                {/* 1. Modules Selection */}
-                <div className="config-section">
-                  <label className="section-label">{subjectCode.startsWith('LAB') ? 'Select Experiments' : 'Select Modules'}</label>
-                  <div className="mobile-modules-checkbox-grid">
-                    {subjectData.modules.map((mod, index) => {
-                      const practiceId = `mod${index + 1}`;
-                      const isChecked = selectedPracticeModules.includes(practiceId);
-                      return (
-                        <label key={mod.id} className="mobile-checkbox-label">
-                          <input 
-                            type="checkbox" 
-                            checked={isChecked}
-                            onChange={() => togglePracticeModule(practiceId)}
-                          />
-                          <span className="mobile-checkbox-custom" />
-                          <span className="mobile-checkbox-text">{mod.name}</span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 2. Difficulties Selection */}
-                <div className="config-section">
-                  <label className="section-label">Difficulty Level</label>
-                  <div className="mobile-pills-row">
-                    {(practiceMeta?.difficulties || ['easy', 'medium', 'hard']).map(diff => {
-                      const isSelected = selectedDifficulties.includes(diff.toLowerCase());
-                      return (
-                        <button
-                          key={diff}
-                          onClick={() => {
-                            setSelectedDifficulties(prev => 
-                              prev.includes(diff.toLowerCase()) 
-                                ? prev.filter(d => d !== diff.toLowerCase()) 
-                                : [...prev, diff.toLowerCase()]
-                            );
-                          }}
-                          className={`mobile-pill-btn ${isSelected ? 'active' : ''}`}
-                        >
-                          {diff.charAt(0).toUpperCase() + diff.slice(1)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 3. Marks Selection */}
-                <div className="config-section">
-                  <label className="section-label">Marks Bracket</label>
-                  <div className="mobile-pills-row">
-                    {(practiceMeta?.marks || [2, 3, 5]).map(mark => {
-                      const isSelected = selectedMarks.includes(mark);
-                      return (
-                        <button
-                          key={mark}
-                          onClick={() => {
-                            setSelectedMarks(prev => 
-                              prev.includes(mark) 
-                                ? prev.filter(m => m !== mark) 
-                                : [...prev, mark]
-                            );
-                          }}
-                          className={`mobile-pill-btn ${isSelected ? 'active' : ''}`}
-                        >
-                          {mark} Marks
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 4. Years Selection */}
-                <div className="config-section">
-                  <label className="section-label">Exam Years</label>
-                  <div className="mobile-pills-row">
-                    {(practiceMeta?.years?.map(String) || ['2022', '2023', '2024']).map(year => {
-                      const isSelected = selectedYears.includes(year);
-                      return (
-                        <button
-                          key={year}
-                          onClick={() => {
-                            setSelectedYears(prev => 
-                              prev.includes(year) 
-                                ? prev.filter(y => y !== year) 
-                                : [...prev, year]
-                            );
-                          }}
-                          className={`mobile-pill-btn ${isSelected ? 'active' : ''}`}
-                        >
-                          {year}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Info Text */}
-                {practiceMeta && (
-                  <div className="mobile-practice-meta-info">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <circle cx="12" cy="12" r="10" />
-                      <line x1="12" y1="8" x2="12" y2="12" />
-                      <line x1="12" y1="16" x2="12.01" y2="16" />
-                    </svg>
-                    <span>Total available: <strong>{practiceMeta.total_count}</strong> questions.</span>
-                  </div>
-                )}
-
-                {/* START PRACTICE MODE BUTTON */}
-                <button 
-                  className="mobile-start-practice-btn"
-                  onClick={() => {
-                    handleStartPractice();
-                    if (selectedPracticeModules.length > 0 && selectedDifficulties.length > 0 && selectedMarks.length > 0 && selectedYears.length > 0) {
-                      setMobilePracticeOpen(false);
-                    }
-                  }}
-                >
-                  START PRACTICE
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Multiple Notes Modal Modal Picker */}
-        {activeNotesModal && (
-          <div className="notes-modal-overlay" onClick={() => setActiveNotesModal(null)}>
-            <div className="notes-modal-container mobile-notes-picker" onClick={(e) => e.stopPropagation()}>
-              <div className="notes-modal-header">
-                <div className="notes-modal-title">
-                  <h3>{activeNotesModal.modKey}: Select Note</h3>
-                  <span className="notes-modal-subtitle">{activeNotesModal.modTitle}</span>
-                </div>
-                <button className="btn-close-modal" onClick={() => setActiveNotesModal(null)}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ width: '18px', height: '18px' }}>
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </button>
-              </div>
-              <div className="notes-modal-body">
-                <div className="notes-grid mobile-notes-grid">
-                  {activeNotesModal.files.map((file, idx) => (
-                    <div 
-                      key={idx} 
-                      className="note-card-item mobile-note-card"
-                      onClick={() => {
-                        window.open(`${import.meta.env.VITE_API_BASE_URL || ''}/study-material/${subjectCode}/${activeNotesModal.modKey}/${file}`, '_blank');
-                        setActiveNotesModal(null);
-                      }}
-                    >
-                      <div className="note-card-top">
-                        <div className="note-card-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ width: '20px', height: '20px' }}>
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
-                          </svg>
-                        </div>
-                        <span className="note-card-title">{file.replace('.pdf', '').replace(/_/g, ' ')}</span>
-                      </div>
-                      <button className="note-card-action-btn">
-                        <span>Open Note</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ width: '14px', height: '14px' }}>
-                          <polyline points="15 3 21 3 21 9" />
-                          <line x1="10" y1="14" x2="21" y2="3" />
-                        </svg>
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  }
-
   return (
-    <div className="dashboard-container" onClick={closeAllDropdowns} id="dashboard-container">
-      {/* Toast popup */}
+    <div className="sp-page" id="dashboard-container">
       <div className={`dashboard-toast ${toastVisible ? 'dashboard-toast--visible' : ''}`} id="dashboard-toast">
         {toastMessage}
       </div>
 
-      {/* ============================================================
-          TOP HEADER
-          ============================================================ */}
-      <header className="dash-header" id="dash-header">
-        <div className="dash-header__left">
-          <div className="logo-container" onClick={onBack} title="Go back to subject selector">
-            <div className="logo-icon-wrapper">
-              <svg className="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M4 19.5V15a2 2 0 0 1 2-2h14M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V17" />
-                <path d="M6 2v11" />
+      {headerSlot || (
+        <header className="cf-header" id="dash-header">
+          <div className="cf-header-left">
+            <button type="button" className="cf-back-btn" onClick={onBack} id="back-subjects-button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
               </svg>
-            </div>
-            <span className="logo-text">BitHub</span>
-          </div>
-        </div>
-
-        <div className="dash-header__right">
-          {/* Light/Dark Toggle Switch */}
-          <button 
-            className="theme-toggle-btn" 
-            onClick={(e) => { e.stopPropagation(); onToggleTheme(); }}
-            title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-            aria-label="Toggle theme mode"
-            id="theme-toggle-button"
-          >
-            {theme === 'light' ? (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            )}
-            <span className="theme-toggle-slider">
-              <span className="theme-toggle-knob" />
-            </span>
-          </button>
-
-          {/* Campus Selector Dropdown */}
-          <div className="campus-dropdown-container" onClick={(e) => e.stopPropagation()}>
-            <button 
-              className={`campus-select-btn ${campusDropdownOpen ? 'active' : ''}`}
-              onClick={() => { closeAllDropdowns(); setCampusDropdownOpen(!campusDropdownOpen); }}
-              id="campus-dropdown-trigger"
-            >
-              <svg className="campus-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                <polyline points="9 22 9 12 15 12 15 22" />
-              </svg>
-              <span>Jaipur Campus</span>
-              <svg className="arrow-down-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
+              <span>Subjects</span>
             </button>
+          </div>
+          <div className="cf-header-right">
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={onToggleTheme}
+              aria-label="Toggle theme mode"
+              id="theme-toggle-button"
+            >
+              <span className="theme-toggle-slider">
+                <span className="theme-toggle-knob" />
+              </span>
+            </button>
+          </div>
+        </header>
+      )}
 
-            {campusDropdownOpen && (
-              <div className="campus-dropdown-menu" id="campus-dropdown-menu">
-                <div className="campus-dropdown-item active">Jaipur Campus (Active)</div>
-                <div className="campus-dropdown-item" onClick={() => window.location.href = "/dev-root/index.html"}>
-                  Mesra Campus
-                </div>
-              </div>
+      <main className="sp-main" id="dash-main-content">
+        {/* Breadcrumb */}
+        <div className="sp-crumb-row">
+          <button type="button" className="sp-back-link" onClick={onBack} id="back-subjects-button">
+            &larr; Course Material
+          </button>
+        </div>
+
+        {/* Clean Centered Subject Hero */}
+        <header className="sp-hero" id="subject-header-box">
+          <div className="sp-hero-info">
+            <div className="sp-hero-meta">
+              <span className="sp-subject-icon" aria-hidden="true">
+                {renderSubjectIcon(subjectData.code)}
+              </span>
+              <span className="sp-code-pill mono">{subjectData.code}</span>
+              <span className="sp-meta-dot" aria-hidden="true">&middot;</span>
+              <span className="sp-sem-text">{subjectData.semester}</span>
+            </div>
+            <h1 className="sp-title">{subjectData.name}</h1>
+          </div>
+
+          {syllabusUrl ? (
+            <a
+              className="sp-syllabus-btn"
+              href={syllabusUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="syllabus-view-button"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              <span>{isLab ? 'Lab Info' : 'Syllabus'}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="sp-syllabus-btn"
+              id="syllabus-view-button"
+              onClick={() => showToast('Syllabus PDF is not uploaded yet.')}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              <span>{isLab ? 'Lab Info' : 'Syllabus'}</span>
+            </button>
+          )}
+        </header>
+
+        {/* Center Stage: The 5 Modules */}
+        <section className="sp-modules-section" aria-label="Course modules and notes">
+          <div className="sp-section-head">
+            <h2 className="sp-section-label">{isLab ? 'Experiments' : 'Modules & Notes'}</h2>
+            {!filesLoading && filesError && (
+              <button
+                type="button"
+                className="sp-retry-link"
+                onClick={() => setReloadTick((n) => n + 1)}
+              >
+                Notes server offline · Retry
+              </button>
             )}
           </div>
-        </div>
-      </header>
 
-      {/* ============================================================
-          MAIN BODY LAYOUT
-          ============================================================ */}
-      <div className="dashboard-layout" id="dashboard-layout">
-        
-        {/* ============================================================
-            SIDEBAR (LEFT COLUMN)
-            ============================================================ */}
-        <aside className="dash-sidebar" id="dash-sidebar">
-          {/* Back button */}
-          <button className="back-subjects-btn" onClick={onBack} id="back-subjects-button">
-            <svg className="btn-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            <span>Back to Subjects</span>
-          </button>
+          <div className="sp-modules-list" id="modules-nav">
+            {modulePartitions.map(({ mod, index, modKey, title, notes }) => {
+              const isOpen = expandedModuleId === mod.id;
+              const numLabel = String(index + 1).padStart(2, '0');
+              const countLabel =
+                filesLoading && !subjectFiles
+                  ? null
+                  : notes.total > 0
+                    ? `${notes.total} ${notes.total === 1 ? 'file' : 'files'}`
+                    : subjectFiles
+                      ? 'Soon'
+                      : null;
 
-          {/* Notes Title Header */}
-          <div className="sidebar-section-header">
-            <svg className="sidebar-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-            </svg>
-            <span>{subjectCode.startsWith('LAB') ? 'EXPERIMENTS' : 'NOTES'}</span>
-          </div>
-
-          {/* Modules List */}
-          <nav className="modules-nav" id="modules-nav">
-            {subjectData.modules.map((mod, index) => {
-              const isSelected = activeModule === mod.id;
-              const modKey = `MOD${index + 1}`;
-              const modFiles = subjectFiles?.notes?.[modKey] || [];
-              
               return (
-                <button
+                <article
                   key={mod.id}
-                  className={`module-nav-item ${isSelected ? 'active' : ''}`}
-                  onClick={() => {
-                    setActiveModule(mod.id);
-                    if (modFiles.length === 1) {
-                      window.open(`${import.meta.env.VITE_API_BASE_URL || ''}/study-material/${subjectCode}/${modKey}/${modFiles[0]}`, '_blank');
-                    } else if (modFiles.length > 1) {
-                      setActiveNotesModal({
-                        modKey,
-                        modTitle: mod.title,
-                        files: modFiles
-                      });
-                    } else {
-                      showToast(`No notes uploaded yet for ${mod.name}`);
-                    }
-                  }}
-                  id={`module-btn-${mod.id.toLowerCase()}`}
+                  className={`sp-module-card ${isOpen ? 'is-open' : ''}`}
+                  id={`module-card-${modKey.toLowerCase()}`}
                 >
-                  <div className="module-item-left">
-                    <svg className="doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14 2 14 8 20 8" />
-                    </svg>
-                    <span>{mod.name}</span>
-                  </div>
-                  <svg className="chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Divider line before Syllabus */}
-          <hr className="sidebar-divider" />
-
-          {/* Syllabus Button */}
-          <button 
-            className="syllabus-btn" 
-            onClick={() => {
-              if (subjectFiles?.syllabus) {
-                window.open(`${import.meta.env.VITE_API_BASE_URL || ''}/study-material/${subjectCode}/${subjectFiles.syllabus}`, '_blank');
-              } else {
-                showToast("Syllabus PDF not found on server.");
-              }
-            }}
-            id="syllabus-view-button"
-          >
-            {subjectCode.startsWith('LAB') ? 'LAB INFO' : 'SYLLABUS'}
-          </button>
-        </aside>
-
-        {/* ============================================================
-            MAIN CONTENT AREA (RIGHT COLUMN)
-            ============================================================ */}
-        <main className="dash-main-content" id="dash-main-content">
-          
-          {/* 1. Subject Header Box */}
-          <section className="subject-header-box" id="subject-header-box">
-            <div className="subject-meta-left">
-              {/* Mathematics root-x square icon or dynamic subject icon */}
-              <div className="math-logo-box">
-                {renderSubjectIcon(subjectData.code)}
-              </div>
-              <div className="subject-titles">
-                <h2 className="subject-title-name">{subjectData.name}</h2>
-                <div className="subject-title-sub">
-                  <span className="code-badge">{subjectData.code}</span>
-                  <span className="bullet-separator">•</span>
-                  <span className="sem-info">{subjectData.semester}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Stylized vector mountains illustration on the right */}
-            <div className="subject-header-hills" aria-hidden="true">
-              <svg viewBox="0 0 200 100" preserveAspectRatio="none" className="hills-svg">
-                <path 
-                  d="M10 100 C 40 70, 60 50, 90 75 C 110 90, 130 65, 170 100 Z" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  strokeWidth="1.5" 
-                  opacity="0.3" 
-                />
-                <path 
-                  d="M40 100 C 70 60, 90 40, 120 70 C 145 90, 160 55, 195 100 Z" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  strokeWidth="1.5" 
-                  opacity="0.5" 
-                />
-                <path 
-                  d="M70 100 C 100 50, 125 30, 155 65 C 175 80, 185 70, 200 90" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  strokeWidth="1.5" 
-                  opacity="0.8" 
-                />
-                <circle cx="125" cy="20" r="1.5" fill="currentColor" opacity="0.6" />
-                <circle cx="140" cy="28" r="1" fill="currentColor" opacity="0.4" />
-                <circle cx="85" cy="40" r="1.2" fill="currentColor" opacity="0.5" />
-              </svg>
-            </div>
-          </section>
-
-          {/* 2. Grid for Lower Panels */}
-          <div className="dashboard-panels-grid">
-            
-            {/* 2A. Practice Mode Card (Left Panel) */}
-            <section className="dashboard-card practice-card" id="practice-card">
-              <div className="card-header">
-                <div className="card-header-icon-wrapper circle-pink">
-                  <svg className="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <circle cx="12" cy="12" r="10" />
-                    <circle cx="12" cy="12" r="6" />
-                    <circle cx="12" cy="12" r="2" />
-                  </svg>
-                </div>
-                <div className="card-header-titles">
-                  <h3 className="card-title-main">{subjectCode.startsWith('LAB') ? 'Viva Mode' : 'Practice Mode'}</h3>
-                  <p className="card-title-sub">Customize your session.</p>
-                </div>
-              </div>
-
-              <div className="practice-card-content">
-                {/* Select Modules Custom Dropdown */}
-                <div className="practice-field-container" onClick={(e) => e.stopPropagation()}>
-                  <button 
-                    className={`custom-select-trigger ${modulesDropdownOpen ? 'open' : ''}`}
-                    onClick={() => { closeAllDropdowns(); setModulesDropdownOpen(!modulesDropdownOpen); }}
-                    id="select-modules-dropdown-btn"
+                  <button
+                    type="button"
+                    className="sp-module-trigger"
+                    id={`module-btn-${mod.id.toLowerCase()}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`module-panel-${modKey.toLowerCase()}`}
+                    onClick={() => setExpandedModuleId((prev) => (prev === mod.id ? null : mod.id))}
                   >
-                    <span>{subjectCode.startsWith('LAB') ? 'Select Experiments' : 'Select Modules'}</span>
-                    <svg className="trigger-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <polyline points="9 18 15 12 9 6" />
-                    </svg>
+                    <span className="sp-mod-num mono tabular">{numLabel}</span>
+                    <div className="sp-mod-copy">
+                      <span className="sp-mod-kicker">Module {index + 1}</span>
+                      <span className="sp-mod-title">{title}</span>
+                    </div>
+                    <div className="sp-mod-right">
+                      {countLabel && (
+                        <span className={`sp-mod-count ${notes.total === 0 ? 'is-empty' : ''}`}>
+                          {countLabel}
+                        </span>
+                      )}
+                      <svg
+                        className={`sp-mod-chev ${isOpen ? 'is-open' : ''}`}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        aria-hidden="true"
+                      >
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </div>
                   </button>
-                  
-                  {modulesDropdownOpen && (
-                    <div className="custom-dropdown-popover" id="select-modules-popover">
-                      <p className="popover-title">Choose to Include:</p>
-                      {subjectData.modules.map((mod, index) => {
-                        const practiceId = `mod${index + 1}`;
-                        const isChecked = selectedPracticeModules.includes(practiceId);
-                        return (
-                          <label key={mod.id} className="checkbox-label">
-                            <input 
-                              type="checkbox" 
-                              checked={isChecked}
-                              onChange={() => togglePracticeModule(practiceId)}
-                            />
-                            <span className="checkbox-custom" />
-                            <span className="checkbox-text">{mod.name}: {mod.title.split(':')[1] || mod.title}</span>
-                          </label>
-                        );
-                      })}
+
+                  {isOpen && (
+                    <div
+                      className="sp-module-body"
+                      id={`module-panel-${modKey.toLowerCase()}`}
+                      role="region"
+                      aria-label={`Module ${index + 1} notes`}
+                    >
+                      {filesLoading && !subjectFiles ? (
+                        <p className="sp-mod-empty">Loading notes…</p>
+                      ) : notes.total === 0 ? (
+                        <div className="sp-mod-empty-box">
+                          <p className="sp-mod-empty">
+                            {filesError
+                              ? 'Could not reach the notes server right now.'
+                              : `No notes uploaded for Module ${index + 1} yet.`}
+                          </p>
+                          {filesError && (
+                            <button
+                              type="button"
+                              className="sp-retry-link"
+                              onClick={() => setReloadTick((n) => n + 1)}
+                            >
+                              Try again
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="sp-notes-groups">
+                          {/* 1. Combined Notes — always upfront */}
+                          {notes.combined.length > 0 && (
+                            <div className="sp-notes-group" data-group="combined">
+                              <h3 className="sp-group-title">Combined notes</h3>
+                              <div className="sp-combined-grid">
+                                {notes.combined.map((item) => (
+                                  <a
+                                    key={item.id}
+                                    className="sp-note-card is-combined"
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    <span className="sp-note-icon" aria-hidden="true">
+                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <line x1="16" y1="13" x2="8" y2="13" />
+                                        <line x1="16" y1="17" x2="8" y2="17" />
+                                      </svg>
+                                    </span>
+                                    <div className="sp-note-copy">
+                                      <span className="sp-note-title">{item.title}</span>
+                                      <span className="sp-note-meta">
+                                        {item.kind || 'Complete module'}
+                                        {item.credit ? ` · by ${item.credit}` : ''}
+                                        {item.pages ? ` · ${item.pages} pp.` : ''}
+                                      </span>
+                                    </div>
+                                    <span className="sp-note-open" aria-hidden="true">&#8599;</span>
+                                  </a>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* 2. Topic-wise Notes — shown only when topic-wise files exist */}
+                          {notes.topicwise.length > 0 && (
+                            <div className="sp-notes-group" data-group="topicwise">
+                              <div className="sp-group-head">
+                                <h3 className="sp-group-title">Topic-wise notes</h3>
+                                <span className="sp-group-count mono tabular">{notes.topicwise.length}</span>
+                              </div>
+                              <div className="sp-topic-list">
+                                {notes.topicwise.map((item) => (
+                                  <a
+                                    key={item.id}
+                                    className="sp-note-row"
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    <span className="sp-ext-badge mono">{item.ext}</span>
+                                    <span className="sp-note-row-title">{item.title}</span>
+                                    {item.credit && (
+                                      <span className="sp-note-row-credit">{item.credit}</span>
+                                    )}
+                                    <span className="sp-note-open" aria-hidden="true">&#8599;</span>
+                                  </a>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* 3. Slides — only if present */}
+                          {notes.slides.length > 0 && (
+                            <div className="sp-notes-group" data-group="slides">
+                              <div className="sp-group-head">
+                                <h3 className="sp-group-title">Slides</h3>
+                                <span className="sp-group-count mono tabular">{notes.slides.length}</span>
+                              </div>
+                              <div className="sp-topic-list">
+                                {notes.slides.map((item) => (
+                                  <a
+                                    key={item.id}
+                                    className="sp-note-row"
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    <span className="sp-ext-badge mono">{item.ext}</span>
+                                    <span className="sp-note-row-title">{item.title}</span>
+                                    <span className="sp-note-open" aria-hidden="true">&#8599;</span>
+                                  </a>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* 4. Tutorials & practice sheets — only if present */}
+                          {notes.practice.length > 0 && (
+                            <div className="sp-notes-group" data-group="practice">
+                              <div className="sp-group-head">
+                                <h3 className="sp-group-title">Tutorials &amp; practice sheets</h3>
+                                <span className="sp-group-count mono tabular">{notes.practice.length}</span>
+                              </div>
+                              <div className="sp-topic-list">
+                                {notes.practice.map((item) => (
+                                  <a
+                                    key={item.id}
+                                    className="sp-note-row"
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    <span className="sp-ext-badge mono">{item.ext}</span>
+                                    <span className="sp-note-row-title">{item.title}</span>
+                                    <span className="sp-note-open" aria-hidden="true">&#8599;</span>
+                                  </a>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* 5. Other materials (e.g. textbook chapters, videos) — only if present */}
+                          {notes.other.length > 0 && (
+                            <div className="sp-notes-group" data-group="other">
+                              <div className="sp-group-head">
+                                <h3 className="sp-group-title">More materials</h3>
+                                <span className="sp-group-count mono tabular">{notes.other.length}</span>
+                              </div>
+                              <div className="sp-topic-list">
+                                {notes.other.map((item) => (
+                                  <a
+                                    key={item.id}
+                                    className="sp-note-row"
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    <span className="sp-ext-badge mono">{item.ext}</span>
+                                    <span className="sp-note-row-title">{item.title}</span>
+                                    <span className="sp-note-open" aria-hidden="true">&#8599;</span>
+                                  </a>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {!isLab && (
+                        <div className="sp-module-foot">
+                          <button
+                            type="button"
+                            className="sp-mod-practice-btn"
+                            onClick={() => openPracticeForModule(index)}
+                          >
+                            Practice Module {index + 1} &rarr;
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
-                </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
-                {/* 1. Difficulty Multi-Select */}
-                <div className="practice-filter-section" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.2rem' }}>
-                  <span className="practice-filter-title" style={{ fontSize: '0.9rem', fontWeight: '600', color: 'var(--dash-text-color)', fontFamily: 'var(--font-body)' }}>
-                    Difficulty:
-                  </span>
-                  <div className="practice-filter-pills" style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-                    {(practiceMeta?.difficulties || ['easy', 'medium', 'hard']).map(diff => {
-                      // Capitalize first letter for display
-                      const displayDiff = diff.charAt(0).toUpperCase() + diff.slice(1);
-                      const isSelected = selectedDifficulties.includes(diff.toLowerCase());
-                      return (
-                        <button
-                          key={diff}
-                          onClick={() => {
-                            setSelectedDifficulties(prev => 
-                              prev.includes(diff.toLowerCase()) 
-                                ? prev.filter(d => d !== diff.toLowerCase()) 
-                                : [...prev, diff.toLowerCase()]
-                            );
-                          }}
-                          className={`practice-filter-pill ${isSelected ? 'active' : ''}`}
-                          style={{
-                            padding: '0.6rem 1.2rem',
-                            borderRadius: '20px',
-                            border: isSelected ? '1.5px solid var(--dash-active-module-bg)' : '1px solid rgba(0,0,0,0.1)',
-                            background: isSelected ? 'var(--dash-active-module-bg)' : 'rgba(255,255,255,0.4)',
-                            color: isSelected ? '#fff' : 'var(--dash-text-color)',
-                            fontSize: '0.85rem',
-                            fontWeight: '600',
-                            cursor: 'pointer',
-                            transition: 'all 0.25s ease',
-                            fontFamily: 'var(--font-body)'
-                          }}
-                        >
-                          {displayDiff}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 2. Marks Multi-Select */}
-                <div className="practice-filter-section" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.2rem' }}>
-                  <span className="practice-filter-title" style={{ fontSize: '0.9rem', fontWeight: '600', color: 'var(--dash-text-color)', fontFamily: 'var(--font-body)' }}>
-                    Marks Bracket:
-                  </span>
-                  <div className="practice-filter-pills" style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-                    {(practiceMeta?.marks || [2, 3, 5]).map(mark => {
-                      const isSelected = selectedMarks.includes(mark);
-                      return (
-                        <button
-                          key={mark}
-                          onClick={() => {
-                            setSelectedMarks(prev => 
-                              prev.includes(mark) 
-                                ? prev.filter(m => m !== mark) 
-                                : [...prev, mark]
-                            );
-                          }}
-                          className={`practice-filter-pill ${isSelected ? 'active' : ''}`}
-                          style={{
-                            padding: '0.6rem 1.2rem',
-                            borderRadius: '20px',
-                            border: isSelected ? '1.5px solid var(--dash-active-module-bg)' : '1px solid rgba(0,0,0,0.1)',
-                            background: isSelected ? 'var(--dash-active-module-bg)' : 'rgba(255,255,255,0.4)',
-                            color: isSelected ? '#fff' : 'var(--dash-text-color)',
-                            fontSize: '0.85rem',
-                            fontWeight: '600',
-                            cursor: 'pointer',
-                            transition: 'all 0.25s ease',
-                            fontFamily: 'var(--font-body)'
-                          }}
-                        >
-                          {mark} Marks
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 3. Year Multi-Select */}
-                <div className="practice-filter-section" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.5rem' }}>
-                  <span className="practice-filter-title" style={{ fontSize: '0.9rem', fontWeight: '600', color: 'var(--dash-text-color)', fontFamily: 'var(--font-body)' }}>
-                    Exam Years:
-                  </span>
-                  <div className="practice-filter-pills" style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-                    {(practiceMeta?.years?.map(String) || ['2022', '2023', '2024']).map(year => {
-                      const isSelected = selectedYears.includes(year);
-                      return (
-                        <button
-                          key={year}
-                          onClick={() => {
-                            setSelectedYears(prev => 
-                              prev.includes(year) 
-                                ? prev.filter(y => y !== year) 
-                                : [...prev, year]
-                            );
-                          }}
-                          className={`practice-filter-pill ${isSelected ? 'active' : ''}`}
-                          style={{
-                            padding: '0.6rem 1.2rem',
-                            borderRadius: '20px',
-                            border: isSelected ? '1.5px solid var(--dash-active-module-bg)' : '1px solid rgba(0,0,0,0.1)',
-                            background: isSelected ? 'var(--dash-active-module-bg)' : 'rgba(255,255,255,0.4)',
-                            color: isSelected ? '#fff' : 'var(--dash-text-color)',
-                            fontSize: '0.85rem',
-                            fontWeight: '600',
-                            cursor: 'pointer',
-                            transition: 'all 0.25s ease',
-                            fontFamily: 'var(--font-body)'
-                          }}
-                        >
-                          {year}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 4. Question Count Preview */}
-                {practiceMeta && (
-                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', color: 'var(--dash-text-muted)', fontSize: '0.85rem' }}>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: '16px', height: '16px' }}>
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="12" y1="8" x2="12" y2="12" />
-                        <line x1="12" y1="16" x2="12.01" y2="16" />
-                      </svg>
-                      <span>
-                        Total available in bank: <strong>{practiceMeta.total_count}</strong> questions.
-                      </span>
-                   </div>
-                )}
-
-                {/* START Quiz / Practice Button */}
-                <button 
-                  className="start-practice-btn" 
-                  onClick={handleStartPractice}
-                  id="start-practice-button"
-                >
-                  START
-                </button>
+        {/* Quiet Secondary Resources Strip */}
+        <section className="sp-resources-section" aria-label="Additional study resources">
+          <div className="sp-resources-grid">
+            <button
+              type="button"
+              className="sp-resource-btn"
+              id="open-papers-sheet-btn"
+              onClick={() => setActiveSheet('papers')}
+            >
+              <div className="sp-resource-copy">
+                <span className="sp-resource-title">Past Papers</span>
+                <span className="sp-resource-sub">
+                  {dynamicPapers.length > 0
+                    ? `${dynamicPapers.length} ${dynamicPapers.length === 1 ? 'paper' : 'papers'}`
+                    : 'Mid & End term'}
+                </span>
               </div>
-            </section>
+              <span className="sp-resource-chev" aria-hidden="true">&rsaquo;</span>
+            </button>
 
-            {/* 2B. Reference Books & Materials + Papers Panel Stack (Right Panel) */}
-            <div className="dashboard-right-stack">
-              
-              {/* Reference Books Card */}
-              <section className="dashboard-card light-cream-card reference-card" id="reference-card">
-                <div className="card-header">
-                  <div className="card-header-icon-wrapper round-maroon">
-                    <svg className="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <path d="M4 19.5V15a2 2 0 0 1 2-2h14" />
-                      <path d="M20 17v-4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2Z" />
-                      <path d="M12 6V2h8v4" />
-                    </svg>
-                  </div>
-                  <div className="card-header-titles">
-                    <h3 className="card-title-main">{subjectCode.startsWith('LAB') ? 'Lab Manuals & Practical Guides' : 'Reference Books and Materials'}</h3>
-                  </div>
-                </div>
+            <button
+              type="button"
+              className="sp-resource-btn"
+              id="open-books-sheet-btn"
+              onClick={() => setActiveSheet('books')}
+            >
+              <div className="sp-resource-copy">
+                <span className="sp-resource-title">Reference Books</span>
+                <span className="sp-resource-sub">
+                  {referenceBooks.length} {referenceBooks.length === 1 ? 'book' : 'books'}
+                </span>
+              </div>
+              <span className="sp-resource-chev" aria-hidden="true">&rsaquo;</span>
+            </button>
 
-                <div className="materials-list-container">
-                  {(subjectFiles?.referenceBooks ? subjectFiles.referenceBooks.map((item, i) => {
-                    // Handle both fully populated objects or simple filename strings
-                    const filename = typeof item === 'object' && item !== null ? (item.filename || '') : item;
-                    const titleVal = typeof item === 'object' && item !== null ? item.title : undefined;
-                    const authorVal = typeof item === 'object' && item !== null ? item.author : undefined;
-                    const tagsVal = typeof item === 'object' && item !== null ? item.tags : undefined;
+            <button
+              type="button"
+              className="sp-resource-btn"
+              id="open-practice-sheet-btn"
+              onClick={() => setActiveSheet('practice')}
+            >
+              <div className="sp-resource-copy">
+                <span className="sp-resource-title">{isLab ? 'Viva Mode' : 'Practice Mode'}</span>
+                <span className="sp-resource-sub">
+                  {practiceMeta?.total_count
+                    ? `${practiceMeta.total_count} questions`
+                    : 'Custom quiz session'}
+                </span>
+              </div>
+              <span className="sp-resource-chev" aria-hidden="true">&rsaquo;</span>
+            </button>
+          </div>
+        </section>
+      </main>
 
-                    // Try to match metadata in local registry
-                    const subjectRegistry = REFERENCE_BOOKS_REGISTRY[subjectCode];
-                    const matchedBook = subjectRegistry?.find(b => b.filename === filename);
-                    
-                    return {
-                      id: `ref-${i}`,
-                      title: titleVal || matchedBook?.title || filename.replace('.pdf', '').replace(/_/g, ' '),
-                      author: authorVal || matchedBook?.author || 'Unknown Author',
-                      tags: tagsVal || matchedBook?.tags || ['Reference Book'],
-                      size: 'PDF',
-                      filename: filename
-                    };
-                  }) : subjectData.books).map(book => (
-                    <div 
-                      key={book.id} 
-                      className="material-file-item" 
-                      onClick={() => handleDownloadBook(book.filename || book.title)}
-                      title="Click to access study file"
+      {/* ==================== SECONDARY SHEETS ==================== */}
+      {activeSheet && (
+        <div
+          className="cf-sheet-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveSheet(null);
+          }}
+        >
+          <div
+            className="cf-sheet"
+            role="dialog"
+            aria-modal="true"
+            id={`subject-sheet-${activeSheet}`}
+          >
+            <div className="cf-sheet-head">
+              <div>
+                <span className="cf-sheet-code">{subjectData.code}</span>
+                <h2 className="cf-sheet-title">
+                  {activeSheet === 'papers'
+                    ? 'Previous Year Papers'
+                    : activeSheet === 'books'
+                      ? 'Reference Books'
+                      : isLab
+                        ? 'Viva Mode'
+                        : 'Practice Mode'}
+                </h2>
+              </div>
+              <button
+                type="button"
+                className="cf-sheet-close"
+                onClick={() => setActiveSheet(null)}
+                aria-label="Close panel"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div className="cf-sheet-body">
+              {activeSheet === 'papers' && (
+                <>
+                  <div className="sp-filter-row">
+                    <select
+                      aria-label="Filter by year"
+                      className="sp-select"
+                      value={yearFilter}
+                      onChange={(e) => setYearFilter(e.target.value)}
                     >
-                      <div className="file-item-left">
-                        <svg className="pdf-doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                          <polyline points="14 2 14 8 20 8" />
-                        </svg>
-                        <div className="file-info-text">
-                          <span className="file-title">{book.title}</span>
-                          <span className="file-author">by {book.author || 'Department'}</span>
-                          {book.tags && (
-                            <div className="book-tags-row" style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
-                              {book.tags.map((t, idx) => (
-                                <span key={idx} style={{ fontSize: '0.65rem', background: 'rgba(198, 85, 117, 0.08)', color: 'var(--dash-active-module-bg)', padding: '2px 6px', borderRadius: '4px', fontWeight: '600', textTransform: 'uppercase' }}>
-                                  {t}
-                                </span>
+                      <option value="All">All years</option>
+                      {availableYears.map((y) => (
+                        <option key={y} value={y}>{y}</option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label="Filter by term"
+                      className="sp-select"
+                      value={termFilter}
+                      onChange={(e) => setTermFilter(e.target.value)}
+                    >
+                      <option value="All">Mid &amp; End</option>
+                      <option value="Mid Term">Mid Term</option>
+                      <option value="End Term">End Term</option>
+                    </select>
+                    <select
+                      aria-label="Filter by solution status"
+                      className="sp-select"
+                      value={solvedFilter}
+                      onChange={(e) => setSolvedFilter(e.target.value)}
+                    >
+                      <option value="All">All</option>
+                      <option value="Solved">Solved</option>
+                      <option value="Unsolved">Unsolved</option>
+                    </select>
+                  </div>
+
+                  {filteredPapers.length === 0 ? (
+                    <div className="sp-sheet-empty">
+                      <p>
+                        {dynamicPapers.length === 0
+                          ? 'No previous year papers uploaded yet.'
+                          : 'No papers match the selected filters.'}
+                      </p>
+                      {dynamicPapers.length > 0 && (
+                        <button
+                          type="button"
+                          className="sp-retry-link"
+                          onClick={() => {
+                            setYearFilter('All');
+                            setTermFilter('All');
+                            setSolvedFilter('All');
+                          }}
+                        >
+                          Reset filters
+                        </button>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="sp-topic-list">
+                      {filteredPapers.map((paper) => (
+                        <a
+                          key={paper.id}
+                          className="sp-note-row"
+                          href={paper.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span className="sp-ext-badge mono">{paper.year}</span>
+                          <span className="sp-note-row-title">
+                            {subjectData.name} ({paper.term})
+                          </span>
+                          <span className="sp-paper-tag">
+                            {paper.solved ? 'Solved' : 'Unsolved'}
+                          </span>
+                          <span className="sp-note-open" aria-hidden="true">&#8599;</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+
+              {activeSheet === 'books' && (
+                referenceBooks.length === 0 ? (
+                  <p className="sp-sheet-empty">No reference books listed yet.</p>
+                ) : (
+                  <div className="sp-books-list">
+                    {referenceBooks.map((book) => (
+                      <a
+                        key={book.id}
+                        className="sp-book-row"
+                        href={book.url || '#'}
+                        target={book.url ? '_blank' : undefined}
+                        rel={book.url ? 'noopener noreferrer' : undefined}
+                        onClick={(e) => {
+                          if (!book.url) {
+                            e.preventDefault();
+                            showToast('Book PDF is not available on the server.');
+                          }
+                        }}
+                      >
+                        <div className="sp-book-copy">
+                          <span className="sp-book-title">{book.title}</span>
+                          <span className="sp-book-author">by {book.author}</span>
+                          {book.tags?.length > 0 && (
+                            <div className="sp-book-tags">
+                              {book.tags.slice(0, 4).map((tag) => (
+                                <span key={tag} className="sp-book-tag">{tag}</span>
                               ))}
                             </div>
                           )}
                         </div>
-                      </div>
-                      <span className="file-size-badge">{book.size}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="card-footer-info">
-                  <svg className="footer-pdf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14 2 14 8 20 8" />
-                  </svg>
-                  <span>{subjectFiles?.referenceBooks ? subjectFiles.referenceBooks.length : subjectData.books.length} Files</span>
-                </div>
-              </section>
-
-              {/* Previous Year Papers Card */}
-              <section className="dashboard-card light-cream-card papers-card" id="papers-card">
-                <div className="card-header">
-                  <div className="card-header-icon-wrapper round-maroon">
-                    <svg className="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14 2 14 8 20 8" />
-                    </svg>
+                        <span className="sp-note-open" aria-hidden="true">&#8599;</span>
+                      </a>
+                    ))}
                   </div>
-                  <div className="card-header-titles">
-                    <h3 className="card-title-main">{subjectCode.startsWith('LAB') ? 'Previous Practical Papers' : 'Previous Year Papers'}</h3>
+                )
+              )}
+
+              {activeSheet === 'practice' && (
+                <div className="sp-practice-form">
+                  <div className="sp-form-group">
+                    <span className="cf-sheet-section-title">Modules</span>
+                    <div className="sp-pill-group">
+                      {subjectData.modules.map((mod, index) => {
+                        const pid = `mod${index + 1}`;
+                        const active = selectedPracticeModules.includes(pid);
+                        return (
+                          <button
+                            key={mod.id}
+                            type="button"
+                            className={`sp-toggle-pill ${active ? 'active' : ''}`}
+                            onClick={() => toggleItem(setSelectedPracticeModules, pid)}
+                          >
+                            Mod {index + 1}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
 
-                {/* Filters Section */}
-                <div className="papers-filters-wrapper">
-                  <span className="filters-label">Filters</span>
-                  <div className="filters-row" onClick={(e) => e.stopPropagation()}>
-                    
-                    {/* 1. Year Filter Trigger */}
-                    <div className="filter-dropdown-container">
-                      <button 
-                        className={`filter-badge-btn ${yearFilter !== 'All' ? 'filtered' : ''}`}
-                        onClick={() => { closeAllDropdowns(); setYearDropdownOpen(!yearDropdownOpen); }}
-                        id="filter-year-button"
-                      >
-                        <svg className="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                          <line x1="16" y1="2" x2="16" y2="6" />
-                          <line x1="8" y1="2" x2="8" y2="6" />
-                          <line x1="3" y1="10" x2="21" y2="10" />
-                        </svg>
-                        <span>Year {yearFilter !== 'All' ? `: ${yearFilter}` : ''}</span>
-                      </button>
-
-                      {yearDropdownOpen && (
-                        <div className="filter-popover-menu">
-                          {['All', ...availableYears].map(y => (
-                            <div 
-                              key={y} 
-                              className={`filter-popover-item ${yearFilter === y ? 'active' : ''}`}
-                              onClick={() => { setYearFilter(y); setYearDropdownOpen(false); }}
-                            >
-                              {y}
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                  <div className="sp-form-group">
+                    <span className="cf-sheet-section-title">Difficulty</span>
+                    <div className="sp-pill-group">
+                      {(practiceMeta?.difficulties || ['easy', 'medium', 'hard']).map((diff) => {
+                        const val = diff.toLowerCase();
+                        const active = selectedDifficulties.includes(val);
+                        return (
+                          <button
+                            key={val}
+                            type="button"
+                            className={`sp-toggle-pill ${active ? 'active' : ''}`}
+                            onClick={() => toggleItem(setSelectedDifficulties, val)}
+                          >
+                            {val.charAt(0).toUpperCase() + val.slice(1)}
+                          </button>
+                        );
+                      })}
                     </div>
-
-                    {/* 2. Mid/End Term Filter Trigger */}
-                    <div className="filter-dropdown-container">
-                      <button 
-                        className={`filter-badge-btn ${termFilter !== 'All' ? 'filtered' : ''}`}
-                        onClick={() => { closeAllDropdowns(); setTermDropdownOpen(!termDropdownOpen); }}
-                        id="filter-term-button"
-                      >
-                        <svg className="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                          <polyline points="14 2 14 8 20 8" />
-                        </svg>
-                        <span>{termFilter === 'All' ? 'Mid/End Term' : termFilter}</span>
-                      </button>
-
-                      {termDropdownOpen && (
-                        <div className="filter-popover-menu">
-                          {['All', 'Mid Term', 'End Term'].map(t => (
-                            <div 
-                              key={t} 
-                              className={`filter-popover-item ${termFilter === t ? 'active' : ''}`}
-                              onClick={() => { setTermFilter(t); setTermDropdownOpen(false); }}
-                            >
-                              {t}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* 3. Solved Filter Trigger */}
-                    <div className="filter-dropdown-container">
-                      <button 
-                        className={`filter-badge-btn ${solvedFilter !== 'All' ? 'filtered' : ''}`}
-                        onClick={() => { closeAllDropdowns(); setSolvedDropdownOpen(!solvedDropdownOpen); }}
-                        id="filter-solved-button"
-                      >
-                        <svg className="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span>{solvedFilter === 'All' ? 'Solved' : solvedFilter}</span>
-                      </button>
-
-                      {solvedDropdownOpen && (
-                        <div className="filter-popover-menu">
-                          {['All', 'Solved', 'Unsolved'].map(s => (
-                            <div 
-                              key={s} 
-                              className={`filter-popover-item ${solvedFilter === s ? 'active' : ''}`}
-                              onClick={() => { setSolvedFilter(s); setSolvedDropdownOpen(false); }}
-                            >
-                              {s}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* View All Button */}
-                    <button 
-                      className="view-all-badge-btn" 
-                      onClick={handleResetFilters}
-                      id="view-all-reset-button"
-                    >
-                      View All
-                    </button>
                   </div>
-                </div>
 
-                {/* Filtered Papers List */}
-                <div className="papers-list-container" id="papers-list-container">
-                  {filteredPapers.length > 0 ? (
-                    filteredPapers.map(paper => (
-                      <div 
-                        key={paper.id} 
-                        className="paper-item-row"
-                        onClick={() => handleDownloadPaper(paper.filename)}
-                        title="Click to download paper PDF"
-                      >
-                        <div className="paper-info-left">
-                          <svg className="pdf-small-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
-                          </svg>
-                          <span className="paper-title-text">
-                            {subjectData.name} ({paper.term || 'Lab'} {paper.year})
-                          </span>
-                        </div>
-                        <div className="paper-badges-right">
-                          <span className={`paper-badge-type ${paper.solved ? 'solved' : 'unsolved'}`}>
-                            {paper.solved ? 'Solved' : 'Unsolved'}
-                          </span>
-                          <span className="paper-download-arrow">↓</span>
-                        </div>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="no-papers-found">
-                      <p>No papers match the selected filters.</p>
-                      <button className="reset-filter-link" onClick={handleResetFilters}>
-                        Clear Filters
-                      </button>
+                  <div className="sp-form-group">
+                    <span className="cf-sheet-section-title">Marks</span>
+                    <div className="sp-pill-group">
+                      {(practiceMeta?.marks || [2, 3, 5]).map((mark) => {
+                        const active = selectedMarks.includes(mark);
+                        return (
+                          <button
+                            key={mark}
+                            type="button"
+                            className={`sp-toggle-pill ${active ? 'active' : ''}`}
+                            onClick={() => toggleItem(setSelectedMarks, mark)}
+                          >
+                            {mark} marks
+                          </button>
+                        );
+                      })}
                     </div>
+                  </div>
+
+                  <div className="sp-form-group">
+                    <span className="cf-sheet-section-title">Exam years</span>
+                    <div className="sp-pill-group">
+                      {(practiceMeta?.years?.map(String) || ['2022', '2023', '2024']).map((yr) => {
+                        const active = selectedYears.includes(yr);
+                        return (
+                          <button
+                            key={yr}
+                            type="button"
+                            className={`sp-toggle-pill ${active ? 'active' : ''}`}
+                            onClick={() => toggleItem(setSelectedYears, yr)}
+                          >
+                            {yr}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {practiceMeta && (
+                    <p className="sp-practice-count">
+                      <strong>{practiceMeta.total_count}</strong> questions available in bank.
+                    </p>
                   )}
-                </div>
-              </section>
 
-            </div>
-          </div>
-        </main>
-      </div>
-
-      {/* Multiple Notes Selection Modal popup */}
-      {activeNotesModal && (
-        <div className="notes-modal-overlay" onClick={() => setActiveNotesModal(null)}>
-          <div className="notes-modal-container" onClick={(e) => e.stopPropagation()}>
-            <div className="notes-modal-header">
-              <div className="notes-modal-title">
-                <h3>{activeNotesModal.modKey}: Notes Selector</h3>
-                <span className="notes-modal-subtitle">{activeNotesModal.modTitle}</span>
-              </div>
-              <button className="btn-close-modal" onClick={() => setActiveNotesModal(null)}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ width: '18px', height: '18px' }}>
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
-            </div>
-            <div className="notes-modal-body">
-              <div className="notes-grid">
-                {activeNotesModal.files.map((file, idx) => (
-                  <div 
-                    key={idx} 
-                    className="note-card-item"
-                    onClick={() => window.open(`${import.meta.env.VITE_API_BASE_URL || ''}/study-material/${subjectCode}/${activeNotesModal.modKey}/${file}`, '_blank')}
+                  <button
+                    type="button"
+                    className="ph-btn-primary"
+                    id="start-practice-button"
+                    onClick={handleStartPractice}
                   >
-                    <div className="note-card-top">
-                      <div className="note-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ width: '22px', height: '22px' }}>
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                          <polyline points="14 2 14 8 20 8" />
-                        </svg>
-                      </div>
-                      <span className="note-card-title">{file.replace('.pdf', '').replace(/_/g, ' ')}</span>
-                    </div>
-                    <button className="note-card-action-btn">
-                      <span>Open Note</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ width: '14px', height: '14px' }}>
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                      </svg>
-                    </button>
-                  </div>
-                ))}
-              </div>
+                    Start practice &rarr;
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
       )}
-      <CreatorsSection />
     </div>
   );
 }

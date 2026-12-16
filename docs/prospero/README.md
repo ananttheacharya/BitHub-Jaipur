@@ -10,6 +10,7 @@ Planning docs for **BitHub – Prospero**, the next major update to the BIT Jaip
 | [`dossier.html`](dossier.html) | editors | the PDF's source (see below) |
 | [`reviews/m3-m4-backend-harsh.md`](reviews/m3-m4-backend-harsh.md) | Harsh, Anant | PR #8 (`933d467`) backend, schema, and timetable data review |
 | [`reviews/m3-m4-frontend-harshita.md`](reviews/m3-m4-frontend-harshita.md) | Harshita, Anant | commit `87001d3` M3/M4 frontend integration & functional review |
+| [`notes-intake-report.md`](notes-intake-report.md) | Anant, content crew | 2026-12-16 notes zip audit, syllabus verification fixes, PDF compression & skips |
 
 ## Notes for agents syncing from another device
 - `PLAN.md` and `MODULES.md` are the source of truth. If code and docs disagree, raise it; don't silently pick one.

@@ -1,33 +1,60 @@
 import { useState, useEffect, useMemo } from 'react';
 import CreatorsSection from './CreatorsSection';
+import subjectsSnapshot from '../data/subjectsSnapshot.json';
 import { fetchFreeRooms } from '../services/prosperoApi';
 
-const SEMESTERS = {
-  1: [
-    { idx: '01', name: 'Mathematics 1', code: 'MA24101' },
-    { idx: '02', name: 'Basics of Electronic Engineering', code: 'EC24101' },
-    { idx: '03', name: 'Chemistry', code: 'CH24101' },
-    { idx: '04', name: 'Environmental Sciences', code: 'CE24101' },
-    { idx: '05', name: 'Basics of Mechanical Engineering', code: 'ME24101' },
-  ],
-  2: [
-    { idx: '01', name: 'Programming for Problem Solving', code: 'CS24101' },
-    { idx: '02', name: 'Mathematics 2', code: 'MA24103' },
-    { idx: '03', name: 'Physics', code: 'PH24101' },
-    { idx: '04', name: 'Basics of Electrical Engineering', code: 'EE24101' },
-    { idx: '05', name: 'Biological Science for Engineers', code: 'BE24101' },
-  ],
+const SEMESTER_ORDER = {
+  1: ['MA24101', 'EC24101', 'CH24101', 'CE24101', 'ME24101'],
+  2: ['CS24101', 'MA24103', 'PH24101', 'EE24101', 'BE24101'],
+  3: ['CS24201', 'CS24205', 'EC24203', 'MA24205', 'AI24201', 'MT24131'],
 };
+
+function buildSemestersFromSnapshot(snapshot) {
+  const bySem = { 1: [], 2: [], 3: [] };
+  const all = Object.values(snapshot?.subjects || {});
+  for (const sub of all) {
+    if (!sub || !sub.semester) continue;
+    if (!bySem[sub.semester]) bySem[sub.semester] = [];
+    bySem[sub.semester].push(sub);
+  }
+  const result = {};
+  for (const semKey of Object.keys(bySem).sort((a, b) => Number(a) - Number(b))) {
+    const sem = Number(semKey);
+    const preferred = SEMESTER_ORDER[sem] || [];
+    const sorted = [...bySem[sem]].sort((a, b) => {
+      const ia = preferred.indexOf(a.code);
+      const ib = preferred.indexOf(b.code);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.code.localeCompare(b.code);
+    });
+    result[sem] = sorted.map((sub, i) => ({
+      idx: String(i + 1).padStart(2, '0'),
+      name: sub.name,
+      code: sub.code,
+    }));
+  }
+  return result;
+}
+
+const SEMESTERS = buildSemestersFromSnapshot(subjectsSnapshot);
+const SEMESTER_NUMS = Object.keys(SEMESTERS).map(Number).sort((a, b) => a - b);
 
 function SubjectSelector({
   onSelectSubject,
   onOpenClassroomFinder,
   onOpenFacultyFinder,
   onNotify,
+  activeSemester: controlledSemester,
+  onChangeSemester,
   theme,
   headerSlot,
 }) {
-  const [activeSemester, setActiveSemester] = useState(1);
+  const [internalSemester, setInternalSemester] = useState(1);
+  const activeSemester = controlledSemester ?? internalSemester;
+  const setActiveSemester = onChangeSemester || setInternalSemester;
+
   // Subtle live room glance (fails silently when /v2 is offline)
   const [roomGlance, setRoomGlance] = useState(null);
 
@@ -55,8 +82,9 @@ function SubjectSelector({
     };
   }, []);
 
-  const subjects = SEMESTERS[activeSemester];
-  const labCode = activeSemester === 1 ? 'LAB-SEM1' : 'LAB-SEM2';
+  const subjects = SEMESTERS[activeSemester] || SEMESTERS[1] || [];
+  const isSem3 = activeSemester === 3;
+  const labCode = activeSemester === 1 ? 'LAB-SEM1' : activeSemester === 2 ? 'LAB-SEM2' : 'LAB-ALL';
 
   // The page may be served as /bit-jaipur (clean URL, no trailing slash), so build sub-app URLs from pathname
   const { dsaHref, dsdHref } = useMemo(() => {
@@ -126,7 +154,7 @@ function SubjectSelector({
         {/* Page Title */}
         <header className="ph-hero-head">
           <h1 className="ph-title">Course Material</h1>
-          <p className="ph-sub">Pick a subject. Notes, PYQs &amp; practice.</p>
+          <p className="ph-sub">Pick a subject. Syllabus-verified notes, PYQs &amp; practice.</p>
         </header>
 
         {/* Two-Column Asymmetric Spread: Notebook + Elastic-Banded Labs Journal */}
@@ -134,26 +162,19 @@ function SubjectSelector({
           {/* LEFT: Ring-Bound Folder-Tab Notebook */}
           <div className="ph-notebook-wrap">
             <div className="ph-notebook-tabs" role="tablist" aria-label="Semester selector">
-              <button
-                type="button"
-                id="tab-sem-1"
-                role="tab"
-                aria-selected={activeSemester === 1}
-                className={`ph-nb-tab ${activeSemester === 1 ? 'active' : ''}`}
-                onClick={() => setActiveSemester(1)}
-              >
-                Sem 1
-              </button>
-              <button
-                type="button"
-                id="tab-sem-2"
-                role="tab"
-                aria-selected={activeSemester === 2}
-                className={`ph-nb-tab ${activeSemester === 2 ? 'active' : ''}`}
-                onClick={() => setActiveSemester(2)}
-              >
-                Sem 2
-              </button>
+              {SEMESTER_NUMS.map((sem) => (
+                <button
+                  key={sem}
+                  type="button"
+                  id={`tab-sem-${sem}`}
+                  role="tab"
+                  aria-selected={activeSemester === sem}
+                  className={`ph-nb-tab ${activeSemester === sem ? 'active' : ''}`}
+                  onClick={() => setActiveSemester(sem)}
+                >
+                  Sem {sem}
+                </button>
+              ))}
             </div>
 
             <div className="ph-notebook-sheet" role="tabpanel" aria-label={`Semester ${activeSemester} subjects`}>
@@ -205,7 +226,7 @@ function SubjectSelector({
                   <button
                     type="button"
                     className="ph-more-tag"
-                    onClick={() => onNotify?.('Semesters 3–8 courses are coming soon!')}
+                    onClick={() => onNotify?.('Semesters 4–8 courses are coming soon!')}
                   >
                     More courses...
                   </button>
@@ -217,7 +238,7 @@ function SubjectSelector({
               <svg width="20" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 <path d="M18 1C12 1 6 5 4 14M4 14L1 9.5M4 14L9 12" />
               </svg>
-              <span>More courses coming soon</span>
+              <span>Semesters 4–8 coming soon</span>
             </div>
           </div>
 
@@ -239,43 +260,87 @@ function SubjectSelector({
             </div>
 
             <div className="ph-labs-list">
-              <button
-                type="button"
-                className="ph-labs-entry"
-                id={`btn-labs-sem${activeSemester}`}
-                onClick={() => onSelectSubject(labCode)}
-              >
-                <span className="ph-labs-num tabular">01</span>
-                <div className="ph-labs-copy">
-                  <span className="ph-labs-entry-title">Practical Guides &amp; Viva</span>
-                  <span className="ph-labs-entry-desc">
-                    Manuals, lab files &amp; viva prep for Semester {activeSemester}
-                  </span>
-                </div>
-                <span className="ph-labs-arrow" aria-hidden="true">&rsaquo;</span>
-              </button>
+              {isSem3 ? (
+                <>
+                  <a className="ph-labs-entry" href={dsaHref} id="btn-dsa">
+                    <span className="ph-labs-num tabular">01</span>
+                    <div className="ph-labs-copy">
+                      <span className="ph-labs-entry-title">DSA</span>
+                      <span className="ph-labs-entry-desc">
+                        Animated slides, visualizers, past papers &amp; practice
+                      </span>
+                    </div>
+                    <span className="ph-labs-arrow" aria-hidden="true">&rsaquo;</span>
+                  </a>
 
-              <a className="ph-labs-entry" href={dsdHref} id="btn-dsd-lab">
-                <span className="ph-labs-num tabular">02</span>
-                <div className="ph-labs-copy">
-                  <span className="ph-labs-entry-title">DSD Lab</span>
-                  <span className="ph-labs-entry-desc">
-                    Breadboard &amp; trainer-kit simulator · 22 experiments
-                  </span>
-                </div>
-                <span className="ph-labs-arrow" aria-hidden="true">&rsaquo;</span>
-              </a>
+                  <a className="ph-labs-entry" href={dsdHref} id="btn-dsd-lab">
+                    <span className="ph-labs-num tabular">02</span>
+                    <div className="ph-labs-copy">
+                      <span className="ph-labs-entry-title">DSD Lab</span>
+                      <span className="ph-labs-entry-desc">
+                        Breadboard &amp; trainer-kit simulator · 22 experiments
+                      </span>
+                    </div>
+                    <span className="ph-labs-arrow" aria-hidden="true">&rsaquo;</span>
+                  </a>
 
-              <a className="ph-labs-entry" href={dsaHref} id="btn-dsa">
-                <span className="ph-labs-num tabular">03</span>
-                <div className="ph-labs-copy">
-                  <span className="ph-labs-entry-title">DSA</span>
-                  <span className="ph-labs-entry-desc">
-                    Animated slides, visualizers, past papers &amp; practice
-                  </span>
-                </div>
-                <span className="ph-labs-arrow" aria-hidden="true">&rsaquo;</span>
-              </a>
+                  <button
+                    type="button"
+                    className="ph-labs-entry"
+                    id="btn-labs-sem3"
+                    onClick={() => onSelectSubject('LAB-ALL')}
+                  >
+                    <span className="ph-labs-num tabular">03</span>
+                    <div className="ph-labs-copy">
+                      <span className="ph-labs-entry-title">Sem 1 &amp; 2 Practical Guides</span>
+                      <span className="ph-labs-entry-desc">
+                        Manuals, lab files, PPS judge &amp; viva prep
+                      </span>
+                    </div>
+                    <span className="ph-labs-arrow" aria-hidden="true">&rsaquo;</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="ph-labs-entry"
+                    id={`btn-labs-sem${activeSemester}`}
+                    onClick={() => onSelectSubject(labCode)}
+                  >
+                    <span className="ph-labs-num tabular">01</span>
+                    <div className="ph-labs-copy">
+                      <span className="ph-labs-entry-title">Practical Guides &amp; Viva</span>
+                      <span className="ph-labs-entry-desc">
+                        Manuals, lab files &amp; viva prep for Semester {activeSemester}
+                      </span>
+                    </div>
+                    <span className="ph-labs-arrow" aria-hidden="true">&rsaquo;</span>
+                  </button>
+
+                  <a className="ph-labs-entry" href={dsdHref} id="btn-dsd-lab">
+                    <span className="ph-labs-num tabular">02</span>
+                    <div className="ph-labs-copy">
+                      <span className="ph-labs-entry-title">DSD Lab</span>
+                      <span className="ph-labs-entry-desc">
+                        Breadboard &amp; trainer-kit simulator · 22 experiments
+                      </span>
+                    </div>
+                    <span className="ph-labs-arrow" aria-hidden="true">&rsaquo;</span>
+                  </a>
+
+                  <a className="ph-labs-entry" href={dsaHref} id="btn-dsa">
+                    <span className="ph-labs-num tabular">03</span>
+                    <div className="ph-labs-copy">
+                      <span className="ph-labs-entry-title">DSA</span>
+                      <span className="ph-labs-entry-desc">
+                        Animated slides, visualizers, past papers &amp; practice
+                      </span>
+                    </div>
+                    <span className="ph-labs-arrow" aria-hidden="true">&rsaquo;</span>
+                  </a>
+                </>
+              )}
             </div>
 
             <div className="ph-labs-foot">
@@ -284,7 +349,7 @@ function SubjectSelector({
                 className="ph-btn-primary"
                 onClick={() => onSelectSubject(labCode)}
               >
-                Open Sem {activeSemester} Labs &rarr;
+                {isSem3 ? 'Browse Practical Guides →' : `Open Sem ${activeSemester} Labs →`}
               </button>
             </div>
           </aside>

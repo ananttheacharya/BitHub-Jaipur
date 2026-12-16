@@ -30,6 +30,8 @@ function App() {
   const [view, setView] = useState(() => (new URLSearchParams(window.location.search).get('view') === 'jaipur' ? 'subject-selector' : 'landing')); // 'landing', 'subject-selector', 'subject-dashboard'
   const [theme, setTheme] = useState(() => (new URLSearchParams(window.location.search).get('theme') === 'dark' ? 'dark' : 'light')); // 'light', 'dark'
   const [selectedSubjectCode, setSelectedSubjectCode] = useState(null);
+  const [selectedLabCode, setSelectedLabCode] = useState(null);
+  const [activeSemester, setActiveSemester] = useState(1);
   
   const [isMobileMode] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
@@ -37,9 +39,13 @@ function App() {
   const timerRef = useRef(null);
   const wobbleTimeoutRef = useRef(null);
 
-  /* Synchronize html theme attribute with React state */
+  /* Synchronize html theme attribute and browser theme-color with React state */
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#000000' : '#faf0e4');
+    }
   }, [theme]);
 
   /* Synchronize force-mobile-mode class with React state */
@@ -79,11 +85,12 @@ function App() {
     } else if (route === 'cgpa') {
       setView('cgpa-calculator');
     } else if (route === 'labs') {
-      setSelectedSubjectCode('LAB-SEM1');
+      setSelectedLabCode(null);
+      setSelectedSubjectCode(activeSemester === 2 ? 'LAB-SEM2' : activeSemester === 3 ? 'LAB-ALL' : 'LAB-SEM1');
       setView('subject-dashboard');
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
+  }, [activeSemester]);
 
   /* Cleanup timer on unmount */
   useEffect(() => {
@@ -260,10 +267,15 @@ function App() {
         content = (
           <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
             <LabDashboard 
+              key={`${selectedSubjectCode}-${selectedLabCode || 'menu'}`}
               subjectCode={selectedSubjectCode}
+              initialLab={selectedLabCode}
               theme={theme} 
               onToggleTheme={toggleTheme} 
-              onBack={() => setView('subject-selector')} 
+              onBack={() => {
+                setSelectedLabCode(null);
+                setView('subject-selector');
+              }} 
             />
           </Suspense>
         );
@@ -276,6 +288,12 @@ function App() {
               theme={theme}
               onToggleTheme={toggleTheme}
               onBack={() => setView('subject-selector')}
+              onOpenLab={(actionCode, labItemCode) => {
+                setSelectedSubjectCode(actionCode);
+                setSelectedLabCode(labItemCode || null);
+                setView('subject-dashboard');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+              }}
               headerSlot={
                 <ProsperoHeader
                   activeRoute="home"
@@ -297,10 +315,13 @@ function App() {
             theme={theme}
             onToggleTheme={toggleTheme}
             onSelectSubject={(code) => {
+              setSelectedLabCode(null);
               setSelectedSubjectCode(code);
               setView('subject-dashboard');
               window.scrollTo({ top: 0, behavior: 'instant' });
             }}
+            activeSemester={activeSemester}
+            onChangeSemester={setActiveSemester}
             onOpenCgpaCalculator={() => setView('cgpa-calculator')}
             onOpenClassroomFinder={() => setView('classroom-finder')}
             onOpenFacultyFinder={() => setView('faculty-finder')}

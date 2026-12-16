@@ -9387,3 +9387,539 @@ body::after {
     padding: 28px 24px 80px;
   }
 }
+
+/* ============================================================
+   Subject Page v2 — Adaptive 5-Module Editorial Workspace
+   ============================================================ */
+
+.sp-crumb-row {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sp-offline-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dash-text-muted);
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--dash-panel-border);
+  background: var(--dash-sidebar-bg);
+}
+
+.sp-syllabus-btn.is-muted {
+  opacity: 0.72;
+}
+
+.sp-section-count {
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+/* Quiet Full-Course Pack & Lab Shortcut Strip */
+.sp-utility-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -10px;
+}
+
+.sp-util-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--dash-panel-border);
+  background: var(--dash-panel-bg);
+  color: var(--dash-text-color);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--dash-panel-shadow);
+  transition: border-color var(--t-fast), transform var(--t-fast), background var(--t-fast);
+}
+
+.sp-util-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.sp-util-chip.is-lab {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.sp-util-chip.is-more {
+  background: var(--dash-sidebar-bg);
+  color: var(--dash-text-muted);
+}
+
+.sp-util-chip.is-more:hover {
+  color: var(--dash-text-color);
+}
+
+.sp-util-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.sp-util-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-util-meta {
+  font-size: 0.72rem;
+  color: var(--dash-text-muted);
+  flex-shrink: 0;
+}
+
+.sp-util-arrow {
+  color: var(--accent-text);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Adaptive Workspace Container */
+.sp-workspace {
+  display: block;
+}
+
+.sp-workspace-pane {
+  display: none;
+}
+
+.sp-mod-summary {
+  margin-top: 2px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--dash-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Module Workspace Header & Collapsible Topics */
+.sp-ws-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-ws-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-ws-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.sp-ws-hours {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--dash-text-muted);
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--dash-panel-border);
+  background: var(--dash-panel-bg);
+}
+
+.sp-ws-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--dash-text-color);
+}
+
+.sp-ws-summary {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--dash-text-muted);
+  max-width: 66ch;
+}
+
+.sp-topics-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.sp-topics-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 0;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dash-text-muted);
+  cursor: pointer;
+}
+
+.sp-topics-toggle:hover {
+  color: var(--accent-text);
+}
+
+.sp-topics-chev {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--t-fast);
+}
+
+.sp-topics-chev.is-open {
+  transform: rotate(180deg);
+}
+
+.sp-topics-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.sp-topic-pill {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--dash-text-muted);
+  background: var(--dash-panel-bg);
+  border: 1px solid var(--dash-panel-border);
+  border-radius: var(--r-pill);
+  padding: 4px 10px;
+  line-height: 1.25;
+}
+
+/* Kind Filter Bar (rendered only when >= 2 kinds exist) */
+.sp-kind-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 2px 0;
+}
+
+.sp-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--dash-panel-border);
+  background: var(--dash-panel-bg);
+  color: var(--dash-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.sp-kind-pill:hover {
+  border-color: var(--accent);
+  color: var(--dash-text-color);
+}
+
+.sp-kind-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.sp-kind-count {
+  font-size: 0.7rem;
+  opacity: 0.78;
+}
+
+.sp-kind-pill.active .sp-kind-count {
+  opacity: 0.92;
+}
+
+/* Note Kind Tags & Multi-Module Span Badges */
+.sp-note-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+
+.sp-kind-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.sp-kind-tag.is-slides,
+.sp-kind-tag.is-practice,
+.sp-kind-tag.is-other {
+  background: var(--dash-sidebar-bg);
+  border: 1px solid var(--dash-panel-border);
+  color: var(--dash-text-muted);
+}
+
+.sp-span-tag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--dash-panel-border);
+  background: var(--dash-sidebar-bg);
+  color: var(--dash-text-color);
+  flex-shrink: 0;
+}
+
+.sp-note-card.is-combined {
+  align-items: flex-start;
+  padding: 15px 16px;
+}
+
+.sp-note-icon {
+  margin-top: 2px;
+}
+
+.sp-note-meta {
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+/* Topic-wise / Slides / Practice Rows */
+.sp-kind-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.sp-kind-dot.is-slides {
+  background: var(--dash-text-muted);
+  opacity: 0.7;
+}
+
+.sp-kind-dot.is-practice {
+  background: var(--good);
+}
+
+.sp-kind-dot.is-other {
+  background: var(--dash-panel-border);
+}
+
+.sp-note-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sp-note-row-sub {
+  font-size: 0.74rem;
+  color: var(--dash-text-muted);
+  line-height: 1.3;
+}
+
+/* Module Footer (Prev/Next + Practice) */
+.sp-module-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px dashed var(--dash-panel-border);
+}
+
+.sp-mod-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sp-mod-step-btn {
+  background: none;
+  border: none;
+  padding: 6px 2px;
+  min-height: 36px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dash-text-muted);
+  cursor: pointer;
+}
+
+.sp-mod-step-btn:hover {
+  color: var(--dash-text-color);
+}
+
+.sp-filter-row.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ph-btn-primary:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 2-Pane Editorial Spread for Unfolded Foldables (>= 840px) & Desktop */
+@media (min-width: 840px) {
+  .sp-main {
+    max-width: 1120px;
+    padding: 30px 28px 88px;
+    gap: 26px;
+  }
+
+  .sp-workspace {
+    display: grid;
+    grid-template-columns: minmax(276px, 328px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+    scroll-margin-top: 84px;
+  }
+
+  .sp-modules-list {
+    position: sticky;
+    top: 86px;
+    gap: 8px;
+  }
+
+  .sp-module-card {
+    border-radius: 15px;
+    box-shadow: none;
+    background: var(--dash-sidebar-bg);
+  }
+
+  .sp-module-card.is-selected {
+    background: var(--dash-panel-bg);
+    border-color: var(--accent-line);
+    box-shadow: 0 10px 28px var(--dash-panel-shadow);
+    position: relative;
+  }
+
+  .sp-module-card.is-selected::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: var(--accent);
+  }
+
+  .sp-module-card.is-selected .sp-mod-num {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .sp-module-trigger {
+    min-height: 70px;
+    padding: 13px 14px 13px 16px;
+    gap: 11px;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+
+  .sp-mod-num {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+  }
+
+  .sp-mod-title {
+    font-size: 0.92rem;
+    line-height: 1.28;
+  }
+
+  .sp-mod-summary,
+  .sp-mod-chev,
+  .sp-accordion-slot {
+    display: none;
+  }
+
+  .sp-workspace-pane {
+    display: block;
+    min-width: 0;
+    border-radius: 22px;
+    border: 1px solid var(--dash-panel-border);
+    background: var(--dash-panel-bg);
+    box-shadow: 0 14px 36px var(--dash-panel-shadow);
+    overflow: hidden;
+  }
+
+  .sp-module-body.is-pane {
+    border-top: none;
+    background: transparent;
+    padding: 26px 28px 22px;
+    gap: 20px;
+    animation: cfFadeIn 160ms var(--ease-out);
+  }
+
+  .sp-module-body.is-pane .sp-note-row,
+  .sp-module-body.is-pane .sp-topic-pill,
+  .sp-module-body.is-pane .sp-ws-hours {
+    background: var(--dash-sidebar-bg);
+  }
+
+  .sp-module-body.is-pane .sp-note-row:hover {
+    background: var(--dash-panel-bg);
+  }
+
+  .sp-module-body.is-pane .sp-kind-pill:not(.active) {
+    background: var(--dash-sidebar-bg);
+  }
+}
+
+@media (max-width: 480px) {
+  .sp-hide-xs {
+    display: none;
+  }
+  .sp-combined-grid {
+    grid-template-columns: 1fr;
+  }
+  .sp-mod-summary {
+    display: none;
+  }
+  .sp-mod-count {
+    display: inline-flex;
+    font-size: 0.68rem;
+    padding: 2px 7px;
+  }
+}

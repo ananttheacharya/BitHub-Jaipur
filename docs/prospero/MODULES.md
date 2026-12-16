@@ -759,7 +759,7 @@ Study Material/<CODE>/
 - Existing `/study-material/...` URLs keep working; nothing is deleted.
 - Lock files and WhatsApp zips (CS24101, PE24102) are cleaned up.
 
-**Also:** replace Minisha with Meghana in `CreatorsSection.jsx` and `ProfilePics/` (frontend PR, Anant).
+**Also:** add Meghana in `CreatorsSection.jsx` and `ProfilePics/` once her photo and links are provided (frontend PR, Anant).
 
 **Goals (all must hold):**
 1. Meghana's notes are on disk, sorted into the layout above, and credited to "Meghana Garg" in the manifests.

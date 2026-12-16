@@ -1,6 +1,5 @@
 import React from 'react';
 import anantImg from '../../ProfilePics/Anant/anant.JPG';
-import minishaImg from '../../ProfilePics/Minisha/minisha.jpeg';
 import krishnaImg from '../../ProfilePics/Krishna/Krishna.jpeg';
 import garimaImg from '../../ProfilePics/Garima/Garima.jpeg';
 
@@ -36,16 +35,6 @@ const team = [
       linkedin: "https://www.linkedin.com/in/ananttheacharya/",
       instagram: "https://www.instagram.com/ananttheacharya/",
       github: "https://github.com/ananttheacharya"
-    }
-  },
-  {
-    name: "Minisha Singhal",
-    role: "Front-End Engineer & Resource Curator",
-    image: minishaImg,
-    socials: {
-      linkedin: "https://www.linkedin.com/in/minisha-singhal-863827372/",
-      instagram: "https://www.instagram.com/minishasinghal/",
-      github: "https://github.com/singhalminisha"
     }
   },
   {

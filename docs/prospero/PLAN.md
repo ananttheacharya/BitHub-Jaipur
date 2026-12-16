@@ -72,8 +72,8 @@ Prospero is the codename for BitHub's next major update. Prospero runs his islan
 - This becomes the base of M3 and M4. It moves into `api/` as MySQL tables; the code lives on a fork of the frontend repo today.
 
 ### 2.5 Content
-- Meghana Garg replaces Minisha Singhal and has supplied fresh notes. Meghana has **no active tasks right now**. Anant and Claude organise the notes into the §6.3 layout once they are on disk; they had not arrived on this machine as of 2026-12-04.
-- `CreatorsSection.jsx` still lists Minisha. It changes in the first frontend PR.
+- Meghana Garg has supplied fresh notes. Meghana has **no active tasks right now**. Anant and Claude organise the notes into the §6.3 layout once they are on disk; they had not arrived on this machine as of 2026-12-04.
+- Add Meghana Garg to `CreatorsSection.jsx` (and `ProfilePics/`) once her profile details and photo are ready.
 
 ---
 
@@ -310,7 +310,7 @@ Study Material/<CODE>/manifest.json   ← title, author/credit, source, pages, k
 | **Harsh Patidar** | Data and backend | M3 Classroom finder and M4 Faculty finder backends. Data, schema and import already done (`harshp07/BitHubv2`, branch `harsh`); remaining: port to `api/`, calendars, endpoints that match the contracts | Anant (decisions, review), Harshita (builds his screens) |
 | **Harshita** | Frontend | In order: (1) round 1 mockups with Garima, (2) M5 SGPA/CGPA calculator end to end, including accurate data for every degree and semester, (3) M3 and M4 screens against Harsh's endpoints | Garima (mockups), Harsh (contracts), Anant (review) |
 | **Garima Sharma** | Design lead | D: the brand kit and mockups for every UI part with Harshita (hand-drawn + Figma or Claude Artifact), reviewed with Anant. Owns the module page and video playback brief | Harshita, Anant |
-| **Meghana Garg** | Notes contributor (replaces Minisha) | **No active tasks right now.** Supplied the fresh notes, which Anant and Claude organise (M9) | n/a |
+| **Meghana Garg** | Notes contributor | **No active tasks right now.** Supplied the fresh notes, which Anant and Claude organise (M9) | n/a |
 | **Suraj / Anurag** | Upstream maintainers | Merging frontend PRs, the DNS decision | Anant |
 | **Claude** | Orchestrator | Keeping PLAN and MODULES current, scaffolding, test harnesses, reviews, consistency checks | Everyone, through Anant |
 
@@ -394,7 +394,7 @@ Each feature goes upstream as its own PR after a full cleanUrls test and a mobil
 
 ## 11. Immediate next actions
 - [ ] **Garima + Harshita:** agree the brand kit, then the round 1 mockups (`MODULES.md` → D), including written answers to the module page and video playback brief. Review each with Anant.
-- [ ] **Anant + Krishna (+ Claude):** M0 accounts, auth and verification endpoints and the platform kit; Mumbai EC2; legacy hardening PR; hash router; replace Minisha with Meghana in `CreatorsSection`.
+- [ ] **Anant + Krishna (+ Claude):** M0 accounts, auth and verification endpoints and the platform kit; Mumbai EC2; legacy hardening PR; hash router; add Meghana in `CreatorsSection` once profile assets are ready.
 - [ ] **Anant:** send Suraj the DNS request (template in `MODULES.md` → M0); answer Harsh's four data decisions (`MODULES.md` → M3); confirm whether CR-15 exists; ask the institute about the email policy; get Meghana's notes onto disk for M9.
 - [ ] **Harsh:** move the `harsh` branch work into BitHub-Jaipur (`tools/timetable/`, `api/`); collect the academic calendar and holiday list; build the M3 endpoints and commit their contract fixtures; then M4.
 - [ ] **Mohnish:** collect the club list with coordinators and faculty in-charges, and the campus location list; read M0's platform kit; start M1 and M2 when the mockups are approved and M0 is live.

@@ -8,6 +8,8 @@ Planning docs for **BitHub – Prospero**, the next major update to the BIT Jaip
 | [`MODULES.md`](MODULES.md) | whoever builds a module | before touching a module: tables, endpoints, screens, tests, "done when" |
 | [`BitHub-Prospero-Dossier.pdf`](BitHub-Prospero-Dossier.pdf) | the team | to find your own page: role, first tasks, handoffs |
 | [`dossier.html`](dossier.html) | editors | the PDF's source (see below) |
+| [`reviews/m3-m4-backend-harsh.md`](reviews/m3-m4-backend-harsh.md) | Harsh, Anant | PR #8 (`933d467`) backend, schema, and timetable data review |
+| [`reviews/m3-m4-frontend-harshita.md`](reviews/m3-m4-frontend-harshita.md) | Harshita, Anant | commit `87001d3` M3/M4 frontend integration & functional review |
 
 ## Notes for agents syncing from another device
 - `PLAN.md` and `MODULES.md` are the source of truth. If code and docs disagree, raise it; don't silently pick one.

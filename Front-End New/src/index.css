@@ -9923,3 +9923,591 @@ body::after {
     padding: 2px 7px;
   }
 }
+
+/* ============================================================
+   Global Responsive, Safe-Area & Foldable Viewport Optimization
+   Covers: 320–344px cover screens, 360–430px phones,
+           640–960px unfolded foldables, dual-screen hinges,
+           flex/tabletop fold, and 1280–1920px+ desktop.
+   ============================================================ */
+
+/* Protect sliding theme toggle across ALL headers from legacy 44px override */
+.landing-theme-toggle-wrapper .theme-toggle-btn,
+.dash-header .theme-toggle-btn {
+  width: auto !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 4px !important;
+  flex-shrink: 0;
+}
+
+.landing-theme-toggle-wrapper .toggle-icon,
+.landing-theme-toggle-wrapper .theme-toggle-slider,
+.dash-header .toggle-icon,
+.dash-header .theme-toggle-slider {
+  flex-shrink: 0;
+}
+
+/* Safe-area support for notches, camera cutouts & home indicators */
+.ph-header,
+.cf-header {
+  padding-top: max(0px, env(safe-area-inset-top));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+.landing-page {
+  padding-top: max(var(--space-lg), calc(env(safe-area-inset-top) + 3.5rem));
+  padding-bottom: max(var(--space-lg), calc(env(safe-area-inset-bottom) + 1.5rem));
+  padding-left: max(var(--space-sm), env(safe-area-inset-left));
+  padding-right: max(var(--space-sm), env(safe-area-inset-right));
+}
+
+.landing-theme-toggle-wrapper {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+}
+
+.cf-sheet-body {
+  padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 18px));
+}
+
+.ph-site-footer,
+.cf-basis-footer {
+  padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 20px));
+}
+
+.toast {
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
+}
+
+/* Crisp keyboard focus rings */
+.ph-nav-link:focus-visible,
+.ph-logo-btn:focus-visible,
+.ph-login-btn:focus-visible,
+.ph-nb-tab:focus-visible,
+.ph-nb-row:focus-visible,
+.ph-labs-entry:focus-visible,
+.ph-glance-chip:focus-visible,
+.ph-btn-primary:focus-visible,
+.sp-module-trigger:focus-visible,
+.sp-note-card:focus-visible,
+.sp-note-row:focus-visible,
+.sp-kind-pill:focus-visible,
+.sp-util-chip:focus-visible,
+.sp-resource-btn:focus-visible,
+.sp-syllabus-btn:focus-visible,
+.sp-topics-toggle:focus-visible,
+.sp-mod-step-btn:focus-visible,
+.sp-mod-practice-btn:focus-visible,
+.sp-toggle-pill:focus-visible,
+.cf-seg-btn:focus-visible,
+.cf-room-tile:focus-visible,
+.cf-btn:focus-visible,
+.cf-chip:focus-visible,
+.cf-view-pill:focus-visible,
+.cf-sheet-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Faculty Finder & CGPA overflow safety */
+.ff-consent-line {
+  font-size: 0.84rem;
+  color: var(--dash-text-muted);
+  line-height: 1.45;
+  padding: 0 2px;
+}
+
+.ff-card-ident {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.finder-room-card,
+.cgpa-field-group,
+.cgpa-degree-card,
+.cgpa-spec-card,
+.finder-card-top {
+  min-width: 0;
+}
+
+.finder-card-title {
+  overflow-wrap: break-word;
+}
+
+.finder-text-input,
+.cgpa-select-input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Transparent single-screen wrapper for Classroom Finder dual-screen split */
+.cf-fold-split,
+.cf-fold-results {
+  display: contents;
+}
+
+/* Notebook & Finder refinements on standard phones (<= 560px) */
+@media (max-width: 560px) {
+  .ph-notebook-tabs {
+    padding-left: 6px;
+    gap: 4px;
+  }
+  .ph-nb-tab {
+    padding: 0 16px;
+    font-size: 0.98rem;
+  }
+  .finder-controls-card {
+    padding: 1rem;
+  }
+  .finder-filters-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .finder-search-span {
+    grid-column: auto;
+  }
+  .finder-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  .finder-room-card {
+    padding: 1.1rem;
+  }
+  .finder-card-top {
+    gap: 8px;
+  }
+  .selector-main-content,
+  .cgpa-main-content {
+    padding: 1rem 0.9rem 2.25rem !important;
+  }
+  .cgpa-header-box,
+  .subject-header-box {
+    padding: 1.2rem 1rem !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .subject-title-sub {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .cgpa-degree-card,
+  .cgpa-spec-card {
+    padding: 1.15rem;
+  }
+  .cgpa-degree-meta {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .cf-cohort-select {
+    min-width: 0;
+    width: 100%;
+  }
+  .cf-time-bar {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .cf-seg-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 12px;
+    font-size: 0.82rem;
+  }
+  .cf-seg-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Cover-screen foldable & compact phones (<= 359px, e.g. Galaxy Z Fold cover 344x882) */
+@media (max-width: 359px) {
+  .landing-title {
+    font-size: clamp(2.65rem, 15vw, 3.4rem);
+  }
+  .landing-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .campus-grid {
+    width: 100%;
+    gap: 1rem;
+  }
+  .campus-card {
+    width: min(304px, 100%);
+  }
+  .ph-header {
+    padding: max(6px, env(safe-area-inset-top)) 10px 4px;
+    gap: 4px;
+  }
+  .ph-logo-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .ph-logo-text {
+    font-size: 1.22rem;
+  }
+  .ph-header-right {
+    gap: 6px;
+  }
+  .ph-header .toggle-icon {
+    display: none;
+  }
+  .ph-login-btn {
+    padding: 0 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+  .ph-nav-link {
+    padding: 0 10px;
+    font-size: 0.84rem;
+  }
+  .ph-wrap {
+    padding: 14px 10px 10px;
+  }
+  .ph-glance-chip {
+    font-size: 0.76rem;
+    padding: 5px 10px 5px 9px;
+    gap: 6px;
+  }
+  .ph-nb-tab {
+    padding: 0 12px;
+    font-size: 0.92rem;
+    min-height: 40px;
+  }
+  .ph-notebook-sheet {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+  .ph-binder-hole {
+    width: 10px;
+    height: 10px;
+  }
+  .ph-notebook-body {
+    padding: 0 10px 12px;
+  }
+  .ph-nb-row {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .ph-nb-name {
+    font-size: 0.88rem;
+  }
+  .ph-nb-code {
+    font-size: 0.66rem;
+    padding: 2px 5px;
+  }
+  .ph-labs-journal {
+    padding: 16px 28px 16px 12px;
+  }
+  .ph-more-note {
+    right: 10px;
+    font-size: 0.76rem;
+  }
+  .sp-main {
+    padding: 12px 10px 48px;
+    gap: 16px;
+  }
+  .sp-module-trigger {
+    padding: 12px 10px;
+    gap: 9px;
+  }
+  .sp-module-body {
+    padding: 12px 10px;
+  }
+  .sp-note-card.is-combined {
+    padding: 12px;
+    gap: 10px;
+  }
+  .sp-filter-row,
+  .sp-filter-row.is-two {
+    grid-template-columns: 1fr;
+  }
+  .sp-util-chip {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+  }
+  .cf-main {
+    padding: 16px 10px 48px;
+  }
+  .cf-rooms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cf-room-tile {
+    padding: 12px 10px;
+  }
+  .cf-seg-btn {
+    padding: 0 9px;
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+  .cf-picker-panel {
+    padding: 12px;
+  }
+  .selector-main-content,
+  .cgpa-main-content {
+    padding: 0.85rem 0.65rem 2rem !important;
+  }
+  .cgpa-sem-tab {
+    min-width: 72px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 310px) {
+  .cf-rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mid-size / unfolded Pixel Fold (560px–839px) */
+@media (min-width: 560px) and (max-width: 839px) {
+  .sp-combined-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sp-resources-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Unfolded foldable square-ish screens (640px–960px, e.g. Pixel Fold 673, Z Fold 884) */
+@media (min-width: 640px) and (max-width: 960px) {
+  .campus-grid {
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+  }
+  .campus-card {
+    width: min(300px, 44vw);
+  }
+  .finder-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cgpa-degree-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cgpa-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cf-rooms-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Side-by-side Home spread on unfolded Z Fold (>= 780px) and up */
+@media (min-width: 780px) {
+  .ph-header {
+    padding-left: max(22px, env(safe-area-inset-left));
+    padding-right: max(22px, env(safe-area-inset-right));
+  }
+  .ph-spread {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  .ph-labs-journal {
+    margin-top: 43px;
+  }
+}
+
+/* Dual-screen / Book-mode foldables: keep panes on either side of the physical hinge */
+@media (horizontal-viewport-segments: 2) {
+  .ph-wrap,
+  .sp-main,
+  .cf-main {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .ph-glance-bar,
+  .ph-hero-head,
+  .sp-crumb-row,
+  .sp-hero,
+  .sp-utility-strip,
+  .sp-section-head,
+  .sp-resources-section,
+  .cf-basis-footer,
+  .cf-mobile-more {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .ph-spread,
+  .sp-workspace,
+  .campus-grid,
+  .cf-fold-split {
+    display: grid;
+    grid-template-columns:
+      calc(env(viewport-segment-width 0 0) - 36px)
+      calc(100vw - env(viewport-segment-left 1 0) - 36px);
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 36px);
+    padding-left: 18px;
+    padding-right: 18px;
+    align-items: start;
+  }
+
+  .campus-grid {
+    width: 100%;
+    justify-items: center;
+    align-items: center;
+  }
+
+  .sp-modules-list {
+    position: sticky;
+    top: 84px;
+    gap: 8px;
+  }
+
+  .sp-accordion-slot,
+  .sp-mod-chev,
+  .sp-mod-summary {
+    display: none;
+  }
+
+  .sp-workspace-pane {
+    display: block;
+    min-width: 0;
+    border-radius: 20px;
+    border: 1px solid var(--dash-panel-border);
+    background: var(--dash-panel-bg);
+    box-shadow: 0 12px 30px var(--dash-panel-shadow);
+    overflow: hidden;
+  }
+
+  .sp-module-body.is-pane {
+    border-top: none;
+    background: transparent;
+    padding: 20px 22px;
+  }
+
+  .sp-module-card.is-selected {
+    background: var(--dash-panel-bg);
+    border-color: var(--accent-line);
+    position: relative;
+  }
+
+  .sp-module-card.is-selected::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: var(--accent);
+  }
+
+  .sp-module-card.is-selected .sp-mod-num {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .cf-fold-split .cf-hero {
+    position: sticky;
+    top: 88px;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .cf-fold-split .cf-hero-answer {
+    align-items: flex-start;
+  }
+
+  .cf-fold-split .cf-hero-count {
+    justify-content: flex-start;
+  }
+
+  .cf-fold-results {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .cf-fold-results .cf-rooms-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+/* Flex / Tabletop-mode foldables: summary/hero on top screen, scrollable list below hinge */
+@media (vertical-viewport-segments: 2) {
+  .cf-fold-split {
+    display: flex;
+    flex-direction: column;
+    gap: calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0) + 16px);
+  }
+
+  .cf-fold-split .cf-hero {
+    min-height: calc(env(viewport-segment-height 0 0) - 96px);
+    justify-content: center;
+  }
+
+  .cf-fold-results {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: calc(100vh - env(viewport-segment-top 0 1) - 24px);
+    overflow-y: auto;
+    padding-bottom: 16px;
+  }
+
+  .sp-hero {
+    padding-bottom: calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0) + 14px);
+  }
+}
+
+/* Wide & ultrawide desktop (>= 1440px) */
+@media (min-width: 1440px) {
+  .ph-wrap {
+    max-width: 1240px;
+  }
+  .ph-spread {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+  .sp-main {
+    max-width: 1180px;
+  }
+  .sp-workspace {
+    grid-template-columns: minmax(300px, 348px) minmax(0, 1fr);
+    gap: 28px;
+  }
+  .cf-main {
+    max-width: 980px;
+  }
+  .ff-main,
+  .cgpa-main-content {
+    max-width: 1220px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ph-nb-row,
+  .ph-labs-entry,
+  .ph-nb-tab,
+  .ph-glance-chip,
+  .ph-btn-primary,
+  .ph-spotlight::after,
+  .sp-module-card,
+  .sp-module-body,
+  .sp-note-card,
+  .sp-note-row,
+  .sp-util-chip,
+  .sp-resource-btn,
+  .sp-mod-chev,
+  .sp-topics-chev,
+  .cf-room-tile,
+  .cf-picker-panel,
+  .cf-skel-num,
+  .cf-skel-line,
+  .campus-card,
+  .campus-card__image {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

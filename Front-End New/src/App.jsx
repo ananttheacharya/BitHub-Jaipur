@@ -216,6 +216,20 @@ function App() {
     };
   }, []);
 
+  const renderProsperoHeader = useCallback(
+    (activeRoute) => (
+      <ProsperoHeader
+        activeRoute={activeRoute}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onNavigate={handleProsperoNavigate}
+        onBackToLanding={() => setView('landing')}
+        onComingSoon={showToast}
+      />
+    ),
+    [theme, toggleTheme, handleProsperoNavigate, showToast]
+  );
+
   // PAGE VIEW ROUTER
   const renderContent = () => {
     let content;
@@ -227,6 +241,7 @@ function App() {
             onToggleTheme={toggleTheme}
             onBack={() => setView('subject-selector')}
             onBackToLanding={() => setView('landing')}
+            headerSlot={renderProsperoHeader('cgpa')}
           />
         </Suspense>
       );
@@ -238,16 +253,7 @@ function App() {
             onToggleTheme={toggleTheme}
             onBack={() => setView('subject-selector')}
             onBackToLanding={() => setView('landing')}
-            headerSlot={
-              <ProsperoHeader
-                activeRoute="classroom"
-                theme={theme}
-                onToggleTheme={toggleTheme}
-                onNavigate={handleProsperoNavigate}
-                onBackToLanding={() => setView('landing')}
-                onComingSoon={showToast}
-              />
-            }
+            headerSlot={renderProsperoHeader('classroom')}
           />
         </Suspense>
       );
@@ -259,6 +265,7 @@ function App() {
             onToggleTheme={toggleTheme}
             onBack={() => setView('subject-selector')}
             onBackToLanding={() => setView('landing')}
+            headerSlot={renderProsperoHeader('faculty')}
           />
         </Suspense>
       );
@@ -275,7 +282,8 @@ function App() {
               onBack={() => {
                 setSelectedLabCode(null);
                 setView('subject-selector');
-              }} 
+              }}
+              headerSlot={renderProsperoHeader('labs')}
             />
           </Suspense>
         );
@@ -294,16 +302,7 @@ function App() {
                 setView('subject-dashboard');
                 window.scrollTo({ top: 0, behavior: 'instant' });
               }}
-              headerSlot={
-                <ProsperoHeader
-                  activeRoute="home"
-                  theme={theme}
-                  onToggleTheme={toggleTheme}
-                  onNavigate={handleProsperoNavigate}
-                  onBackToLanding={() => setView('landing')}
-                  onComingSoon={showToast}
-                />
-              }
+              headerSlot={renderProsperoHeader('home')}
             />
           </Suspense>
         );
@@ -327,16 +326,7 @@ function App() {
             onOpenFacultyFinder={() => setView('faculty-finder')}
             onBackToLanding={() => setView('landing')}
             onNotify={showToast}
-            headerSlot={
-              <ProsperoHeader
-                activeRoute="home"
-                theme={theme}
-                onToggleTheme={toggleTheme}
-                onNavigate={handleProsperoNavigate}
-                onBackToLanding={() => setView('landing')}
-                onComingSoon={showToast}
-              />
-            }
+            headerSlot={renderProsperoHeader('home')}
           />
         </Suspense>
       );

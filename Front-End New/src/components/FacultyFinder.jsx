@@ -1,6 +1,8 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { fetchFacultyList, fetchFacultyStatus } from '../services/prosperoApi';
-import { getFacultyListFixture, getFacultyStatusFixture } from '../data/prosperoFixtures';
+
+const IS_DEV = Boolean(import.meta.env.DEV);
+const IST_TIMEZONE = 'Asia/Kolkata';
 
 const STATE_META = {
   in_class: { label: 'In Class', className: 'state-in-class' },
@@ -15,38 +17,104 @@ const VISIBILITY_LABELS = {
   full_timetable: 'Full Timetable',
 };
 
-function toLocalDatetimeInputValue(date = new Date()) {
-  const pad = (n) => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
-    date.getHours()
-  )}:${pad(date.getMinutes())}`;
+function getIstDatetimeInputValue(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: IST_TIMEZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const map = {};
+  for (const p of parts) {
+    if (p.type !== 'literal') map[p.type] = p.value;
+  }
+  const hour = map.hour === '24' ? '00' : map.hour;
+  return `${map.year}-${map.month}-${map.day}T${hour}:${map.minute}`;
 }
 
 function toIsoWithIstOffset(localDatetimeStr) {
   if (!localDatetimeStr) return undefined;
-  return `${localDatetimeStr}:00+05:30`;
+  const trimmed = String(localDatetimeStr).trim();
+  const match = trimmed.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (!match) return undefined;
+  return `${match[1]}T${match[2]}:${match[3]}:${match[4] || '00'}+05:30`;
 }
 
-function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
+async function loadFixturesModule() {
+  if (!import.meta.env.DEV) return null;
+  return import('../data/prosperoFixtures');
+}
+
+function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding, headerSlot }) {
   const [useFixtureFallback, setUseFixtureFallback] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [deptFilter, setDeptFilter] = useState('all');
   const [stateFilter, setStateFilter] = useState('all');
-  const [atLocal, setAtLocal] = useState('2026-12-08T09:20');
+  const [atLocal, setAtLocal] = useState(() => getIstDatetimeInputValue(new Date()));
   const [fixtureScenario, setFixtureScenario] = useState('default'); // 'default' | 'away'
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [facultyItems, setFacultyItems] = useState([]);
+  const [knownDepartments, setKnownDepartments] = useState([]);
 
-  // Faculty detail modal state
+  // Faculty detail modal state (abortable + request-ID guarded)
   const [selectedFaculty, setSelectedFaculty] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState(null);
   const [detailData, setDetailData] = useState(null);
+  const detailAbortRef = useRef(null);
+  const detailReqIdRef = useRef(0);
 
   const [reloadTick, setReloadTick] = useState(0);
   const triggerReload = useCallback(() => setReloadTick((n) => n + 1), []);
+
+  // Debounce search input (~250ms)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(searchQuery.trim().slice(0, 60));
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const closeFacultyDetail = useCallback(() => {
+    if (detailAbortRef.current) {
+      detailAbortRef.current.abort();
+      detailAbortRef.current = null;
+    }
+    detailReqIdRef.current += 1;
+    setSelectedFaculty(null);
+    setDetailLoading(false);
+  }, []);
+
+  useEffect(() => {
+    if (!selectedFaculty) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') closeFacultyDetail();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedFaculty, closeFacultyDetail]);
+
+  useEffect(() => {
+    return () => {
+      if (detailAbortRef.current) detailAbortRef.current.abort();
+    };
+  }, []);
+
+  const mergeKnownDepartments = useCallback((items) => {
+    const incoming = (items || []).map((f) => f.department).filter(Boolean);
+    if (incoming.length === 0) return;
+    setKnownDepartments((prev) => {
+      const nextSet = new Set([...prev, ...incoming]);
+      if (nextSet.size === prev.length) return prev;
+      return [...nextSet].sort((a, b) => a.localeCompare(b));
+    });
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -58,27 +126,32 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
       setLoading(true);
       setError(null);
       const atIso = toIsoWithIstOffset(atLocal);
-      const q = searchQuery.trim() || undefined;
+      const q = debouncedQuery || undefined;
       const dept = deptFilter !== 'all' ? deptFilter : undefined;
 
-      if (useFixtureFallback) {
-        const res = getFacultyListFixture({ q, dept });
+      if (IS_DEV && useFixtureFallback) {
+        const fx = await loadFixturesModule();
+        if (cancelled || !fx) return;
+        const res = fx.getFacultyListFixture({ q, dept });
         const items = (res.items || []).map((item) => {
           if (fixtureScenario === 'away' && item.facultyCode === 'ABM') {
-            return getFacultyStatusFixture('ABM', { scenario: 'away' }) || item;
+            return fx.getFacultyStatusFixture('ABM', { scenario: 'away' }) || item;
           }
           return item;
         });
-        if (!cancelled) {
-          setFacultyItems(items);
-          setLoading(false);
-        }
+        setFacultyItems(items);
+        mergeKnownDepartments(items);
+        setLoading(false);
         return;
       }
 
       try {
         const res = await fetchFacultyList({ q, dept, at: atIso }, { signal: controller.signal });
-        if (!cancelled) setFacultyItems(res.items || []);
+        if (!cancelled) {
+          const items = res.items || [];
+          setFacultyItems(items);
+          mergeKnownDepartments(items);
+        }
       } catch (err) {
         if (!cancelled && err.name !== 'AbortError') setError(err);
       } finally {
@@ -90,43 +163,59 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
       cancelled = true;
       controller.abort();
     };
-  }, [useFixtureFallback, searchQuery, deptFilter, atLocal, fixtureScenario, reloadTick]);
+  }, [useFixtureFallback, debouncedQuery, deptFilter, atLocal, fixtureScenario, reloadTick, mergeKnownDepartments]);
 
   const openFacultyDetail = useCallback(
     async (item) => {
+      if (detailAbortRef.current) detailAbortRef.current.abort();
+      const controller = new AbortController();
+      detailAbortRef.current = controller;
+      const reqId = detailReqIdRef.current + 1;
+      detailReqIdRef.current = reqId;
+
       setSelectedFaculty(item);
       setDetailLoading(true);
       setDetailError(null);
       setDetailData(null);
 
-      if (useFixtureFallback) {
-        const res = getFacultyStatusFixture(item.facultyCode, { scenario: fixtureScenario });
-        setDetailData(res || item);
-        setDetailLoading(false);
+      if (IS_DEV && useFixtureFallback) {
+        const fx = await loadFixturesModule();
+        if (detailReqIdRef.current === reqId && fx) {
+          const res = fx.getFacultyStatusFixture(item.facultyCode, { scenario: fixtureScenario });
+          setDetailData(res || item);
+          setDetailLoading(false);
+        }
         return;
       }
 
       try {
-        const res = await fetchFacultyStatus(item.facultyCode, {
-          at: toIsoWithIstOffset(atLocal),
-        });
-        setDetailData(res);
+        const res = await fetchFacultyStatus(
+          item.facultyCode,
+          { at: toIsoWithIstOffset(atLocal) },
+          { signal: controller.signal }
+        );
+        if (detailReqIdRef.current === reqId) setDetailData(res);
       } catch (err) {
-        setDetailError(err);
+        if (detailReqIdRef.current === reqId && err.name !== 'AbortError') {
+          setDetailError(err);
+        }
       } finally {
-        setDetailLoading(false);
+        if (detailReqIdRef.current === reqId) setDetailLoading(false);
       }
     },
     [useFixtureFallback, fixtureScenario, atLocal]
   );
 
-  const departmentOptions = useMemo(() => {
-    const set = new Set();
-    facultyItems.forEach((f) => {
-      if (f.department) set.add(f.department);
-    });
-    return [...set].sort();
-  }, [facultyItems]);
+  const switchSource = useCallback((nextFixture) => {
+    setKnownDepartments([]);
+    setDeptFilter('all');
+    setUseFixtureFallback(nextFixture);
+    if (nextFixture) {
+      setAtLocal('2026-12-08T09:20');
+    } else {
+      setAtLocal(getIstDatetimeInputValue(new Date()));
+    }
+  }, []);
 
   const visibleItems = useMemo(() => {
     if (stateFilter === 'all') return facultyItems;
@@ -135,67 +224,74 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
 
   const resetFilters = () => {
     setSearchQuery('');
+    setDebouncedQuery('');
     setDeptFilter('all');
     setStateFilter('all');
   };
 
+  const isAuthError = error?.status === 401;
+  const canUseFixtures = IS_DEV && Boolean(error?.isUnavailable) && !isAuthError;
+
   return (
-    <div className="selector-page-container" id="faculty-finder-page">
-      {/* TOP HEADER */}
-      <header className="dash-header" id="faculty-header">
-        <div className="dash-header__left">
-          <div
-            className="logo-container"
-            onClick={onBackToLanding}
-            title="Go back to campus landing page"
-          >
-            <div className="logo-icon-wrapper">
-              <svg className="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M4 19.5V15a2 2 0 0 1 2-2h14M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V17" />
-                <path d="M6 2v11" />
-              </svg>
+    <div className="selector-page-container ff-page" id="faculty-finder-page">
+      {headerSlot || (
+        <header className="dash-header" id="faculty-header">
+          <div className="dash-header__left">
+            <div
+              className="logo-container"
+              onClick={onBackToLanding}
+              title="Go back to campus landing page"
+            >
+              <div className="logo-icon-wrapper">
+                <svg className="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M4 19.5V15a2 2 0 0 1 2-2h14M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V17" />
+                  <path d="M6 2v11" />
+                </svg>
+              </div>
+              <span className="logo-text">BitHub</span>
             </div>
-            <span className="logo-text">BitHub</span>
           </div>
-        </div>
 
-        <div className="dash-header__right">
-          <button
-            className="theme-toggle-btn"
-            onClick={onToggleTheme}
-            title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-            aria-label="Toggle theme mode"
-            id="faculty-theme-toggle"
-          >
-            {theme === 'light' ? (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          <div className="dash-header__right">
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={onToggleTheme}
+              title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
+              aria-label="Toggle theme mode"
+              id="faculty-theme-toggle"
+            >
+              {theme === 'light' ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              )}
+              <span className="theme-toggle-slider">
+                <span className="theme-toggle-knob" />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="campus-select-btn cgpa-back-header-btn"
+              onClick={onBack}
+              id="faculty-back-btn"
+            >
+              <svg className="campus-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <polyline points="15 18 9 12 15 6" />
               </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            )}
-            <span className="theme-toggle-slider">
-              <span className="theme-toggle-knob" />
-            </span>
-          </button>
+              <span>Back to Subjects</span>
+            </button>
+          </div>
+        </header>
+      )}
 
-          <button
-            className="campus-select-btn cgpa-back-header-btn"
-            onClick={onBack}
-            id="faculty-back-btn"
-          >
-            <svg className="campus-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-            <span>Back to Subjects</span>
-          </button>
-        </div>
-      </header>
-
-      <main className="selector-main-content cgpa-main-content">
+      <main className="selector-main-content cgpa-main-content ff-main">
         {/* Hero Box */}
         <div className="subject-header-box cgpa-header-box">
           <div className="subject-meta-left">
@@ -212,21 +308,23 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
               <div className="subject-title-sub">
                 <span>BIT Mesra Jaipur</span>
                 <span className="bullet-separator">•</span>
-                <span>M4 Consented Faculty Directory &amp; Live Status</span>
+                <span>Consented Faculty Directory &amp; Live Status</span>
               </div>
             </div>
           </div>
 
-          <div className="cgpa-header-actions">
-            <button
-              type="button"
-              className="back-subjects-btn cgpa-change-prog-btn"
-              onClick={() => setUseFixtureFallback((prev) => !prev)}
-              id="faculty-source-toggle-btn"
-            >
-              {useFixtureFallback ? 'Sample Fixtures (Switch to Live)' : 'Live /v2 API'}
-            </button>
-          </div>
+          {IS_DEV && (
+            <div className="cgpa-header-actions">
+              <button
+                type="button"
+                className="back-subjects-btn cgpa-change-prog-btn"
+                onClick={() => switchSource(!useFixtureFallback)}
+                id="faculty-source-toggle-btn"
+              >
+                {useFixtureFallback ? 'Sample Fixtures (Switch to Live)' : 'Live /v2 API'}
+              </button>
+            </div>
+          )}
 
           <div className="subject-header-hills" aria-hidden="true">
             <svg viewBox="0 0 250 120" className="hills-svg" preserveAspectRatio="none">
@@ -236,26 +334,19 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
           </div>
         </div>
 
-        {/* Sample Fixture & Privacy Notice */}
-        {useFixtureFallback ? (
+        {/* Sample Fixture Notice (dev only) */}
+        {IS_DEV && useFixtureFallback ? (
           <div className="cgpa-data-notice is-partial" role="status" id="faculty-sample-notice">
-            <strong>Sample Fixture Data — Not Verified Real Faculty Information</strong>
+            <strong>Sample Fixture Data — Dev Preview</strong>
             <p>
-              Faculty names, codes (<code>ABT</code>, <code>ABM</code>, <code>SAMPLE2</code>), and
-              departments displayed below are placeholder sample records from{' '}
-              <code>api/test/fixtures/faculty/</code> for frontend preview. In production, only
-              verified faculty members with granted consent appear.
+              Placeholder records from <code>api/test/fixtures/faculty/</code>. In live mode, only
+              verified faculty who have opted in appear.
             </p>
           </div>
         ) : (
-          <div className="cgpa-data-notice" role="note">
-            <strong>Faculty Visibility &amp; Consent</strong>
-            <p>
-              Only verified faculty members who have opted in (<code>consent = granted</code>) appear
-              in results, limited to their chosen visibility tier (<code>status_only</code>,{' '}
-              <code>status_and_room</code>, or <code>full_timetable</code>).
-            </p>
-          </div>
+          <p className="ff-consent-line" role="note">
+            Showing verified faculty who have opted in, limited to their chosen visibility tier.
+          </p>
         )}
 
         {/* Search & Filters */}
@@ -268,8 +359,9 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
               <input
                 id="faculty-search-input"
                 type="search"
+                maxLength={60}
                 className="finder-text-input"
-                placeholder="Search by name or initials (e.g. Sample Faculty ABT)..."
+                placeholder="e.g. Name or code (ABT)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -286,7 +378,7 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
                 onChange={(e) => setDeptFilter(e.target.value)}
               >
                 <option value="all">All Departments</option>
-                {departmentOptions.map((d) => (
+                {knownDepartments.map((d) => (
                   <option key={d} value={d}>
                     {d}
                   </option>
@@ -296,7 +388,7 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
 
             <div className="cgpa-field-group">
               <label htmlFor="faculty-state-select" className="cgpa-field-label">
-                Current Status
+                Status
               </label>
               <select
                 id="faculty-state-select"
@@ -330,11 +422,16 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
             <button
               type="button"
               className="filter-badge-btn"
-              onClick={() => setAtLocal(toLocalDatetimeInputValue(new Date()))}
+              onClick={() => setAtLocal(getIstDatetimeInputValue(new Date()))}
             >
               Use Current Time
             </button>
-            {useFixtureFallback && (
+            {(searchQuery || deptFilter !== 'all' || stateFilter !== 'all') && (
+              <button type="button" className="filter-badge-btn" onClick={resetFilters}>
+                Clear Filters
+              </button>
+            )}
+            {IS_DEV && useFixtureFallback && (
               <button
                 type="button"
                 className={`filter-badge-btn ${fixtureScenario === 'away' ? 'filtered' : ''}`}
@@ -359,31 +456,40 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
           </div>
         ) : error ? (
           <div className="dashboard-card finder-state-card finder-error-card" role="alert" id="faculty-error-state">
-            <div className="finder-state-badge error">{error.code || 'API_ERROR'}</div>
-            <h3 className="card-title-main">Unable to load live Faculty Finder data</h3>
+            <div className="finder-state-badge error">
+              {isAuthError ? 'SIGN IN REQUIRED' : error.code || 'API_ERROR'}
+            </div>
+            <h3 className="card-title-main">
+              {isAuthError
+                ? 'Institute sign-in required'
+                : 'Unable to load live Faculty Finder data'}
+            </h3>
             <p className="card-title-sub" style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>
-              {error.message}
+              {isAuthError
+                ? 'Sign in with your @bitmesra.ac.in account to view the consented faculty directory.'
+                : error.message}
             </p>
             <div className="finder-state-actions">
               <button type="button" className="filter-badge-btn" onClick={triggerReload}>
-                Retry Live /v2 API
+                Try again
               </button>
-              <button
-                type="button"
-                className="start-practice-btn finder-fallback-btn"
-                onClick={() => setUseFixtureFallback(true)}
-                id="faculty-load-fixture-btn"
-              >
-                Load Sample Fixture Preview (api/test/fixtures)
-              </button>
+              {canUseFixtures && (
+                <button
+                  type="button"
+                  className="start-practice-btn finder-fallback-btn"
+                  onClick={() => switchSource(true)}
+                  id="faculty-load-fixture-btn"
+                >
+                  Load Sample Fixture Preview
+                </button>
+              )}
             </div>
           </div>
         ) : visibleItems.length === 0 ? (
           <div className="dashboard-card finder-state-card" id="faculty-empty-state">
             <h3 className="card-title-main">No matching faculty members found</h3>
             <p className="card-title-sub">
-              No consented faculty records match your search or filters. Teachers who have not opted
-              in are omitted from directory responses.
+              No consented faculty records match your search or filters.
             </p>
             <div className="finder-state-actions">
               <button type="button" className="filter-badge-btn" onClick={resetFilters}>
@@ -395,9 +501,12 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
           <>
             <div className="finder-results-meta">
               <span>
-                Showing <strong>{visibleItems.length}</strong> faculty record(s)
+                Showing <strong>{visibleItems.length}</strong> faculty{' '}
+                {visibleItems.length === 1 ? 'member' : 'members'}
               </span>
-              {useFixtureFallback && <span className="finder-meta-muted">Sample Fixture Mode</span>}
+              {IS_DEV && useFixtureFallback && (
+                <span className="finder-meta-muted">Sample Fixture Mode</span>
+              )}
             </div>
 
             <div className="finder-cards-grid" id="faculty-cards-grid">
@@ -410,7 +519,7 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
                 return (
                   <article key={fac.facultyCode} className="dashboard-card finder-room-card">
                     <div className="finder-card-top">
-                      <div>
+                      <div className="ff-card-ident">
                         <span className="cgpa-code-pill">{fac.facultyCode}</span>
                         <h3 className="finder-card-title">{fac.name}</h3>
                         <p className="card-title-sub">
@@ -444,7 +553,7 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
                       ) : (
                         <div className="finder-detail-row">
                           <span className="finder-detail-lbl">Room Details</span>
-                          <span>Hidden (Status Only visibility)</span>
+                          <span>Hidden (Status Only)</span>
                         </div>
                       )}
                     </div>
@@ -470,45 +579,47 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
         )}
       </main>
 
-      {/* ==================== FACULTY DETAIL MODAL ==================== */}
+      {/* ==================== FACULTY DETAIL SHEET / MODAL ==================== */}
       {selectedFaculty && (
         <div
-          className="notes-modal-overlay"
+          className="cf-sheet-backdrop"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedFaculty(null);
+            if (e.target === e.currentTarget) closeFacultyDetail();
           }}
         >
-          <div className="notes-modal-container finder-modal-container" role="dialog" aria-modal="true" id="faculty-detail-modal">
-            <div className="notes-modal-header">
-              <div className="notes-modal-title">
-                <span className="cgpa-code-pill" style={{ alignSelf: 'flex-start' }}>
-                  {selectedFaculty.facultyCode}
-                </span>
-                <h3 className="card-title-main" style={{ marginTop: '4px' }}>
+          <div className="cf-sheet" role="dialog" aria-modal="true" id="faculty-detail-modal">
+            <div className="cf-sheet-head">
+              <div>
+                <span className="cf-sheet-code">{selectedFaculty.facultyCode}</span>
+                <h2 className="cf-sheet-title">
                   {detailData?.name || selectedFaculty.name}
-                </h3>
-                <span className="card-title-sub">
+                </h2>
+                <p className="cf-sheet-sub">
                   {detailData?.department || selectedFaculty.department || 'Department not listed'}
-                </span>
+                </p>
               </div>
               <button
                 type="button"
-                className="modal-close-btn"
-                onClick={() => setSelectedFaculty(null)}
+                className="cf-sheet-close"
+                onClick={closeFacultyDetail}
                 aria-label="Close faculty detail modal"
               >
                 &times;
               </button>
             </div>
 
-            <div className="finder-modal-body">
+            <div className="cf-sheet-body">
               {detailLoading ? (
                 <div className="finder-state-card" style={{ padding: '2rem' }}>
                   <div className="practice-spinner" style={{ margin: '0 auto' }} />
                 </div>
               ) : detailError ? (
                 <div className="finder-state-card">
-                  <p className="cgpa-input-error">{detailError.message}</p>
+                  <p className="cgpa-input-error">
+                    {detailError.status === 401
+                      ? 'Sign in with your @bitmesra.ac.in account to view detailed status.'
+                      : detailError.message}
+                  </p>
                 </div>
               ) : detailData ? (
                 <>
@@ -525,14 +636,14 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
                   </div>
 
                   {detailData.visibility === 'status_only' && (
-                    <p className="card-title-sub" style={{ marginTop: '0.85rem' }}>
+                    <p className="card-title-sub">
                       This faculty member shares status only. Room and daily schedule are not
                       exposed under their consent setting.
                     </p>
                   )}
 
                   {detailData.visibility !== 'status_only' && (
-                    <div className="finder-card-details" style={{ marginTop: '1rem' }}>
+                    <div className="finder-card-details">
                       <div className="finder-detail-row">
                         <span className="finder-detail-lbl">Current Room</span>
                         <span>{detailData.room || '—'}</span>
@@ -545,12 +656,12 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding }) {
                   )}
 
                   {detailData.visibility === 'full_timetable' && (
-                    <div style={{ marginTop: '1.2rem' }}>
-                      <h4 className="cgpa-field-label" style={{ marginBottom: '0.5rem' }}>
+                    <div>
+                      <h4 className="cf-sheet-section-title">
                         Today&rsquo;s Classes ({detailData.today?.length || 0})
                       </h4>
                       {!detailData.today?.length ? (
-                        <p className="card-title-sub">No classes scheduled today.</p>
+                        <p className="cf-empty-inline">No classes scheduled today.</p>
                       ) : (
                         <div className="finder-day-rows">
                           {detailData.today.map((cls, idx) => (

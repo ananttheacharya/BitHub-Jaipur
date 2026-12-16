@@ -168,7 +168,7 @@ function buildCalendarNotices(freeData) {
 }
 
 async function loadFixturesModule() {
-  if (!IS_DEV) return null;
+  if (!import.meta.env.DEV) return null;
   return import('../data/prosperoFixtures');
 }
 
@@ -692,6 +692,7 @@ function ClassroomFinder({ theme, onToggleTheme, onBack, onBackToLanding, header
         {/* ==================== GLANCE VIEW (DEFAULT) ==================== */}
         {activeView === 'now' && (
           <>
+            <div className="cf-fold-split">
             <section className="cf-hero" aria-live="polite">
               <p className="cf-kicker">
                 {isNowMode && !outsideHours && !freeLoading && !activeError && (
@@ -857,6 +858,7 @@ function ClassroomFinder({ theme, onToggleTheme, onBack, onBackToLanding, header
               )}
             </section>
 
+            <div className="cf-fold-results">
             {/* Desktop-only quiet secondary options bar (hidden on mobile above the fold) */}
             <div className="cf-desktop-bar" aria-label="Additional views and filters">
               <div className="cf-view-pills" role="tablist" aria-label="Classroom Finder views">
@@ -1116,6 +1118,8 @@ function ClassroomFinder({ theme, onToggleTheme, onBack, onBackToLanding, header
                 )}
               </section>
             )}
+            </div>
+            </div>
 
             {/* Mobile-only quiet secondary links tucked below results */}
             <nav className="cf-mobile-more" aria-label="More schedule views">

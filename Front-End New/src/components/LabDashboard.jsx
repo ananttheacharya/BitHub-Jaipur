@@ -1,12 +1,11 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import CreatorsSection from './CreatorsSection';
 import CS24102Dashboard from './CS24102Dashboard';
-import Toast from './Toast';
 import './LabDashboard.css';
 
 const SEM1_LABS = {
   "ME24102": { name: "Engineering Drawing", icon: "pencil" },
-  "EC24102": { name: "Electrical Engineering", icon: "chip" },
+  "EC24102": { name: "Basic Electronics Lab", icon: "chip" },
   "CH24102": { name: "Chemistry Lab", icon: "flask" },
   "PE24102": { name: "Engineering Workshop", icon: "wrench" }
 };
@@ -188,15 +187,36 @@ const eeTitles = [
   "AC Parallel Circuit"
 ];
 
-const LabDashboard = ({ subjectCode, theme, onToggleTheme, onBack }) => {
-  const [selectedLab, setSelectedLab] = useState(null);
+const LabDashboard = ({ subjectCode, initialLab = null, theme, onToggleTheme, onBack, headerSlot }) => {
+  const [selectedLab, setSelectedLab] = useState(initialLab);
   const [activeMEModal, setActiveMEModal] = useState(null);
   const [activePEShop, setActivePEShop] = useState(null);
   const [activeEEModal, setActiveEEModal] = useState(null);
 
-  // Initialize selectedSemester from subjectCode
-  const initialSemester = subjectCode === 'LAB-SEM1' ? 1 : (subjectCode === 'LAB-SEM2' ? 2 : null);
+  const initialSemester =
+    subjectCode === 'LAB-SEM1'
+      ? 1
+      : subjectCode === 'LAB-SEM2'
+        ? 2
+        : initialLab && SEM1_LABS[initialLab]
+          ? 1
+          : initialLab && SEM2_LABS[initialLab]
+            ? 2
+            : null;
   const [selectedSemester, setSelectedSemester] = useState(initialSemester);
+
+  useEffect(() => {
+    if (!activeMEModal && !activePEShop && !activeEEModal) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveMEModal(null);
+        setActivePEShop(null);
+        setActiveEEModal(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeMEModal, activePEShop, activeEEModal]);
 
   const renderSubjectHeader = (code, name) => (
     <section className="subject-header-box" style={{ marginBottom: '2.5rem' }}>
@@ -226,7 +246,7 @@ const LabDashboard = ({ subjectCode, theme, onToggleTheme, onBack }) => {
     </section>
   );
 
-  const renderTopBar = () => (
+  const renderTopBar = () => headerSlot || (
     <header className="dash-header" id="selector-header" style={{ marginBottom: '2rem' }}>
       <div className="dash-header__left">
         <div className="logo-container" onClick={onBack} title="Go back">
@@ -266,19 +286,19 @@ const LabDashboard = ({ subjectCode, theme, onToggleTheme, onBack }) => {
       <div className="dashboard-container" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         {renderTopBar()}
         
-        <div style={{ padding: '0 2rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-          <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%', paddingLeft: '1rem' }}>
-            <button className="back-subjects-btn" onClick={onBack} style={{marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', color: 'var(--dash-text-color)', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: '1rem', fontWeight: '500'}}>
+        <div className="lab-shell">
+          <div className="lab-inner lab-heading-row">
+            <button type="button" className="back-subjects-btn lab-back-btn" onClick={onBack}>
               <svg className="btn-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{width: 20, height: 20}}>
                 <line x1="19" y1="12" x2="5" y2="12" />
                 <polyline points="12 19 5 12 12 5" />
               </svg>
               <span>Back to Subjects</span>
             </button>
-            <h1 style={{fontFamily: 'var(--font-display, "Advercase", sans-serif)', fontSize: '3rem', margin: '0 0 2rem 0', color: 'var(--dash-text-color)'}}>Select Semester</h1>
+            <h1 className="lab-page-title">Select Semester</h1>
           </div>
           
-          <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
+          <div className="lab-inner">
             <div className="labs-main-grid" style={{ marginBottom: '3rem' }}>
               {[1, 2].map(sem => (
                 <button 
@@ -318,21 +338,26 @@ const LabDashboard = ({ subjectCode, theme, onToggleTheme, onBack }) => {
       <div className="dashboard-container" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         {renderTopBar()}
         
-        <div style={{ padding: '0 2rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-          <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%', paddingLeft: '1rem' }}>
-            <button className="back-subjects-btn" onClick={onBack} style={{marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', color: 'var(--dash-text-color)', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: '1rem', fontWeight: '500'}}>
-              <svg className="btn-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{width: 20, height: 20}}>
-                <line x1="19" y1="12" x2="5" y2="12" />
-                <polyline points="12 19 5 12 12 5" />
-              </svg>
-              <span>Back to Subjects</span>
-            </button>
-            <h1 style={{fontFamily: 'var(--font-display, "Advercase", sans-serif)', fontSize: '3rem', margin: '0 0 2rem 0', color: 'var(--dash-text-color)'}}>
+        <div className="lab-shell">
+          <div className="lab-inner lab-heading-row">
+            <div className="lab-crumb-bar">
+              <button type="button" className="back-subjects-btn lab-back-btn" onClick={onBack}>
+                <svg className="btn-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{width: 20, height: 20}}>
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+                <span>Back to Subjects</span>
+              </button>
+              <button type="button" className="lab-sem-switch" onClick={() => setSelectedSemester(selectedSemester === 1 ? 2 : 1)}>
+                Switch to Sem {selectedSemester === 1 ? 2 : 1}
+              </button>
+            </div>
+            <h1 className="lab-page-title">
               Semester {selectedSemester} Labs
             </h1>
           </div>
           
-          <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
+          <div className="lab-inner">
             <div className="labs-main-grid" style={{ marginBottom: '3rem' }}>
               {Object.entries(labs).map(([code, data]) => (
                 <button 
@@ -539,7 +564,7 @@ const LabDashboard = ({ subjectCode, theme, onToggleTheme, onBack }) => {
         );
 
       case 'EC24102':
-      case 'CH24102':
+      case 'CH24102': {
         const isEC = selectedLab === 'EC24102';
         return (
           <div className="dashboard-right-stack" style={{width: '100%', margin: '0 auto'}}>
@@ -582,6 +607,7 @@ const LabDashboard = ({ subjectCode, theme, onToggleTheme, onBack }) => {
             </section>
           </div>
         );
+      }
 
       default:
         return null;
@@ -596,9 +622,9 @@ const LabDashboard = ({ subjectCode, theme, onToggleTheme, onBack }) => {
     <div className="dashboard-container" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {renderTopBar()}
       
-      <div style={{ padding: '0 2rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <div style={{ maxWidth: selectedLab === 'CS24102' ? '100%' : '1000px', width: '100%', margin: '0 auto', paddingLeft: '1rem' }}>
-          <button className="back-subjects-btn" onClick={() => setSelectedLab(null)} style={{marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', color: 'var(--dash-text-color)', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: '1rem', fontWeight: '500'}}>
+      <div className="lab-shell">
+        <div className={`lab-inner ${selectedLab === 'CS24102' ? 'is-full' : ''}`}>
+          <button type="button" className="back-subjects-btn lab-back-btn" onClick={() => setSelectedLab(null)}>
             <svg className="btn-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{width: 20, height: 20}}>
               <line x1="19" y1="12" x2="5" y2="12" />
               <polyline points="12 19 5 12 12 5" />
@@ -607,7 +633,7 @@ const LabDashboard = ({ subjectCode, theme, onToggleTheme, onBack }) => {
           </button>
         </div>
 
-        <div style={{ maxWidth: selectedLab === 'CS24102' ? '100%' : '1000px', width: '100%', margin: '0 auto' }}>
+        <div className={`lab-inner ${selectedLab === 'CS24102' ? 'is-full' : ''}`}>
           {renderSubjectHeader(selectedLab, (SEM1_LABS[selectedLab] || SEM2_LABS[selectedLab]).name)}
           {renderLabContent()}
         </div>
@@ -735,17 +761,29 @@ const ME24102Modal = ({ activeMEModal, setActiveMEModal, renderImageIcon }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
-    fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/api/study-material/files?folder=ME24102/${encodeURIComponent(activeMEModal)}`)
-      .then(res => res.json())
-      .then(data => {
-        setFiles(data.files || []);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error(err);
-        setLoading(false);
-      });
+    const controller = new AbortController();
+    let cancelled = false;
+    (async () => {
+      await Promise.resolve();
+      if (cancelled) return;
+      setLoading(true);
+      try {
+        const res = await fetch(
+          `${import.meta.env.VITE_API_BASE_URL || ''}/api/study-material/files?folder=ME24102/${encodeURIComponent(activeMEModal)}`,
+          { signal: controller.signal }
+        );
+        const data = await res.json();
+        if (!cancelled) setFiles(data.files || []);
+      } catch (err) {
+        if (!cancelled && err.name !== 'AbortError') setFiles([]);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
   }, [activeMEModal]);
 
   return (

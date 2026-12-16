@@ -30,7 +30,7 @@ const INPUT_MODES = [
   { id: 'grade', label: 'Letter Grade', hint: 'Direct ERP / Relative Grade' },
 ];
 
-function CgpaCalculator({ theme, onToggleTheme, onBack, onBackToLanding }) {
+function CgpaCalculator({ theme, onToggleTheme, onBack, onBackToLanding, headerSlot }) {
   const initialSelection = useMemo(() => loadActiveSelection(), []);
 
   const [degreeId, setDegreeId] = useState(() => {
@@ -395,7 +395,8 @@ function CgpaCalculator({ theme, onToggleTheme, onBack, onBackToLanding }) {
 
   return (
     <div className="selector-page-container" id="cgpa-calculator-page">
-      {/* TOP HEADER — matches BitHub .dash-header */}
+      {/* TOP HEADER — uses shared ProsperoHeader when supplied, else .dash-header */}
+      {headerSlot || (
       <header className="dash-header" id="cgpa-header">
         <div className="dash-header__left">
           <div
@@ -472,6 +473,7 @@ function CgpaCalculator({ theme, onToggleTheme, onBack, onBackToLanding }) {
           </button>
         </div>
       </header>
+      )}
 
       <main className="selector-main-content cgpa-main-content">
         {/* ============================================================

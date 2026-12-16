@@ -1,4 +1,3 @@
-import React from 'react';
 import anantImg from '../../ProfilePics/Anant/anant.JPG';
 import krishnaImg from '../../ProfilePics/Krishna/Krishna.jpeg';
 import garimaImg from '../../ProfilePics/Garima/Garima.jpeg';

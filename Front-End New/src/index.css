@@ -10024,6 +10024,20 @@ body::after {
   flex: 1 1 auto;
 }
 
+.finder-room-card .finder-card-action {
+  margin-top: auto;
+}
+
+[data-theme="dark"] .ff-page .filter-badge-btn {
+  background: var(--dash-sidebar-bg);
+  color: var(--dash-text-color);
+  border: 1px solid var(--dash-panel-border);
+}
+
+[data-theme="dark"] .ff-page .filter-badge-btn:hover {
+  border-color: var(--accent);
+}
+
 .finder-room-card,
 .cgpa-field-group,
 .cgpa-degree-card,
@@ -10295,11 +10309,37 @@ body::after {
 }
 
 /* Side-by-side Home spread on unfolded Z Fold (>= 780px) and up */
-@media (min-width: 780px) {
-  .ph-header {
-    padding-left: max(22px, env(safe-area-inset-left));
-    padding-right: max(22px, env(safe-area-inset-right));
+@media (max-width: 780px) {
+  .ph-nav {
+    padding-right: 20px;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
   }
+}
+
+@media (min-width: 781px) and (max-width: 980px) {
+  .ph-header {
+    gap: 10px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .ph-nav {
+    gap: 2px;
+  }
+  .ph-nav-link {
+    padding: 0 9px;
+    font-size: 0.84rem;
+  }
+  .ph-login-btn {
+    padding: 0 13px;
+    font-size: 0.74rem;
+  }
+  .ph-header-right {
+    gap: 8px;
+  }
+}
+
+@media (min-width: 780px) {
   .ph-spread {
     grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
     gap: 22px;

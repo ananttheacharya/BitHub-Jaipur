@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect, useMemo, lazy, Suspense } from 'react';
 import subjectsSnapshot from '../data/subjectsSnapshot.json';
 import {
+  KIND_META,
   buildModuleViewModel,
   buildSubjectFileUrl,
   formatFileSize,
@@ -456,16 +457,18 @@ function JaipurDashboard({ subjectCode, theme, onToggleTheme, onBack, onOpenLab,
   );
 
   const coursePacks = useMemo(() => {
-    return (subjectData.coursePacks || []).map((pack, i) => ({
-      id: `pack-${i}-${pack.path}`,
-      title: pack.title,
-      kind: pack.kind || 'full',
-      kindLabel: getKindLabel(pack.kind || 'full'),
-      pages: pack.pages ?? null,
-      sizeLabel: formatFileSize(pack.sizeBytes),
-      credit: pack.credit || null,
-      url: buildSubjectFileUrl(apiBase, subjectData.code, pack.path),
-    }));
+    return (subjectData.coursePacks || [])
+      .map((pack, i) => ({
+        id: `pack-${i}-${pack.path}`,
+        title: pack.title,
+        kind: pack.kind || 'full',
+        kindLabel: getKindLabel(pack.kind || 'full'),
+        pages: pack.pages ?? null,
+        sizeLabel: formatFileSize(pack.sizeBytes),
+        credit: pack.credit || null,
+        url: buildSubjectFileUrl(apiBase, subjectData.code, pack.path),
+      }))
+      .sort((a, b) => (KIND_META[a.kind]?.order ?? 9) - (KIND_META[b.kind]?.order ?? 9));
   }, [subjectData.coursePacks, subjectData.code, apiBase]);
 
   const referenceBooks = useMemo(() => {

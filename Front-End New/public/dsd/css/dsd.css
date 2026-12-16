@@ -39,21 +39,22 @@
   --sheet: #fffdf8; --ink: #3b1d16; --ink-2: #8b5c43;
 }
 [data-theme="dark"] {
-  --dash-bg: radial-gradient(ellipse at 30% 20%, #20151b 0%, #120f22 100%);
-  --dash-text-color: #fdf5ef;
-  --dash-text-muted: #c79be6;
-  --dash-panel-bg: #20151b;
-  --dash-panel-border: #3c2a35;
-  --dash-panel-shadow: rgba(0, 0, 0, 0.4);
-  --dash-panel-shadow-hover: rgba(0, 0, 0, 0.55);
-  --dash-sidebar-bg: #20151b;
-  --dash-sidebar-border: #3c2a35;
-  --accent: #fe69b2; --accent-hover: #e04a95; --accent-soft: rgba(254, 105, 178, 0.1); --accent-line: rgba(254, 105, 178, 0.28);
-  --dash-toggle-bg: #fe69b2; --dash-toggle-circle: #ffffff;
-  --good: #5fd28a; --good-soft: rgba(95, 210, 138, 0.12); --bad: #ff7a6e; --bad-soft: rgba(255, 122, 110, 0.12); --warn: #f3b955; --warn-soft: rgba(243, 185, 85, 0.13);
-  --hi: #ff6b5e; --lo: #6aa3ff; --zz: #8a7d90;
-  --kit-top: #2c2229; --kit-bot: #1f1820; --kit-dot: rgba(255, 220, 240, 0.07); --kit-line: rgba(254, 105, 178, 0.35); --kit-ink: #f2d4e4;
-  --sheet: #1b1420; --ink: #f6e8f0; --ink-2: #c79be6;
+  color-scheme: dark;
+  --dash-bg: #000000;
+  --dash-text-color: #f5f5f7;
+  --dash-text-muted: #a1a1aa;
+  --dash-panel-bg: #0c0c0f;
+  --dash-panel-border: #1d1d22;
+  --dash-panel-shadow: rgba(0, 0, 0, 0.55);
+  --dash-panel-shadow-hover: rgba(0, 0, 0, 0.8);
+  --dash-sidebar-bg: #070709;
+  --dash-sidebar-border: #18181d;
+  --accent: #fe69b2; --accent-hover: #ff82bf; --accent-soft: rgba(254, 105, 178, 0.12); --accent-line: rgba(254, 105, 178, 0.3);
+  --dash-toggle-bg: #fe69b2; --dash-toggle-circle: #09090b;
+  --good: #4ade80; --good-soft: rgba(74, 222, 128, 0.12); --bad: #ff7a6e; --bad-soft: rgba(255, 122, 110, 0.12); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.13);
+  --hi: #ff6b5e; --lo: #6aa3ff; --zz: #71717a;
+  --kit-top: #141418; --kit-bot: #0b0b0e; --kit-dot: rgba(255, 255, 255, 0.06); --kit-line: rgba(254, 105, 178, 0.32); --kit-ink: #f4f4f5;
+  --sheet: #09090b; --ink: #f5f5f7; --ink-2: #a1a1aa;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

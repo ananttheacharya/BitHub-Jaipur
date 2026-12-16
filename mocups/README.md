@@ -28,15 +28,15 @@ Modeled directly on [`home-reference-sketch.jpg`](./home-reference-sketch.jpg) u
 
 ## Design Tokens (Exact Parity with Production `bit-jaipur-src`)
 
-| Token | Light Theme (Beige & Rose) | Dark Theme (Cosmic Night & Wine/Pink) |
+| Token | Light Theme (Beige & Rose) | Dark Theme (True Dark OLED & Rose) |
 |---|---|---|
-| `--dash-bg` | Warm cream radial gradient (`#fdf6ee` → `#f8ead5`) | `#120f22` (`radial-gradient(#20151b, #120f22)`) |
-| `--dash-panel-bg` | `#fffaf5` | `#20151b` |
-| `--dash-sidebar-bg` | `#fcf1e5` | `#1c1219` |
-| `--dash-panel-border` | `#edd5be` | `#3c2a35` |
-| `--dash-text-color` | `#4A0E0E` (Maroon) | `#fdf5ef` (Warm Ivory) |
-| `--dash-text-muted` | `#664031` (WCAG AA Umber) | `#d5a8f2` (WCAG AA Lavender) |
-| `--accent` | `#c65575` (`#ffffff` ink) | `#fe69b2` (`#1c0f17` ink, 7.1:1 contrast) |
+| `--dash-bg` | Warm cream radial gradient (`#fdf6ee` → `#f8ead5`) | `#000000` (true black) |
+| `--dash-panel-bg` | `#fffaf5` | `#0c0c0f` |
+| `--dash-sidebar-bg` | `#fcf1e5` | `#070709` |
+| `--dash-panel-border` | `#edd5be` | `#1d1d22` |
+| `--dash-text-color` | `#4A0E0E` (Maroon) | `#f5f5f7` (Crisp White) |
+| `--dash-text-muted` | `#664031` (WCAG AA Umber) | `#a1a1aa` (WCAG AA/AAA Zinc) |
+| `--accent` | `#c65575` (`#ffffff` ink) | `#fe69b2` (`#09090b` ink, high contrast) |
 
 - **Fonts:** `'Advercase'` (display), `'Inter'` (UI/body), system monospace (course codes & endpoints).
 - **Motion:** `150ms` / `250ms` `cubic-bezier(0.22, 1, 0.36, 1)` + pointer-reactive radial sheen; automatically disabled under `prefers-reduced-motion: reduce`.

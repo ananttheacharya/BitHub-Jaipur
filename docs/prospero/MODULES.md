@@ -945,7 +945,7 @@ The module page is where students spend most of their time, so it gets the most 
 
 **Tokens:** keep the existing palette and fonts.
 - Light: cream `#fffaf5`, maroon `#4A0E0E`, rose `#c65575`.
-- Dark: `#120f22`, wine `#20151b`, pink `#fe69b2`, lavender `#b76aec`.
+- Dark: true dark `#000000`, panel `#0c0c0f`, border `#1d1d22`, pink `#fe69b2`, muted `#a1a1aa`.
 - Fonts: Advercase (display), Inter (body).
 
 Add a spacing scale (4/8/12/16/24/32), radius tokens (8/12/20/pill), elevation (2 levels) and motion (150 ms/250 ms, ease-out; none when reduced motion is set).

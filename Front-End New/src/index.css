@@ -502,56 +502,58 @@ body::after {
 }
 
 [data-theme="dark"] {
-  /* Dashboard Dark Mode Tokens (Using exact stack) */
-  --dash-bg: #120f22; /* Very dark blue/purple */
+  color-scheme: dark;
+
+  /* Dashboard Dark Mode Tokens — True Dark OLED / Obsidian + BitHub Rose */
+  --dash-bg: #000000;
   --dash-bg-attachment: scroll;
-  --dash-text-color: #fdf5ef;
-  --dash-text-muted: #b76aec; /* Lavender/Purple */
-  --dash-panel-bg: #20151b; /* Deep Dark Wine */
-  --dash-panel-border: #3c2a35;
-  --dash-panel-shadow: rgba(0, 0, 0, 0.4);
-  --dash-panel-shadow-hover: rgba(0, 0, 0, 0.55);
-  --dash-sidebar-bg: #20151b; /* Deep Dark Wine */
-  --dash-sidebar-border: #3c2a35;
+  --dash-text-color: #f5f5f7;
+  --dash-text-muted: #a1a1aa;
+  --dash-panel-bg: #0c0c0f;
+  --dash-panel-border: #1d1d22;
+  --dash-panel-shadow: rgba(0, 0, 0, 0.55);
+  --dash-panel-shadow-hover: rgba(0, 0, 0, 0.8);
+  --dash-sidebar-bg: #070709;
+  --dash-sidebar-border: #18181d;
 
-  --dash-active-module-bg: #fe69b2; /* Bright pink active state */
-  --dash-active-module-text: #ffffff;
-  --dash-start-btn-bg: #fe69b2; /* Bright pink start button */
-  --dash-start-btn-text: #ffffff;
-  --dash-start-btn-hover: #e04a95;
-  --dash-view-all-btn-bg: #8b4512; /* Brownish orange stays same */
-  --dash-view-all-btn-hover: #a35518;
+  --dash-active-module-bg: #fe69b2;
+  --dash-active-module-text: #09090b;
+  --dash-start-btn-bg: #fe69b2;
+  --dash-start-btn-text: #09090b;
+  --dash-start-btn-hover: #ff82bf;
+  --dash-view-all-btn-bg: #18181d;
+  --dash-view-all-btn-hover: #23232a;
 
-  --dash-card-light-bg: #fef4e8; /* Remains light cream as per screenshot! */
-  --dash-card-light-text: #20151b;
-  --dash-card-light-border: #f8dfc7;
+  --dash-card-light-bg: #0f0f13;
+  --dash-card-light-text: #f5f5f7;
+  --dash-card-light-border: #1f1f25;
 
   --dash-math-icon-bg: #fe69b2;
-  --dash-math-icon-text: #ffffff;
+  --dash-math-icon-text: #09090b;
   --dash-toggle-bg: #fe69b2;
-  --dash-toggle-circle: #ffffff;
+  --dash-toggle-circle: #09090b;
   --dash-radio-selected: #fe69b2;
-  --dash-select-bg: #20151b;
-  --dash-select-border: #fe69b2;
+  --dash-select-bg: #09090b;
+  --dash-select-border: #26262d;
 
-  --dash-header-hills-color: #b76aec; /* Lavender outline glowing */
-  
-  /* Also adapt landing page backgrounds */
-  --color-maroon: #fe69b2;
-  --color-maroon-light: #b76aec;
-  --color-brown-dark: #20151b;
-  --color-brown-button: #20151b;
-  --color-brown-button-hover: #3a2833;
-  --color-subtitle: #b76aec;
-  --color-card-bg: #20151b;
-  --color-card-shadow: rgba(0,0,0,0.5);
-  --color-card-shadow-hover: rgba(0,0,0,0.7);
+  --dash-header-hills-color: #3f3f46;
 
-  /* Shared Prospero Semantic Tokens (Dark — refined in true-dark pass) */
-  --dash-bg-solid: #120f22;
+  /* Landing page true-dark tokens */
+  --color-maroon: #f5f5f7;
+  --color-maroon-light: #fe69b2;
+  --color-brown-dark: #0c0c0f;
+  --color-brown-button: #121216;
+  --color-brown-button-hover: #1c1c22;
+  --color-subtitle: #a1a1aa;
+  --color-card-bg: #0c0c0f;
+  --color-card-shadow: rgba(0, 0, 0, 0.65);
+  --color-card-shadow-hover: rgba(0, 0, 0, 0.9);
+
+  /* Shared Prospero Semantic Tokens (True Dark) */
+  --dash-bg-solid: #000000;
   --accent: #fe69b2;
   --accent-text: #ff86c2;
-  --accent-hover: #e5529b;
+  --accent-hover: #ff82bf;
   --accent-ink: #09090b;
   --accent-soft: rgba(254, 105, 178, 0.12);
   --accent-line: rgba(254, 105, 178, 0.32);
@@ -559,19 +561,19 @@ body::after {
   --good-soft: rgba(74, 222, 128, 0.14);
   --warn: #fbbf24;
   --warn-soft: rgba(251, 191, 36, 0.14);
-  --sheen: rgba(254, 105, 178, 0.1);
+  --sheen: rgba(254, 105, 178, 0.09);
 
-  /* Notebook & Journal Tactile Tokens (Dark — refined in true-dark pass) */
-  --nb-margin-bg: #191017;
-  --nb-margin-rule: rgba(254, 105, 178, 0.35);
-  --nb-row-rule: rgba(255, 255, 255, 0.1);
-  --nb-hole-bg: #120f22;
-  --nb-hole-border: #4a3342;
-  --nb-tab-inactive: #1a1118;
-  --nb-sticky-bg: #2d1d27;
-  --nb-sticky-border: #5a3c4e;
-  --journal-strap: linear-gradient(180deg, #fe69b2 0%, #c74185 55%, #8f2a60 100%);
-  --journal-strap-stitch: rgba(9, 9, 11, 0.35);
+  /* Notebook & Journal Tactile Tokens (True Dark) */
+  --nb-margin-bg: #08080a;
+  --nb-margin-rule: rgba(254, 105, 178, 0.28);
+  --nb-row-rule: rgba(255, 255, 255, 0.06);
+  --nb-hole-bg: #000000;
+  --nb-hole-border: #2a2a32;
+  --nb-tab-inactive: #08080a;
+  --nb-sticky-bg: #121217;
+  --nb-sticky-border: #2e2e38;
+  --journal-strap: linear-gradient(180deg, #fe69b2 0%, #c74185 55%, #7c1f4f 100%);
+  --journal-strap-stitch: rgba(0, 0, 0, 0.42);
 }
 
 /* Base transitions for smooth dark mode experience */
@@ -579,9 +581,10 @@ body::after {
   transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
 }
 
-/* Landing Page Dark Mode body overwrite */
+/* Landing Page True-Dark body overwrite */
 [data-theme="dark"] body {
-  background: radial-gradient(ellipse at 30% 20%, #20151b 0%, #120f22 100%) !important;
+  background: radial-gradient(ellipse at 50% 0%, #101014 0%, #000000 72%) !important;
+  background-color: #000000 !important;
   background-attachment: fixed !important;
 }
 
@@ -981,9 +984,9 @@ body::after {
 }
 
 [data-theme="dark"] .subject-header-box {
-  background: radial-gradient(circle at 10% 20%, #20151b 0%, #170d13 100%) !important;
-  color: #fdf5ef !important;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  background: linear-gradient(135deg, #0f0f13 0%, #09090b 100%) !important;
+  color: var(--dash-text-color) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
   border: 1px solid var(--dash-panel-border);
 }
 
@@ -2752,7 +2755,7 @@ body::after {
 }
 
 [data-theme="dark"] .creators-section-title {
-  color: #f2d4b8;
+  color: var(--dash-text-color);
 }
 
 .creators-section-subtitle {
@@ -2763,7 +2766,7 @@ body::after {
 }
 
 [data-theme="dark"] .creators-section-subtitle {
-  color: #dfc8b4;
+  color: var(--dash-text-muted);
 }
 
 .creators-grid {
@@ -2810,9 +2813,9 @@ body::after {
 }
 
 [data-theme="dark"] .creator-card-inner {
-  background: #242226;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  background: var(--dash-panel-bg);
+  border-color: var(--dash-panel-border);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
 }
 
 .creator-card:hover .creator-card-inner {
@@ -2822,8 +2825,8 @@ body::after {
 }
 
 [data-theme="dark"] .creator-card:hover .creator-card-inner {
-  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.5);
-  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.8);
+  border-color: var(--accent-line);
 }
 
 .creator-image-wrapper {
@@ -2839,7 +2842,7 @@ body::after {
 }
 
 [data-theme="dark"] .creator-image-wrapper {
-  border-color: #2e2c31;
+  border-color: var(--dash-panel-border);
 }
 
 .creator-card:hover .creator-image-wrapper {
@@ -2880,7 +2883,7 @@ body::after {
 }
 
 [data-theme="dark"] .creator-role {
-  color: #dfc8b4;
+  color: var(--dash-text-muted);
 }
 
 .creator-socials-row {
@@ -2905,8 +2908,8 @@ body::after {
 
 [data-theme="dark"] .creator-social-link {
   background: rgba(255, 255, 255, 0.05);
-  color: #f2d4b8;
-  border-color: rgba(255, 255, 255, 0.05);
+  color: var(--dash-text-color);
+  border-color: var(--dash-panel-border);
 }
 
 .creator-social-link:hover {
@@ -2916,8 +2919,8 @@ body::after {
 }
 
 [data-theme="dark"] .creator-social-link:hover {
-  background: #c65575;
-  color: #fff !important;
+  background: var(--accent);
+  color: var(--accent-ink) !important;
 }
 
 .creator-social-icon {
@@ -9320,6 +9323,24 @@ body::after {
   .sp-resources-grid {
     grid-template-columns: 1fr;
   }
+}
+
+[data-theme="dark"] .ph-header,
+[data-theme="dark"] .cf-header {
+  background: rgba(7, 7, 9, 0.86);
+}
+
+[data-theme="dark"] .dashboard-toast {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .logo-icon-wrapper {
+  color: var(--accent-ink);
+}
+
+[data-theme="dark"] .landing-title {
+  color: var(--dash-text-color);
 }
 
 @media (min-width: 720px) {

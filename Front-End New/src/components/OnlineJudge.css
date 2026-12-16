@@ -145,7 +145,7 @@
 }
 
 [data-theme="dark"] .problem-drawer {
-    background: var(--dash-bg, #1e1b30);
+    background: var(--dash-bg, #000000);
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
 }
 

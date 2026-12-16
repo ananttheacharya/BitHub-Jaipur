@@ -10,6 +10,7 @@
 import { useState, useCallback, useRef, useEffect, lazy, Suspense } from 'react';
 import CampusCard from './components/CampusCard';
 import Toast from './components/Toast';
+import ProsperoHeader from './components/ProsperoHeader';
 
 const SubjectSelector = lazy(() => import('./components/SubjectSelector'));
 const JaipurDashboard = lazy(() => import('./components/JaipurDashboard'));
@@ -30,7 +31,7 @@ function App() {
   const [theme, setTheme] = useState(() => (new URLSearchParams(window.location.search).get('theme') === 'dark' ? 'dark' : 'light')); // 'light', 'dark'
   const [selectedSubjectCode, setSelectedSubjectCode] = useState(null);
   
-  const [isMobileMode, setIsMobileMode] = useState(false);
+  const [isMobileMode] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const timerRef = useRef(null);
@@ -50,25 +51,38 @@ function App() {
     }
   }, [isMobileMode]);
 
-  const toggleMobileMode = useCallback(() => {
-    setIsMobileMode(prev => !prev);
-  }, []);
-
   /* Toggle Light / Dark Mode globally */
   const toggleTheme = useCallback(() => {
     setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
-  /* Show a toast notification when a disabled campus is clicked */
-  const handleDisabledClick = useCallback((campusName) => {
+  /* Show a transient notification toast across any view */
+  const showToast = useCallback((message) => {
     if (timerRef.current) clearTimeout(timerRef.current);
 
-    setToastMessage(`${campusName} campus is coming soon!`);
+    setToastMessage(message);
     setToastVisible(true);
 
     timerRef.current = setTimeout(() => {
       setToastVisible(false);
-    }, 2500);
+    }, 2600);
+  }, []);
+
+  /* Unified Prospero top navigation handler */
+  const handleProsperoNavigate = useCallback((route) => {
+    if (route === 'home') {
+      setView('subject-selector');
+    } else if (route === 'classroom') {
+      setView('classroom-finder');
+    } else if (route === 'faculty') {
+      setView('faculty-finder');
+    } else if (route === 'cgpa') {
+      setView('cgpa-calculator');
+    } else if (route === 'labs') {
+      setSelectedSubjectCode('LAB-SEM1');
+      setView('subject-dashboard');
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   /* Cleanup timer on unmount */
@@ -217,6 +231,16 @@ function App() {
             onToggleTheme={toggleTheme}
             onBack={() => setView('subject-selector')}
             onBackToLanding={() => setView('landing')}
+            headerSlot={
+              <ProsperoHeader
+                activeRoute="classroom"
+                theme={theme}
+                onToggleTheme={toggleTheme}
+                onNavigate={handleProsperoNavigate}
+                onBackToLanding={() => setView('landing')}
+                onComingSoon={showToast}
+              />
+            }
           />
         </Suspense>
       );
@@ -264,11 +288,23 @@ function App() {
             onSelectSubject={(code) => {
               setSelectedSubjectCode(code);
               setView('subject-dashboard');
+              window.scrollTo({ top: 0, behavior: 'instant' });
             }}
             onOpenCgpaCalculator={() => setView('cgpa-calculator')}
             onOpenClassroomFinder={() => setView('classroom-finder')}
             onOpenFacultyFinder={() => setView('faculty-finder')}
             onBackToLanding={() => setView('landing')}
+            onNotify={showToast}
+            headerSlot={
+              <ProsperoHeader
+                activeRoute="home"
+                theme={theme}
+                onToggleTheme={toggleTheme}
+                onNavigate={handleProsperoNavigate}
+                onBackToLanding={() => setView('landing')}
+                onComingSoon={showToast}
+              />
+            }
           />
         </Suspense>
       );
@@ -319,8 +355,6 @@ function App() {
             />
           </div>
 
-          <Toast message={toastMessage} visible={toastVisible} />
-
           <footer className="landing-footer" id="landing-footer">
             © 2025–2026 Birla Institute of Technology | Team BitHub
           </footer>
@@ -331,6 +365,7 @@ function App() {
     return (
       <>
         {content}
+        <Toast message={toastMessage} visible={toastVisible} />
       </>
     );
   };

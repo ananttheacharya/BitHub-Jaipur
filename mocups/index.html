@@ -822,11 +822,12 @@
 
       <nav class="top-nav" aria-label="Primary Navigation">
         <a class="nav-link active" href="./index.html">Home</a>
-        <a class="nav-link" href="./subject-learn.html">Classroom</a>
+        <button class="nav-link" onclick="showToast('Classroom Finder (/#/rooms) — implemented in Front-End New · GET /v2/rooms/free')">Classroom</button>
+        <button class="nav-link" onclick="showToast('Faculty Finder (/#/faculty) — implemented in Front-End New · GET /v2/faculty')">Faculty</button>
         <a class="nav-link" href="./labs.html">Labs</a>
         <a class="nav-link" href="./clubs.html">Clubs</a>
         <a class="nav-link" href="./lost-found.html">L&amp;F</a>
-        <button class="nav-link" onclick="showToast('Open endpoint target: /#/gpa · Client-side engine.js (implemented in Front-End New)')">CGPA</button>
+        <button class="nav-link" onclick="showToast('CGPA Calculator (/#/gpa) — implemented client-side in Front-End New')">CGPA</button>
       </nav>
 
       <div class="header-right">
@@ -846,7 +847,7 @@
     <button class="dock-btn" id="viewport-toggle-btn" onclick="toggleViewport()">360px View</button>
     <button class="dock-btn primary-dock" onclick="openEndpointDrawer()">
       <span>Home API &amp; Info</span>
-      <span class="mono" style="opacity:.88">· 4</span>
+      <span class="mono" style="opacity:.88">· 5</span>
     </button>
   </div>
 
@@ -887,44 +888,52 @@
     const HOME_ENDPOINTS = [
       {
         method: 'GET',
+        path: '/v2/rooms/free?at=ISO&minutes=50',
+        auth: '🌐 Public · Live (M3)',
+        desc: 'Feeds the quiet live Classroom glance chip above the fold. Degrades silently if /v2 is offline. Defaults to current IST time and 50 min.',
+        sample: '{\n  "at": "2026-12-08T15:15:00+05:30",\n  "day": "Tuesday",\n  "dayKind": "teaching",\n  "label": null,\n  "warning": null,\n  "calendarKnown": true,\n  "term": "Odd semester 2026",\n  "timetableUpdatedAt": "2026-12-05T12:00:00+05:30",\n  "basis": { "countedSlots": 711, "excludedUnvalidatedSlots": 0 },\n  "rooms": [\n    { "classroomId": "CR-04", "displayName": "Classroom 04", "building": null, "floor": null, "capacity": null, "freeUntil": null }\n  ]\n}'
+      },
+      {
+        method: 'GET',
         path: '/v2/subjects?semester=1|2',
-        auth: '🌐 Public',
-        desc: 'Populates the Sem 1 / Sem 2 notebook rows. Falls back to bundled snapshot.json if the API is unreachable.',
-        sample: '{\n  "semester": 1,\n  "items": [\n    { "code": "MA24101", "name": "Mathematics 1", "moduleCount": 5 },\n    { "code": "EC24101", "name": "Basics of Electronic Engineering", "moduleCount": 5 },\n    { "code": "CH24101", "name": "Chemistry", "moduleCount": 5 },\n    { "code": "CE24101", "name": "Environmental Sciences", "moduleCount": 5 },\n    { "code": "ME24101", "name": "Basics of Mechanical Engineering", "moduleCount": 5 }\n  ]\n}'
+        auth: '🌐 Public · Planned (M7)',
+        desc: 'Planned endpoint to populate the Sem 1 / Sem 2 notebook rows. Currently served from bundled client registry + legacy GET /api/subjects/:code/materials.',
+        sample: '{\n  "semester": 1,\n  "items": [\n    { "code": "MA24101", "name": "Mathematics 1", "moduleCount": 5 },\n    { "code": "EC24101", "name": "Basics of Electronic Engineering", "moduleCount": 5 }\n  ]\n}'
       },
       {
         method: 'GET',
         path: '/v2/events?from=ISO&to=ISO&limit=1',
-        auth: '🌐 Public',
-        desc: 'Feeds the single "Next up" club event chip above the fold (nearest event from followed clubs, or all clubs).',
+        auth: '🌐 Public · Planned (M1)',
+        desc: 'Planned endpoint for the single "Next up" club event chip once Clubs (M1) ships.',
         sample: '{\n  "items": [{\n    "publicId": "01J9IZAR01...",\n    "clubSlug": "izar",\n    "title": "IZAR Stargazing Night",\n    "startsAt": "2026-12-11T19:00:00+05:30",\n    "venue": "RIC Rooftop"\n  }]\n}'
       },
       {
         method: 'GET',
         path: '/v2/me',
-        auth: '👤 Student (Bearer JWT)',
+        auth: '👤 Student · Planned (M0)',
         desc: 'Hydrates the signed-in header state (@bitmesra.ac.in), user roles, and pending verification requests.',
         sample: '{\n  "publicId": "01J9USER01...",\n  "email": "btech10101.25@bitmesra.ac.in",\n  "displayName": "Anant",\n  "roles": [{ "role": "student" }]\n}'
       },
       {
         method: 'GET',
         path: '/v2/health',
-        auth: '🌐 Public',
+        auth: '🌐 Public · Planned (M0)',
         desc: 'Service & DB health check for status/offline detection.',
         sample: '{ "ok": true, "db": "up", "outboxLagSec": 0, "version": "2.0.0" }'
       }
     ];
 
     const OUTGOING_TARGETS = [
-      { label: 'Subject row click', route: '/#/s/:code', api: 'GET /v2/subjects/:code' },
-      { label: 'LABS · 01 Practical Guides', route: '/#/labs?tab=lab-files', api: 'GET /api/subjects/:code/materials' },
+      { label: 'Subject row click', route: '/#/s/:code (view: subject-dashboard)', api: 'GET /api/subjects/:code/materials · GET /api/practice/meta (legacy) · Planned: GET /v2/subjects/:code' },
+      { label: 'LABS · 01 Practical Guides', route: 'LAB-SEM1 / LAB-SEM2', api: 'GET /api/subjects/:code/materials' },
       { label: 'LABS · 02 DSD Lab', route: '/bit-jaipur/dsd/?from=bithub&theme=...', api: 'Static sub-app (trailing-slash safe)' },
       { label: 'LABS · 03 DSA', route: '/bit-jaipur/dsa/?from=bithub&theme=...', api: 'Static sub-app + /api/practice/*' },
-      { label: 'Nav · Classroom', route: '/#/rooms (and /#/faculty)', api: 'GET /v2/rooms/free · GET /v2/faculty' },
-      { label: 'Nav · Clubs', route: '/#/clubs', api: 'GET /v2/clubs · GET /v2/events' },
-      { label: 'Nav · L&F', route: '/#/lost-found', api: 'GET /v2/lf/items' },
-      { label: 'Nav · CGPA', route: '/#/gpa', api: 'Client-side engine.js (localStorage gpa.v1.*)' },
-      { label: 'Header · LOGIN', route: '/#/auth', api: 'Clerk OTP (Path A) / POST /v2/auth/otp/* (Path B)' }
+      { label: 'Nav · Classroom (Live M3)', route: '/#/rooms (view: classroom-finder)', api: 'GET /v2/rooms · /v2/rooms/free · /v2/rooms/grid · /v2/rooms/:classroomId/day · /v2/timetable/cohorts · /v2/timetable · /v2/calendar' },
+      { label: 'Nav · Faculty (Live M4)', route: '/#/faculty (view: faculty-finder)', api: 'GET /v2/faculty · GET /v2/faculty/:facultyCode/status (field: "state") · /v2/faculty/me{,/consent,/away,/:id}' },
+      { label: 'Nav · CGPA (Live M5)', route: '/#/gpa (view: cgpa-calculator)', api: 'Client-side engine (cgpaCalculator.js · localStorage)' },
+      { label: 'Nav · Clubs (Planned M1)', route: '/#/clubs', api: 'GET /v2/clubs · GET /v2/events' },
+      { label: 'Nav · L&F (Planned M2)', route: '/#/lost-found', api: 'GET /v2/lf/items' },
+      { label: 'Header · LOGIN (Planned M0)', route: '/#/auth', api: 'Clerk OTP (Path A) / POST /v2/auth/otp/* (Path B)' }
     ];
 
     const state = {

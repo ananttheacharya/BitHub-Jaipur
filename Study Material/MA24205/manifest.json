@@ -1,0 +1,331 @@
+{
+  "code": "MA24205",
+  "name": "Discrete Mathematics",
+  "shortName": "Discrete Maths",
+  "semester": 3,
+  "semesterLabel": "3rd Semester",
+  "credits": 3,
+  "branch": "CSE / AI & ML",
+  "syllabusSource": "BTech_CSE_NEP_CourseStructure_Syllabus_wef_MO2026.pdf (pp. 56–59)",
+  "lab": null,
+  "modules": [
+    {
+      "n": 1,
+      "title": "Logic, Proofs & Induction",
+      "hours": 8,
+      "summary": "Propositional logic and equivalences, predicates and quantifiers, methods of proof, and mathematical induction.",
+      "topics": [
+        "Propositional Logic & Equivalences",
+        "Predicates & Quantifiers",
+        "Methods of Proof",
+        "Mathematical Induction"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Recurrence Relations & Generating Functions",
+      "hours": 8,
+      "summary": "Classification of recurrence relations, characteristic root method, and generating functions.",
+      "topics": [
+        "Recurrence Relations",
+        "Characteristic Root Method",
+        "Generating Functions",
+        "Solving Recurrences via GF"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Sets, Relations & Growth of Functions",
+      "hours": 8,
+      "summary": "Set operations, relations and closures, digraphs, posets, Warshall's algorithm, and Big-O/Omega/Theta notation.",
+      "topics": [
+        "Sets & Relations",
+        "Closures & Matrix Representation",
+        "Posets & Digraphs",
+        "Warshall's Algorithm",
+        "Growth of Functions (O, Ω, Θ)"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Algebraic Structures & Coding Theory",
+      "hours": 8,
+      "summary": "Binary operations, semigroups, groups, permutation groups, binary coding, and error detection/correction.",
+      "topics": [
+        "Binary Operations & Semigroups",
+        "Groups & Product of Groups",
+        "Permutation Groups & Cycles",
+        "Binary Coding & Error Correction"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Graph Theory & Trees",
+      "hours": 8,
+      "summary": "Graph terminologies, connectivity, isomorphism, Euler & Hamilton graphs, trees, and minimum spanning trees.",
+      "topics": [
+        "Graph Terminology & Representation",
+        "Connectivity & Isomorphism",
+        "Euler & Hamilton Graphs",
+        "Trees & Spanning Trees",
+        "Minimum Spanning Tree"
+      ]
+    }
+  ],
+  "syllabus": "MA24205 Syllabus.pdf",
+  "coursePacks": [],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/MA24205_M1_handwritten_module-1-annotated-slides-logic-proof.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Annotated Slides — Logic & Proof",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 80,
+      "sizeBytes": 5383268
+    },
+    {
+      "path": "MOD1/slides/MA24205_M1_slides_module-1-slides-dr-prakash-chandra.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 1 Slides — Dr. Prakash Chandra",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 77,
+      "sizeBytes": 369801
+    },
+    {
+      "path": "MOD1/practice/MA24205_M1_practice_problem-sheet-1-propositional-logic.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Problem Sheet 1 (Propositional Logic)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 3,
+      "sizeBytes": 64900
+    },
+    {
+      "path": "MOD1/practice/MA24205_M1_practice_problem-sheet-2-mathematical-induction.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Problem Sheet 2 (Mathematical Induction)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 90433
+    },
+    {
+      "path": "MOD2/handwritten/MA24205_M2_handwritten_module-2-annotated-slides-recurrences.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 2 Annotated Slides — Recurrences",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 65,
+      "sizeBytes": 1033227
+    },
+    {
+      "path": "MOD2/slides/MA24205_M2_slides_module-2-slides-dr-prakash-chandra.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 2 Slides — Dr. Prakash Chandra",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 64,
+      "sizeBytes": 367404
+    },
+    {
+      "path": "MOD2/practice/MA24205_M2_practice_problem-sheet-3-recurrence-relations.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Problem Sheet 3 (Recurrence Relations)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 3,
+      "sizeBytes": 88228
+    },
+    {
+      "path": "MOD2/practice/MA24205_M2_practice_problem-sheet-4-generating-functions.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Problem Sheet 4 (Generating Functions)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 94043
+    },
+    {
+      "path": "MOD3/handwritten/MA24205_M3_handwritten_module-3-annotated-slides-sets-relations.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Annotated Slides — Sets & Relations",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 100,
+      "sizeBytes": 1637855
+    },
+    {
+      "path": "MOD3/slides/MA24205_M3_slides_module-3-slides-dr-prakash-chandra.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 3 Slides — Dr. Prakash Chandra",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 102,
+      "sizeBytes": 492495
+    },
+    {
+      "path": "MOD3/handwritten/MA24205_M3_handwritten_warshall-s-algorithm-worked-notes.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "topicwise",
+      "title": "Warshall's Algorithm — Worked Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 5,
+      "sizeBytes": 245222
+    },
+    {
+      "path": "MOD3/quick/MA24205_M3_quick_warshall-s-algorithm-transitive-closure.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "quick",
+      "scope": "topicwise",
+      "title": "Warshall's Algorithm — Transitive Closure",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 3,
+      "sizeBytes": 172054
+    },
+    {
+      "path": "MOD3/practice/MA24205_M3_practice_module-3-tutorial-sets-relations.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 3 Tutorial (Sets & Relations)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 386324
+    },
+    {
+      "path": "MOD4/handwritten/MA24205_M4_handwritten_module-4-annotated-slides-group-theory.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Annotated Slides — Group Theory",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 50,
+      "sizeBytes": 1781577
+    },
+    {
+      "path": "MOD4/slides/MA24205_M4_slides_module-4-slides-dr-prakash-chandra.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 4 Slides — Dr. Prakash Chandra",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 49,
+      "sizeBytes": 338233
+    },
+    {
+      "path": "MOD5/handwritten/MA24205_M5_handwritten_module-5-annotated-slides-graph-theory.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Annotated Slides — Graph Theory",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 44,
+      "sizeBytes": 4363632
+    },
+    {
+      "path": "MOD5/slides/MA24205_M5_slides_module-5-slides-dr-prakash-chandra.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 5 Slides — Dr. Prakash Chandra",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 44,
+      "sizeBytes": 2665078
+    }
+  ],
+  "books": [],
+  "pyqs": [
+    {
+      "path": "QPA/combined-discrete-mathematics.pdf",
+      "label": "Combined Discrete Maths Papers (8p)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "MIX",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 8,
+      "sizeBytes": 2839986
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "code": "EC24203",
+  "name": "Digital System Design",
+  "shortName": "DSD",
+  "semester": 3,
+  "semesterLabel": "3rd Semester",
+  "credits": 3,
+  "branch": "CSE / AI & ML / ECE",
+  "syllabusSource": "BTech_ECE_NEP_CourseStructure_Syllabus_Rev_Sep2025.pdf (pp. 86–88)",
+  "lab": {
+    "code": "dsd",
+    "title": "DSD Trainer-Kit Simulator (22 experiments)",
+    "href": "dsd"
+  },
+  "modules": [
+    {
+      "n": 1,
+      "title": "Boolean Algebra, K-Maps & Number Systems",
+      "hours": 8,
+      "summary": "Logic gates, De Morgan's theorem, SOP/POS canonical forms, Karnaugh maps, NAND/NOR implementation, and binary codes.",
+      "topics": [
+        "Logic Gates & Boolean Algebra",
+        "SOP, POS & Canonical Forms",
+        "Karnaugh Map (K-Map) Simplification",
+        "NAND/NOR Implementation",
+        "Number Systems & Codes"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Design of Combinational Circuits",
+      "hours": 8,
+      "summary": "Adders, subtractors, CLA, BCD adder, comparator, decoders, encoders, MUX/DEMUX, and 1-bit ALU design.",
+      "topics": [
+        "Adders, Subtractors & CLA",
+        "4-Bit BCD Adder & Comparator",
+        "Decoders & Encoders",
+        "Multiplexers & De-Multiplexers",
+        "1-Bit ALU Design"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Design of Sequential Circuits",
+      "hours": 8,
+      "summary": "Latches, flip-flops (SR, D, JK, T, master-slave), registers, shift registers, synchronous/asynchronous counters, and state diagrams.",
+      "topics": [
+        "Latches & Flip-Flops",
+        "Registers & Shift Registers",
+        "Asynchronous Counters",
+        "Synchronous, Ring & Johnson Counters",
+        "State Diagrams & Design"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Logic Families, Memories & PLDs",
+      "hours": 8,
+      "summary": "TTL, ECL & CMOS characteristics (fan-in/out, speed, power), memories, PLA, PAL, and FPGA concepts.",
+      "topics": [
+        "TTL, ECL & CMOS Logic Families",
+        "Noise Margin, Fan-In/Out & Power",
+        "Semiconductor Memories",
+        "PLA, PAL & FPGA"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Timing Circuits & Verilog-HDL",
+      "hours": 8,
+      "summary": "Astable, monostable & bistable multivibrators (IC-555 & op-amp), and Verilog-HDL modeling for digital circuits.",
+      "topics": [
+        "IC-555 & Op-Amp Multivibrators",
+        "Verilog-HDL Basics & Ports",
+        "Modeling Styles in Verilog",
+        "Combinational & Sequential Verilog"
+      ]
+    }
+  ],
+  "syllabus": "EC24203 Syllabus.pdf",
+  "coursePacks": [
+    {
+      "path": "course/EC24203_full_complete-dsd-notes-all-modules.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Complete DSD Notes (All Modules)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 225,
+      "sizeBytes": 14267490
+    }
+  ],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/EC24203_M1_handwritten_module-1-annotated-notes.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Annotated Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 56,
+      "sizeBytes": 14984065
+    },
+    {
+      "path": "MOD1/handwritten/EC24203_M1_handwritten_modules-1-2-combined-annotated-notebook.pdf",
+      "module": 1,
+      "modules": [
+        1,
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Modules 1 & 2 Combined — Annotated Notebook",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 339,
+      "sizeBytes": 25070240
+    },
+    {
+      "path": "MOD1/handwritten/EC24203_M1_handwritten_modules-1-2-handwritten-paper-notes.pdf",
+      "module": 1,
+      "modules": [
+        1,
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Modules 1 & 2 Handwritten Paper Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 125,
+      "sizeBytes": 15430699
+    },
+    {
+      "path": "MOD1/full/EC24203_M1_full_module-1-complete-notes-ec24203.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 1 Complete Notes (EC24203)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 62,
+      "sizeBytes": 5936305
+    },
+    {
+      "path": "MOD1/slides/EC24203_M1_slides_module-1-slides-dr-deepti-gola.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 1 Slides — Dr. Deepti Gola",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 160,
+      "sizeBytes": 10910046
+    },
+    {
+      "path": "MOD2/handwritten/EC24203_M2_handwritten_module-2-annotated-notes.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 2 Annotated Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 104,
+      "sizeBytes": 6130800
+    },
+    {
+      "path": "MOD2/full/EC24203_M2_full_module-2-complete-notes-ec24203.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 2 Complete Notes (EC24203)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 55,
+      "sizeBytes": 5310364
+    },
+    {
+      "path": "MOD2/slides/EC24203_M2_slides_combinational-circuits-dr-deepti-gola.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Combinational Circuits — Dr. Deepti Gola",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 109,
+      "sizeBytes": 11213839
+    },
+    {
+      "path": "MOD2/slides/EC24203_M2_slides_decoders-dr-deepti-gola.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Decoders — Dr. Deepti Gola",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 29,
+      "sizeBytes": 4074729
+    },
+    {
+      "path": "MOD2/slides/EC24203_M2_slides_encoders-multiplexers-dr-deepti-gola.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Encoders & Multiplexers — Dr. Deepti Gola",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 22,
+      "sizeBytes": 3524773
+    },
+    {
+      "path": "MOD3/handwritten/EC24203_M3_handwritten_module-3-annotated-notes-sequential.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Annotated Notes (Sequential)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 54,
+      "sizeBytes": 10916015
+    },
+    {
+      "path": "MOD3/full/EC24203_M3_full_module-3-complete-notes-ec24203.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 3 Complete Notes (EC24203)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 39,
+      "sizeBytes": 3413096
+    },
+    {
+      "path": "MOD3/full/EC24203_M3_full_module-3-sequential-logic-notes-clean.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 3 Sequential Logic Notes (Clean)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 52,
+      "sizeBytes": 2642580
+    },
+    {
+      "path": "MOD3/slides/EC24203_M3_slides_asynchronous-counters-dr-deepti-gola.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Asynchronous Counters — Dr. Deepti Gola",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 9,
+      "sizeBytes": 1800535
+    },
+    {
+      "path": "MOD3/slides/EC24203_M3_slides_registers-counters-reference-slides.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Registers & Counters (Reference Slides)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 47,
+      "sizeBytes": 179162
+    },
+    {
+      "path": "MOD3/slides/EC24203_M3_slides_registers-memory.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Registers & Memory",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 17,
+      "sizeBytes": 2596923
+    },
+    {
+      "path": "MOD3/slides/EC24203_M3_slides_ring-johnson-counters.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Ring & Johnson Counters",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 8,
+      "sizeBytes": 1996266
+    },
+    {
+      "path": "MOD4/handwritten/EC24203_M4_handwritten_module-4-annotated-notes-logic-families.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Annotated Notes (Logic Families)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 58,
+      "sizeBytes": 7175698
+    },
+    {
+      "path": "MOD4/full/EC24203_M4_full_module-4-complete-notes-ec24203.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 4 Complete Notes (EC24203)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 73,
+      "sizeBytes": 5497801
+    },
+    {
+      "path": "MOD4/slides/EC24203_M4_slides_digital-logic-families-ttl-ecl-cmos.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Digital Logic Families (TTL, ECL, CMOS)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 64,
+      "sizeBytes": 1904187
+    },
+    {
+      "path": "MOD5/handwritten/EC24203_M5_handwritten_module-5-annotated-notes-timers-verilog.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Annotated Notes (Timers & Verilog)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 27,
+      "sizeBytes": 6588951
+    },
+    {
+      "path": "MOD5/slides/EC24203_M5_slides_basics-of-verilog-hdl.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Basics of Verilog-HDL",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 13,
+      "sizeBytes": 462498
+    }
+  ],
+  "books": [
+    {
+      "path": "books/EC24203_book_digital-design-4th-ed.pdf",
+      "title": "Digital Design (4th Ed.)",
+      "author": "M. Morris Mano",
+      "tags": [
+        "DSD",
+        "Digital Logic",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 599,
+      "sizeBytes": 38339192
+    },
+    {
+      "path": "books/EC24203_book_digital-design-solutions-manual.pdf",
+      "title": "Digital Design — Solutions Manual",
+      "author": "M. Morris Mano",
+      "tags": [
+        "DSD",
+        "Solutions"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 294,
+      "sizeBytes": 2986225
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/combined-digital-system-design.pdf",
+      "label": "Combined DSD Papers (MO/2023+)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 5,
+      "sizeBytes": 1840013
+    }
+  ]
+}

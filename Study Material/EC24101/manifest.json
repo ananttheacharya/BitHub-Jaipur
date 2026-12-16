@@ -1,0 +1,771 @@
+{
+  "code": "EC24101",
+  "name": "Basics of Electronic Engineering",
+  "shortName": "Basic Electronics",
+  "semester": 1,
+  "semesterLabel": "1st Semester",
+  "credits": 3,
+  "branch": "All B.Tech",
+  "syllabusSource": "Study Material/EC24101/EC24101 Syllabus.pdf",
+  "lab": {
+    "code": "EC24102",
+    "title": "Basic Electronics Lab",
+    "action": "LAB-SEM1"
+  },
+  "modules": [
+    {
+      "n": 1,
+      "title": "Diodes and Applications",
+      "hours": 8,
+      "summary": "Semiconductors, PN junction physics, I-V characteristics, breakdown, Zener regulators, and half/full-wave rectifiers.",
+      "topics": [
+        "Semiconductors & PN Junction",
+        "Barrier Potential & Depletion Width",
+        "Diode Equation, Resistance & Capacitance",
+        "Breakdown & Zener Diode",
+        "Half-Wave & Full-Wave Rectifiers"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Bipolar Junction Transistors (BJT)",
+      "hours": 8,
+      "summary": "PNP/NPN operation, CB/CE/CC configurations, DC biasing and stability factor, and CE small-signal h-parameter analysis.",
+      "topics": [
+        "PNP & NPN Operation",
+        "CB, CE & CC Characteristics",
+        "Fixed, Emitter & Voltage-Divider Bias",
+        "Operating Point & Stability Factor",
+        "CE Small-Signal (h-parameter) Model"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Field Effect Transistors (FET)",
+      "hours": 8,
+      "summary": "JFET and MOSFET (NMOS/PMOS, enhancement & depletion) operation, transfer curves, and common-source biasing.",
+      "topics": [
+        "JFET Operation & Characteristics",
+        "NMOS & PMOS MOSFETs",
+        "Enhancement & Depletion Modes",
+        "CS Biasing of JFET & MOSFET"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Operational Amplifiers",
+      "hours": 8,
+      "summary": "Op-amp characteristics, differential amplifier, CMRR, slew rate, inverting/non-inverting, summing, differentiator, and integrator.",
+      "topics": [
+        "Op-Amp Characteristics & CMRR",
+        "Slew Rate & Offset Voltages",
+        "Inverting & Non-Inverting Amplifiers",
+        "Summing & Difference Amplifiers",
+        "Differentiator & Integrator"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Boolean Algebra and Logic Gates",
+      "hours": 8,
+      "summary": "Boolean algebra, logic gate truth tables, diode logic gates, universal gate realization, adders, and subtractors.",
+      "topics": [
+        "Boolean Algebra & Operators",
+        "Logic Gates & Truth Tables",
+        "Diode Logic Gates",
+        "Universal Gates (NAND/NOR)",
+        "Adders & Subtractors"
+      ]
+    }
+  ],
+  "syllabus": "EC24101 Syllabus.pdf",
+  "coursePacks": [
+    {
+      "path": "course/EC24101_slides_complete-basic-electronics-slides-snehanshu.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Complete Basic Electronics Slides — Snehanshu Shekhar (MO24)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 378,
+      "sizeBytes": 20213189
+    },
+    {
+      "path": "course/EC24101_practice_ec101-question-bank-all-modules.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "EC101 Question Bank (All Modules)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 21,
+      "sizeBytes": 939345
+    },
+    {
+      "path": "course/EC24101_practice_tutorial-sheets-1-5-compilation.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Tutorial Sheets 1–5 Compilation",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 27,
+      "sizeBytes": 1079843
+    }
+  ],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/EC24101_M1_handwritten_module-1-handwritten-class-notes.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Handwritten Class Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 39,
+      "sizeBytes": 18876416
+    },
+    {
+      "path": "MOD1/full/EC24101_M1_full_modules-1-2-combined-diodes-bjts.pdf",
+      "module": 1,
+      "modules": [
+        1,
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Modules 1 & 2 Combined — Diodes & BJTs",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 197,
+      "sizeBytes": 5967135
+    },
+    {
+      "path": "MOD1/full/EC24101_M1_full_modules-1-2-notes-pp-6-36.pdf",
+      "module": 1,
+      "modules": [
+        1,
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Modules 1 & 2 Notes (pp. 6–36)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 81,
+      "sizeBytes": 5412663
+    },
+    {
+      "path": "MOD1/EC24101 BE Module 1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 1 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 188,
+      "sizeBytes": 5882900
+    },
+    {
+      "path": "MOD1/slides/EC24101_M1_slides_diodes-applications-bit-mesra-slides.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Diodes & Applications — BIT Mesra Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 81,
+      "sizeBytes": 2406108
+    },
+    {
+      "path": "MOD1/slides/EC24101_M1_slides_module-1-slides-snehanshu-shekhar-mo24.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 1 Slides — Snehanshu Shekhar (MO24)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 150,
+      "sizeBytes": 13699584
+    },
+    {
+      "path": "MOD1/slides/EC24101_M1_slides_diode-resistance-temperature-capacitance.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Diode Resistance, Temperature & Capacitance",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 13,
+      "sizeBytes": 777936
+    },
+    {
+      "path": "MOD1/slides/EC24101_M1_slides_diodes-applications-quiz-1-slides.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Diodes & Applications — Quiz 1 Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 39,
+      "sizeBytes": 2890438
+    },
+    {
+      "path": "MOD1/slides/EC24101_M1_slides_diodes-lecture-slides-iit-kgp-reference.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Diodes Lecture Slides (IIT KGP Reference)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 41,
+      "sizeBytes": 1344273
+    },
+    {
+      "path": "MOD1/slides/EC24101_M1_slides_pn-junction-zener-diode-detailed-slides.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "PN Junction & Zener Diode — Detailed Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 124,
+      "sizeBytes": 7016115
+    },
+    {
+      "path": "MOD1/practice/EC24101_M1_practice_basic-electronics-numericals-sheet.pdf",
+      "module": 1,
+      "modules": [
+        1,
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Basic Electronics Numericals Sheet",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 26,
+      "sizeBytes": 1120486
+    },
+    {
+      "path": "MOD1/practice/EC24101_M1_practice_semiconductor-devices-solved-numericals.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Semiconductor Devices — Solved Numericals",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 23,
+      "sizeBytes": 215893
+    },
+    {
+      "path": "MOD1/practice/EC24101_M1_practice_tutorial-questions-modules-1-2-3.pdf",
+      "module": 1,
+      "modules": [
+        1,
+        2,
+        3
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Tutorial Questions (Modules 1, 2 & 3)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 11,
+      "sizeBytes": 634375
+    },
+    {
+      "path": "MOD2/handwritten/EC24101_M2_handwritten_module-2-handwritten-class-notes-bjt.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 2 Handwritten Class Notes (BJT)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 46,
+      "sizeBytes": 20122033
+    },
+    {
+      "path": "MOD2/full/EC24101_M2_full_bipolar-junction-transistor-unit-notes.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Bipolar Junction Transistor — Unit Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 39,
+      "sizeBytes": 1697622
+    },
+    {
+      "path": "MOD2/full/EC24101_M2_full_bjt-notes-document.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "BJT Notes (Document)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 56,
+      "sizeBytes": 1039711
+    },
+    {
+      "path": "MOD2/full/EC24101_M2_full_module-2-bjt-detailed-notes.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 2 BJT Detailed Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 71,
+      "sizeBytes": 2116850
+    },
+    {
+      "path": "MOD2/full/EC24101_M2_full_module-2-notes-snehanshu-shekhar.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 2 Notes — Snehanshu Shekhar",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 24,
+      "sizeBytes": 1164694
+    },
+    {
+      "path": "MOD2/EC24101 BE Module 2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 2 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 96,
+      "sizeBytes": 1794615
+    },
+    {
+      "path": "MOD2/quick/EC24101_M2_quick_summary-of-bjt-fet-transistors.pdf",
+      "module": 2,
+      "modules": [
+        2,
+        3
+      ],
+      "kind": "quick",
+      "scope": "combined",
+      "title": "Summary of BJT & FET Transistors",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 240556
+    },
+    {
+      "path": "MOD2/slides/EC24101_M2_slides_bjt-transistors-dr-dheeraj-lecture-slides.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "BJT Transistors — Dr. Dheeraj Lecture Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 199,
+      "sizeBytes": 16191366
+    },
+    {
+      "path": "MOD2/handwritten/EC24101_M2_handwritten_small-signal-analysis-of-bjt-amplifier.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "topicwise",
+      "title": "Small-Signal Analysis of BJT Amplifier",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 5118906
+    },
+    {
+      "path": "MOD2/slides/EC24101_M2_slides_bjt-configurations-characteristics-slides.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "BJT Configurations & Characteristics Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 43,
+      "sizeBytes": 1288024
+    },
+    {
+      "path": "MOD2/slides/EC24101_M2_slides_ce-amplifier-bjt-biasing-mo24.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "CE Amplifier & BJT Biasing — MO24",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 38,
+      "sizeBytes": 2310082
+    },
+    {
+      "path": "MOD2/slides/EC24101_M2_slides_transistor-basics-slides.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Transistor Basics Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 19,
+      "sizeBytes": 868856
+    },
+    {
+      "path": "MOD2/slides/EC24101_M2_slides_transistor-biasing-iit-madras-lecture-12.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Transistor Biasing (IIT Madras Lecture 12)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 25,
+      "sizeBytes": 758981
+    },
+    {
+      "path": "MOD2/practice/EC24101_M2_practice_dc-analysis-of-transistor-circuit-examples.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "DC Analysis of Transistor Circuit (Examples)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 3,
+      "sizeBytes": 132797
+    },
+    {
+      "path": "MOD3/full/EC24101_M3_full_field-effect-transistors-fet-notes.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Field Effect Transistors (FET) Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 28,
+      "sizeBytes": 573652
+    },
+    {
+      "path": "MOD3/EC24101 BE Module 3.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 3 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 35,
+      "sizeBytes": 681167
+    },
+    {
+      "path": "MOD3/slides/EC24101_M3_slides_jfet-principle-characteristics.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "JFET Principle & Characteristics",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 37,
+      "sizeBytes": 2268009
+    },
+    {
+      "path": "MOD3/slides/EC24101_M3_slides_mosfet-operation-characteristics.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "MOSFET Operation & Characteristics",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 31,
+      "sizeBytes": 1512924
+    },
+    {
+      "path": "MOD4/EC24101 BE Module 4.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 4 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 55,
+      "sizeBytes": 1117212
+    },
+    {
+      "path": "MOD5/handwritten/EC24101_M5_handwritten_module-5-handwritten-notes-set-2.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Handwritten Notes (Set 2)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 19,
+      "sizeBytes": 6049789
+    },
+    {
+      "path": "MOD5/handwritten/EC24101_M5_handwritten_module-5-handwritten-notes-short.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Handwritten Notes (Short)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 11,
+      "sizeBytes": 2342218
+    },
+    {
+      "path": "MOD5/full/EC24101_M5_full_boolean-algebra-logic-gates-complete-notes.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Boolean Algebra & Logic Gates — Complete Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 107,
+      "sizeBytes": 5747396
+    },
+    {
+      "path": "MOD5/EC24101 BE Module 5.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 5 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 63,
+      "sizeBytes": 2195897
+    }
+  ],
+  "books": [],
+  "pyqs": [
+    {
+      "path": "QPA/SP-25_END.pdf",
+      "label": "End-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "End Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 474384
+    },
+    {
+      "path": "QPA/SP-25_MID.pdf",
+      "label": "Mid-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "Mid Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 210412
+    },
+    {
+      "path": "QPA/SP-24_END.pdf",
+      "label": "End-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 294448
+    },
+    {
+      "path": "QPA/SP-24_MID.pdf",
+      "label": "Mid-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 624027
+    },
+    {
+      "path": "QPA/MO-23_END.pdf",
+      "label": "End-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 525060
+    },
+    {
+      "path": "QPA/MO-23_MID.pdf",
+      "label": "Mid-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 344849
+    },
+    {
+      "path": "QPA/MO-22_END.pdf",
+      "label": "End-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 317167
+    },
+    {
+      "path": "QPA/MO-22_MID.pdf",
+      "label": "Mid-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "Mid Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 417917
+    },
+    {
+      "path": "QPA/MO-20_MID.pdf",
+      "label": "Mid-Sem 2020 (MO20)",
+      "year": "2020",
+      "term": "Mid Term",
+      "session": "MO20",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 426378
+    },
+    {
+      "path": "QPA/MO-19_END.pdf",
+      "label": "End-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "End Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 280924
+    },
+    {
+      "path": "QPA/MO-19_MID.pdf",
+      "label": "Mid-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "Mid Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 312323
+    }
+  ]
+}

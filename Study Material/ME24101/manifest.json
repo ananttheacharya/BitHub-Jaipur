@@ -1,0 +1,697 @@
+{
+  "code": "ME24101",
+  "name": "Basics of Mechanical Engineering",
+  "shortName": "Mechanical Engineering",
+  "semester": 1,
+  "semesterLabel": "1st Semester",
+  "credits": 3,
+  "branch": "All B.Tech",
+  "syllabusSource": "Study Material/ME24101/ME24101 Syllabus.pdf",
+  "lab": null,
+  "modules": [
+    {
+      "n": 1,
+      "title": "System of Forces & Structure Mechanics",
+      "hours": 8,
+      "summary": "Forces, moments, Varignon's theorem, 2D/3D equilibrium, plane trusses (joints & sections), Hooke's law, and stress–strain.",
+      "topics": [
+        "Forces, Moments & Couples",
+        "Varignon's Theorem & FBD",
+        "2D & 3D Equilibrium",
+        "Plane Trusses (Joints & Sections)",
+        "Hooke's Law, Stress & Strain"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Kinematics & Kinetics of Rigid Bodies",
+      "hours": 8,
+      "summary": "Translation, fixed-axis rotation, plane motion, relative velocity, instantaneous center of rotation, and D'Alembert's principle.",
+      "topics": [
+        "Translation & Fixed-Axis Rotation",
+        "General Plane Motion",
+        "Relative Velocity",
+        "Instantaneous Center of Rotation",
+        "D'Alembert's Principle"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Friction",
+      "hours": 8,
+      "summary": "Laws of dry friction, static/kinetic/rolling friction, inclined planes, wedges, screw jacks, and belt drives.",
+      "topics": [
+        "Laws of Dry Friction",
+        "Static, Kinetic & Rolling Friction",
+        "Inclined Planes & Wedges",
+        "Screw Jacks",
+        "Belt Drives"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Boilers & Internal Combustion Engines",
+      "hours": 6,
+      "summary": "Fire-tube and water-tube boilers, mountings, accessories, efficiency, and 2-stroke/4-stroke petrol and diesel IC engines.",
+      "topics": [
+        "Boiler Classification",
+        "Mountings, Accessories & Efficiency",
+        "IC Engine Terminology",
+        "4-Stroke & 2-Stroke Petrol/Diesel"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Non-Conventional Energy Sources",
+      "hours": 5,
+      "summary": "Renewable vs non-renewable resources and conversion principles for solar, wind, and hydro energy.",
+      "topics": [
+        "Renewable vs Non-Renewable",
+        "Solar Energy",
+        "Wind Energy",
+        "Hydro Energy"
+      ]
+    }
+  ],
+  "syllabus": "ME24101 Syllabus.pdf",
+  "coursePacks": [
+    {
+      "path": "course/ME24101_slides_bme-theory-slides-modules-1-to-5-mo24.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "BME Theory Slides — Modules 1 to 5 (MO24)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 224,
+      "sizeBytes": 23623839
+    },
+    {
+      "path": "ME24101 Complete Course Material.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "ME24101 Complete Course Material",
+      "credit": "Department of Mechanical Engineering",
+      "source": "legacy",
+      "pages": 271,
+      "sizeBytes": 5367224
+    }
+  ],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/ME24101_M1_handwritten_module-1-handwritten-notes-statics-trusses.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Handwritten Notes (Statics & Trusses)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 134,
+      "sizeBytes": 24410354
+    },
+    {
+      "path": "MOD1/full/ME24101_M1_full_analysis-of-trusses-unit-3.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Analysis of Trusses (Unit 3)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 21,
+      "sizeBytes": 2147158
+    },
+    {
+      "path": "MOD1/full/ME24101_M1_full_equilibrium-of-forces-unit-2.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Equilibrium of Forces (Unit 2)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 38,
+      "sizeBytes": 1366786
+    },
+    {
+      "path": "MOD1/full/ME24101_M1_full_force-systems-resultant-moments-unit-1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Force Systems, Resultant & Moments (Unit 1)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 76,
+      "sizeBytes": 1839167
+    },
+    {
+      "path": "MOD1/full/ME24101_M1_full_stress-strain-module-1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Stress & Strain (Module 1)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 20,
+      "sizeBytes": 2145925
+    },
+    {
+      "path": "MOD1/full/ME24101_M1_full_trusses-frames-analysis-of-structures.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Trusses & Frames — Analysis of Structures",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 16,
+      "sizeBytes": 3785931
+    },
+    {
+      "path": "MOD1/Engineering_Mechanics__----_(Unit_01).pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Engineering Mechanics ---- (Unit 01)",
+      "credit": null,
+      "source": "legacy",
+      "pages": 76,
+      "sizeBytes": 1415645
+    },
+    {
+      "path": "MOD1/slides/ME24101_M1_slides_plane-trusses-slides.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Plane Trusses Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 16,
+      "sizeBytes": 2084910
+    },
+    {
+      "path": "MOD1/practice/ME24101_M1_practice_stress-strain-practice-problems.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Stress & Strain — Practice Problems",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 7,
+      "sizeBytes": 1303298
+    },
+    {
+      "path": "MOD1/ME101 BME Tutorial MO24.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "ME101 BME Tutorial MO24",
+      "credit": null,
+      "source": "legacy",
+      "pages": 28,
+      "sizeBytes": 1442742
+    },
+    {
+      "path": "MOD1/Model Questions for practice.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Model Questions for practice",
+      "credit": null,
+      "source": "legacy",
+      "pages": 4,
+      "sizeBytes": 378363
+    },
+    {
+      "path": "MOD1/other/ME24101_M1_other_centroid-moment-of-inertia-reference.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "other",
+      "scope": "topicwise",
+      "title": "Centroid & Moment of Inertia (Reference)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 33,
+      "sizeBytes": 1943640
+    },
+    {
+      "path": "MOD2/handwritten/ME24101_M2_handwritten_module-2-handwritten-notes-kinematics-kineti.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 2 Handwritten Notes (Kinematics & Kinetics)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 47,
+      "sizeBytes": 7036605
+    },
+    {
+      "path": "MOD2/slides/ME24101_M2_slides_kinematics-kinetics-of-rigid-bodies-slides.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Kinematics & Kinetics of Rigid Bodies Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 17,
+      "sizeBytes": 1001905
+    },
+    {
+      "path": "MOD2/MOD-2 Kinamarics of Rigid Bodies.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "MOD-2 Kinamarics of Rigid Bodies",
+      "credit": null,
+      "source": "legacy",
+      "pages": 23,
+      "sizeBytes": 11558640
+    },
+    {
+      "path": "MOD2/practice/ME24101_M2_practice_instantaneous-center-of-zero-velocity-proble.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Instantaneous Center of Zero Velocity — Problems",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 13,
+      "sizeBytes": 863016
+    },
+    {
+      "path": "MOD2/practice/ME24101_M2_practice_module-2-important-questions.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 2 Important Questions",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 13,
+      "sizeBytes": 1287302
+    },
+    {
+      "path": "MOD2/MOD-2  MODEL QUESTIONS for practice .pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "MOD-2 MODEL QUESTIONS for practice",
+      "credit": null,
+      "source": "legacy",
+      "pages": 4,
+      "sizeBytes": 857029
+    },
+    {
+      "path": "MOD2/MOD-2 BOOK by  B Bhattacharya.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "other",
+      "scope": "topicwise",
+      "title": "MOD-2 BOOK by B Bhattacharya",
+      "credit": null,
+      "source": "legacy",
+      "pages": 21,
+      "sizeBytes": 15492972
+    },
+    {
+      "path": "MOD3/handwritten/ME24101_M3_handwritten_module-3-handwritten-notes-friction.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Handwritten Notes (Friction)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 70,
+      "sizeBytes": 10854342
+    },
+    {
+      "path": "MOD3/full/ME24101_M3_full_friction-engineering-mechanics-chapter.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Friction — Engineering Mechanics Chapter",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 40,
+      "sizeBytes": 917231
+    },
+    {
+      "path": "MOD3/MOD-3 Friction.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "MOD-3 Friction",
+      "credit": null,
+      "source": "legacy",
+      "pages": 22,
+      "sizeBytes": 16909209
+    },
+    {
+      "path": "MOD3/MOD-3  VIBRATION  .pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "MOD-3 VIBRATION",
+      "credit": null,
+      "source": "legacy",
+      "pages": 16,
+      "sizeBytes": 5702469
+    },
+    {
+      "path": "MOD3/screw-jack Theory.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "screw-jack Theory",
+      "credit": null,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 726026
+    },
+    {
+      "path": "MOD3/MOD-3-Model questions  for practice.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "MOD-3-Model questions for practice",
+      "credit": null,
+      "source": "legacy",
+      "pages": 5,
+      "sizeBytes": 1984846
+    },
+    {
+      "path": "MOD4/MOD-4 BOILER.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "MOD-4 BOILER",
+      "credit": null,
+      "source": "legacy",
+      "pages": 65,
+      "sizeBytes": 7776612
+    },
+    {
+      "path": "MOD4/MOD-4 HEAT TRANSFER .pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "MOD-4 HEAT TRANSFER",
+      "credit": null,
+      "source": "legacy",
+      "pages": 27,
+      "sizeBytes": 7996969
+    },
+    {
+      "path": "MOD4/slides/ME24101_M4_slides_boilers-lecture-slides.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Boilers — Lecture Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 45,
+      "sizeBytes": 3027446
+    },
+    {
+      "path": "MOD4/slides/ME24101_M4_slides_internal-combustion-ic-engines-slides.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Internal Combustion (IC) Engines Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 42,
+      "sizeBytes": 1300734
+    },
+    {
+      "path": "MOD4/MOD-4 Model questions fro practice .pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "MOD-4 Model questions fro practice",
+      "credit": null,
+      "source": "legacy",
+      "pages": 3,
+      "sizeBytes": 948198
+    },
+    {
+      "path": "MOD5/ME 101-MODULE- 5 Notes .pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 5 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 169,
+      "sizeBytes": 18490727
+    },
+    {
+      "path": "MOD5/ME101-MOD-5 - NOTES.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 5 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 21,
+      "sizeBytes": 6117217
+    },
+    {
+      "path": "MOD5/ME24101 BME Module 5.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 5 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 13,
+      "sizeBytes": 594939
+    },
+    {
+      "path": "MOD5/MOD-5 Model questions for practice.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "MOD-5 Model questions for practice",
+      "credit": null,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 34654
+    }
+  ],
+  "books": [
+    {
+      "path": "A Textbook of Engineering Mechanics By R. S. Khurmi.pdf",
+      "title": "A Textbook of Engineering Mechanics",
+      "author": "R.S. Khurmi",
+      "tags": [
+        "Mechanical Engineering",
+        "Statics",
+        "Dynamics",
+        "Trusses"
+      ],
+      "source": "legacy",
+      "pages": 775,
+      "sizeBytes": 20969509
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/me101-basics-of-mechanical-engineering.pdf",
+      "label": "End-Sem Exam (SP/2024)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 366598
+    },
+    {
+      "path": "QPA/MO-24_END.pdf",
+      "label": "End-Sem 2024 (MO24)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 361770
+    },
+    {
+      "path": "QPA/MO-24_MID.pdf",
+      "label": "Mid-Sem 2024 (MO24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 274191
+    },
+    {
+      "path": "QPA/MO-23_END.pdf",
+      "label": "End-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 581846
+    },
+    {
+      "path": "QPA/MO-23_MID.pdf",
+      "label": "Mid-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 288455
+    },
+    {
+      "path": "QPA/MO-22_END.pdf",
+      "label": "End-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 655725
+    },
+    {
+      "path": "QPA/MO-22_MID.pdf",
+      "label": "Mid-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "Mid Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 410124
+    },
+    {
+      "path": "QPA/SP-20_MID.pdf",
+      "label": "Mid-Sem 2020 (SP20)",
+      "year": "2020",
+      "term": "Mid Term",
+      "session": "SP20",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 416614
+    }
+  ]
+}

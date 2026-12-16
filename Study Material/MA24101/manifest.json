@@ -1,0 +1,435 @@
+{
+  "code": "MA24101",
+  "name": "Mathematics 1",
+  "shortName": "Mathematics I",
+  "semester": 1,
+  "semesterLabel": "1st Semester",
+  "credits": 4,
+  "branch": "All B.Tech",
+  "syllabusSource": "Study Material/MA24101/MA24101 Syllabus.pdf",
+  "lab": null,
+  "modules": [
+    {
+      "n": 1,
+      "title": "Sequences and Series",
+      "hours": 9,
+      "summary": "Convergence of sequences and infinite series, standard convergence tests, alternating series, and absolute convergence.",
+      "topics": [
+        "Sequences & Convergence",
+        "Infinite Series",
+        "Comparison & Integral Tests",
+        "Ratio, Root, Raabe's & Gauss Tests",
+        "Alternating Series & Leibnitz Test",
+        "Absolute & Conditional Convergence"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Matrices",
+      "hours": 9,
+      "summary": "Rank and elementary transformations, linear independence of vectors, linear systems, eigenvalues, and Cayley–Hamilton theorem.",
+      "topics": [
+        "Rank & Elementary Transformations",
+        "Linear Independence of Vectors",
+        "Consistency of Linear Systems",
+        "Eigenvalues & Eigenvectors",
+        "Cayley–Hamilton Theorem"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Advance Differential Calculus",
+      "hours": 9,
+      "summary": "Multivariable partial derivatives, Euler's theorem, chain rule, Jacobians, two-variable Taylor series, and maxima–minima.",
+      "topics": [
+        "Functions of Several Variables",
+        "Partial Derivatives & Euler's Theorem",
+        "Total Derivatives & Chain Rule",
+        "Jacobians & Properties",
+        "Taylor Series (Two Variables)",
+        "Maxima & Minima"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Advance Integral Calculus",
+      "hours": 9,
+      "summary": "Double and triple integrals, polar/cylindrical/spherical coordinates, change of order, and area/volume applications.",
+      "topics": [
+        "Double Integrals",
+        "Polar Coordinates",
+        "Change of Order of Integration",
+        "Triple Integrals",
+        "Cylindrical & Spherical Coordinates",
+        "Areas & Volumes"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Vector Calculus",
+      "hours": 9,
+      "summary": "Gradient, divergence, curl, line/surface/volume integrals, Green's theorem, Gauss divergence theorem, and Stokes' theorem.",
+      "topics": [
+        "Gradient & Directional Derivative",
+        "Divergence & Curl",
+        "Line Integrals & Conservative Fields",
+        "Green's Theorem in a Plane",
+        "Surface & Volume Integrals",
+        "Gauss Divergence & Stokes' Theorems"
+      ]
+    }
+  ],
+  "syllabus": "MA24101 Syllabus.pdf",
+  "coursePacks": [],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/MA24101_M1_handwritten_sequences-series-dr-gsm-notes.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Sequences & Series — Dr. GSM Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 26,
+      "sizeBytes": 14382885
+    },
+    {
+      "path": "MOD1/handwritten/MA24101_M1_handwritten_sequences-series-lecture-notes.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Sequences & Series — Lecture Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 17,
+      "sizeBytes": 4461511
+    },
+    {
+      "path": "MOD1/full/MA24101_M1_full_sequences-infinite-series-reference-notes.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Sequences & Infinite Series — Reference Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 39,
+      "sizeBytes": 422316
+    },
+    {
+      "path": "MOD1/MA24101 MA Module 1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 1 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 57,
+      "sizeBytes": 22289931
+    },
+    {
+      "path": "MOD1/practice/MA24101_M1_practice_tutorial-sheet-1-sequences-series.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Tutorial Sheet 1 (Sequences & Series)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 4,
+      "sizeBytes": 188646
+    },
+    {
+      "path": "MOD2/handwritten/MA24101_M2_handwritten_matrices-handwritten-class-notes.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Matrices — Handwritten Class Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 38,
+      "sizeBytes": 3200188
+    },
+    {
+      "path": "MOD2/MA24101 MA Module 2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 2 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 48,
+      "sizeBytes": 18314858
+    },
+    {
+      "path": "MOD2/practice/MA24101_M2_practice_matrices-practice-questions.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Matrices — Practice Questions",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 4,
+      "sizeBytes": 351608
+    },
+    {
+      "path": "MOD2/practice/MA24101_M2_practice_tutorial-sheet-2-matrices.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Tutorial Sheet 2 (Matrices)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 3,
+      "sizeBytes": 315271
+    },
+    {
+      "path": "MOD3/MA24101 MA Module 3.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 3 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 75,
+      "sizeBytes": 29137031
+    },
+    {
+      "path": "MOD4/MA24101 MA Module 4.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 4 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 80,
+      "sizeBytes": 38086574
+    },
+    {
+      "path": "TUTORTIAL SHEETS/Module-IV (Tutorial).pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 4 Tutorial Sheet",
+      "credit": null,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 743879
+    },
+    {
+      "path": "MOD5/MA24101 MA Module 5.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 5 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 72,
+      "sizeBytes": 23501467
+    },
+    {
+      "path": "TUTORTIAL SHEETS/Tutorial-5.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 5 Tutorial Sheet",
+      "credit": null,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 106425
+    }
+  ],
+  "books": [
+    {
+      "path": "BTECH 2025 Booklet.pdf",
+      "title": "BTECH 2025 Booklet",
+      "author": "Department",
+      "tags": [
+        "Reference Book"
+      ],
+      "source": "legacy",
+      "pages": 28,
+      "sizeBytes": 6782961
+    },
+    {
+      "path": "Linear_Algebra_and_its_application.pdf",
+      "title": "Linear Algebra and Its Applications",
+      "author": "David C. Lay, Steven R. Lay & Judi J. McDonald",
+      "tags": [
+        "Mathematics",
+        "Linear Algebra",
+        "Matrices",
+        "Eigenvalues"
+      ],
+      "source": "legacy",
+      "pages": 579,
+      "sizeBytes": 30786485
+    },
+    {
+      "path": "Thomas_Calculus.pdf",
+      "title": "Thomas' Calculus",
+      "author": "George B. Thomas Jr., Joel R. Hass & Christopher Heil",
+      "tags": [
+        "Mathematics",
+        "Calculus",
+        "Integration",
+        "Multivariable"
+      ],
+      "source": "legacy",
+      "pages": 1205,
+      "sizeBytes": 23127181
+    },
+    {
+      "path": "toaz.info-calculus-strausspdf-pr_735d368d1a091407024ef56b0cb94541.pdf",
+      "title": "toaz.info-calculus-strausspdf-pr 735d368d1a091407024ef56b0cb94541",
+      "author": "Department",
+      "tags": [
+        "Reference Book"
+      ],
+      "source": "legacy",
+      "pages": null,
+      "sizeBytes": 4173
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/MO-25_END.pdf",
+      "label": "End-Sem 2025 (MO25)",
+      "year": "2025",
+      "term": "End Term",
+      "session": "MO25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 495064
+    },
+    {
+      "path": "QPA/MO-25_MID.pdf",
+      "label": "Mid-Sem 2025 (MO25)",
+      "year": "2025",
+      "term": "Mid Term",
+      "session": "MO25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 500006
+    },
+    {
+      "path": "QPA/MO-24_END.pdf",
+      "label": "End-Sem 2024 (MO24)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 411934
+    },
+    {
+      "path": "QPA/MO-24_MID.pdf",
+      "label": "Mid-Sem 2024 (MO24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 423326
+    },
+    {
+      "path": "QPA/MO-23_END.pdf",
+      "label": "End-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 343452
+    },
+    {
+      "path": "QPA/ma103-mathematics-i-end-mo23.pdf",
+      "label": "End-Sem 2023 (MO/2023)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 463077
+    },
+    {
+      "path": "QPA/MO-23_MID.pdf",
+      "label": "Mid-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 358794
+    },
+    {
+      "path": "QPA/MO-22_END.pdf",
+      "label": "End-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 536532
+    },
+    {
+      "path": "QPA/MO-22_MID.pdf",
+      "label": "Mid-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "Mid Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 351289
+    }
+  ]
+}

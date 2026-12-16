@@ -1,0 +1,474 @@
+{
+  "code": "CS24205",
+  "name": "Computer Organization and Architecture",
+  "shortName": "COA",
+  "semester": 3,
+  "semesterLabel": "3rd Semester",
+  "credits": 3,
+  "branch": "CSE / AI & ML",
+  "syllabusSource": "BTech_CSE_NEP_CourseStructure_Syllabus_wef_MO2026.pdf (pp. 50–52)",
+  "lab": null,
+  "modules": [
+    {
+      "n": 1,
+      "title": "Basic Structures of Computers",
+      "hours": 8,
+      "summary": "Digital logic revisit, fixed/floating-point representation & arithmetic, functional units, performance, and evolution.",
+      "topics": [
+        "Digital Logic Revisit",
+        "Fixed & Floating-Point Representation",
+        "Functional Units of a Computer",
+        "Computer Performance",
+        "Evolution of Architecture"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Instruction Set Architecture & Datapath",
+      "hours": 8,
+      "summary": "Memory addressing, endianness, addressing modes, assembly & subroutines, instruction sequencing, and bus concepts.",
+      "topics": [
+        "Memory Locations & Endianness",
+        "Addressing Modes",
+        "Assembly Language & Subroutines",
+        "Instruction Sequencing & Datapath",
+        "Address, Data & Control Buses"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Basic Processing Unit & Pipelining",
+      "hours": 8,
+      "summary": "ALU design, instruction fetch/execute, hardwired vs microprogrammed control, pipelining, hazards, and performance.",
+      "topics": [
+        "ALU & Instruction Execution",
+        "Hardwired & Microprogrammed Control",
+        "Pipelining Concepts & Organization",
+        "Data, Memory & Branch Hazards",
+        "Pipeline Performance"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Memory Organization",
+      "hours": 8,
+      "summary": "Memory hierarchy, RAM & ROM, cache memory and performance, virtual memory, hard disks, and RAID.",
+      "topics": [
+        "Memory Hierarchy",
+        "RAM & ROM",
+        "Cache Memory & Performance",
+        "Virtual Memory",
+        "Hard Disks & RAID"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Input/Output & Parallel Processing",
+      "hours": 8,
+      "summary": "I/O access, interrupts, DMA, bus arbitration, multithreading, SIMD, multiprocessors, and cache coherence.",
+      "topics": [
+        "Interrupts & I/O Devices",
+        "DMA & Bus Arbitration",
+        "Hardware Multithreading & SIMD",
+        "Shared-Memory Multiprocessors",
+        "Cache Coherence & Modeling"
+      ]
+    }
+  ],
+  "syllabus": "CS24205 Syllabus.pdf",
+  "coursePacks": [
+    {
+      "path": "course/CS24205_practice_end-sem-model-question-paper-set-a.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "End-Sem Model Question Paper — Set A",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 59716
+    },
+    {
+      "path": "course/CS24205_practice_end-sem-model-solutions-set-a.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "End-Sem Model Solutions — Set A",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 8,
+      "sizeBytes": 298415
+    },
+    {
+      "path": "course/CS24205_practice_end-sem-model-question-paper-set-b.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "End-Sem Model Question Paper — Set B",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 64768
+    },
+    {
+      "path": "course/CS24205_practice_end-sem-model-solutions-set-b.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "End-Sem Model Solutions — Set B",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 7,
+      "sizeBytes": 219205
+    }
+  ],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/CS24205_M1_handwritten_module-1-annotated-notes-basic-structures.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Annotated Notes — Basic Structures",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 98,
+      "sizeBytes": 9140113
+    },
+    {
+      "path": "MOD1/full/CS24205_M1_full_computer-performance-cpu-time.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Computer Performance & CPU Time",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 9,
+      "sizeBytes": 817576
+    },
+    {
+      "path": "MOD1/quick/CS24205_M1_quick_module-1-1-summary-notes.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "quick",
+      "scope": "topicwise",
+      "title": "Module 1.1 Summary Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 9,
+      "sizeBytes": 587309
+    },
+    {
+      "path": "MOD1/slides/CS24205_M1_slides_coa-module-1-1-dr-dheeraj-bhardwaj.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "COA Module 1.1 — Dr. Dheeraj Bhardwaj",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 62,
+      "sizeBytes": 2601728
+    },
+    {
+      "path": "MOD1/slides/CS24205_M1_slides_fixed-floating-point-representation.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Fixed & Floating-Point Representation",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 64,
+      "sizeBytes": 2435998
+    },
+    {
+      "path": "MOD2/handwritten/CS24205_M2_handwritten_module-2-annotated-notes-isa-datapath.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 2 Annotated Notes — ISA & Datapath",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 147,
+      "sizeBytes": 14047045
+    },
+    {
+      "path": "MOD2/slides/CS24205_M2_slides_module-2-slides-dr-dheeraj-bhardwaj.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 2 Slides — Dr. Dheeraj Bhardwaj",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 69,
+      "sizeBytes": 3294915
+    },
+    {
+      "path": "MOD2/slides/CS24205_M2_slides_instruction-set-architecture-isa.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Instruction Set Architecture (ISA)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 50,
+      "sizeBytes": 5145731
+    },
+    {
+      "path": "MOD2/slides/CS24205_M2_slides_module-2-2-addressing-datapath.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Module 2.2 — Addressing & Datapath",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 27,
+      "sizeBytes": 1808028
+    },
+    {
+      "path": "MOD3/handwritten/CS24205_M3_handwritten_module-3-annotated-notes-cpu-pipelining.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Annotated Notes — CPU & Pipelining",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 44,
+      "sizeBytes": 3934157
+    },
+    {
+      "path": "MOD3/full/CS24205_M3_full_module-3-complete-notes-cpu-pipelining.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 3 Complete Notes — CPU & Pipelining",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 46,
+      "sizeBytes": 1675880
+    },
+    {
+      "path": "MOD3/practice/CS24205_M3_practice_module-3-pyqs-cpu-pipelining.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 3 PYQs (CPU & Pipelining)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 28,
+      "sizeBytes": 1119222
+    },
+    {
+      "path": "MOD4/handwritten/CS24205_M4_handwritten_module-4-annotated-notes-memory-organization.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Annotated Notes — Memory Organization",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 61,
+      "sizeBytes": 2928099
+    },
+    {
+      "path": "MOD4/full/CS24205_M4_full_module-4-complete-notes-memory-organization.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 4 Complete Notes — Memory Organization",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 59,
+      "sizeBytes": 2301768
+    },
+    {
+      "path": "MOD4/practice/CS24205_M4_practice_module-4-pyqs-set-1-memory.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 4 PYQs — Set 1 (Memory)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 20,
+      "sizeBytes": 910182
+    },
+    {
+      "path": "MOD4/practice/CS24205_M4_practice_module-4-pyqs-set-2-memory.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 4 PYQs — Set 2 (Memory)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 22,
+      "sizeBytes": 803613
+    },
+    {
+      "path": "MOD5/handwritten/CS24205_M5_handwritten_module-5-annotated-notes-i-o-parallelism.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Annotated Notes — I/O & Parallelism",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 43,
+      "sizeBytes": 1918182
+    },
+    {
+      "path": "MOD5/full/CS24205_M5_full_module-5-complete-notes-i-o-parallelism.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 5 Complete Notes — I/O & Parallelism",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 41,
+      "sizeBytes": 1245301
+    },
+    {
+      "path": "MOD5/practice/CS24205_M5_practice_module-5-pyqs-i-o-parallelism.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 5 PYQs (I/O & Parallelism)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 1060168
+    },
+    {
+      "path": "MOD5/practice/CS24205_M5_practice_module-5-solved-numericals.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 5 Solved Numericals",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 27,
+      "sizeBytes": 3411053
+    }
+  ],
+  "books": [
+    {
+      "path": "books/CS24205_book_computer-organization-and-design-5th-ed.pdf",
+      "title": "Computer Organization and Design (5th Ed.)",
+      "author": "David A. Patterson & John L. Hennessy",
+      "tags": [
+        "COA",
+        "Architecture",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 1024,
+      "sizeBytes": 12668701
+    },
+    {
+      "path": "books/CS24205_book_computer-system-architecture-3rd-ed.pdf",
+      "title": "Computer System Architecture (3rd Ed.)",
+      "author": "M. Morris Mano",
+      "tags": [
+        "COA",
+        "Architecture",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 524,
+      "sizeBytes": 11874570
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/combined-coa.pdf",
+      "label": "Combined COA Papers (12p)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "MIX",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 12,
+      "sizeBytes": 3460270
+    }
+  ]
+}

@@ -1,0 +1,885 @@
+{
+  "code": "PH24101",
+  "name": "Physics",
+  "shortName": "Physics",
+  "semester": 2,
+  "semesterLabel": "2nd Semester",
+  "credits": 4,
+  "branch": "All B.Tech",
+  "syllabusSource": "Study Material/PH24101/PH24101 SYLLABUS.pdf",
+  "lab": {
+    "code": "PH24102",
+    "title": "Physics Lab",
+    "action": "LAB-SEM2"
+  },
+  "modules": [
+    {
+      "n": 1,
+      "title": "Physical Optics & Fiber Optics",
+      "hours": 8,
+      "summary": "Polarization (Malus & Brewster), thin-film interference, Newton's rings, Fraunhofer diffraction, and optical fibers.",
+      "topics": [
+        "Polarization, Malus & Brewster's Law",
+        "Double Refraction",
+        "Thin-Film & Wedge Interference",
+        "Newton's Rings",
+        "Fraunhofer Diffraction",
+        "Optical Fibers"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Electromagnetic Theory",
+      "hours": 8,
+      "summary": "Vector calculus, Gauss's law, electric potential, dielectrics, Ampere's law, boundary conditions, and Maxwell's equations.",
+      "topics": [
+        "Gauss's Law & Electric Potential",
+        "Dielectrics & Polarization",
+        "Boundary Conditions (E, D, B, H)",
+        "Ampere's Law & Displacement Current",
+        "Maxwell's Equations"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Special Theory of Relativity",
+      "hours": 6,
+      "summary": "Galilean & Lorentz transformations, length contraction, time dilation, velocity addition, and mass–energy equivalence.",
+      "topics": [
+        "Inertial Frames & Galilean Transform",
+        "Lorentz Transformations",
+        "Length Contraction & Time Dilation",
+        "Relativistic Velocity Addition",
+        "Mass–Energy Equivalence (E=mc²)"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Quantum Mechanics",
+      "hours": 9,
+      "summary": "Planck's radiation, Compton effect, de Broglie waves, uncertainty principle, wave functions, and 1D Schrödinger equation.",
+      "topics": [
+        "Black-Body Radiation & Compton Effect",
+        "de Broglie Waves & Davisson–Germer",
+        "Heisenberg Uncertainty Principle",
+        "Wave Packet & Wave Function",
+        "1D Schrödinger Equation & Infinite Well"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Modern Physics: Lasers, Nuclear & Plasma",
+      "hours": 9,
+      "summary": "Einstein coefficients, population inversion, Ruby & He-Ne lasers, binding energy, nuclear models, and plasma physics.",
+      "topics": [
+        "Einstein A & B Coefficients",
+        "Population Inversion & Laser Action",
+        "Ruby & He-Ne Lasers",
+        "Binding Energy & Nuclear Models",
+        "Plasma Physics"
+      ]
+    }
+  ],
+  "syllabus": "PH24101 SYLLABUS.pdf",
+  "coursePacks": [],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/PH24101_M1_handwritten_module-1-handwritten-notes-compact-18p.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Handwritten Notes — Compact (18p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 18,
+      "sizeBytes": 18434432
+    },
+    {
+      "path": "MOD1/handwritten/PH24101_M1_handwritten_module-1-handwritten-notes-full-34p.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Handwritten Notes — Full (34p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 34,
+      "sizeBytes": 17565805
+    },
+    {
+      "path": "MOD1/handwritten/PH24101_M1_handwritten_module-1-handwritten-notes-set-2-25p.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Handwritten Notes — Set 2 (25p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 25,
+      "sizeBytes": 18860416
+    },
+    {
+      "path": "MOD1/phy.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 37,
+      "sizeBytes": 49213154
+    },
+    {
+      "path": "MOD1/Diffraction due to double slit.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Diffraction due to double slit",
+      "credit": null,
+      "source": "legacy",
+      "pages": 5,
+      "sizeBytes": 369731
+    },
+    {
+      "path": "MOD1/Diffraction of Light.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Diffraction of Light",
+      "credit": null,
+      "source": "legacy",
+      "pages": 54,
+      "sizeBytes": 2407027
+    },
+    {
+      "path": "MOD1/INTERFERENCE IN THIN FILMS.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "INTERFERENCE IN THIN FILMS",
+      "credit": null,
+      "source": "legacy",
+      "pages": 10,
+      "sizeBytes": 490188
+    },
+    {
+      "path": "MOD1/Introduction and Thin Film Interference.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Introduction and Thin Film Interference",
+      "credit": null,
+      "source": "legacy",
+      "pages": 54,
+      "sizeBytes": 1951108
+    },
+    {
+      "path": "MOD1/Newton_s ring.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Newton s ring",
+      "credit": null,
+      "source": "legacy",
+      "pages": 46,
+      "sizeBytes": 1383134
+    },
+    {
+      "path": "MOD1/OPTICAL  FIBER (1).pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "OPTICAL FIBER (1)",
+      "credit": null,
+      "source": "legacy",
+      "pages": 13,
+      "sizeBytes": 1008277
+    },
+    {
+      "path": "MOD1/Optics-2 Diffraction1_230430_120609.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Optics-2 Diffraction1 230430 120609",
+      "credit": null,
+      "source": "legacy",
+      "pages": 18,
+      "sizeBytes": 5100630
+    },
+    {
+      "path": "MOD1/Optics-3 Polarization.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Optics-3 Polarization",
+      "credit": null,
+      "source": "legacy",
+      "pages": 12,
+      "sizeBytes": 1946267
+    },
+    {
+      "path": "MOD1/optics1-interference.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "optics1-interference",
+      "credit": null,
+      "source": "legacy",
+      "pages": 30,
+      "sizeBytes": 6570613
+    },
+    {
+      "path": "MOD1/Polarisation.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Polarisation",
+      "credit": null,
+      "source": "legacy",
+      "pages": 64,
+      "sizeBytes": 3112100
+    },
+    {
+      "path": "MOD1/practice/PH24101_M1_practice_module-1-tutorial-sp-2026.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 1 Tutorial (SP-2026)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 7,
+      "sizeBytes": 180547
+    },
+    {
+      "path": "MOD1/PH113_SP2024_TutorialQuestions_Module1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "PH113 SP2024 TutorialQuestions Module1",
+      "credit": null,
+      "source": "legacy",
+      "pages": 16,
+      "sizeBytes": 423325
+    },
+    {
+      "path": "MOD2/2.Concept of electric potential, Relationship between E and V--M-2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "2.Concept of electric potential, Relationship between E and V--M-2",
+      "credit": null,
+      "source": "legacy",
+      "pages": 7,
+      "sizeBytes": 3794779
+    },
+    {
+      "path": "MOD2/3.Polarization of dielectrics, dielectric constant-M-2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "3.Polarization of dielectrics, dielectric constant-M-2",
+      "credit": null,
+      "source": "legacy",
+      "pages": 4,
+      "sizeBytes": 3820113
+    },
+    {
+      "path": "MOD2/Electromagnetic Theory Module-2-1.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Electromagnetic Theory Module-2-1",
+      "credit": null,
+      "source": "legacy",
+      "pages": 82,
+      "sizeBytes": 2848913
+    },
+    {
+      "path": "MOD2/Online class ppt 17-2-24.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Online class ppt 17-2-24",
+      "credit": null,
+      "source": "legacy",
+      "pages": 13,
+      "sizeBytes": 1357176
+    },
+    {
+      "path": "MOD2/Revised Lecture ppt-Electromagnetism New- M-2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Revised Lecture ppt-Electromagnetism New- M-2",
+      "credit": null,
+      "source": "legacy",
+      "pages": 129,
+      "sizeBytes": 4738468
+    },
+    {
+      "path": "MOD2/practice/PH24101_M2_practice_module-2-tutorial-sp-2026.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 2 Tutorial (SP-2026)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 315956
+    },
+    {
+      "path": "MOD2/1.Important topics for Exam-M-2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "1.Important topics for Exam-M-2",
+      "credit": null,
+      "source": "legacy",
+      "pages": 19,
+      "sizeBytes": 13868189
+    },
+    {
+      "path": "MOD2/PH113_SP2024_Tutorial Questions_Modul 2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "PH113 SP2024 Tutorial Questions Modul 2",
+      "credit": null,
+      "source": "legacy",
+      "pages": 8,
+      "sizeBytes": 280860
+    },
+    {
+      "path": "MOD2/Solved Numericals from M-2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Solved Numericals from M-2",
+      "credit": null,
+      "source": "legacy",
+      "pages": 11,
+      "sizeBytes": 6795646
+    },
+    {
+      "path": "MOD3/handwritten/PH24101_M3_handwritten_module-3-handwritten-notes-compact-14p.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Handwritten Notes — Compact (14p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 14,
+      "sizeBytes": 13818926
+    },
+    {
+      "path": "MOD3/handwritten/PH24101_M3_handwritten_module-3-handwritten-notes-full-45p.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Handwritten Notes — Full (45p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 45,
+      "sizeBytes": 11973954
+    },
+    {
+      "path": "MOD3/handwritten/PH24101_M3_handwritten_module-3-handwritten-notes-set-2-20p.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Handwritten Notes — Set 2 (20p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 20,
+      "sizeBytes": 7044667
+    },
+    {
+      "path": "MOD3/Dheeraj Lecture ppt-STR-Module-III.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Dheeraj Lecture ppt-STR-Module-III",
+      "credit": null,
+      "source": "legacy",
+      "pages": 79,
+      "sizeBytes": 4284610
+    },
+    {
+      "path": "MOD3/practice/PH24101_M3_practice_module-3-tutorial-sp-2026.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 3 Tutorial (SP-2026)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 5,
+      "sizeBytes": 159407
+    },
+    {
+      "path": "MOD4/handwritten/PH24101_M4_handwritten_module-4-handwritten-notes-compact-23p.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Handwritten Notes — Compact (23p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 23,
+      "sizeBytes": 9032893
+    },
+    {
+      "path": "MOD4/handwritten/PH24101_M4_handwritten_module-4-handwritten-notes-full-58p.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Handwritten Notes — Full (58p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 58,
+      "sizeBytes": 14850150
+    },
+    {
+      "path": "MOD4/Module-4.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 4 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 77,
+      "sizeBytes": 4290067
+    },
+    {
+      "path": "MOD4/QM-complete module-AKSrivastava.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "QM-complete module-AKSrivastava",
+      "credit": null,
+      "source": "legacy",
+      "pages": 61,
+      "sizeBytes": 5234255
+    },
+    {
+      "path": "MOD4/practice/PH24101_M4_practice_module-4-assignment-sp-2026.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 4 Assignment (SP-2026)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 5,
+      "sizeBytes": 163931
+    },
+    {
+      "path": "MOD4/PH113_SP2024_TutorialQuestions_Module4_Fac (1).pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "PH113 SP2024 TutorialQuestions Module4 Fac (1)",
+      "credit": null,
+      "source": "legacy",
+      "pages": 9,
+      "sizeBytes": 189231
+    },
+    {
+      "path": "MOD5/handwritten/PH24101_M5_handwritten_module-5-complete-notes-annotated-105p.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Complete Notes — Annotated (105p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 105,
+      "sizeBytes": 12633257
+    },
+    {
+      "path": "MOD5/handwritten/PH24101_M5_handwritten_module-5-handwritten-notes-16p.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Handwritten Notes (16p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 16,
+      "sizeBytes": 5815532
+    },
+    {
+      "path": "MOD5/handwritten/PH24101_M5_handwritten_module-5-handwritten-notes-compact-11p.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Handwritten Notes — Compact (11p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 11,
+      "sizeBytes": 8276538
+    },
+    {
+      "path": "MOD5/laser.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "laser",
+      "credit": null,
+      "source": "legacy",
+      "pages": 12,
+      "sizeBytes": 332417
+    },
+    {
+      "path": "MOD5/Dheeraj Lecture ppt- LASER-Module-5 (a).pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Dheeraj Lecture ppt- LASER-Module-5 (a)",
+      "credit": null,
+      "source": "legacy",
+      "pages": 62,
+      "sizeBytes": 4179518
+    },
+    {
+      "path": "MOD5/Dheeraj Lecture ppt- Ruby Laser & He Ne Laser-Module-V.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Dheeraj Lecture ppt- Ruby Laser & He Ne Laser-Module-V",
+      "credit": null,
+      "source": "legacy",
+      "pages": 32,
+      "sizeBytes": 1155391
+    },
+    {
+      "path": "MOD5/Nuclear physics Lectrue ppt Module 5 (b).pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Nuclear physics Lectrue ppt Module 5 (b)",
+      "credit": null,
+      "source": "legacy",
+      "pages": 29,
+      "sizeBytes": 2036147
+    },
+    {
+      "path": "MOD5/practice/PH24101_M5_practice_module-5-assignment-sp-2026.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 5 Assignment (SP-2026)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 3,
+      "sizeBytes": 127335
+    },
+    {
+      "path": "MOD5/PH113_SP2024_TutorialQuestions_Module5_Fac.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "PH113 SP2024 TutorialQuestions Module5 Fac",
+      "credit": null,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 119204
+    }
+  ],
+  "books": [
+    {
+      "path": "Concepts of Modern Physics by Arthur Beiser.pdf",
+      "title": "Concepts of Modern Physics",
+      "author": "Arthur Beiser",
+      "tags": [
+        "Physics",
+        "Modern Physics",
+        "Quantum Theory",
+        "Relativity"
+      ],
+      "source": "legacy",
+      "pages": 559,
+      "sizeBytes": 6678123
+    },
+    {
+      "path": "OPTICS A GHATAK.pdf",
+      "title": "Optics",
+      "author": "Ajoy Ghatak",
+      "tags": [
+        "Physics",
+        "Optics",
+        "Interference",
+        "Diffraction",
+        "Lasers"
+      ],
+      "source": "legacy",
+      "pages": 536,
+      "sizeBytes": 45670474
+    },
+    {
+      "path": "emft_sadiku.pdf",
+      "title": "Elements of Electromagnetics",
+      "author": "Matthew N.O. Sadiku",
+      "tags": [
+        "Physics",
+        "Electromagnetic Theory",
+        "Maxwell Equations",
+        "Vector Calculus"
+      ],
+      "source": "legacy",
+      "pages": null,
+      "sizeBytes": 28976409
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/SP-24_END.pdf",
+      "label": "End-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 324508
+    },
+    {
+      "path": "QPA/SP-24_END_1.pdf",
+      "label": "End-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 319110
+    },
+    {
+      "path": "QPA/SP-24_MID.pdf",
+      "label": "Mid-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 323961
+    },
+    {
+      "path": "QPA/SP-24_MID_1.pdf",
+      "label": "Mid-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 352147
+    },
+    {
+      "path": "QPA/SP-23_END.pdf",
+      "label": "End-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 382973
+    },
+    {
+      "path": "QPA/MO-23_END.pdf",
+      "label": "End-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 609991
+    },
+    {
+      "path": "QPA/SP-23_MID.pdf",
+      "label": "Mid-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 196168
+    },
+    {
+      "path": "QPA/MO-23_MID.pdf",
+      "label": "Mid-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 401302
+    },
+    {
+      "path": "QPA/phy-endsem.pdf",
+      "label": "End-Sem Papers Compilation (MO/2022+)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 5,
+      "sizeBytes": 672437
+    },
+    {
+      "path": "QPA/MO-22_END.pdf",
+      "label": "End-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 399200
+    },
+    {
+      "path": "QPA/MO-22_MID.pdf",
+      "label": "Mid-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "Mid Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 342166
+    }
+  ]
+}

@@ -1,0 +1,824 @@
+{
+  "code": "CS24201",
+  "name": "Data Structures and Algorithms",
+  "shortName": "DSA",
+  "semester": 3,
+  "semesterLabel": "3rd Semester",
+  "credits": 3,
+  "branch": "CSE / AI & ML",
+  "syllabusSource": "Study Material/CS24201/CS24201 Syllabus.pdf",
+  "lab": {
+    "code": "dsa",
+    "title": "DSA Interactive Visualizers & Slides",
+    "href": "dsa"
+  },
+  "modules": [
+    {
+      "n": 1,
+      "title": "Algorithms, Complexity & Arrays",
+      "hours": 5,
+      "summary": "Time/space complexity, asymptotic notations, recursive/non-recursive analysis, multi-dimensional arrays, polynomials, and sparse matrices.",
+      "topics": [
+        "Time & Space Complexity",
+        "Asymptotic Notations",
+        "Recursive & Non-Recursive Analysis",
+        "Multi-Dimensional Arrays",
+        "Polynomials & Sparse Matrix"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Linked Lists",
+      "hours": 8,
+      "summary": "Singly, circular, doubly, and multiply linked lists — representation, operations, and applications.",
+      "topics": [
+        "Singly Linked List",
+        "Circular Linked List",
+        "Doubly Linked List",
+        "Multiply Linked List & Applications"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Stacks and Queues",
+      "hours": 10,
+      "summary": "Stack & queue operations via arrays and linked lists, circular queues, deque variants, and applications.",
+      "topics": [
+        "Stack (Array & Linked List)",
+        "Queue (Array & Linked List)",
+        "Circular Queue & Deque",
+        "Stack & Queue Applications"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Searching, Hashing & Sorting",
+      "hours": 7,
+      "summary": "Binary & hash search; selection, insertion, quick, merge, radix, and external k-way merge sort with complexity analysis.",
+      "topics": [
+        "Binary Search",
+        "Hashing & Hash Search",
+        "Selection & Insertion Sort",
+        "Quick & Merge Sort",
+        "Radix & External k-Way Sort"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Trees, Heaps & Graphs",
+      "hours": 10,
+      "summary": "BST, height-balanced trees, heaps, disjoint sets, graph representations, BFS, DFS, and spanning trees.",
+      "topics": [
+        "Binary Search Trees (BST)",
+        "Height-Balanced Trees & Heaps",
+        "Disjoint Sets",
+        "Graphs & Representations",
+        "BFS, DFS & Spanning Trees"
+      ]
+    }
+  ],
+  "syllabus": "CS24201 Syllabus.pdf",
+  "coursePacks": [
+    {
+      "path": "course/CS24201_full_data-structures-lecture-notes-s-k-sharma.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Data Structures Lecture Notes — S. K. Sharma",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 97,
+      "sizeBytes": 2919097
+    },
+    {
+      "path": "course/CS24201_quick_dsa-short-notes-solved-examples.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "quick",
+      "scope": "combined",
+      "title": "DSA Short Notes & Solved Examples",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 30,
+      "sizeBytes": 16476312
+    }
+  ],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/CS24201_M1_handwritten_module-1-annotated-notes-dsa.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Annotated Notes — DSA",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 96,
+      "sizeBytes": 2968426
+    },
+    {
+      "path": "MOD1/full/CS24201_M1_full_module-1-complete-notes-cis.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 1 Complete Notes & CIS",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 94,
+      "sizeBytes": 2487669
+    },
+    {
+      "path": "MOD1/1.1-intro_DS.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "1.1-intro DS",
+      "credit": null,
+      "source": "legacy",
+      "pages": 34,
+      "sizeBytes": 251855
+    },
+    {
+      "path": "MOD1/1.2-Complexity-Algorithms.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "1.2-Complexity-Algorithms",
+      "credit": null,
+      "source": "legacy",
+      "pages": 40,
+      "sizeBytes": 1633214
+    },
+    {
+      "path": "MOD1/1.4-Polynomial.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "1.4-Polynomial",
+      "credit": null,
+      "source": "legacy",
+      "pages": 20,
+      "sizeBytes": 616401
+    },
+    {
+      "path": "MOD1/Array-theory and algo.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Array-theory and algo",
+      "credit": null,
+      "source": "legacy",
+      "pages": 7,
+      "sizeBytes": 2792123
+    },
+    {
+      "path": "MOD1/DSA_Intro.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "DSA Intro",
+      "credit": null,
+      "source": "legacy",
+      "pages": 7,
+      "sizeBytes": 2587479
+    },
+    {
+      "path": "MOD1/DSA-array.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "DSA-array",
+      "credit": null,
+      "source": "legacy",
+      "pages": 7,
+      "sizeBytes": 2238237
+    },
+    {
+      "path": "MOD1/Intro_Algo_Asymptotic_notation.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Intro Algo Asymptotic notation",
+      "credit": null,
+      "source": "legacy",
+      "pages": 9,
+      "sizeBytes": 3180853
+    },
+    {
+      "path": "MOD1/Introduction to Data Structures and Algorithm.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Introduction to Data Structures and Algorithm",
+      "credit": null,
+      "source": "legacy",
+      "pages": 6,
+      "sizeBytes": 1924323
+    },
+    {
+      "path": "MOD1/Recursion.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Recursion",
+      "credit": null,
+      "source": "legacy",
+      "pages": 3,
+      "sizeBytes": 995739
+    },
+    {
+      "path": "MOD2/handwritten/CS24201_M2_handwritten_module-2-annotated-notes-linked-lists.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 2 Annotated Notes — Linked Lists",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 102,
+      "sizeBytes": 7145709
+    },
+    {
+      "path": "MOD2/slides/CS24201_M2_slides_linked-lists-lecture-slides.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Linked Lists — Lecture Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 86,
+      "sizeBytes": 2052109
+    },
+    {
+      "path": "MOD2/DSA-linked_list.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "DSA-linked list",
+      "credit": null,
+      "source": "legacy",
+      "pages": 11,
+      "sizeBytes": 3623179
+    },
+    {
+      "path": "MOD2/Linked_list operation algorithm.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Linked list operation algorithm",
+      "credit": null,
+      "source": "legacy",
+      "pages": 3,
+      "sizeBytes": 87701
+    },
+    {
+      "path": "MOD2/LinkedList_theory.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "LinkedList theory",
+      "credit": null,
+      "source": "legacy",
+      "pages": 4,
+      "sizeBytes": 1909840
+    },
+    {
+      "path": "MOD2/Operation-on-linkedlist_theory-nd-algo.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Operation-on-linkedlist theory-nd-algo",
+      "credit": null,
+      "source": "legacy",
+      "pages": 15,
+      "sizeBytes": 5407877
+    },
+    {
+      "path": "MOD3/handwritten/CS24201_M3_handwritten_module-3-annotated-notes-stacks-queues.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Annotated Notes — Stacks & Queues",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 80,
+      "sizeBytes": 3638925
+    },
+    {
+      "path": "MOD3/DSA-stack.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "DSA-stack",
+      "credit": null,
+      "source": "legacy",
+      "pages": 3,
+      "sizeBytes": 1061218
+    },
+    {
+      "path": "MOD3/polish-notation-stack_application.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "polish-notation-stack application",
+      "credit": null,
+      "source": "legacy",
+      "pages": 6,
+      "sizeBytes": 2478868
+    },
+    {
+      "path": "MOD3/Queue-theory-nd-algo.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Queue-theory-nd-algo",
+      "credit": null,
+      "source": "legacy",
+      "pages": 7,
+      "sizeBytes": 2720173
+    },
+    {
+      "path": "MOD3/stack-theory-nd-algo.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "stack-theory-nd-algo",
+      "credit": null,
+      "source": "legacy",
+      "pages": 4,
+      "sizeBytes": 1266556
+    },
+    {
+      "path": "MOD3/TowerOfHanoi-algo.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "TowerOfHanoi-algo",
+      "credit": null,
+      "source": "legacy",
+      "pages": 5,
+      "sizeBytes": 1828722
+    },
+    {
+      "path": "MOD3/slides/CS24201_M3_slides_double-ended-queue-deque.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Double-Ended Queue (Deque)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 13,
+      "sizeBytes": 155424
+    },
+    {
+      "path": "MOD3/slides/CS24201_M3_slides_queues-lecture-slides.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Queues — Lecture Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 41,
+      "sizeBytes": 639201
+    },
+    {
+      "path": "MOD3/slides/CS24201_M3_slides_stacks-lecture-slides.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Stacks — Lecture Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 21,
+      "sizeBytes": 763036
+    },
+    {
+      "path": "MOD4/handwritten/CS24201_M4_handwritten_module-4-annotated-notes-search-hashing.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Annotated Notes — Search & Hashing",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 43,
+      "sizeBytes": 1304803
+    },
+    {
+      "path": "MOD4/full/CS24201_M4_full_hashing-complete-guide.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Hashing Complete Guide",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 24,
+      "sizeBytes": 563161
+    },
+    {
+      "path": "MOD4/Binary_search-theory-nd-algo.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Binary search-theory-nd-algo",
+      "credit": null,
+      "source": "legacy",
+      "pages": 4,
+      "sizeBytes": 1832705
+    },
+    {
+      "path": "MOD4/Bubble_sort-theory-nd-algo.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Bubble sort-theory-nd-algo",
+      "credit": null,
+      "source": "legacy",
+      "pages": 4,
+      "sizeBytes": 1424763
+    },
+    {
+      "path": "MOD4/dsa-hashing.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "dsa-hashing",
+      "credit": null,
+      "source": "legacy",
+      "pages": 6,
+      "sizeBytes": 4306721
+    },
+    {
+      "path": "MOD4/dsa-insertion-sort.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "dsa-insertion-sort",
+      "credit": null,
+      "source": "legacy",
+      "pages": 3,
+      "sizeBytes": 1301875
+    },
+    {
+      "path": "MOD4/DSA-Linear_nd_Binary_search-theory.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "DSA-Linear nd Binary search-theory",
+      "credit": null,
+      "source": "legacy",
+      "pages": 8,
+      "sizeBytes": 2592823
+    },
+    {
+      "path": "MOD4/DSA-merge-sort.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "DSA-merge-sort",
+      "credit": null,
+      "source": "legacy",
+      "pages": 3,
+      "sizeBytes": 1570600
+    },
+    {
+      "path": "MOD4/dsa-radix-sort.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "dsa-radix-sort",
+      "credit": null,
+      "source": "legacy",
+      "pages": 3,
+      "sizeBytes": 1547746
+    },
+    {
+      "path": "MOD4/dsa-selection-sort.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "dsa-selection-sort",
+      "credit": null,
+      "source": "legacy",
+      "pages": 3,
+      "sizeBytes": 1074621
+    },
+    {
+      "path": "MOD4/Linear_search-theory-nd-algo.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Linear search-theory-nd-algo",
+      "credit": null,
+      "source": "legacy",
+      "pages": 3,
+      "sizeBytes": 998130
+    },
+    {
+      "path": "MOD4/QuickSort-algo.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "QuickSort-algo",
+      "credit": null,
+      "source": "legacy",
+      "pages": 5,
+      "sizeBytes": 2308944
+    },
+    {
+      "path": "MOD4/slides/CS24201_M4_slides_searching-techniques-linear-binary-hash.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Searching Techniques (Linear, Binary, Hash)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 17,
+      "sizeBytes": 277919
+    },
+    {
+      "path": "MOD5/handwritten/CS24201_M5_handwritten_module-5-annotated-notes-trees-graphs.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Annotated Notes — Trees & Graphs",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 142,
+      "sizeBytes": 5749136
+    },
+    {
+      "path": "MOD5/full/CS24201_M5_full_bst-min-heap-course-guide.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "BST & Min-Heap Course Guide",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 43,
+      "sizeBytes": 663284
+    },
+    {
+      "path": "MOD5/DSA-graph.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "DSA-graph",
+      "credit": null,
+      "source": "legacy",
+      "pages": 10,
+      "sizeBytes": 3488804
+    },
+    {
+      "path": "MOD5/DSA-tree.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "DSA-tree",
+      "credit": null,
+      "source": "legacy",
+      "pages": 15,
+      "sizeBytes": 5203562
+    },
+    {
+      "path": "MOD5/slides/CS24201_M5_slides_tree-representation-heap.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Tree Representation & Heap",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 47,
+      "sizeBytes": 2055092
+    },
+    {
+      "path": "MOD5/slides/CS24201_M5_slides_trees-lecture-slides.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Trees — Lecture Slides",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 50,
+      "sizeBytes": 1564042
+    }
+  ],
+  "books": [
+    {
+      "path": "books/CS24201_book_data-structures-algorithms-through-c.pdf",
+      "title": "Data Structures & Algorithms Through C",
+      "author": "Yashavant Kanetkar",
+      "tags": [
+        "DSA",
+        "C Language",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 581,
+      "sizeBytes": 30066349
+    },
+    {
+      "path": "books/CS24201_book_dsa-annotated-reference-book.pdf",
+      "title": "DSA Annotated Reference Book",
+      "author": "Meghana Garg (Annotated)",
+      "tags": [
+        "DSA",
+        "Annotated"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 489,
+      "sizeBytes": 27048637
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/MO-25_END.pdf",
+      "label": "End-Sem 2025 (MO25)",
+      "year": "2025",
+      "term": "End Term",
+      "session": "MO25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 399767
+    },
+    {
+      "path": "QPA/MO-25_MID.pdf",
+      "label": "Mid-Sem 2025 (MO25)",
+      "year": "2025",
+      "term": "Mid Term",
+      "session": "MO25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 199235
+    },
+    {
+      "path": "QPA/MO-23_END.pdf",
+      "label": "End-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 450406
+    },
+    {
+      "path": "QPA/MO-23_MID.pdf",
+      "label": "Mid-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 378617
+    }
+  ]
+}

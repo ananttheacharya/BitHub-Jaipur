@@ -1,0 +1,414 @@
+{
+  "code": "CS24101",
+  "name": "Programming for Problem Solving",
+  "shortName": "Programming (C)",
+  "semester": 2,
+  "semesterLabel": "2nd Semester",
+  "credits": 4,
+  "branch": "All B.Tech",
+  "syllabusSource": "Study Material/CS24101/CS24101 Syllabus.pdf",
+  "lab": {
+    "code": "CS24102",
+    "title": "PPS Lab & C Judge",
+    "action": "LAB-SEM2"
+  },
+  "modules": [
+    {
+      "n": 1,
+      "title": "Algorithms, Flowcharts & Compilation",
+      "hours": 6,
+      "summary": "Flowcharts and pseudocode, variables and memory locations, syntax vs logical errors, and object/executable code.",
+      "topics": [
+        "Flowcharts & Pseudocode",
+        "Variables & Memory Locations",
+        "Syntax & Logical Errors",
+        "Compilation, Object & Executable Code"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "C Fundamentals, Operators & Branching",
+      "hours": 8,
+      "summary": "Structure of a C program, data types, operator precedence, printf/scanf/getchar I/O, and if-else / switch branching.",
+      "topics": [
+        "Structure of a C Program",
+        "Data Types & Operators",
+        "Precedence & Associativity",
+        "Basic I/O & Format Specifiers",
+        "if-else & switch Branching"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Loops, Arrays & Strings",
+      "hours": 8,
+      "summary": "for, while, and do-while loops, break/continue, nested loops, 1D/2D arrays, and C string handling.",
+      "topics": [
+        "for, while & do-while Loops",
+        "break, continue & Nested Loops",
+        "Arrays",
+        "Strings & String Handling"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Functions, Recursion & Scope",
+      "hours": 8,
+      "summary": "Library and user-defined functions, call by value, recursion, nested calls, and variable scope and lifetime.",
+      "topics": [
+        "Functions & Standard Libraries",
+        "Call by Value",
+        "Recursion",
+        "Scope & Lifetime of Variables"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Structures, Pointers & Advanced C",
+      "hours": 10,
+      "summary": "Structures, arrays of structures, typedef/enum/macros, pointers, passing arrays to functions, and main arguments.",
+      "topics": [
+        "Structures & Nested Structures",
+        "typedef, enum & Macros",
+        "Introduction to Pointers",
+        "Call by Reference & Array Passing",
+        "Command-Line Arguments to main"
+      ]
+    }
+  ],
+  "syllabus": "CS24101 Syllabus.pdf",
+  "coursePacks": [
+    {
+      "path": "course/CS24101_full_complete-c-programming-notes-291p.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Complete C Programming Notes (291p)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 291,
+      "sizeBytes": 3136901
+    }
+  ],
+  "resources": [
+    {
+      "path": "MOD1/full/CS24101_M1_full_problem-solving-algorithms-block-1.pdf",
+      "module": 1,
+      "modules": [
+        1,
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Problem Solving & Algorithms (Block 1)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 55,
+      "sizeBytes": 938790
+    },
+    {
+      "path": "MOD2/practice/CS24101_M2_practice_programming-lab-assignment-sheet-c-c.pdf",
+      "module": 2,
+      "modules": [
+        2,
+        3
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Programming Lab Assignment Sheet (C/C++)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 6,
+      "sizeBytes": 101319
+    }
+  ],
+  "books": [
+    {
+      "path": "books/CS24101_book_problem-solving-and-program-design-in-c-7th.pdf",
+      "title": "Problem Solving and Program Design in C (7th Ed.)",
+      "author": "Jeri R. Hanly & Elliot B. Koffman",
+      "tags": [
+        "C Language",
+        "Programming",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 921,
+      "sizeBytes": 5936538
+    },
+    {
+      "path": "books/CS24101_book_programming-in-ansi-c.pdf",
+      "title": "Programming in ANSI C",
+      "author": "E. Balagurusamy",
+      "tags": [
+        "C Language",
+        "Programming",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 854,
+      "sizeBytes": 9619457
+    },
+    {
+      "path": "Let us c - Yashwant Kanetkar.pdf",
+      "title": "Let Us C",
+      "author": "Yashavant Kanetkar",
+      "tags": [
+        "Programming",
+        "C Language",
+        "Control Statements",
+        "Arrays & Pointers"
+      ],
+      "source": "legacy",
+      "pages": 743,
+      "sizeBytes": 7580198
+    },
+    {
+      "path": "Programming-with-C-Byron-Gottfried.pdf",
+      "title": "Programming with C (Schaum's Outlines)",
+      "author": "Byron S. Gottfried",
+      "tags": [
+        "Programming",
+        "C Language",
+        "Functions",
+        "Structures & Unions"
+      ],
+      "source": "legacy",
+      "pages": 541,
+      "sizeBytes": 12132961
+    },
+    {
+      "path": "The.C.Programming.Language.2Nd.Ed Prentice.Hall.Brian.W.Kernighan.and.Dennis.M.Ritchie.pdf",
+      "title": "The C Programming Language",
+      "author": "Brian W. Kernighan & Dennis M. Ritchie",
+      "tags": [
+        "Programming",
+        "C Language",
+        "Standard Library",
+        "Pointers & Arrays"
+      ],
+      "source": "legacy",
+      "pages": 238,
+      "sizeBytes": 2900111
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/SP-25_END.pdf",
+      "label": "End-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "End Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 270094
+    },
+    {
+      "path": "QPA/SP-25_MID.pdf",
+      "label": "Mid-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "Mid Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 200282
+    },
+    {
+      "path": "QPA/programming-endsem.pdf",
+      "label": "End-Sem Papers Compilation (8p)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "MIX",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 8,
+      "sizeBytes": 866713
+    },
+    {
+      "path": "QPA/cs24101-programming-for-problem-solving-1.pdf",
+      "label": "End-Sem 2024 (MO/2024)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 298706
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-1.pdf",
+      "label": "End-Sem 2024 (CS101)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 271207
+    },
+    {
+      "path": "QPA/SP-24_MID.pdf",
+      "label": "Mid-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 200577
+    },
+    {
+      "path": "QPA/MO-24_MID.pdf",
+      "label": "Mid-Sem 2024 (MO24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 231306
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-end-sp23.pdf",
+      "label": "End-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 390089
+    },
+    {
+      "path": "QPA/MO-23_END.pdf",
+      "label": "End-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 414982
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-mid-sp23.pdf",
+      "label": "Mid-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 307262
+    },
+    {
+      "path": "QPA/MO-23_MID.pdf",
+      "label": "Mid-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 270650
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-end-sp22.pdf",
+      "label": "End-Sem 2022 (SP22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "SP22",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 402888
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-end-mo22.pdf",
+      "label": "End-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 266757
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-mid-mo22.pdf",
+      "label": "Mid-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "Mid Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 349927
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-mid-sp20.pdf",
+      "label": "Mid-Sem 2020 (SP20)",
+      "year": "2020",
+      "term": "Mid Term",
+      "session": "SP20",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 343618
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-end-sp19.pdf",
+      "label": "End-Sem 2019 (SP19)",
+      "year": "2019",
+      "term": "End Term",
+      "session": "SP19",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 260158
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-end-mo19.pdf",
+      "label": "End-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "End Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 262520
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-mid-sp19.pdf",
+      "label": "Mid-Sem 2019 (SP19)",
+      "year": "2019",
+      "term": "Mid Term",
+      "session": "SP19",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 339980
+    },
+    {
+      "path": "QPA/cs101-programming-for-problem-solving-mid-mo19.pdf",
+      "label": "Mid-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "Mid Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 273918
+    }
+  ]
+}

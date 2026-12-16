@@ -1,0 +1,577 @@
+{
+  "code": "MA24103",
+  "name": "Mathematics 2",
+  "shortName": "Mathematics II",
+  "semester": 2,
+  "semesterLabel": "2nd Semester",
+  "credits": 4,
+  "branch": "All B.Tech",
+  "syllabusSource": "Study Material/MA24103/MA24103 Syllabus.pdf",
+  "lab": null,
+  "modules": [
+    {
+      "n": 1,
+      "title": "Ordinary Differential Equations – I",
+      "hours": 9,
+      "summary": "Linear ODEs, Wronskian, higher-order constant-coefficient equations, operator method, Euler–Cauchy, and variation of parameters.",
+      "topics": [
+        "Wronskian & Linear Independence",
+        "Constant-Coefficient Linear ODEs",
+        "Operator Method",
+        "Euler–Cauchy Equations",
+        "Variation of Parameters"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Ordinary Differential Equations – II",
+      "hours": 9,
+      "summary": "Ordinary/singular points, power & Frobenius series solutions, Bessel's equation & functions, and Legendre polynomials.",
+      "topics": [
+        "Ordinary & Singular Points",
+        "Power Series Solutions",
+        "Frobenius Method",
+        "Bessel Functions",
+        "Legendre Polynomials"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Fourier Series & Partial Differential Equations",
+      "hours": 9,
+      "summary": "Euler formulae, half-range Fourier series, separation of variables, and 1D wave and heat equations.",
+      "topics": [
+        "Fourier Series & Euler Formulae",
+        "Half-Range Fourier Series",
+        "Separation of Variables",
+        "1D Wave Equation",
+        "1D Heat Equation"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Complex Variables: Differentiation & Integration",
+      "hours": 9,
+      "summary": "Analytic functions, Cauchy–Riemann equations, Cauchy's theorem & integral formula, Taylor/Laurent series, and residues.",
+      "topics": [
+        "Analytic Functions & C–R Equations",
+        "Cauchy's Theorem & Integral Formula",
+        "Taylor & Laurent Series",
+        "Singularities & Residues",
+        "Residue Theorem"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Applied Probability",
+      "hours": 9,
+      "summary": "Discrete & continuous random variables, PMF/PDF/CDF, expectation, variance, and Binomial, Poisson & Normal distributions.",
+      "topics": [
+        "Discrete & Continuous Random Variables",
+        "PMF, PDF & CDF",
+        "Expectation & Variance",
+        "Binomial & Poisson Distributions",
+        "Normal Distribution"
+      ]
+    }
+  ],
+  "syllabus": "MA24103 Syllabus.pdf",
+  "coursePacks": [],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/MA24103_M1_handwritten_module-1-handwritten-notes-ode-i.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Handwritten Notes — ODE I",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 57,
+      "sizeBytes": 15548800
+    },
+    {
+      "path": "MOD1/math_2_1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 42,
+      "sizeBytes": 21166660
+    },
+    {
+      "path": "MOD1/practice/MA24103_M1_practice_module-1-practice-sheet-ode-i.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 1 Practice Sheet (ODE I)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 88877
+    },
+    {
+      "path": "MOD2/handwritten/MA24103_M2_handwritten_module-2-handwritten-notes-ode-ii-series.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 2 Handwritten Notes — ODE II & Series",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 59,
+      "sizeBytes": 15250010
+    },
+    {
+      "path": "MOD2/math_2_2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 2 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 74,
+      "sizeBytes": 34915504
+    },
+    {
+      "path": "MOD2/practice/MA24103_M2_practice_module-2-practice-sheet-ode-ii.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 2 Practice Sheet (ODE II)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 110418
+    },
+    {
+      "path": "MOD3/handwritten/MA24103_M3_handwritten_module-3-handwritten-notes-fourier-pde.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Handwritten Notes — Fourier & PDE",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 57,
+      "sizeBytes": 15059134
+    },
+    {
+      "path": "MOD3/math_2_3.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 14,
+      "sizeBytes": 51077886
+    },
+    {
+      "path": "MOD3/handwritten/MA24103_M3_handwritten_fourier-series-notes.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "topicwise",
+      "title": "Fourier Series Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 12,
+      "sizeBytes": 6029344
+    },
+    {
+      "path": "MOD3/handwritten/MA24103_M3_handwritten_partial-differential-equations-wave-heat.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "topicwise",
+      "title": "Partial Differential Equations (Wave & Heat)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 3216559
+    },
+    {
+      "path": "MOD3/practice/MA24103_M3_practice_fourier-series-practice-sheet.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Fourier Series Practice Sheet",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 89865
+    },
+    {
+      "path": "MOD4/handwritten/MA24103_M4_handwritten_module-4-class-notes-complex-variables.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Class Notes — Complex Variables",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 29,
+      "sizeBytes": 9030202
+    },
+    {
+      "path": "MOD4/math_2_4.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 15,
+      "sizeBytes": 3621310
+    },
+    {
+      "path": "MOD4/handwritten/MA24103_M4_handwritten_complex-variables-pt-1-functions-limits-pp-1.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "topicwise",
+      "title": "Complex Variables Pt 1 — Functions & Limits (pp. 1–13)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 13,
+      "sizeBytes": 2570023
+    },
+    {
+      "path": "MOD4/handwritten/MA24103_M4_handwritten_complex-variables-pt-2-connected-regions-pp.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "topicwise",
+      "title": "Complex Variables Pt 2 — Connected Regions (pp. 14–19)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 6,
+      "sizeBytes": 1037654
+    },
+    {
+      "path": "MOD4/handwritten/MA24103_M4_handwritten_complex-variables-pt-3-cauchy-s-theorem-pp-2.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "topicwise",
+      "title": "Complex Variables Pt 3 — Cauchy's Theorem (pp. 20–29)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 2051755
+    },
+    {
+      "path": "MOD4/practice/MA24103_M4_practice_ma24103-tutorial-4-complex-variables.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "MA24103 Tutorial 4 — Complex Variables",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 116653
+    },
+    {
+      "path": "MOD4/practice/MA24103_M4_practice_tutorial-4-sp-2020-complex-variables.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Tutorial 4 (SP-2020) — Complex Variables",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 275345
+    },
+    {
+      "path": "MOD5/handwritten/MA24103_M5_handwritten_module-5-class-notes-set-2.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Class Notes (Set 2)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 16,
+      "sizeBytes": 2794189
+    },
+    {
+      "path": "MOD5/handwritten/MA24103_M5_handwritten_module-5-handwritten-notes-applied-probabili.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Handwritten Notes — Applied Probability",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 28,
+      "sizeBytes": 5987509
+    },
+    {
+      "path": "MOD5/math_2_5.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 82,
+      "sizeBytes": 22662977
+    },
+    {
+      "path": "MOD5/slides/MA24103_M5_slides_module-5-slides-random-variables-distributio.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 5 Slides — Random Variables & Distributions",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 36,
+      "sizeBytes": 520951
+    },
+    {
+      "path": "MOD5/practice/MA24103_M5_practice_tutorial-5-sp-2026-applied-probability.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Tutorial 5 (SP-2026) — Applied Probability",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 5,
+      "sizeBytes": 119780
+    }
+  ],
+  "books": [
+    {
+      "path": "197-advanced-engineering-mathematics KA Stroud.pdf",
+      "title": "Advanced Engineering Mathematics",
+      "author": "K.A. Stroud",
+      "tags": [
+        "Mathematics",
+        "Engineering Math",
+        "Differential Equations",
+        "Fourier Analysis"
+      ],
+      "source": "legacy",
+      "pages": 1057,
+      "sizeBytes": 54837874
+    },
+    {
+      "path": "Advanced Engineering Mathematics 9th Edition by ERWIN KREYSZIG.pdf",
+      "title": "Advanced Engineering Mathematics",
+      "author": "Erwin Kreyszig",
+      "tags": [
+        "Mathematics",
+        "Advanced Calculus",
+        "Linear Algebra",
+        "Complex Analysis"
+      ],
+      "source": "legacy",
+      "pages": 184,
+      "sizeBytes": 22649514
+    },
+    {
+      "path": "Complex Variables and Applications.pdf",
+      "title": "Complex Variables and Applications",
+      "author": "James Ward Brown & Ruel V. Churchill",
+      "tags": [
+        "Complex Variables",
+        "Mathematics",
+        "Analytic Functions",
+        "Integration"
+      ],
+      "source": "legacy",
+      "pages": 482,
+      "sizeBytes": 4619258
+    },
+    {
+      "path": "NumericalMethods.pdf",
+      "title": "Numerical Methods for Engineers",
+      "author": "Steven C. Chapra & Raymond P. Canale",
+      "tags": [
+        "Numerical Methods",
+        "Mathematics",
+        "Root Finding",
+        "Interpolation"
+      ],
+      "source": "legacy",
+      "pages": 326,
+      "sizeBytes": 1993587
+    },
+    {
+      "path": "Probability and Statistics for Engineers.pdf",
+      "title": "Probability and Statistics for Engineers & Scientists",
+      "author": "Ronald E. Walpole & Raymond H. Myers",
+      "tags": [
+        "Probability",
+        "Statistics",
+        "Random Variables",
+        "Distributions"
+      ],
+      "source": "legacy",
+      "pages": 552,
+      "sizeBytes": 4701985
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "MAQPA/MA24103  MA107 MATHEMATICS-II_END.pdf",
+      "label": "End-Sem 2024",
+      "year": "2024",
+      "term": "End Term",
+      "session": "",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 408085
+    },
+    {
+      "path": "QPA/ma106r1-ordinary-differential-equations.pdf",
+      "label": "Mid-Sem 2024",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 596994
+    },
+    {
+      "path": "MAQPA/MA107 MATHEMATICS – II.pdf",
+      "label": "Mid-Sem 2024",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 356881
+    },
+    {
+      "path": "MAQPA/MA107- MATHEMATICS-II.pdf",
+      "label": "Mid-Sem 2024",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 574422
+    },
+    {
+      "path": "MAQPA/MA24103  MA107 MATHEMATICS-II_MID.pdf",
+      "label": "Mid-Sem 2024",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 328583
+    },
+    {
+      "path": "MAQPA/MA107 MATHEMATICS-II (END_SP23).pdf",
+      "label": "End-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 396307
+    },
+    {
+      "path": "QPA/ma106-ordinary-differential-equations-mid-sp23.pdf",
+      "label": "Mid-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 323360
+    },
+    {
+      "path": "MAQPA/MA107 MATHEMATICS-II (MID_SP23).pdf",
+      "label": "Mid-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 403491
+    },
+    {
+      "path": "MAQPA/MA107 MATHEMATICS-II (END_SP22).pdf",
+      "label": "End-Sem 2022 (SP22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "SP22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 363950
+    }
+  ]
+}

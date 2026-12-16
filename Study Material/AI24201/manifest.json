@@ -1,0 +1,393 @@
+{
+  "code": "AI24201",
+  "name": "Mathematics for AI & ML",
+  "shortName": "Maths for AI & ML",
+  "semester": 3,
+  "semesterLabel": "3rd Semester",
+  "credits": 3,
+  "branch": "B.Tech AI & ML",
+  "syllabusSource": "BTech_AIML_NEP_CourseStructure_Syllabus_wef_MO2026.pdf (pp. 57–59)",
+  "lab": null,
+  "modules": [
+    {
+      "n": 1,
+      "title": "Foundations of Mathematics for ML",
+      "hours": 8,
+      "summary": "Sets, relations, and logic with ML examples, functions & growth, overfitting intuition, and graph representations.",
+      "topics": [
+        "Sets, Relations & Logic",
+        "Functions as Models & Growth",
+        "Overfitting & Underfitting Intuition",
+        "Graph Representations (Matrix & List)"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Probability, Statistics & Hypothesis Formation",
+      "hours": 8,
+      "summary": "Random variables, expectation, Binomial & Normal distributions, variance, correlation, hypothesis testing, and p-values.",
+      "topics": [
+        "Probability & Random Variables",
+        "Expectation, Variance & Correlation",
+        "Binomial & Normal Distributions",
+        "Hypothesis Formation & p-Values"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Linear Algebra for Data Representation",
+      "hours": 8,
+      "summary": "Vectors and matrices as datasets, linear independence, norms & distance measures, eigenvalues, and PCA.",
+      "topics": [
+        "Vectors & Matrices as Datasets",
+        "Linear Dependence & Independence",
+        "Norms, Distances & Similarity",
+        "Eigenvalues, Eigenvectors & PCA"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Dimensionality Reduction, Classification & Regression",
+      "hours": 8,
+      "summary": "Singular Value Decomposition (SVD), Linear Discriminant Analysis (LDA), and least squares regression.",
+      "topics": [
+        "Singular Value Decomposition (SVD)",
+        "Linear Discriminant Analysis (LDA)",
+        "Least Squares Regression"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Optimization, Evaluation & Validation",
+      "hours": 8,
+      "summary": "Loss functions, gradient descent, regularization, evaluation metrics (precision/recall/F1/ROC-AUC), and cross-validation.",
+      "topics": [
+        "Loss Functions & Gradient Descent",
+        "Regularization & Overfitting",
+        "Evaluation Metrics (F1, ROC-AUC)",
+        "Cross-Validation Techniques",
+        "Model Interpretability"
+      ]
+    }
+  ],
+  "syllabus": "AI24201 Syllabus.pdf",
+  "coursePacks": [
+    {
+      "path": "course/AI24201_handwritten_complete-maths-for-ai-ml-notebook.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Complete Maths for AI & ML Notebook",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 76,
+      "sizeBytes": 8510772
+    },
+    {
+      "path": "course/AI24201_practice_exam-question-bank-with-worked-solutions.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Exam Question Bank with Worked Solutions",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 17,
+      "sizeBytes": 122647
+    },
+    {
+      "path": "course/AI24201_quick_exam-cheat-sheet-modules-1-5.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "quick",
+      "scope": "combined",
+      "title": "Exam Cheat Sheet (Modules 1–5)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 11,
+      "sizeBytes": 340353
+    }
+  ],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/AI24201_M1_handwritten_module-1-annotated-notes-foundations.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 1 Annotated Notes — Foundations",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 33,
+      "sizeBytes": 6658306
+    },
+    {
+      "path": "MOD1/full/AI24201_M1_full_relations-functions.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Relations & Functions",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 34,
+      "sizeBytes": 1245196
+    },
+    {
+      "path": "MOD1/practice/AI24201_M1_practice_graphs-12-worked-problems.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Graphs — 12 Worked Problems",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 19,
+      "sizeBytes": 298837
+    },
+    {
+      "path": "MOD1/practice/AI24201_M1_practice_module-1-problem-set-sets-relations-ml.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 1 Problem Set — Sets, Relations & ML",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 26,
+      "sizeBytes": 633359
+    },
+    {
+      "path": "MOD2/handwritten/AI24201_M2_handwritten_module-2-annotated-notes-probability-stats.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 2 Annotated Notes — Probability & Stats",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 21,
+      "sizeBytes": 2904687
+    },
+    {
+      "path": "MOD2/slides/AI24201_M2_slides_normal-distribution.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Normal Distribution",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 14,
+      "sizeBytes": 616185
+    },
+    {
+      "path": "MOD2/slides/AI24201_M2_slides_probability-theory-introduction.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Probability Theory Introduction",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 4,
+      "sizeBytes": 149615
+    },
+    {
+      "path": "MOD2/other/AI24201_M2_other_statistical-tables-normal-t-f.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "other",
+      "scope": "topicwise",
+      "title": "Statistical Tables (Normal, t, F)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 536663
+    },
+    {
+      "path": "MOD3/handwritten/AI24201_M3_handwritten_module-3-annotated-notes-linear-algebra.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Annotated Notes — Linear Algebra",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 13,
+      "sizeBytes": 5541635
+    },
+    {
+      "path": "MOD3/slides/AI24201_M3_slides_norms-distance-measures.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Norms & Distance Measures",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 15,
+      "sizeBytes": 884568
+    },
+    {
+      "path": "MOD4/slides/AI24201_M4_slides_linear-discriminant-analysis-lda.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Linear Discriminant Analysis (LDA)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 412949
+    },
+    {
+      "path": "MOD4/slides/AI24201_M4_slides_singular-value-decomposition-svd.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Singular Value Decomposition (SVD)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 15,
+      "sizeBytes": 534840
+    },
+    {
+      "path": "MOD5/slides/AI24201_M5_slides_cross-validation-techniques.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Cross-Validation Techniques",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 5,
+      "sizeBytes": 599440
+    },
+    {
+      "path": "MOD5/slides/AI24201_M5_slides_evaluating-ml-models-metrics-roc-auc.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Evaluating ML Models (Metrics & ROC-AUC)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 27,
+      "sizeBytes": 3860760
+    }
+  ],
+  "books": [
+    {
+      "path": "books/AI24201_book_linear-algebra-with-machine-learning-and-dat.pdf",
+      "title": "Linear Algebra with Machine Learning and Data",
+      "author": "Crista Arangala",
+      "tags": [
+        "Linear Algebra",
+        "ML",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 310,
+      "sizeBytes": 15534172
+    },
+    {
+      "path": "books/AI24201_book_data-science-for-mathematicians.pdf",
+      "title": "Data Science for Mathematicians",
+      "author": "Nathan Carter (Ed.)",
+      "tags": [
+        "Data Science",
+        "Maths"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 55,
+      "sizeBytes": 5816079
+    },
+    {
+      "path": "books/AI24201_book_linear-algebra-and-its-applications-4th-ed.pdf",
+      "title": "Linear Algebra and Its Applications (4th Ed.)",
+      "author": "Gilbert Strang",
+      "tags": [
+        "Linear Algebra",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 545,
+      "sizeBytes": 5313691
+    },
+    {
+      "path": "books/AI24201_book_machine-learning-reference-textbook.pdf",
+      "title": "Machine Learning Reference Textbook",
+      "author": "Pearson",
+      "tags": [
+        "Machine Learning",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 741,
+      "sizeBytes": 19544168
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/ai24201-mathematics-for-aiml-end.pdf",
+      "label": "End-Sem Exam (AI24201)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 3,
+      "sizeBytes": 387011
+    }
+  ]
+}

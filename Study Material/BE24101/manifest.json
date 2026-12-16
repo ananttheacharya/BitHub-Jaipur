@@ -1,0 +1,873 @@
+{
+  "code": "BE24101",
+  "name": "Biological Science for Engineers",
+  "shortName": "Biology",
+  "semester": 2,
+  "semesterLabel": "2nd Semester",
+  "credits": 2,
+  "branch": "All B.Tech",
+  "syllabusSource": "Study Material/BE24101/BE24101 Syllabus.pdf",
+  "lab": null,
+  "modules": [
+    {
+      "n": 1,
+      "title": "Introduction to Biological Sciences",
+      "hours": 6,
+      "summary": "Importance of biology in engineering, origin of life, biological organization, and cell theory & structure.",
+      "topics": [
+        "Biology in Engineering",
+        "Origin of Life",
+        "Biological Organization",
+        "Cell Theory & Structure",
+        "Biomolecules Overview"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Molecular Biology and Genetics",
+      "hours": 6,
+      "summary": "Central dogma, DNA/RNA/protein structure and function, Mendelian genetics, rDNA technology, and genome editing.",
+      "topics": [
+        "Central Dogma",
+        "DNA, RNA & Proteins",
+        "Mendelian Genetics",
+        "rDNA Technology & Genome Editing"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Biochemistry",
+      "hours": 6,
+      "summary": "Cell metabolism, enzymes and catalysis, and cell communication & signaling pathways.",
+      "topics": [
+        "Cell Metabolism",
+        "Enzymes & Catalysis",
+        "Cell Communication & Signaling"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Applications of Biological Sciences in Engineering",
+      "hours": 6,
+      "summary": "Biomaterials, bioinformatics, biosensors & bioelectronics (ear & eye), synthetic biology, and nanobiotechnology.",
+      "topics": [
+        "Biological Sensors (Ear & Eye)",
+        "Biomaterials & Bioinformatics",
+        "Biosensors & Bioelectronics",
+        "Synthetic Biology & Nanobiotech"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Global Challenges & Ethical Considerations",
+      "hours": 6,
+      "summary": "Convergence of AI and biology, climate change & food security, biosafety, biohazards, and ethics.",
+      "topics": [
+        "AI & Biology Convergence",
+        "Climate Change & Food Security",
+        "Biosafety & Biohazards",
+        "Ethical Considerations"
+      ]
+    }
+  ],
+  "syllabus": "BE24101 Syllabus.pdf",
+  "coursePacks": [],
+  "resources": [
+    {
+      "path": "MOD1/quick/BE24101_M1_quick_module-1-handwritten-short-notes.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "quick",
+      "scope": "combined",
+      "title": "Module 1 Handwritten Short Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 30,
+      "sizeBytes": 14369990
+    },
+    {
+      "path": "MOD1/quick/BE24101_M1_quick_module-1-summary-dr-r-k-gothwal.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "quick",
+      "scope": "combined",
+      "title": "Module 1 Summary — Dr. R. K. Gothwal",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 16,
+      "sizeBytes": 3763064
+    },
+    {
+      "path": "MOD1/slides/BE24101_M1_slides_biological-organization-annotated.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Biological Organization (Annotated)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 8,
+      "sizeBytes": 4394811
+    },
+    {
+      "path": "MOD1/slides/BE24101_M1_slides_biomolecules-carbohydrates.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Biomolecules: Carbohydrates",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 9,
+      "sizeBytes": 6164255
+    },
+    {
+      "path": "MOD1/slides/BE24101_M1_slides_cell-theory-structure-function-pt-1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Cell Theory, Structure & Function — Pt 1",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 5080655
+    },
+    {
+      "path": "MOD1/slides/BE24101_M1_slides_cell-theory-structure-function-pt-2.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Cell Theory, Structure & Function — Pt 2",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 15,
+      "sizeBytes": 3797218
+    },
+    {
+      "path": "MOD1/slides/BE24101_M1_slides_origin-of-life-annotated.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Origin of Life (Annotated)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 20,
+      "sizeBytes": 9535194
+    },
+    {
+      "path": "MOD1/slides/BE24101_M1_slides_overview-importance-of-biology-2026.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Overview & Importance of Biology (2026)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 17,
+      "sizeBytes": 10936526
+    },
+    {
+      "path": "MOD1/M-I About the Course.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "M-I About the Course",
+      "credit": null,
+      "source": "legacy",
+      "pages": 5,
+      "sizeBytes": 713770
+    },
+    {
+      "path": "MOD1/M-I Overview and Importance of Biology in Engineering (1).pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "M-I Overview and Importance of Biology in Engineering (1)",
+      "credit": null,
+      "source": "legacy",
+      "pages": 16,
+      "sizeBytes": 3068631
+    },
+    {
+      "path": "MOD1/M-I-2 Origin of Life.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "M-I-2 Origin of Life",
+      "credit": null,
+      "source": "legacy",
+      "pages": 20,
+      "sizeBytes": 2825613
+    },
+    {
+      "path": "MOD1/M-I-3 Biological Organization.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "M-I-3 Biological Organization",
+      "credit": null,
+      "source": "legacy",
+      "pages": 9,
+      "sizeBytes": 1557403
+    },
+    {
+      "path": "MOD1/M-I-4 Cell Theory, Struc & Func 1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "M-I-4 Cell Theory, Struc & Func 1",
+      "credit": null,
+      "source": "legacy",
+      "pages": 9,
+      "sizeBytes": 1803020
+    },
+    {
+      "path": "MOD1/M-I-5 Cell Theory, Struc & Func 2.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "M-I-5 Cell Theory, Struc & Func 2",
+      "credit": null,
+      "source": "legacy",
+      "pages": 15,
+      "sizeBytes": 2415786
+    },
+    {
+      "path": "MOD1/M-I-7 Biomolecules-Carbohydrates.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "M-I-7 Biomolecules-Carbohydrates",
+      "credit": null,
+      "source": "legacy",
+      "pages": 8,
+      "sizeBytes": 1074913
+    },
+    {
+      "path": "MOD1/Module-I-Biomolecules.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Module-I-Biomolecules",
+      "credit": null,
+      "source": "legacy",
+      "pages": 44,
+      "sizeBytes": 3031384
+    },
+    {
+      "path": "MOD2/quick/BE24101_M2_quick_module-2-summary-molecular-biology-genetics.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "quick",
+      "scope": "combined",
+      "title": "Module 2 Summary — Molecular Biology & Genetics",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 24,
+      "sizeBytes": 5246163
+    },
+    {
+      "path": "MOD2/full/BE24101_M2_full_mendelian-genetics-annotated.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Mendelian Genetics (Annotated)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 3829568
+    },
+    {
+      "path": "MOD2/full/BE24101_M2_full_recombinant-dna-technology-updated.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Recombinant DNA Technology (Updated)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 4,
+      "sizeBytes": 619619
+    },
+    {
+      "path": "MOD2/slides/BE24101_M2_slides_biomolecules-proteins.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Biomolecules: Proteins",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 11899880
+    },
+    {
+      "path": "MOD2/slides/BE24101_M2_slides_central-dogma-nucleic-acids.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Central Dogma & Nucleic Acids",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 10397848
+    },
+    {
+      "path": "MOD2/slides/BE24101_M2_slides_rdna-technology-genome-editing-m2-3.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "rDNA Technology & Genome Editing (M2-3)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 8,
+      "sizeBytes": 1369246
+    },
+    {
+      "path": "MOD2/Biomolecules-Proteins M-2-2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Biomolecules-Proteins M-2-2",
+      "credit": null,
+      "source": "legacy",
+      "pages": 10,
+      "sizeBytes": 1348352
+    },
+    {
+      "path": "MOD2/CDM & Nucleic Acids M-2-1.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "CDM & Nucleic Acids M-2-1",
+      "credit": null,
+      "source": "legacy",
+      "pages": 12,
+      "sizeBytes": 2478945
+    },
+    {
+      "path": "MOD2/Mendelian Genetics.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Mendelian Genetics",
+      "credit": null,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 503445
+    },
+    {
+      "path": "MOD2/rDNA Technology & Genome Editing M-2-3.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "rDNA Technology & Genome Editing M-2-3",
+      "credit": null,
+      "source": "legacy",
+      "pages": 8,
+      "sizeBytes": 1302007
+    },
+    {
+      "path": "MOD2/Recombinant DNA Technology.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Recombinant DNA Technology",
+      "credit": null,
+      "source": "legacy",
+      "pages": 4,
+      "sizeBytes": 579811
+    },
+    {
+      "path": "MOD3/slides/BE24101_M3_slides_cell-communication-signaling-m3-3.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Cell Communication & Signaling (M3-3)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 18,
+      "sizeBytes": 2602401
+    },
+    {
+      "path": "MOD3/slides/BE24101_M3_slides_cell-communication-signaling-m3-4.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Cell Communication & Signaling (M3-4)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 20,
+      "sizeBytes": 2393102
+    },
+    {
+      "path": "MOD3/Cell Metabolism M 3-1.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Cell Metabolism M 3-1",
+      "credit": null,
+      "source": "legacy",
+      "pages": 20,
+      "sizeBytes": 2498577
+    },
+    {
+      "path": "MOD3/Enzymes & Catalysis M 3-2.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Enzymes & Catalysis M 3-2",
+      "credit": null,
+      "source": "legacy",
+      "pages": 18,
+      "sizeBytes": 2254182
+    },
+    {
+      "path": "MOD3/ENZYMES AND ITS APPLICATIONS.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "ENZYMES AND ITS APPLICATIONS",
+      "credit": null,
+      "source": "legacy",
+      "pages": 7,
+      "sizeBytes": 1291006
+    },
+    {
+      "path": "MOD4/full/BE24101_M4_full_applications-of-biology-bioelectronics.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Applications of Biology & Bioelectronics",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 14,
+      "sizeBytes": 507301
+    },
+    {
+      "path": "MOD4/slides/BE24101_M4_slides_biological-sensor-ear.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Biological Sensor: Ear",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 11,
+      "sizeBytes": 5501906
+    },
+    {
+      "path": "MOD4/slides/BE24101_M4_slides_biological-signals-nerve-cell-structure.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Biological Signals & Nerve Cell Structure",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 18,
+      "sizeBytes": 2599602
+    },
+    {
+      "path": "MOD4/slides/BE24101_M4_slides_biomaterials-biosensors-synthetic-biology-na.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Biomaterials, Biosensors, Synthetic Biology & Nanotech",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 11,
+      "sizeBytes": 1573907
+    },
+    {
+      "path": "MOD4/slides/BE24101_M4_slides_mechanism-of-vision-eye.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Mechanism of Vision (Eye)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 9,
+      "sizeBytes": 1755429
+    },
+    {
+      "path": "MOD4/Module IV 01- Biological Signals  -Nerve Cell structure.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Module IV 01- Biological Signals -Nerve Cell structure",
+      "credit": null,
+      "source": "legacy",
+      "pages": 18,
+      "sizeBytes": 2603981
+    },
+    {
+      "path": "MOD4/Module IV 02- Biological Sensor-Ear.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Module IV 02- Biological Sensor-Ear",
+      "credit": null,
+      "source": "legacy",
+      "pages": 12,
+      "sizeBytes": 2557215
+    },
+    {
+      "path": "MOD4/Module IV 04- Cell Signaling.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Module IV 04- Cell Signaling",
+      "credit": null,
+      "source": "legacy",
+      "pages": 20,
+      "sizeBytes": 2392112
+    },
+    {
+      "path": "MOD4/Module IV 05- Applications of Biological Sciences in Engineering.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Module IV 05- Applications of Biological Sciences in Engineering",
+      "credit": null,
+      "source": "legacy",
+      "pages": 14,
+      "sizeBytes": 463626
+    },
+    {
+      "path": "MOD5/Module-V_Global challenges and ethical considerations.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Module-V Global challenges and ethical considerations",
+      "credit": null,
+      "source": "legacy",
+      "pages": 18,
+      "sizeBytes": 1827617
+    }
+  ],
+  "books": [
+    {
+      "path": "Biochemistry 5th Edition, Jeremy M. Berg.pdf",
+      "title": "Biochemistry",
+      "author": "Jeremy M. Berg, John L. Tymoczko & Lubert Stryer",
+      "tags": [
+        "Biology",
+        "Biochemistry",
+        "Metabolism",
+        "Biomolecules"
+      ],
+      "source": "legacy",
+      "pages": 1515,
+      "sizeBytes": 29944428
+    },
+    {
+      "path": "Lehninger Principles of Biochemistry Fourth Edition.pdf",
+      "title": "Principles of Biochemistry",
+      "author": "Albert L. Lehninger, David L. Nelson & Michael M. Cox",
+      "tags": [
+        "Biology",
+        "Biochemistry",
+        "Enzymes & Catalysis",
+        "Cell Metabolism"
+      ],
+      "source": "legacy",
+      "pages": 1130,
+      "sizeBytes": 36389674
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/SP-25_END.pdf",
+      "label": "End-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "End Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 263897
+    },
+    {
+      "path": "QPA/SP-25_MID.pdf",
+      "label": "Mid-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "Mid Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 214753
+    },
+    {
+      "path": "QPA/SP-24_END.pdf",
+      "label": "End-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 263743
+    },
+    {
+      "path": "QPA/MO-24_END.pdf",
+      "label": "End-Sem 2024 (MO24)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 262463
+    },
+    {
+      "path": "QPA/SP-24_MID.pdf",
+      "label": "Mid-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 194626
+    },
+    {
+      "path": "QPA/MO-24_MID.pdf",
+      "label": "Mid-Sem 2024 (MO24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 194215
+    },
+    {
+      "path": "QPA/SP-23_END.pdf",
+      "label": "End-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 266132
+    },
+    {
+      "path": "QPA/MO-23_END.pdf",
+      "label": "End-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 264064
+    },
+    {
+      "path": "QPA/SP-23_MID.pdf",
+      "label": "Mid-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 194858
+    },
+    {
+      "path": "QPA/MO-23_MID.pdf",
+      "label": "Mid-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 195863
+    },
+    {
+      "path": "QPA/SP-22_END.pdf",
+      "label": "End-Sem 2022 (SP22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "SP22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 198908
+    },
+    {
+      "path": "QPA/MO-22_END.pdf",
+      "label": "End-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 196159
+    },
+    {
+      "path": "QPA/MO-22_MID.pdf",
+      "label": "Mid-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "Mid Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 281451
+    },
+    {
+      "path": "QPA/SP-20_MID.pdf",
+      "label": "Mid-Sem 2020 (SP20)",
+      "year": "2020",
+      "term": "Mid Term",
+      "session": "SP20",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 342038
+    },
+    {
+      "path": "QPA/MO-19_END.pdf",
+      "label": "End-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "End Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 261118
+    },
+    {
+      "path": "QPA/MO-19_MID.pdf",
+      "label": "Mid-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "Mid Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 270322
+    }
+  ]
+}

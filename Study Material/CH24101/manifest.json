@@ -1,0 +1,431 @@
+{
+  "code": "CH24101",
+  "name": "Chemistry",
+  "shortName": "Chemistry",
+  "semester": 1,
+  "semesterLabel": "1st Semester",
+  "credits": 4,
+  "branch": "All B.Tech",
+  "syllabusSource": "BTech_ECE_NEP_CourseStructure_Syllabus_Rev_Sep2025.pdf (pp. 22–24)",
+  "lab": {
+    "code": "CH24102",
+    "title": "Chemistry Lab",
+    "action": "LAB-SEM1"
+  },
+  "modules": [
+    {
+      "n": 1,
+      "title": "Bonding in Coordination Complexes",
+      "hours": 8,
+      "summary": "Werner's theory, Crystal Field Theory (octahedral, tetrahedral, square planar), CFSE, Jahn–Teller theorem, and magnetic properties.",
+      "topics": [
+        "Werner's Theory",
+        "Crystal Field Theory (CFT)",
+        "Octahedral, Tetrahedral & Square Planar",
+        "CFSE & Jahn–Teller Theorem",
+        "Spectral & Magnetic Properties"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Organic Structure and Reactivity",
+      "hours": 8,
+      "summary": "Aromaticity, geometrical & optical isomerism, projection formulae, R/S and D/L nomenclature, conformations, and reaction types.",
+      "topics": [
+        "Aromaticity",
+        "Geometrical Isomerism (cis-trans, E/Z)",
+        "Optical Isomerism & Chirality",
+        "Wedge, Fischer, Newman & Sawhorse",
+        "D/L & R/S Nomenclature",
+        "n-Butane Conformations",
+        "Addition, Elimination & Substitution"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Kinetics and Catalysis",
+      "hours": 8,
+      "summary": "Chain, parallel, consecutive, and fast reactions; acid-base and enzyme catalysis (Michaelis–Menten); industrial catalysts.",
+      "topics": [
+        "Chain, Parallel & Consecutive Reactions",
+        "Fast Reactions",
+        "Acid-Base Catalysis",
+        "Enzyme Catalysis (Michaelis–Menten)",
+        "Wilkinson's & Phase-Transfer Catalysts"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Spectroscopic Techniques",
+      "hours": 8,
+      "summary": "Absorption spectroscopy, Beer–Lambert law, UV-Visible and vibrational (IR) spectroscopy, and introduction to NMR.",
+      "topics": [
+        "Absorption Spectroscopy",
+        "Lambert–Beer's Law",
+        "UV-Visible Spectroscopy",
+        "Vibrational (IR) Spectroscopy",
+        "Introduction to NMR Spectroscopy"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Phase and Chemical Equilibrium",
+      "hours": 8,
+      "summary": "Phase rule, water & Pb-Ag diagrams, Gibbs free energy, Van't Hoff equation, Nernst equation, EMF, batteries, and fuel cells.",
+      "topics": [
+        "Gibbs Phase Rule",
+        "One-Component (Water) & Pb/Ag Diagrams",
+        "Free Energy & Van't Hoff Equation",
+        "Nernst Equation & EMF",
+        "Batteries & Fuel Cells"
+      ]
+    }
+  ],
+  "syllabus": "CH24101_Syllabus_NEP.pdf",
+  "coursePacks": [
+    {
+      "path": "course/CH24101_full_complete-chemistry-notes-all-modules.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Complete Chemistry Notes (All Modules)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 183,
+      "sizeBytes": 8918072
+    }
+  ],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/CH24101_M1_handwritten_coordination-complexes-module-1-notes.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Coordination Complexes — Module 1 Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 18,
+      "sizeBytes": 16678078
+    },
+    {
+      "path": "MOD1/CH24101 CH Module 1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 1 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 34,
+      "sizeBytes": 7907589
+    },
+    {
+      "path": "MOD1/Ch101R1 Module 1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 1 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 36,
+      "sizeBytes": 6649845
+    },
+    {
+      "path": "MOD1/practice/CH24101_M1_practice_module-1-tutorial-sheet-model-q-a.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "Module 1 Tutorial Sheet & Model Q&A",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 17,
+      "sizeBytes": 694990
+    },
+    {
+      "path": "MOD2/handwritten/CH24101_M2_handwritten_organic-structure-reactivity-module-2-notes.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Organic Structure & Reactivity — Module 2 Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 23,
+      "sizeBytes": 20190642
+    },
+    {
+      "path": "MOD2/CH24101 CH Module 2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 2 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 37,
+      "sizeBytes": 8241769
+    },
+    {
+      "path": "MOD3/handwritten/CH24101_M3_handwritten_kinetics-catalysis-module-3-notes.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Kinetics & Catalysis — Module 3 Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 18,
+      "sizeBytes": 17975841
+    },
+    {
+      "path": "MOD3/CH24101 CH Module 3.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 3 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 50,
+      "sizeBytes": 12635464
+    },
+    {
+      "path": "MOD4/handwritten/CH24101_M4_handwritten_spectroscopic-techniques-module-4-notes.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Spectroscopic Techniques — Module 4 Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 8632392
+    },
+    {
+      "path": "MOD4/CH24101 CH Module 4.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 4 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 42,
+      "sizeBytes": 13013124
+    },
+    {
+      "path": "MOD5/handwritten/CH24101_M5_handwritten_phase-chemical-equilibrium-module-5-notes.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Phase & Chemical Equilibrium — Module 5 Notes",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 14,
+      "sizeBytes": 16157938
+    },
+    {
+      "path": "MOD5/CH24101 CH Module 5.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 5 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 43,
+      "sizeBytes": 16176521
+    }
+  ],
+  "books": [],
+  "pyqs": [
+    {
+      "path": "QPA/SP-25_END.pdf",
+      "label": "End-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "End Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 384041
+    },
+    {
+      "path": "QPA/SP-25_MID.pdf",
+      "label": "Mid-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "Mid Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 360580
+    },
+    {
+      "path": "QPA/ch101r1-chemistry-1.pdf",
+      "label": "End-Sem Exam (CH101R1)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 446878
+    },
+    {
+      "path": "QPA/MO-24_END.pdf",
+      "label": "End-Sem 2024 (MO24)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 340456
+    },
+    {
+      "path": "QPA/SP-24_MID.pdf",
+      "label": "Mid-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 304643
+    },
+    {
+      "path": "QPA/MO-23_END.pdf",
+      "label": "End-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 231067
+    },
+    {
+      "path": "QPA/MO-23_MID.pdf",
+      "label": "Mid-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 409979
+    },
+    {
+      "path": "QPA/MO-22_END.pdf",
+      "label": "End-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 287418
+    },
+    {
+      "path": "QPA/MO-22_MID.pdf",
+      "label": "Mid-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "Mid Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 364817
+    },
+    {
+      "path": "QPA/MO-20_MID.pdf",
+      "label": "Mid-Sem 2020 (MO20)",
+      "year": "2020",
+      "term": "Mid Term",
+      "session": "MO20",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 285889
+    },
+    {
+      "path": "QPA/MO-19_END.pdf",
+      "label": "End-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "End Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 422043
+    },
+    {
+      "path": "QPA/MO-19_MID.pdf",
+      "label": "Mid-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "Mid Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 289217
+    },
+    {
+      "path": "QPA/MO-18_END.pdf",
+      "label": "End-Sem 2018 (MO18)",
+      "year": "2018",
+      "term": "End Term",
+      "session": "MO18",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 469312
+    },
+    {
+      "path": "QPA/MO-18_MID.pdf",
+      "label": "Mid-Sem 2018 (MO18)",
+      "year": "2018",
+      "term": "Mid Term",
+      "session": "MO18",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 416708
+    }
+  ]
+}

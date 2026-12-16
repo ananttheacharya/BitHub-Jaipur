@@ -1,0 +1,164 @@
+{
+  "code": "MT24131",
+  "name": "UHV-II: Understanding Harmony",
+  "shortName": "UHV-II",
+  "semester": 3,
+  "semesterLabel": "3rd Semester",
+  "credits": 3,
+  "branch": "All B.Tech (HSS)",
+  "syllabusSource": "BITHUB NEW NOTES.zip / UHV-II_Syllabus_MT131.pdf",
+  "lab": null,
+  "modules": [
+    {
+      "n": 1,
+      "title": "Introduction to Value Education",
+      "hours": 6,
+      "summary": "Need, guidelines, and process of value education, self-exploration, natural acceptance, happiness, and prosperity.",
+      "topics": [
+        "Purpose of Value Education",
+        "Self-Exploration & Natural Acceptance",
+        "Happiness & Prosperity",
+        "Right Understanding, Relationship & Facility"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Harmony in the Human Being",
+      "hours": 6,
+      "summary": "Co-existence of Self ('I') and Body, distinct needs, harmony in 'I', and Sanyam and Health.",
+      "topics": [
+        "Self ('I') & Body Co-Existence",
+        "Needs of Self vs Body",
+        "Activities & Harmony in 'I'",
+        "Sanyam & Health"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Harmony in the Family & Society",
+      "hours": 6,
+      "summary": "Justice and nine values in relationships, trust (intention vs competence), respect, and undivided society.",
+      "topics": [
+        "Justice & Relationship Values",
+        "Trust (Intention vs Competence)",
+        "Respect vs Differentiation",
+        "Comprehensive Human Goals & Society"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Harmony in Nature & Existence",
+      "hours": 6,
+      "summary": "Four orders of nature, interconnectedness, recyclability, self-regulation, and existence as co-existence.",
+      "topics": [
+        "Four Orders of Nature",
+        "Recyclability & Self-Regulation",
+        "Existence as Co-Existence",
+        "Holistic Perception of Harmony"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Implications on Professional Ethics",
+      "hours": 6,
+      "summary": "Ethical human conduct, humanistic education and order, competence in professional ethics, and holistic technologies.",
+      "topics": [
+        "Definitiveness of Ethical Conduct",
+        "Humanistic Education & Order",
+        "Professional Ethics Competence",
+        "Holistic Technologies & Transition"
+      ]
+    }
+  ],
+  "syllabus": "MT24131 Syllabus.pdf",
+  "coursePacks": [],
+  "resources": [
+    {
+      "path": "MOD1/full/MT24131_M1_full_handout-1-introduction-to-value-education.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Handout 1 — Introduction to Value Education",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 13,
+      "sizeBytes": 426190
+    },
+    {
+      "path": "MOD2/full/MT24131_M2_full_handout-2-harmony-in-the-human-being.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Handout 2 — Harmony in the Human Being",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 11,
+      "sizeBytes": 399527
+    },
+    {
+      "path": "MOD3/full/MT24131_M3_full_handout-3-harmony-in-the-family.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Handout 3 — Harmony in the Family",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 12,
+      "sizeBytes": 410433
+    },
+    {
+      "path": "MOD3/full/MT24131_M3_full_handout-4-harmony-in-the-society.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Handout 4 — Harmony in the Society",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 6,
+      "sizeBytes": 357124
+    },
+    {
+      "path": "MOD4/full/MT24131_M4_full_handout-5-harmony-in-nature-existence.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Handout 5 — Harmony in Nature & Existence",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 10,
+      "sizeBytes": 422039
+    }
+  ],
+  "books": [
+    {
+      "path": "books/MT24131_book_a-foundation-course-in-human-values-and-prof.pdf",
+      "title": "A Foundation Course in Human Values and Professional Ethics",
+      "author": "R. R. Gaur, R. Asthana & G. P. Bagaria",
+      "tags": [
+        "UHV",
+        "Ethics",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 416,
+      "sizeBytes": 6205631
+    }
+  ],
+  "pyqs": []
+}

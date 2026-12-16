@@ -1,0 +1,709 @@
+{
+  "code": "EE24101",
+  "name": "Basics of Electrical Engineering",
+  "shortName": "Electrical Engineering",
+  "semester": 2,
+  "semesterLabel": "2nd Semester",
+  "credits": 3,
+  "branch": "All B.Tech",
+  "syllabusSource": "Study Material/EE24101/EE24101 Syllabus.pdf",
+  "lab": {
+    "code": "EE24102",
+    "title": "Electrical Lab",
+    "action": "LAB-SEM2"
+  },
+  "modules": [
+    {
+      "n": 1,
+      "title": "Circuit Elements & Network Analysis",
+      "hours": 8,
+      "summary": "Electrical elements, ideal/real sources, source & star-delta conversions, KCL/KVL, and mesh & nodal analysis.",
+      "topics": [
+        "Electrical Elements & Classification",
+        "Ideal & Real Sources",
+        "Source & Star–Delta Conversion",
+        "KCL & KVL",
+        "Mesh & Nodal Analysis"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "D.C. Circuits & Network Theorems",
+      "hours": 8,
+      "summary": "Steady-state DC circuits with independent/dependent sources; Superposition, Thevenin, Norton, and Max Power Transfer.",
+      "topics": [
+        "Independent & Dependent Sources",
+        "Superposition Theorem",
+        "Thevenin's Theorem",
+        "Norton's Theorem",
+        "Maximum Power Transfer"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Single-Phase A.C. Circuits",
+      "hours": 12,
+      "summary": "Waveforms, RMS/average values, phasors, impedance, admittance, power factor, AC theorems, and series/parallel resonance.",
+      "topics": [
+        "RMS, Average, Form & Peak Factors",
+        "Series Impedance & Phasor Diagrams",
+        "Parallel Admittance & Power Triangle",
+        "Power Factor Improvement",
+        "Series & Parallel Resonance"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Three-Phase A.C. Circuits",
+      "hours": 6,
+      "summary": "Star & delta connections, line/phase relations, balanced and unbalanced 3-phase networks, and two-wattmeter power measurement.",
+      "topics": [
+        "Star & Delta Connections",
+        "Line & Phase Relations",
+        "Balanced & Unbalanced Analysis",
+        "3-Phase Power Measurement"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Magnetic & Coupled Circuits",
+      "hours": 6,
+      "summary": "Series-parallel magnetic circuits, eddy current & hysteresis losses, dot rule, mutual inductance, and transformer principle.",
+      "topics": [
+        "Linear & Non-Linear Magnetic Circuits",
+        "Eddy Current & Hysteresis Losses",
+        "Dot Rule & Mutual Inductance",
+        "Coefficient of Coupling",
+        "Working of Transformer"
+      ]
+    }
+  ],
+  "syllabus": "EE24101 Syllabus.pdf",
+  "coursePacks": [
+    {
+      "path": "course/EE24101_handwritten_bee-complete-notes-bit-jaipur-all-modules.pdf",
+      "modules": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "BEE Complete Notes — BIT Jaipur (All Modules)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 87,
+      "sizeBytes": 16857180
+    }
+  ],
+  "resources": [
+    {
+      "path": "MOD1/handwritten/EE24101_M1_handwritten_modules-1-2-combined-circuits-theorems.pdf",
+      "module": 1,
+      "modules": [
+        1,
+        2
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Modules 1 & 2 Combined — Circuits & Theorems",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 64,
+      "sizeBytes": 18561840
+    },
+    {
+      "path": "MOD1/bee- module 1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 1 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 32,
+      "sizeBytes": 8275834
+    },
+    {
+      "path": "MOD1/slides/EE24101_M1_slides_module-1-slides-sources-network-analysis.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 1 Slides — Sources & Network Analysis",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 61,
+      "sizeBytes": 3279244
+    },
+    {
+      "path": "MOD1/Mag circuits.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Mag circuits",
+      "credit": null,
+      "source": "legacy",
+      "pages": 13,
+      "sizeBytes": 6138515
+    },
+    {
+      "path": "MOD1/beeSP19 (1).pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "beeSP19 (1)",
+      "credit": null,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 644055
+    },
+    {
+      "path": "MOD1/EEE Question Papers1-1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "EEE Question Papers1-1",
+      "credit": null,
+      "source": "legacy",
+      "pages": 22,
+      "sizeBytes": 11777903
+    },
+    {
+      "path": "MOD1/EEE Question Papers2-1.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "practice",
+      "scope": "topicwise",
+      "title": "EEE Question Papers2-1",
+      "credit": null,
+      "source": "legacy",
+      "pages": 30,
+      "sizeBytes": 14328684
+    },
+    {
+      "path": "MOD2/slides/EE24101_M2_slides_module-2-slides-dc-circuits-theorems.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 2 Slides — DC Circuits & Theorems",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 119,
+      "sizeBytes": 9981214
+    },
+    {
+      "path": "MOD3/handwritten/EE24101_M3_handwritten_module-3-complete-notes-single-phase-ac.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Complete Notes — Single-Phase AC",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 51,
+      "sizeBytes": 11772945
+    },
+    {
+      "path": "MOD3/handwritten/EE24101_M3_handwritten_module-3-notes-set-2-bit-jaipur.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 3 Notes (Set 2 — BIT Jaipur)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 25,
+      "sizeBytes": 3509228
+    },
+    {
+      "path": "MOD2/DOC-20240123-WA0013..pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Single-Phase AC Circuits — Handwritten Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 37,
+      "sizeBytes": 11121133
+    },
+    {
+      "path": "MOD3/MOD3.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 3 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 23,
+      "sizeBytes": 1711147
+    },
+    {
+      "path": "MOD4/handwritten/EE24101_M4_handwritten_module-4-complete-notes-3-phase-ac.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Complete Notes — 3-Phase AC",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 52,
+      "sizeBytes": 4010470
+    },
+    {
+      "path": "MOD4/handwritten/EE24101_M4_handwritten_module-4-handwritten-notes-short.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 4 Handwritten Notes (Short)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 17,
+      "sizeBytes": 2446754
+    },
+    {
+      "path": "MOD4/MOD4.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 4 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 17,
+      "sizeBytes": 2264018
+    },
+    {
+      "path": "MOD4/slides/EE24101_M4_slides_three-phase-circuit-fundamentals-unit-4.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Three-Phase Circuit Fundamentals (Unit 4)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 53,
+      "sizeBytes": 747847
+    },
+    {
+      "path": "MOD4/handwritten/EE24101_M4_handwritten_two-wattmeter-power-measurement-method.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "handwritten",
+      "scope": "topicwise",
+      "title": "Two-Wattmeter Power Measurement Method",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 3,
+      "sizeBytes": 644822
+    },
+    {
+      "path": "MOD5/handwritten/EE24101_M5_handwritten_module-5-complete-notes-magnetic-coupled-cir.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Complete Notes — Magnetic & Coupled Circuits",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 66,
+      "sizeBytes": 8205213
+    },
+    {
+      "path": "MOD5/handwritten/EE24101_M5_handwritten_module-5-handwritten-notes-set-2.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "handwritten",
+      "scope": "combined",
+      "title": "Module 5 Handwritten Notes (Set 2)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 45,
+      "sizeBytes": 4226758
+    },
+    {
+      "path": "MOD5/MOD5.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 5 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 45,
+      "sizeBytes": 13079806
+    },
+    {
+      "path": "MOD5/Unit 5.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 5 Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 30,
+      "sizeBytes": 667676
+    },
+    {
+      "path": "MOD5/EDDY_HYSTERESIS.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "EDDY HYSTERESIS",
+      "credit": null,
+      "source": "legacy",
+      "pages": 14,
+      "sizeBytes": 860497
+    },
+    {
+      "path": "MOD5/Magnetic circuits.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Magnetic circuits",
+      "credit": null,
+      "source": "legacy",
+      "pages": 19,
+      "sizeBytes": 11378374
+    },
+    {
+      "path": "MOD5/Magnetic Circuits_KDK-converted.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Magnetic Circuits KDK-converted",
+      "credit": null,
+      "source": "legacy",
+      "pages": 43,
+      "sizeBytes": 1072494
+    }
+  ],
+  "books": [
+    {
+      "path": "books/EE24101_book_fundamentals-of-electric-circuits.pdf",
+      "title": "Fundamentals of Electric Circuits",
+      "author": "Charles K. Alexander & Matthew N. O. Sadiku",
+      "tags": [
+        "Electrical",
+        "Circuits",
+        "Textbook"
+      ],
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 1056,
+      "sizeBytes": 15938882
+    },
+    {
+      "path": "A Textbook of Electrical Engineering B.L Theraja.pdf",
+      "title": "A Textbook of Electrical Technology",
+      "author": "B.L. Theraja & A.K. Theraja",
+      "tags": [
+        "Electrical Engineering",
+        "DC Circuits",
+        "AC Circuits",
+        "Magnetic Circuits"
+      ],
+      "source": "legacy",
+      "pages": 2744,
+      "sizeBytes": 62342241
+    },
+    {
+      "path": "Basics of Electrical Engineering Edward Hughes.pdf",
+      "title": "Electrical and Electronic Technology",
+      "author": "Edward Hughes",
+      "tags": [
+        "Electrical Engineering",
+        "AC Circuits",
+        "Transformers",
+        "DC Machines"
+      ],
+      "source": "legacy",
+      "pages": 1029,
+      "sizeBytes": 12576135
+    },
+    {
+      "path": "Hayt Engineering Circuit Analysis 8th txtbk.pdf",
+      "title": "Engineering Circuit Analysis",
+      "author": "William H. Hayt, Jack E. Kemmerly & Steven M. Durbin",
+      "tags": [
+        "Electrical Engineering",
+        "Circuit Analysis",
+        "Network Theorems",
+        "AC Steady State"
+      ],
+      "source": "legacy",
+      "pages": 880,
+      "sizeBytes": 32047867
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/SP-25_END.pdf",
+      "label": "End-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "End Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 380944
+    },
+    {
+      "path": "QPA/SP-25_MID.pdf",
+      "label": "Mid-Sem 2025 (SP25)",
+      "year": "2025",
+      "term": "Mid Term",
+      "session": "SP25",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 257625
+    },
+    {
+      "path": "QPA/SP-24_END.pdf",
+      "label": "End-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 484329
+    },
+    {
+      "path": "QPA/ee24101-basics-of-electrical-engineering-mo24.pdf",
+      "label": "End-Sem 2024 (MO/2024)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "MO24",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 2,
+      "sizeBytes": 610392
+    },
+    {
+      "path": "QPA/SP-24_MID.pdf",
+      "label": "Mid-Sem 2024 (SP24)",
+      "year": "2024",
+      "term": "Mid Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 287091
+    },
+    {
+      "path": "QPA/SP-23_END.pdf",
+      "label": "End-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 692420
+    },
+    {
+      "path": "QPA/MO-23_END.pdf",
+      "label": "End-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "End Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 387449
+    },
+    {
+      "path": "QPA/SP-23_MID.pdf",
+      "label": "Mid-Sem 2023 (SP23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "SP23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 406751
+    },
+    {
+      "path": "QPA/MO-23_MID.pdf",
+      "label": "Mid-Sem 2023 (MO23)",
+      "year": "2023",
+      "term": "Mid Term",
+      "session": "MO23",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 509868
+    },
+    {
+      "path": "QPA/SP-22_END.pdf",
+      "label": "End-Sem 2022 (SP22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "SP22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 890376
+    },
+    {
+      "path": "QPA/MO-22_END.pdf",
+      "label": "End-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "End Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 705545
+    },
+    {
+      "path": "QPA/MO-22_MID.pdf",
+      "label": "Mid-Sem 2022 (MO22)",
+      "year": "2022",
+      "term": "Mid Term",
+      "session": "MO22",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 606794
+    },
+    {
+      "path": "QPA/MO-20_END.pdf",
+      "label": "End-Sem 2020 (MO20)",
+      "year": "2020",
+      "term": "End Term",
+      "session": "MO20",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 326309
+    },
+    {
+      "path": "QPA/SP-20_MID.pdf",
+      "label": "Mid-Sem 2020 (SP20)",
+      "year": "2020",
+      "term": "Mid Term",
+      "session": "SP20",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 380884
+    },
+    {
+      "path": "QPA/SP-19_END.pdf",
+      "label": "End-Sem 2019 (SP19)",
+      "year": "2019",
+      "term": "End Term",
+      "session": "SP19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 525203
+    },
+    {
+      "path": "QPA/MO-19_END.pdf",
+      "label": "End-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "End Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 2,
+      "sizeBytes": 402077
+    },
+    {
+      "path": "QPA/SP-19_MID.pdf",
+      "label": "Mid-Sem 2019 (SP19)",
+      "year": "2019",
+      "term": "Mid Term",
+      "session": "SP19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 285033
+    },
+    {
+      "path": "QPA/MO-19_MID.pdf",
+      "label": "Mid-Sem 2019 (MO19)",
+      "year": "2019",
+      "term": "Mid Term",
+      "session": "MO19",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 269709
+    },
+    {
+      "path": "QPA/MO-18_MID.pdf",
+      "label": "Mid-Sem 2018 (MO18)",
+      "year": "2018",
+      "term": "Mid Term",
+      "session": "MO18",
+      "solved": false,
+      "source": "legacy",
+      "pages": 1,
+      "sizeBytes": 451743
+    }
+  ]
+}

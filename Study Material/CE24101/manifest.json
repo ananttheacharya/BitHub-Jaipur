@@ -1,0 +1,331 @@
+{
+  "code": "CE24101",
+  "name": "Environmental Sciences",
+  "shortName": "Environmental Science",
+  "semester": 1,
+  "semesterLabel": "1st Semester",
+  "credits": 2,
+  "branch": "All B.Tech",
+  "syllabusSource": "Study Material/CE24101/CE24101 Syllabus.pdf",
+  "lab": null,
+  "modules": [
+    {
+      "n": 1,
+      "title": "Ecosystem and Environment",
+      "hours": 6,
+      "summary": "Ecology concepts, ecosystem structure, functions and services, biogeochemical cycles, energy flow, and biodiversity.",
+      "topics": [
+        "Ecology & Environmental Science",
+        "Ecosystem Structure & Services",
+        "Biogeochemical Cycles",
+        "Energy & Nutrient Flow",
+        "Biodiversity"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Air Pollution",
+      "hours": 6,
+      "summary": "Atmospheric composition, sources and types of air pollutants, health/environmental effects, monitoring, and control.",
+      "topics": [
+        "Structure of Atmosphere",
+        "Sources & Types of Pollutants",
+        "Effects of Air Pollution",
+        "Monitoring & Control Management"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Water Pollution",
+      "hours": 6,
+      "summary": "Water resources, pollutant sources and effects, water quality index, and primary/secondary/tertiary treatment.",
+      "topics": [
+        "Water Resources & Pollutants",
+        "Water Quality Index & Monitoring",
+        "Water Treatment",
+        "Wastewater Treatment (Primary–Tertiary)"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Soil Pollution & Solid Waste Management",
+      "hours": 6,
+      "summary": "Soil profile and properties, soil contamination, and functional elements of municipal solid waste (MSW) management.",
+      "topics": [
+        "Soil Profile & Properties",
+        "Soil Pollution",
+        "Municipal Solid Waste (MSW)",
+        "Functional Elements of MSW"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Noise Pollution",
+      "hours": 6,
+      "summary": "Noise sources, indoor/outdoor propagation, health effects, standards, measurement techniques, and noise control.",
+      "topics": [
+        "Sources & Propagation",
+        "Effects on Health",
+        "Noise Standards & Limits",
+        "Measurement & Control"
+      ]
+    }
+  ],
+  "syllabus": "CE24101 Syllabus.pdf",
+  "coursePacks": [],
+  "resources": [
+    {
+      "path": "MOD1/slides/CE24101_M1_slides_module-1-full-slides-ecosystem-environment.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 1 Full Slides — Ecosystem & Environment",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 114,
+      "sizeBytes": 8835088
+    },
+    {
+      "path": "MOD1/slides/CE24101_M1_slides_biogeochemical-cycles.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Biogeochemical Cycles",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 23,
+      "sizeBytes": 1150511
+    },
+    {
+      "path": "MOD1/slides/CE24101_M1_slides_ecosystem-components.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Ecosystem Components",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 16,
+      "sizeBytes": 212374
+    },
+    {
+      "path": "MOD1/slides/CE24101_M1_slides_energy-flow-in-ecosystems.pdf",
+      "module": 1,
+      "modules": [
+        1
+      ],
+      "kind": "slides",
+      "scope": "topicwise",
+      "title": "Energy Flow in Ecosystems",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 15,
+      "sizeBytes": 1179110
+    },
+    {
+      "path": "MOD2/CE24101 CE Module 2.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 2 Complete Notes",
+      "credit": null,
+      "source": "legacy",
+      "pages": 30,
+      "sizeBytes": 276280
+    },
+    {
+      "path": "MOD2/quick/CE24101_M2_quick_module-2-short-notes-air-pollution.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "quick",
+      "scope": "combined",
+      "title": "Module 2 Short Notes — Air Pollution",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 30,
+      "sizeBytes": 581037
+    },
+    {
+      "path": "MOD2/slides/CE24101_M2_slides_module-2-detailed-slides-air-pollution.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 2 Detailed Slides — Air Pollution",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 175,
+      "sizeBytes": 11192908
+    },
+    {
+      "path": "MOD2/fate and transposrt in air.pdf",
+      "module": 2,
+      "modules": [
+        2
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "fate and transposrt in air",
+      "credit": null,
+      "source": "legacy",
+      "pages": 39,
+      "sizeBytes": 3524952
+    },
+    {
+      "path": "MOD3/slides/CE24101_M3_slides_module-3-detailed-slides-water-pollution.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 3 Detailed Slides — Water Pollution",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 141,
+      "sizeBytes": 24723418
+    },
+    {
+      "path": "MOD3/Sewage treatment CE101.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Sewage treatment CE101",
+      "credit": null,
+      "source": "legacy",
+      "pages": 12,
+      "sizeBytes": 197564
+    },
+    {
+      "path": "MOD3/Water Treatment CE101.pdf",
+      "module": 3,
+      "modules": [
+        3
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Water Treatment CE101",
+      "credit": null,
+      "source": "legacy",
+      "pages": 10,
+      "sizeBytes": 313366
+    },
+    {
+      "path": "MOD4/full/CE24101_M4_full_module-4-notes-soil-pollution-solid-waste-ce.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "combined",
+      "title": "Module 4 Notes — Soil Pollution & Solid Waste (CE101)",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 25,
+      "sizeBytes": 612828
+    },
+    {
+      "path": "MOD4/slides/CE24101_M4_slides_module-4-detailed-slides-soil-solid-waste.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 4 Detailed Slides — Soil & Solid Waste",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 214,
+      "sizeBytes": 11268460
+    },
+    {
+      "path": "MOD4/Soil module CE101.pdf",
+      "module": 4,
+      "modules": [
+        4
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Soil module CE101",
+      "credit": null,
+      "source": "legacy",
+      "pages": 25,
+      "sizeBytes": 486534
+    },
+    {
+      "path": "MOD5/slides/CE24101_M5_slides_module-5-detailed-slides-noise-pollution.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "slides",
+      "scope": "combined",
+      "title": "Module 5 Detailed Slides — Noise Pollution",
+      "credit": "Meghana Garg",
+      "source": "new-notes-2026-12",
+      "pages": 82,
+      "sizeBytes": 6661854
+    },
+    {
+      "path": "MOD5/Noise pollution CE101.pdf",
+      "module": 5,
+      "modules": [
+        5
+      ],
+      "kind": "full",
+      "scope": "topicwise",
+      "title": "Noise pollution CE101",
+      "credit": null,
+      "source": "legacy",
+      "pages": 8,
+      "sizeBytes": 147464
+    }
+  ],
+  "books": [
+    {
+      "path": "Basic Concepts of Environmental Chemistry (D.W. Conell).pdf",
+      "title": "Basic Concepts of Environmental Chemistry",
+      "author": "D.W. Connell",
+      "tags": [
+        "Environmental Science",
+        "Chemistry",
+        "Pollution",
+        "Ecology"
+      ],
+      "source": "legacy",
+      "pages": 45,
+      "sizeBytes": 14707737
+    }
+  ],
+  "pyqs": [
+    {
+      "path": "QPA/evs.pdf",
+      "label": "End-Sem 2024 (SP/2024)",
+      "year": "2024",
+      "term": "End Term",
+      "session": "SP24",
+      "solved": false,
+      "source": "new-notes-2026-12",
+      "pages": 1,
+      "sizeBytes": 261819
+    }
+  ]
+}

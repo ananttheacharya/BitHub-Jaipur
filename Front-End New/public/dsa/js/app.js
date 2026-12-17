@@ -1,7 +1,9 @@
 /* ============================================================
  * app.js — BitHub DSA: router, pages and components.
  * Routes (hash based, so the static host never needs rewrites):
- *   #/                      home
+ *   #/ | #/a2z              A2Z Guided Path home (Steps 1–8 live, 9–17 coming)
+ *   #/a2z/<step>            A2Z Step page (explanation, timeline viz, problems)
+ *   #/exam                  CS24201 Exam Mode home (5 syllabus modules)
  *   #/m/<n>[/<tab>[/<sub>]] module page; tab = slides | visualize | algorithms | practice | notes
  *   #/practice              all coding problems
  *   #/p/<id>                one problem with the online compiler
@@ -12,9 +14,10 @@
 (function () {
   'use strict';
   const DSA = window.DSA;
-  const { h, icon, fill, store, toast, esc } = DSA.UI;
+  const { h, icon, fill, store, storeV2, toast, esc } = DSA.UI;
   const app = document.getElementById('app');
   const MODS = DSA.modules;
+  const A2Z = DSA.a2z || [];
   const qs = new URLSearchParams(location.search);
   const STAY = 'from=' + (DSA.EMBED ? 'bithub' : 'standalone');
   let theme = DSA.theme;
@@ -22,8 +25,16 @@
   const onLeave = (fn) => cleanup.push(fn);
 
   /* ---------- small shared pieces ---------- */
-  const backHref = () => (DSA.EMBED ? `../?view=jaipur&theme=${DSA.theme}` : 'https://bithub.co.in');
+  const backHref = () => {
+    if (DSA.FROM_PROSPERO) return '../#/labs';
+    if (DSA.EMBED) return `../?view=jaipur&theme=${DSA.theme}`;
+    return '../#/labs';
+  };
+  const backLabel = () => (DSA.FROM_PROSPERO || !DSA.EMBED ? 'Labs & Practice' : 'Jaipur Campus');
   const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
+  const isExamRoute = (cur) => ['exam', 'm', 'practice', 'p', 'pyq', 'notes', 'play'].includes(cur);
+  const isDoneV2 = (id) => !!storeV2.get('done.' + id, false);
+  const setDoneV2 = (id, val) => storeV2.set('done.' + id, !!val);
 
   /** Plain paragraphs, "- " bullet lists, `code`, **bold** and ``` fenced blocks. */
   DSA.rich = (text) => {
@@ -57,16 +68,29 @@
     const toggle = h('button', { class: 'theme-toggle-btn', title: `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`, 'aria-label': 'Toggle theme', onclick: () => { theme = theme === 'light' ? 'dark' : 'light'; DSA.theme = theme; DSA.applyTheme(); route(true); } },
       icon(theme === 'light' ? 'sun' : 'moon', 'toggle-icon'), h('span', { class: 'theme-toggle-slider' }, h('span', { class: 'theme-toggle-knob' })));
     const cur = (location.hash.replace(/^#\/?/, '').split('/')[0]) || '';
-    const nav = [['', 'Home', ''], ['practice', 'Practice', 'practice'], ['pyq', 'Past papers', 'pyq'], ['notes', 'Notes', 'notes'], ['play', 'Compiler', 'play']];
-    return h('header', { class: 'dash-header' },
-      h('div', { class: 'dash-header__left' },
-        h('a', { class: 'logo-container', href: backHref(), title: DSA.EMBED ? 'Back to BitHub Jaipur' : 'BitHub' }, h('div', { class: 'logo-icon-wrapper' }, icon('book', 'logo-icon')), h('span', { class: 'logo-text' }, 'BitHub')),
-        h('a', { class: 'crumb', href: '#/' }, 'DSA'),
-        h('nav', { class: 'top-nav', 'aria-label': 'Sections' }, nav.map(([hash, label, key]) => h('a', { href: '#/' + hash, class: (cur === key || (key === '' && cur === 'm')) ? 'on' : '' }, label)))),
-      h('div', { class: 'dash-header__right' }, toggle,
-        h('a', { class: 'campus-select-btn', href: backHref() }, icon('home'), h('span', {}, 'Jaipur Campus'))));
+    const exam = isExamRoute(cur);
+    const modeSwitch = h('nav', { class: 'mode-switch', 'aria-label': 'DSA Mode' },
+      h('a', { href: '#/a2z', class: 'mode-btn' + (!exam ? ' active' : ''), 'aria-current': !exam ? 'page' : null }, icon('map'), h('span', {}, 'A2Z Guided Path')),
+      h('a', { href: '#/exam', class: 'mode-btn' + (exam ? ' active' : ''), 'aria-current': exam ? 'page' : null }, icon('grad'), h('span', {}, 'CS24201 Exam Mode')));
+    const nav = [['exam', 'Modules', 'exam'], ['practice', 'Practice', 'practice'], ['pyq', 'Past papers', 'pyq'], ['notes', 'Notes', 'notes'], ['play', 'Compiler', 'play']];
+    const examBar = exam
+      ? h('div', { class: 'exam-subnav' },
+          h('nav', { class: 'exam-subnav__inner top-nav', 'aria-label': 'CS24201 Exam sections' },
+            h('span', { class: 'exam-tag' }, 'CS24201'),
+            nav.map(([hash, label, key]) => h('a', { href: '#/' + hash, class: (cur === key || (key === 'exam' && cur === 'm') || (key === 'practice' && cur === 'p')) ? 'on' : '' }, label))))
+      : null;
+    return [
+      h('header', { class: 'dash-header' },
+        h('div', { class: 'dash-header__left' },
+          h('a', { class: 'logo-container', href: backHref(), title: 'Back to ' + backLabel() }, h('div', { class: 'logo-icon-wrapper' }, icon('book', 'logo-icon')), h('span', { class: 'logo-text' }, 'BitHub')),
+          h('a', { class: 'crumb', href: '#/' }, 'DSA'),
+          modeSwitch),
+        h('div', { class: 'dash-header__right' }, toggle,
+          h('a', { class: 'campus-select-btn', href: backHref() }, icon('home'), h('span', {}, backLabel())))),
+      examBar,
+    ];
   }
-  const shell = (crumb, body, wide) => { fill(app, header(crumb), h('main', { class: 'page' + (wide ? ' wide' : '') }, body)); window.scrollTo(0, 0); };
+  const shell = (crumb, body, wide) => { fill(app, ...header(crumb), h('main', { class: 'page' + (wide ? ' wide' : '') }, body)); window.scrollTo(0, 0); };
 
   /* ---------- code blocks (pseudocode + four languages) ---------- */
   const LANG_ORDER = [['pseudo', 'Pseudocode'], ['c', 'C'], ['cpp', 'C++'], ['java', 'Java'], ['py', 'Python 3']];
@@ -105,12 +129,213 @@
   }
 
   /* ============================================================
-   * HOME
+   * A2Z GUIDED PATH (Steps 1–8 Live, Steps 9–17 Coming Soon)
    * ============================================================ */
-  function pageHome() {
+  function a2zAttribution() {
+    const meta = DSA.A2Z_META || {};
+    return h('p', { class: 'foot a2z-credit' },
+      'Step order inspired by ',
+      h('a', { href: meta.tufUrl || 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2', target: '_blank', rel: 'noopener noreferrer' }, 'Striver’s A2Z DSA Sheet on TakeUForward'),
+      '. All explanations, hints, and interactive visualizers are written originally for BitHub.');
+  }
+
+  function pageA2ZHome() {
+    const live = A2Z.filter((s) => s.status === 'live');
+    const coming = A2Z.filter((s) => s.status !== 'live');
+    const allProbs = live.flatMap((s) => s.problems || []);
+    const totalDone = allProbs.filter((p) => isDoneV2(p.id)).length;
+
+    shell('A2Z', [
+      h('section', { class: 'a2z-hero' },
+        h('div', { class: 'eyebrow' }, h('span', { class: 'pill' }, 'Steps 1–8 Live'), 'Guided DSA Path'),
+        h('h1', { class: 'display title-bar' }, 'Master DSA, one step at a time'),
+        h('p', { class: 'a2z-lead' }, 'Original concise explanations, interactive step-by-step algorithm visualizers (with reduced-motion stepped tables), and curated LeetCode practice problems.'),
+        h('div', { class: 'a2z-hero-meta' },
+          h('span', { class: 'pill plain' }, `${live.length} live steps · ${coming.length} coming soon`),
+          h('span', { class: 'pill good' }, `${totalDone} / ${allProbs.length} problems done`),
+          h('a', { class: 'btn small ghost', href: '#/exam' }, icon('grad'), 'Need CS24201 exam notes & PYQs?'))),
+
+      h('h2', { class: 'section-title a2z-sec-first' }, 'Live steps (1–8)'),
+      h('div', { class: 'a2z-grid' }, live.map((s) => {
+        const probs = s.problems || [];
+        const done = probs.filter((p) => isDoneV2(p.id)).length;
+        return h('a', { class: 'card bar a2z-card', href: `#/a2z/${s.step}`, id: 'a2z-step-' + s.step },
+          h('div', { class: 'a2z-card-head' },
+            h('span', { class: 'module-no' }, String(s.step).padStart(2, '0')),
+            h('span', { class: 'pill ' + (done === probs.length && probs.length ? 'good' : 'plain') }, `${done} / ${probs.length} done`)),
+          h('h3', {}, s.title),
+          h('p', {}, s.tagline),
+          h('div', { class: 'topic-chips' }, (s.subtopics || []).slice(0, 5).map((t) => h('span', { class: 'topic-chip' }, t))),
+          h('div', { class: 'module-foot' },
+            h('span', {}, `${(s.viz && s.viz.variants ? s.viz.variants.length : 1)} interactive visualizer${(s.viz && s.viz.variants && s.viz.variants.length > 1) ? 's' : ''}`),
+            h('span', { class: 'go' }, 'Open step', icon('right'))));
+      })),
+
+      h('h2', { class: 'section-title' }, 'Coming soon (Steps 9–17)'),
+      h('div', { class: 'a2z-coming-grid' }, coming.map((s) => h('div', { class: 'card a2z-coming-card', id: 'a2z-step-' + s.step },
+        h('div', { class: 'a2z-card-head' },
+          h('span', { class: 'a2z-coming-no' }, 'Step ' + s.step),
+          h('span', { class: 'pill plain' }, 'Coming soon')),
+        h('h3', {}, s.title),
+        h('p', {}, s.tagline),
+        h('div', { class: 'topic-chips' }, (s.subtopics || []).map((t) => h('span', { class: 'topic-chip' }, t))),
+        s.examModule ? h('div', { class: 'a2z-coming-foot' },
+          h('a', { class: 'a2z-exam-hint', href: `#/m/${s.examModule}/visualize` }, 'Explore in CS24201 Exam Mode', icon('right'))) : null))),
+
+      a2zAttribution(),
+    ]);
+  }
+
+  function pageA2ZStep(param) {
+    const stepObj = A2Z.find((s) => String(s.step) === String(param) || s.slug === param);
+    if (!stepObj) return go('#/a2z');
+
+    if (stepObj.status !== 'live') {
+      return shell('Step ' + stepObj.step, [
+        h('a', { class: 'back-link', href: '#/a2z' }, icon('left'), 'All A2Z steps'),
+        h('div', { class: 'card a2z-coming-banner' },
+          h('div', { class: 'eyebrow' }, h('span', { class: 'pill plain' }, `Step ${stepObj.step} · Coming soon`)),
+          h('h1', { class: 'display title-bar', style: { margin: '0.6rem 0 1rem' } }, stepObj.title),
+          h('p', { class: 'muted' }, stepObj.tagline),
+          h('div', { class: 'actions' },
+            h('a', { class: 'btn primary', href: '#/a2z' }, icon('left'), 'Back to live steps 1–8'),
+            stepObj.examModule ? h('a', { class: 'btn', href: `#/m/${stepObj.examModule}/visualize` }, icon('eye'), `Open CS24201 Module ${stepObj.examModule}`) : null)),
+        a2zAttribution(),
+      ]);
+    }
+
+    const liveSteps = A2Z.filter((s) => s.status === 'live');
+    const probs = stepObj.problems || [];
+    let diffFilter = 'All';
+    const doneCounter = h('span', { class: 'pill good' });
+    const updateCounter = () => {
+      const done = probs.filter((p) => isDoneV2(p.id)).length;
+      doneCounter.textContent = `${done} / ${probs.length} done`;
+      doneCounter.className = 'pill ' + (done > 0 ? 'good' : 'plain');
+    };
+    updateCounter();
+
+    const vizHolder = h('div', { class: 'a2z-viz-holder' });
+    const probListEl = h('div', { class: 'a2z-prob-list' });
+
+    function renderProblems() {
+      const visible = probs.filter((p) => diffFilter === 'All' || p.difficulty === diffFilter);
+      if (!visible.length) {
+        fill(probListEl, h('div', { class: 'empty' }, 'No problems match this difficulty filter.'));
+        return;
+      }
+      fill(probListEl, visible.map((p) => {
+        const done = isDoneV2(p.id);
+        let hintOpen = false;
+        const hintBox = h('div', { class: 'a2z-hint-box', style: { display: 'none' } },
+          h('div', { class: 'a2z-hint-label' }, icon('bulb'), 'Original BitHub Hint'),
+          h('p', { html: DSA.fmt(p.hint) }));
+        const hintBtn = h('button', {
+          type: 'button',
+          class: 'btn small ghost',
+          'aria-expanded': 'false',
+          onclick: () => {
+            hintOpen = !hintOpen;
+            hintBox.style.display = hintOpen ? '' : 'none';
+            hintBtn.setAttribute('aria-expanded', String(hintOpen));
+            hintBtn.replaceChildren(icon('bulb'), hintOpen ? 'Hide hint' : 'Hint');
+          },
+        }, icon('bulb'), 'Hint');
+
+        const cb = h('input', {
+          type: 'checkbox',
+          class: 'a2z-check-input',
+          checked: done,
+          'aria-label': `Mark ${p.title} as done`,
+          onchange: () => {
+            setDoneV2(p.id, cb.checked);
+            row.classList.toggle('is-done', cb.checked);
+            updateCounter();
+          },
+        });
+        const row = h('div', { class: 'a2z-prob-row' + (done ? ' is-done' : '') },
+          h('div', { class: 'a2z-prob-main' },
+            h('label', { class: 'a2z-check' }, cb, h('span', { class: 'a2z-check-box', 'aria-hidden': 'true' }, icon('check'))),
+            h('div', { class: 'a2z-prob-info' },
+              h('div', { class: 'a2z-prob-title' }, p.title),
+              h('div', { class: 'a2z-prob-tags' }, diffPill(p.difficulty), h('span', { class: 'pill plain' }, p.topic))),
+            h('div', { class: 'a2z-prob-actions' },
+              hintBtn,
+              h('a', { class: 'btn small', href: p.leetcode, target: '_blank', rel: 'noopener noreferrer', title: 'Open problem on LeetCode' }, icon('link'), 'LeetCode'),
+              h('a', { class: 'btn small ghost', href: p.tuf, target: '_blank', rel: 'noopener noreferrer', title: 'Open Striver A2Z Sheet on TakeUForward' }, icon('link'), 'TUF'))),
+          hintBox);
+        return row;
+      }));
+    }
+
+    const diffSeg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Filter by difficulty' },
+      ['All', 'Easy', 'Medium', 'Hard'].map((d) => h('button', {
+        type: 'button',
+        class: 'seg-btn' + (d === diffFilter ? ' active' : ''),
+        onclick: (e) => {
+          diffFilter = d;
+          [...diffSeg.children].forEach((b) => b.classList.toggle('active', b === e.currentTarget));
+          renderProblems();
+        },
+      }, d)));
+
+    const prevStep = liveSteps.find((s) => s.step === stepObj.step - 1);
+    const nextStep = liveSteps.find((s) => s.step === stepObj.step + 1);
+
+    shell('Step ' + stepObj.step, [
+      h('a', { class: 'back-link', href: '#/a2z' }, icon('left'), 'All A2Z steps'),
+      h('div', { class: 'mod-hero' },
+        h('div', {},
+          h('div', { class: 'eyebrow' }, h('span', { class: 'pill' }, `Step ${stepObj.step} of 17`), doneCounter),
+          h('h1', { class: 'display title-bar' }, stepObj.title),
+          h('p', { class: 'syll' }, stepObj.tagline)),
+        h('div', { class: 'mod-switch', 'aria-label': 'Jump to live step' },
+          liveSteps.map((x) => h('a', { href: `#/a2z/${x.step}`, class: x.step === stepObj.step ? 'on' : '', title: `Step ${x.step}: ${x.title}` }, x.step)))),
+
+      h('section', { class: 'a2z-section card' },
+        h('div', { class: 'a2z-sec-head' },
+          h('div', {},
+            h('div', { class: 'card-title' }, 'Interactive Visualizer'),
+            h('h2', { class: 'a2z-sec-title' }, (stepObj.viz && stepObj.viz.title) || stepObj.title))),
+        vizHolder),
+
+      h('section', { class: 'a2z-section card' },
+        h('div', { class: 'card-title' }, 'Concept Guide'),
+        DSA.rich(stepObj.explanation)),
+
+      h('section', { class: 'a2z-section card' },
+        h('div', { class: 'a2z-prob-head' },
+          h('div', {},
+            h('div', { class: 'card-title' }, 'Curated Practice Problems'),
+            h('p', { class: 'muted', style: { fontSize: '0.88rem' } }, 'Check off problems quietly as you finish them. Progress stays saved in this browser.')),
+          diffSeg),
+        probListEl),
+
+      h('div', { class: 'a2z-step-nav' },
+        prevStep ? h('a', { class: 'btn', href: `#/a2z/${prevStep.step}` }, icon('left'), `Step ${prevStep.step}: ${prevStep.title}`) : h('span'),
+        nextStep ? h('a', { class: 'btn primary', href: `#/a2z/${nextStep.step}` }, `Step ${nextStep.step}: ${nextStep.title}`, icon('right')) : h('a', { class: 'btn', href: '#/a2z' }, 'View roadmap (Steps 9–17)', icon('right'))),
+
+      a2zAttribution(),
+    ], true);
+
+    renderProblems();
+    if (stepObj.viz && DSA.mountTimeline) {
+      const mounted = DSA.mountTimeline(vizHolder, stepObj.viz.id, {
+        variant: stepObj.viz.defaultVariant,
+        variants: stepObj.viz.variants,
+        autorun: true,
+      });
+      onLeave(() => mounted && mounted.destroy());
+    }
+  }
+
+  /* ============================================================
+   * CS24201 EXAM MODE HOME
+   * ============================================================ */
+  function pageExamHome() {
     const nProblems = (DSA.problems || []).length, nPyq = (DSA.pyqs || []).length;
     const done = (DSA.problems || []).filter((p) => store.get('solved.' + p.id, false)).length;
-    shell('', [
+    shell('CS24201', [
       h('div', { class: 'module-grid' }, MODS.map((m) => h('a', { class: 'card bar module-card', href: `#/m/${m.n}`, id: 'module-' + m.n },
         h('div', { class: 'module-head' }, h('span', { class: 'module-no' }, 'M' + m.n)),
         h('h2', {}, m.title), h('p', {}, m.blurb),
@@ -139,12 +364,12 @@
    * ============================================================ */
   const TABS = [['slides', 'Slides', 'slides'], ['visualize', 'Visualize', 'eye'], ['algorithms', 'Algorithms', 'code'], ['practice', 'Practice', 'pencil'], ['notes', 'Notes', 'download']];
   function pageModule(n, tab, sub) {
-    const m = modOf(n); if (!m) return go('#/');
+    const m = modOf(n); if (!m) return go('#/exam');
     tab = TABS.some((t) => t[0] === tab) ? tab : 'slides';
     const body = h('div', { class: 'tab-body', id: 'tab-' + tab });
     const counts = { algorithms: ((DSA.library || {})[n] || []).length, practice: (DSA.problems || []).filter((p) => p.module === m.n).length + (DSA.pyqs || []).filter((q) => q.module === m.n).length };
     shell('M' + n, [
-      h('a', { class: 'back-link', href: '#/' }, icon('left'), 'All modules'),
+      h('a', { class: 'back-link', href: '#/exam' }, icon('left'), 'All CS24201 modules'),
       h('div', { class: 'mod-hero' + (tab === 'visualize' || tab === 'practice' ? ' compact' : '') },
         h('div', {}, h('div', { class: 'eyebrow' }, h('span', { class: 'pill' }, 'Module ' + n)),
           h('h1', { class: 'display title-bar' }, m.title), h('p', { class: 'syll' }, m.syllabus)),
@@ -566,17 +791,19 @@
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     const y = window.scrollY;
     try {
-      if (!parts.length) pageHome();
+      if (!parts.length || (parts[0] === 'a2z' && !parts[1])) pageA2ZHome();
+      else if (parts[0] === 'a2z') pageA2ZStep(parts[1]);
+      else if (parts[0] === 'exam') pageExamHome();
       else if (parts[0] === 'm') pageModule(parts[1], parts[2], parts[3]);
       else if (parts[0] === 'practice') pagePractice();
       else if (parts[0] === 'p') pageProblem(parts[1]);
       else if (parts[0] === 'pyq') pagePyq();
       else if (parts[0] === 'notes') pageNotes();
       else if (parts[0] === 'play') pagePlay();
-      else pageHome();
-    } catch (e) { console.error(e); fill(app, header(''), h('main', { class: 'page' }, h('div', { class: 'empty' }, 'Something went wrong while drawing this page. ', h('a', { href: '#/', style: { color: 'var(--accent)' } }, 'Back to the start')))); }
+      else pageA2ZHome();
+    } catch (e) { console.error(e); fill(app, ...header(''), h('main', { class: 'page' }, h('div', { class: 'empty' }, 'Something went wrong while drawing this page. ', h('a', { href: '#/', style: { color: 'var(--accent)' } }, 'Back to the start')))); }
     if (keepScroll === true) window.scrollTo(0, y);
-    document.title = (parts[0] === 'm' ? 'Module ' + parts[1] + ' · ' : parts[0] === 'p' ? 'Problem · ' : '') + 'DSA · BitHub';
+    document.title = (parts[0] === 'a2z' && parts[1] ? 'Step ' + parts[1] + ' · A2Z · ' : parts[0] === 'exam' ? 'CS24201 · ' : parts[0] === 'm' ? 'Module ' + parts[1] + ' · ' : parts[0] === 'p' ? 'Problem · ' : '') + 'DSA · BitHub';
   }
   window.addEventListener('hashchange', () => route());
   route();

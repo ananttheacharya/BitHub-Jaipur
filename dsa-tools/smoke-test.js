@@ -21,7 +21,22 @@ const base = process.argv[2] || 'http://127.0.0.1:4173/dsa/';
     if (ok !== true || errs.length) { fails++; console.log('FAIL', label || hash, ok !== true ? '(' + ok + ')' : '', errs.slice(0, 4).join(' | ')); } else process.stdout.write('.');
   };
   const has = (sel, min) => `(() => document.querySelectorAll(${JSON.stringify(sel)}).length >= ${min || 1} || 'missing ${sel}')()`;
-  await visit('', `(${has('.module-card', 5)})`, 'home');
+  const hasAll = (pairs) => `(() => { for (const [s, m] of ${JSON.stringify(pairs)}) { if (document.querySelectorAll(s).length < m) return 'missing ' + s; } return true; })()`;
+  await visit('', hasAll([['.a2z-card', 8], ['.a2z-coming-card', 9], ['.mode-switch', 1]]), 'a2z home');
+  for (let s = 1; s <= 8; s++) {
+    await visit(`a2z/${s}`, hasAll([['.a2z-viz-holder .stage-svg', 1], ['.a2z-prob-row', 5], ['.prose', 1], ['.tl-table-toggle', 1]]), `a2z step ${s}`);
+  }
+  await visit('a2z/9', has('.a2z-coming-banner', 1), 'a2z coming step 9');
+  // reduced motion renders stepped execution table instead of animating
+  await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await visit('a2z/3', has('.tl-root.is-table .stepped-tbl tbody tr', 3), 'a2z reduced-motion stepped table');
+  await p.emulateMediaFeatures([]);
+  // mobile 360px overflow check on A2Z home and step page
+  await p.setViewport({ width: 360, height: 800 });
+  await visit('', '(() => document.documentElement.scrollWidth <= window.innerWidth + 2 || "overflow " + document.documentElement.scrollWidth)()', 'a2z mobile 360px');
+  await visit('a2z/1', '(() => document.documentElement.scrollWidth <= window.innerWidth + 2 || "overflow " + document.documentElement.scrollWidth)()', 'a2z step 1 mobile 360px');
+  await p.setViewport({ width: 1280, height: 900 });
+  await visit('exam', has('.module-card', 5), 'exam home');
   for (let n = 1; n <= 5; n++) {
     await visit(`m/${n}/slides`, `(${has('.deck-frame .slide', 1)})`, `module ${n} slides`);
     // every slide of the module renders without errors

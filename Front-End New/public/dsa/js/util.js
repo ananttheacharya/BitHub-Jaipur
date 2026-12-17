@@ -42,10 +42,13 @@
   UI.esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ---------- storage (always guarded) ---------- */
-  UI.store = {
-    get(k, d) { try { const v = localStorage.getItem('dsa.v1.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('dsa.v1.' + k, JSON.stringify(v)); } catch (e) { /* private mode: memory only */ } },
-  };
+  const makeStore = (prefix) => ({
+    get(k, d) { try { const v = localStorage.getItem(prefix + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(prefix + k, JSON.stringify(v)); } catch (e) { /* private mode: memory only */ } },
+    del(k) { try { localStorage.removeItem(prefix + k); } catch (e) { /* ignore */ } },
+  });
+  UI.store = makeStore('dsa.v1.');
+  UI.storeV2 = makeStore('dsa.v2.');
 
   /* ---------- icons (stroke style, as in BitHub) ---------- */
   const ICONS = {
@@ -61,6 +64,10 @@
     stepf: '<polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/>',
     stepb: '<polygon points="19 20 9 12 19 4 19 20" fill="currentColor"/><line x1="5" y1="19" x2="5" y2="5"/>',
     replay: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    shuffle: '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>',
+    table: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/>',
+    map: '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>',
+    grad: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
     code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
@@ -87,7 +94,11 @@
 
   /* ---------- site config ---------- */
   const qs = new URLSearchParams(location.search);
-  DSA.EMBED = qs.get('from') === 'bithub' || /\/dsa\/?(index\.html)?$/.test(location.pathname) && !/^(localhost|127\.)/.test(location.hostname) && qs.get('from') !== 'standalone';
+  const fromParam = qs.get('from');
+  DSA.FROM_PROSPERO = fromParam === 'prospero' || fromParam === 'labs' || qs.get('return') === 'labs'
+    || (typeof document !== 'undefined' && /#\/labs\b/.test(document.referrer || ''));
+  DSA.EMBED = fromParam === 'bithub' || DSA.FROM_PROSPERO
+    || (/\/dsa\/?(index\.html)?$/.test(location.pathname) && !/^(localhost|127\.)/.test(location.hostname) && fromParam !== 'standalone');
   // Backend that serves /study-material. The BitHub DSA button passes its own VITE_API_BASE_URL as ?api=,
   // so a backend move needs no change here; the constant is only the fallback for direct visits.
   const LOCAL = /^(localhost|127\.|\[::1\])/.test(location.hostname);
@@ -98,8 +109,16 @@
   DSA.material = (path) => DSA.API + '/study-material/CS24201/' + path.split('/').map(encodeURIComponent).join('/');
 
   /* ---------- theme (BitHub uses html[data-theme]) ---------- */
-  DSA.theme = qs.get('theme') === 'dark' || qs.get('theme') === 'light' ? qs.get('theme') : UI.store.get('theme', 'light');
-  DSA.applyTheme = () => { document.documentElement.setAttribute('data-theme', DSA.theme); UI.store.set('theme', DSA.theme); };
+  DSA.theme = qs.get('theme') === 'dark' || qs.get('theme') === 'light'
+    ? qs.get('theme')
+    : UI.storeV2.get('theme', UI.store.get('theme', 'light'));
+  DSA.applyTheme = () => {
+    document.documentElement.setAttribute('data-theme', DSA.theme);
+    UI.store.set('theme', DSA.theme);
+    UI.storeV2.set('theme', DSA.theme);
+    const meta = typeof document !== 'undefined' && document.querySelector ? document.querySelector('meta[name="theme-color"]') : null;
+    if (meta) meta.setAttribute('content', DSA.theme === 'dark' ? '#000000' : '#4A0E0E');
+  };
   DSA.applyTheme();
 
   /* ---------- small helpers ---------- */

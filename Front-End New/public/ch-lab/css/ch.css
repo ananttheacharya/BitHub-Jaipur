@@ -220,3 +220,11 @@ a { color: inherit; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .lab-btn.power.off, .drip-drop, .stir-bar { animation: none !important; }
 }
+
+@media (max-width: 640px) {
+  .lab-icon-btn,
+  .lab-btn.small,
+  .ctrl-select {
+    min-height: 40px;
+  }
+}

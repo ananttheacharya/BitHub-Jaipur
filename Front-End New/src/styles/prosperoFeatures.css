@@ -64,10 +64,17 @@ a {
   box-shadow: 0 0 0 3px var(--p-good-soft);
 }
 
-/* Single-line System 1 Next-Up glance chip */
+/* Single-line System 1 Next-Up glance chip (strictly bounded at 360px) */
+.ph-glance-bar,
+.ph-glance-chips {
+  max-width: 100%;
+  min-width: 0;
+}
+
 .ph-glance-chip.is-nextup {
   max-width: 100%;
   min-width: 0;
+  overflow: hidden;
   flex-wrap: nowrap;
   border-color: var(--accent-line);
   background: linear-gradient(135deg, var(--dash-panel-bg), var(--accent-soft));

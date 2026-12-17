@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect, useRef } from 'react';
 import { useProsperoAuth } from '../services/authContext';
 
 const NAV_ITEMS = [
@@ -20,6 +20,16 @@ function ProsperoHeader({
 }) {
   const items = useMemo(() => NAV_ITEMS, []);
   const { isSignedIn, user, openAuthModal } = useProsperoAuth();
+  const navRef = useRef(null);
+
+  useEffect(() => {
+    const navEl = navRef.current;
+    if (!navEl) return;
+    const activeBtn = navEl.querySelector('.ph-nav-link.active');
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [activeRoute]);
 
   const shortHandle = useMemo(() => {
     if (!user?.email) return 'Account';
@@ -45,7 +55,7 @@ function ProsperoHeader({
         <span className="ph-logo-text">BitHub</span>
       </button>
 
-      <nav className="ph-nav" aria-label="Primary navigation">
+      <nav className="ph-nav" ref={navRef} aria-label="Primary navigation">
         {items.map((item) => {
           const isActive = activeRoute === item.id;
           return (

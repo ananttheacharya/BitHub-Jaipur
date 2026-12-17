@@ -113,16 +113,22 @@ export function SignInScreen() {
               Sign in to Admin Gateway
             </button>
 
-            <div className="field-hint" style={{ textAlign: "center" }}>
-              Quick local dev MFA tokens (non-prod API):{" "}
+            <div className="field-hint" style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: 6, alignItems: "center" }}>
+              <span>Quick local dev MFA tokens (non-prod API):</span>
               <button
                 type="button"
                 className="btn btn-quiet btn-sm mono"
-                onClick={() => setTokenInput("dev:admin@bitmesra.ac.in:mfa")}
+                onClick={() => setTokenInput("dev:anant.admin@bitmesra.ac.in:mfa")}
               >
-                dev:admin@bitmesra.ac.in:mfa
-              </button>{" "}
-              ·{" "}
+                dev:anant.admin@bitmesra.ac.in:mfa
+              </button>
+              <button
+                type="button"
+                className="btn btn-quiet btn-sm mono"
+                onClick={() => setTokenInput("dev:krishna.admin@bitmesra.ac.in:mfa")}
+              >
+                dev:krishna.admin@bitmesra.ac.in:mfa
+              </button>
               <button
                 type="button"
                 className="btn btn-quiet btn-sm mono"

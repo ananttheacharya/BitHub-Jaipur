@@ -168,9 +168,12 @@ function SubjectSelector({
                 className="ph-glance-chip is-nextup"
                 onClick={() => onOpenClubs(nextEvent.clubSlug)}
                 id="btn-next-up-event"
+                title={`${nextEvent.clubName}: ${nextEvent.title}`}
               >
-                <span className="ph-muted">Next up ·</span>
-                <strong>{nextEvent.clubName}: {nextEvent.title.length > 26 ? `${nextEvent.title.slice(0, 25)}…` : nextEvent.title}</strong>
+                <span className="ph-muted ph-nowrap">Next ·</span>
+                <strong className="ph-chip-truncate">
+                  {nextEvent.clubName === 'Google Developer Groups' ? 'GDG' : nextEvent.clubName} · {nextEvent.title}
+                </strong>
                 <span className="ph-chip-arrow" aria-hidden="true">&rarr;</span>
               </button>
             )}

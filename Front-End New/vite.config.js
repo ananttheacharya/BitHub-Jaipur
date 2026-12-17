@@ -1,6 +1,28 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const STATIC_SUBAPPS = /^\/(dsa|dsd|ee-lab|ec-lab|ph-lab|ch-lab)\/?(\?.*)?$/;
+
+function staticSubAppsPlugin() {
+  const rewrite = (req, _res, next) => {
+    if (req.url && STATIC_SUBAPPS.test(req.url)) {
+      const [pathname, query = ''] = req.url.split('?');
+      const clean = pathname.endsWith('/') ? `${pathname}index.html` : `${pathname}/index.html`;
+      req.url = query ? `${clean}?${query}` : clean;
+    }
+    next();
+  };
+  return {
+    name: 'bithub-static-subapps',
+    configureServer(server) {
+      server.middlewares.use(rewrite);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(rewrite);
+    },
+  };
+}
+
 /**
  * Vite Configuration — BitHub Landing Page
  *
@@ -11,7 +33,7 @@ import react from '@vitejs/plugin-react';
  * - Source maps disabled in production for smaller bundle size
  */
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), staticSubAppsPlugin()],
 
   /* Relative base path for flexible deployment */
   base: './',

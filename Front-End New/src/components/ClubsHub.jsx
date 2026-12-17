@@ -562,7 +562,9 @@ function ClubsHub({
               <div className="club-hero-copy">
                 <div className="club-hero-pills">
                   <span className="ph-pill">{clubDetail.club.category}</span>
-                  <span className="ph-pill plain mono">{clubDetail.club.followerCount} followers</span>
+                  <span className="ph-pill plain mono">
+                    {clubDetail.club.followerCount} {clubDetail.club.followerCount === 1 ? 'follower' : 'followers'}
+                  </span>
                   {clubDetail.club.instagram && (
                     <span className="ph-pill plain mono">{clubDetail.club.instagram}</span>
                   )}
@@ -726,13 +728,13 @@ function ClubsHub({
               </div>
             </div>
 
-            {/* System 1: "This Week" Upcoming Strip (max 3 items) */}
+            {/* System 1: Upcoming Strip (horizontal snap-scroll on mobile so Clubs appear above the fold) */}
             {thisWeekEvents.length > 0 && (
-              <section className="clubs-this-week" aria-label="Upcoming events this week">
+              <section className="clubs-this-week" aria-label="Upcoming campus events">
                 <div className="clubs-strip-head">
-                  <h2>Next Up on Campus</h2>
+                  <h2>Upcoming</h2>
                   <button type="button" className="ph-btn-quiet" onClick={() => setViewMode('calendar')}>
-                    Open full calendar &rarr;
+                    Calendar &rarr;
                   </button>
                 </div>
                 <div className="clubs-strip-grid">
@@ -744,11 +746,11 @@ function ClubsHub({
                       onClick={() => openEventModal(ev)}
                     >
                       <div className="clubs-strip-meta">
-                        <span className="ph-pill">{ev.clubName}</span>
-                        <span className="mono ph-muted" style={{ fontSize: '0.76rem' }}>{formatEventDate(ev.startsAt)}</span>
+                        <span className="clubs-strip-club">{ev.clubName}</span>
+                        <span className="mono ph-muted clubs-strip-time">{formatEventDate(ev.startsAt)}</span>
                       </div>
-                      <strong>{ev.title}</strong>
-                      <span className="ph-muted" style={{ fontSize: '0.82rem' }}>{ev.venue}</span>
+                      <strong className="clubs-strip-title">{ev.title}</strong>
+                      <span className="ph-muted clubs-strip-venue">{ev.venue}</span>
                     </button>
                   ))}
                 </div>
@@ -791,7 +793,9 @@ function ClubsHub({
                             <div className="bento-copy">
                               <div>
                                 <div className="bento-meta-line mono">
-                                  <span>{club.followerCount} followers</span>
+                                  <span>
+                                    {club.followerCount} {club.followerCount === 1 ? 'follower' : 'followers'}
+                                  </span>
                                   {club.upcomingCount > 0 && (
                                     <>
                                       <span aria-hidden="true">&middot;</span>

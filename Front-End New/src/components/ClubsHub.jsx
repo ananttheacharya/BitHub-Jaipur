@@ -61,6 +61,15 @@ function formatDateYmdIst(iso) {
   return `${ist.getUTCFullYear()}-${p(ist.getUTCMonth() + 1)}-${p(ist.getUTCDate())}`;
 }
 
+function formatTimeHmIst(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const ist = new Date(d.getTime() + 330 * 60_000);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(ist.getUTCHours())}:${p(ist.getUTCMinutes())}`;
+}
+
 /** Client-side .ics generator (no external library needed) */
 function downloadEventIcs(ev) {
   const toIcsUtc = (iso) => {
@@ -383,8 +392,8 @@ function ClubsHub({
     if (editEv) {
       setEvTitle(editEv.title || '');
       setEvDate(formatDateYmdIst(editEv.startsAt));
-      setEvStartTime('17:00');
-      setEvEndTime('18:30');
+      setEvStartTime(formatTimeHmIst(editEv.startsAt) || '17:00');
+      setEvEndTime(formatTimeHmIst(editEv.endsAt) || '');
       setEvClassroomId(editEv.classroomId || '');
       setEvVenueText(editEv.venue || '');
       setEvAudience(editEv.audience || 'all');
@@ -453,10 +462,11 @@ function ClubsHub({
     try {
       if (editingEvent) {
         await patchClubEvent(editingEvent.publicId, payload);
-        onNotify?.('Event updated!');
+        onNotify?.('Event updated');
       } else {
-        await createClubEvent(activeClubSlug, payload);
-        onNotify?.('Event published immediately!');
+        const targetSlug = activeClubSlug;
+        await createClubEvent(targetSlug, payload);
+        onNotify?.('Event published');
       }
       setEventSheetOpen(false);
       setActiveEvent(null);
@@ -685,15 +695,13 @@ function ClubsHub({
             <div className="clubs-header-row">
               <div>
                 <button type="button" className="ph-back-link" onClick={onBack}>
-                  &larr; Back to Home
+                  &larr; Home
                 </button>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginTop: '4px' }}>
-                  <span className="ph-pill">Campus Life &amp; Societies</span>
-                  <span className="ph-pill plain mono">{clubs.length} Official Clubs</span>
-                  {isOfflinePreview && <span className="ph-pill plain">Offline Preview</span>}
-                </div>
-                <h1 className="ph-title" style={{ marginTop: '8px' }}>Clubs &amp; Events</h1>
-                <p className="ph-sub">Verified BIT Jaipur clubs, upcoming sessions, and monthly campus calendar.</p>
+                <h1 className="ph-title">Clubs &amp; Events</h1>
+                <p className="ph-sub">
+                  {clubs.length} BIT Jaipur clubs · upcoming events and monthly schedule
+                  {isOfflinePreview ? ' (offline preview)' : ''}
+                </p>
               </div>
 
               <div className="prospero-segmented" role="tablist" aria-label="Clubs view switcher">
@@ -782,12 +790,13 @@ function ClubsHub({
                           <div className="bento-inner">
                             <div className="bento-copy">
                               <div>
-                                <div className="bento-pills">
-                                  <span className={`ph-pill ${isDarkCard ? 'on-dark' : 'plain'} mono`}>
-                                    {club.followerCount} followers
-                                  </span>
+                                <div className="bento-meta-line mono">
+                                  <span>{club.followerCount} followers</span>
                                   {club.upcomingCount > 0 && (
-                                    <span className="ph-pill">{club.upcomingCount} upcoming</span>
+                                    <>
+                                      <span aria-hidden="true">&middot;</span>
+                                      <span className="bento-meta-accent">{club.upcomingCount} upcoming</span>
+                                    </>
                                   )}
                                 </div>
                                 <h2 className="bento-title">{club.name}</h2>

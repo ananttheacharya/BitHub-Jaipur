@@ -36,15 +36,11 @@ function LabsHub({
         <div className="clubs-header-row">
           <div>
             <button type="button" className="ph-back-link" onClick={onBack}>
-              &larr; Back to Home
+              &larr; Home
             </button>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '4px' }}>
-              <span className="ph-pill">Labs &amp; Practice Hub</span>
-              <span className="ph-pill plain mono">6 Simulators · Online Judge · PYQ Practice</span>
-            </div>
-            <h1 className="ph-title" style={{ marginTop: '8px' }}>Labs &amp; Practice</h1>
+            <h1 className="ph-title">Labs &amp; Practice</h1>
             <p className="ph-sub">
-              Every virtual lab simulator, coding judge, practical manual, and module practice bank in one workbench.
+              Simulators, C Online Judge, module PYQ practice, and practical manuals.
             </p>
           </div>
 
@@ -87,10 +83,12 @@ function LabsHub({
                   const cardBody = (
                     <>
                       <div className="labs-hub-card-top">
-                        <span className="ph-pill mono">Sem {item.semester} · {item.subjectCode}</span>
-                        <span className={`status-tag status-${item.status === 'live' ? 'approved' : 'pending'}`}>
-                          {item.status}
+                        <span className="mono ph-muted" style={{ fontSize: '0.76rem', fontWeight: 700 }}>
+                          Sem {item.semester} · {item.subjectCode}
                         </span>
+                        {item.status !== 'live' && (
+                          <span className="status-tag status-pending">{item.status}</span>
+                        )}
                       </div>
                       <h3>{item.title}</h3>
                       <p className="ph-muted">{item.blurb}</p>

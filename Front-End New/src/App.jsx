@@ -52,7 +52,8 @@ function parseHashRoute() {
   }
 
   const withoutHash = rawHash.replace(/^#/, '');
-  const [pathPart] = withoutHash.split('?');
+  const [pathPart, queryPart = ''] = withoutHash.split('?');
+  const hashQuery = new URLSearchParams(queryPart);
   const parts = pathPart.split('/').filter(Boolean);
 
   if (parts.length === 0) return { view: 'subject-selector' };
@@ -82,15 +83,21 @@ function parseHashRoute() {
     return { view: 'labs-hub' };
   }
   if (head === 's' && parts[1]) {
+    const modNum = parts[2]?.toLowerCase() === 'm' && parts[3] ? Number(parts[3]) || null : null;
     return {
       view: 'subject-dashboard',
       subjectCode: decodeURIComponent(parts[1]).toUpperCase(),
+      moduleNum: modNum,
+      practice: false,
     };
   }
   if (head === 'practice' && parts[1]) {
+    const modNum = hashQuery.get('module') ? Number(hashQuery.get('module')) || null : null;
     return {
       view: 'subject-dashboard',
       subjectCode: decodeURIComponent(parts[1]).toUpperCase(),
+      moduleNum: modNum,
+      practice: true,
     };
   }
   return { view: 'subject-selector' };
@@ -301,7 +308,7 @@ function AppShell() {
           onOpenLabFiles={(actionCode, itemCode) =>
             navigateHash(itemCode ? `#/labs/${actionCode}/${itemCode}` : `#/labs/${actionCode}`)
           }
-          onOpenPractice={(code) => navigateHash(`#/s/${code}`)}
+          onOpenPractice={(code) => navigateHash(`#/practice/${code}`)}
           onBack={() => navigateHash('#/')}
           headerSlot={renderProsperoHeader('labs')}
         />
@@ -325,8 +332,10 @@ function AppShell() {
     content = (
       <Suspense fallback={loader}>
         <JaipurDashboard
-          key={route.subjectCode}
+          key={`${route.subjectCode}-${route.moduleNum || '1'}-${route.practice ? 'prac' : 'notes'}`}
           subjectCode={route.subjectCode}
+          initialModule={route.moduleNum || null}
+          initialPractice={Boolean(route.practice)}
           theme={theme}
           onToggleTheme={toggleTheme}
           onBack={() => navigateHash('#/')}
@@ -392,7 +401,6 @@ function AppShell() {
           </button>
         </div>
 
-        <span className="landing-kicker">BIRLA INSTITUTE OF TECHNOLOGY</span>
         <h1 className="landing-title" id="bithub-title">BitHub</h1>
         <p className="landing-subtitle" id="campus-subtitle">Select your campus</p>
 

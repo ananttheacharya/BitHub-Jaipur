@@ -14,7 +14,7 @@ const clerkUserCache = new Map<string, { email: string; displayName: string; exp
  * Extracts and verifies the caller's Bearer token.
  * - Path A (Clerk): verifies Clerk session JWT via `@clerk/express` and resolves the verified primary email.
  * - Dev / QA fallback (non-production only): accepts `Bearer dev:<email>` or `Bearer dev:<email>:mfa`
- *   so tests and local QA work seamlessly without live Clerk keys.
+ *   so tests and local QA work without live Clerk keys.
  */
 export async function verifyBearerRequest(req: Request): Promise<VerifiedIdentity | null> {
   const authHeader = req.headers.authorization;

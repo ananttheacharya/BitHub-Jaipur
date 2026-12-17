@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect, useMemo, lazy, Suspense } from 'react';
 import subjectsSnapshot from '../data/subjectsSnapshot.json';
+import { API_BASE, V2_API_BASE } from '../config';
 import {
   KIND_META,
   buildModuleViewModel,
@@ -287,9 +288,18 @@ function CombinedNoteCard({ item }) {
   );
 }
 
-function JaipurDashboard({ subjectCode, theme, onToggleTheme, onBack, onOpenLab, headerSlot }) {
-  const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
-  const v2Base = (import.meta.env.VITE_V2_API_BASE_URL || import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+function JaipurDashboard({
+  subjectCode,
+  theme,
+  onToggleTheme,
+  onBack,
+  onOpenLab,
+  initialModule = null,
+  initialPractice = false,
+  headerSlot,
+}) {
+  const apiBase = API_BASE;
+  const v2Base = V2_API_BASE;
 
   const snapshotManifest = useMemo(
     () => subjectsSnapshot?.subjects?.[subjectCode] || null,
@@ -304,16 +314,18 @@ function JaipurDashboard({ subjectCode, theme, onToggleTheme, onBack, onOpenLab,
 
   // Desktop/foldable split pane always displays selectedModN (default 1).
   // Mobile accordion expands expandedModN inline (default null = calm 5-module overview).
-  const [selectedModN, setSelectedModN] = useState(1);
-  const [expandedModN, setExpandedModN] = useState(null);
+  const [selectedModN, setSelectedModN] = useState(() => (initialModule ? Number(initialModule) || 1 : 1));
+  const [expandedModN, setExpandedModN] = useState(() => (initialModule ? Number(initialModule) || null : null));
   const [activeKind, setActiveKind] = useState('all');
   const [topicsOpen, setTopicsOpen] = useState(false);
 
   // Secondary sheet: 'papers' | 'books' | 'practice' | 'packs' | null
-  const [activeSheet, setActiveSheet] = useState(null);
+  const [activeSheet, setActiveSheet] = useState(() => (initialPractice ? 'practice' : null));
 
   const [practiceMeta, setPracticeMeta] = useState(null);
-  const [selectedPracticeModules, setSelectedPracticeModules] = useState(['mod1']);
+  const [selectedPracticeModules, setSelectedPracticeModules] = useState(() =>
+    initialModule ? [`mod${Number(initialModule) || 1}`] : ['mod1']
+  );
   const [selectedDifficulties, setSelectedDifficulties] = useState(['easy', 'medium', 'hard']);
   const [selectedMarks, setSelectedMarks] = useState([]);
   const [selectedYears, setSelectedYears] = useState([]);

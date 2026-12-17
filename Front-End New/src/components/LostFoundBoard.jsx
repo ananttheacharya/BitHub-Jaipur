@@ -41,6 +41,12 @@ function detectPiiWarning(text) {
   return '';
 }
 
+function getTodayIstYmd() {
+  const ist = new Date(Date.now() + 330 * 60_000);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${ist.getUTCFullYear()}-${p(ist.getUTCMonth() + 1)}-${p(ist.getUTCDate())}`;
+}
+
 function formatRelativeTime(iso) {
   if (!iso) return '';
   const ms = Date.now() - Date.parse(iso);
@@ -83,7 +89,7 @@ function LostFoundBoard({ onBack, onNotify, headerSlot }) {
   const [postCategory, setPostCategory] = useState('electronics');
   const [postLocationId, setPostLocationId] = useState('');
   const [postLocationText, setPostLocationText] = useState('');
-  const [postOccurredDate, setPostOccurredDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [postOccurredDate, setPostOccurredDate] = useState(() => getTodayIstYmd());
   const [postOccurredTime, setPostOccurredTime] = useState('12:00');
   const [postDesc, setPostDesc] = useState('');
   const [postContactPref, setPostContactPref] = useState('email');
@@ -282,15 +288,12 @@ function LostFoundBoard({ onBack, onNotify, headerSlot }) {
         <div className="clubs-header-row">
           <div>
             <button type="button" className="ph-back-link" onClick={onBack}>
-              &larr; Back to Home
+              &larr; Home
             </button>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '4px' }}>
-              <span className="ph-pill">Campus Lost &amp; Found Desk</span>
-              {isOfflinePreview && <span className="ph-pill plain">Offline Preview</span>}
-            </div>
-            <h1 className="ph-title" style={{ marginTop: '8px' }}>Lost &amp; Found</h1>
+            <h1 className="ph-title">Lost &amp; Found</h1>
             <p className="ph-sub">
-              Reunite lost items across BIT Jaipur. Contact emails are visible only to signed-in @bitmesra.ac.in users.
+              Campus board for BIT Jaipur · contact emails visible only when signed in
+              {isOfflinePreview ? ' (offline preview)' : ''}
             </p>
           </div>
 
@@ -419,10 +422,12 @@ function LostFoundBoard({ onBack, onNotify, headerSlot }) {
                 )}
                 <div className="lf-card-body">
                   <div className="lf-card-meta">
-                    <span className={`ph-pill ${item.kind === 'found' ? 'is-good' : ''}`}>
+                    <span className={`lf-kind-tag ${item.kind === 'found' ? 'is-found' : 'is-lost'}`}>
                       {item.kind === 'found' ? 'Found' : 'Lost'}
                     </span>
-                    <span className="ph-pill plain">{CATEGORY_LABELS[item.category] || item.category}</span>
+                    <span className="ph-muted" style={{ fontSize: '0.78rem' }}>
+                      {CATEGORY_LABELS[item.category] || item.category}
+                    </span>
                     <span className="mono ph-muted" style={{ fontSize: '0.75rem', marginLeft: 'auto' }}>
                       {formatRelativeTime(item.createdAt)}
                     </span>

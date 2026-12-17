@@ -96,6 +96,7 @@ export function drizzleFacultyRepo(db: Db): FacultyRepo {
       return String((res as any)[0].insertId);
     },
     async removeAway(code, id) {
+      if (!/^\d+$/.test(id)) return false;
       const [row] = await db.select().from(facultyAway)
         .where(and(eq(facultyAway.id, Number(id)), eq(facultyAway.facultyCode, code))).limit(1);
       if (!row) return false;

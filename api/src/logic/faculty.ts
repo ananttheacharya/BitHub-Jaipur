@@ -1,6 +1,7 @@
 // Faculty status. PRIVACY: a teacher appears only if verified AND consent = granted, and a student
 // sees only what the teacher's chosen visibility allows. Wording is "No class scheduled", never "free".
 import { COLLEGE_END, COLLEGE_START, toMinutes } from "./time";
+import { collegeClock } from "./clock";
 import { resolveDay, type CalendarRow } from "./calendar";
 import { countable } from "./rooms";
 import type { Entry } from "./types";
@@ -75,14 +76,14 @@ export function facultyStatus(inp: FacultyInput): FacultyStatusOut | null {
   const inHours = t >= toMinutes(COLLEGE_START) && t < toMinutes(COLLEGE_END) && d.weekday !== "Sunday";
 
   if (away) {
-    // the teacher's own note beats the timetable
+    // the teacher's own note beats the timetable (convert UTC ISO -> IST via collegeClock)
     state = "away";
-    const untilDate = away.untilAt.slice(0, 10);
-    if (untilDate === inp.date) {
-      until = away.untilAt.slice(11, 16);
+    const untilClock = collegeClock(new Date(away.untilAt));
+    if (untilClock.date === inp.date) {
+      until = untilClock.time;
       label = `Away · until ${clock12(until)}`;
     } else {
-      label = `Away · until ${untilDate}`;
+      label = `Away · until ${untilClock.date}`;
     }
   } else if (!inHours) {
     state = "outside_hours";

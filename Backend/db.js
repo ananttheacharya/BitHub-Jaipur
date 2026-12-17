@@ -30,8 +30,10 @@ const aivenConfig = {
 const primaryPool = mysql.createPool(railwayConfig);
 const fallbackPool = mysql.createPool(aivenConfig);
 
-async function executeWithPool(pool, sqlQuery) {
-    const [rows] = await pool.query(sqlQuery);
+async function executeWithPool(pool, sqlQuery, params = []) {
+    const [rows] = params && params.length > 0
+        ? await pool.execute(sqlQuery, params)
+        : await pool.query(sqlQuery);
     
     if (!rows || rows.length === 0) return null;
     
@@ -56,13 +58,13 @@ async function executeWithPool(pool, sqlQuery) {
 /**
  * Execute a MySQL query returning JSON, with fallback logic.
  */
-async function queryDB(sqlQuery) {
+async function queryDB(sqlQuery, params = []) {
     try {
-        return await executeWithPool(primaryPool, sqlQuery);
+        return await executeWithPool(primaryPool, sqlQuery, params);
     } catch (err) {
         console.warn("⚠️ Primary DB (Railway) failed, falling back to Aiven:", err.message);
         try {
-            return await executeWithPool(fallbackPool, sqlQuery);
+            return await executeWithPool(fallbackPool, sqlQuery, params);
         } catch (fallbackErr) {
             console.error("❌ Both Primary and Fallback DBs failed!");
             throw fallbackErr;

@@ -18,7 +18,8 @@ export function memoryRoomsRepo(data: {
 
 export function memoryFacultyRepo(records: FacultyRecord[]): FacultyRepo {
   let nextId = 1;
-  const find = (code: string) => records.find((r) => r.person.facultyCode === code) ?? null;
+  const norm = (s: string) => s.trim().toUpperCase();
+  const find = (code: string) => records.find((r) => norm(r.person.facultyCode) === norm(code)) ?? null;
   return {
     listFaculty: async () => records,
     getByCode: async (code) => find(code),

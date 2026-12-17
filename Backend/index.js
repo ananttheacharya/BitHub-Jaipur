@@ -5,8 +5,21 @@ const path = require('path');
 const { queryDB } = require('./db');
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+const ALLOWED_ORIGINS = new Set(
+    (process.env.CORS_ORIGINS || 'https://bithub.co.in,https://www.bithub.co.in,http://localhost:3000,http://localhost:5173,http://localhost:5174')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean)
+);
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin || ALLOWED_ORIGINS.has(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error('CORS origin not allowed'));
+    },
+}));
+app.use(express.json({ limit: '100kb' }));
 
 const STUDY_MATERIAL_DIR = path.resolve(__dirname, '../Study Material');
 app.use('/study-material', express.static(STUDY_MATERIAL_DIR));
@@ -23,8 +36,11 @@ app.get('/api/study-material/files', async (req, res) => {
         if (!folder) return res.status(400).json({ error: 'Folder required' });
         
         // Prevent path traversal
-        const safeFolder = path.normalize(folder).replace(/^(\.\.(\/|\\|$))+/, '');
-        const targetPath = path.join(STUDY_MATERIAL_DIR, safeFolder);
+        const safeFolder = path.normalize(String(folder)).replace(/^(\.\.(\/|\\|$))+/, '');
+        const targetPath = path.resolve(STUDY_MATERIAL_DIR, safeFolder);
+        if (targetPath !== STUDY_MATERIAL_DIR && !targetPath.startsWith(STUDY_MATERIAL_DIR + path.sep)) {
+            return res.status(400).json({ error: 'Invalid folder path' });
+        }
         
         try {
             const stat = await fs.stat(targetPath);
@@ -36,9 +52,10 @@ app.get('/api/study-material/files', async (req, res) => {
         }
 
         const files = await fs.readdir(targetPath);
-        // Only return files, not directories
+        // Only return visible files, not directories or Office lock files
         const fileList = [];
         for (const file of files) {
+            if (file.startsWith('.') || file.startsWith('~$') || file.endsWith('.tmp')) continue;
             const filePath = path.join(targetPath, file);
             const fileStat = await fs.stat(filePath);
             if (fileStat.isFile()) {
@@ -113,8 +130,14 @@ app.get('/api/subjects', async (req, res) => {
 // API 2: Get materials for a specific subject
 // ============================================================
 app.get('/api/subjects/:code/materials', async (req, res) => {
-    const { code } = req.params;
-    const subjectDir = path.join(STUDY_MATERIAL_DIR, code);
+    const code = String(req.params.code || '').toUpperCase();
+    if (!/^[A-Z]{2}\d{5}$/.test(code)) {
+        return res.status(400).json({ error: 'Invalid subject code' });
+    }
+    const subjectDir = path.resolve(STUDY_MATERIAL_DIR, code);
+    if (!subjectDir.startsWith(STUDY_MATERIAL_DIR + path.sep)) {
+        return res.status(400).json({ error: 'Invalid subject path' });
+    }
 
     try {
         // Check if subject exists
@@ -190,8 +213,12 @@ app.get('/api/subjects/:code/materials', async (req, res) => {
 // ============================================================
 app.get('/api/practice/meta', async (req, res) => {
     try {
-        const { subject } = req.query;
-        const subjectClause = subject ? `AND subject_code = '${subject}'` : '';
+        const subject = req.query.subject ? String(req.query.subject).trim().toUpperCase() : '';
+        if (subject && !/^[A-Z]{2}\d{5}$/.test(subject)) {
+            return res.status(400).json({ error: 'Invalid subject code' });
+        }
+        const subjectClause = subject ? 'AND subject_code = ?' : '';
+        const params = subject ? [subject, subject, subject, subject, subject] : [];
 
         const sql = `SELECT JSON_OBJECT(
             'years', (SELECT JSON_ARRAYAGG(yr) FROM (SELECT DISTINCT year AS yr FROM questions WHERE year IS NOT NULL ${subjectClause} ORDER BY year) t1),
@@ -201,7 +228,7 @@ app.get('/api/practice/meta', async (req, res) => {
             'total_count', (SELECT COUNT(question_uid) FROM questions WHERE 1=1 ${subjectClause})
         );`;
 
-        const result = await queryDB(sql);
+        const result = await queryDB(sql, params);
         res.json(result);
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -214,25 +241,44 @@ app.get('/api/practice/meta', async (req, res) => {
 app.get('/api/practice/questions', async (req, res) => {
     try {
         const { subject, module, year, difficulty, marks, questionTypes } = req.query;
-        let whereClauses = [];
-        if (subject) whereClauses.push(`subject_code = '${subject}'`);
-        if (module) whereClauses.push(`module = '${module}'`);
+        const whereClauses = [];
+        const params = [];
+        if (subject) {
+            whereClauses.push('subject_code = ?');
+            params.push(String(subject).trim().toUpperCase());
+        }
+        if (module) {
+            whereClauses.push('module = ?');
+            params.push(String(module).trim());
+        }
         
         if (year) {
-            const yearsList = year.split(',').map(y => `'${y.trim()}'`).join(',');
-            if (yearsList) whereClauses.push(`year IN (${yearsList})`);
+            const years = String(year).split(',').map(y => y.trim()).filter(Boolean);
+            if (years.length > 0) {
+                whereClauses.push(`year IN (${years.map(() => '?').join(',')})`);
+                params.push(...years);
+            }
         }
         if (difficulty) {
-            const diffsList = difficulty.split(',').map(d => `'${d.trim().toLowerCase()}'`).join(',');
-            if (diffsList) whereClauses.push(`difficulty IN (${diffsList})`);
+            const diffs = String(difficulty).split(',').map(d => d.trim().toLowerCase()).filter(Boolean);
+            if (diffs.length > 0) {
+                whereClauses.push(`difficulty IN (${diffs.map(() => '?').join(',')})`);
+                params.push(...diffs);
+            }
         }
         if (marks) {
-            const marksList = marks.split(',').map(m => parseInt(m.trim())).filter(Number).join(',');
-            if (marksList) whereClauses.push(`marks IN (${marksList})`);
+            const marksArr = String(marks).split(',').map(m => parseInt(m.trim(), 10)).filter(n => !Number.isNaN(n));
+            if (marksArr.length > 0) {
+                whereClauses.push(`marks IN (${marksArr.map(() => '?').join(',')})`);
+                params.push(...marksArr);
+            }
         }
         if (questionTypes) {
-            const typesList = questionTypes.split(',').map(t => `'${t.trim()}'`).join(',');
-            if (typesList) whereClauses.push(`question_type IN (${typesList})`);
+            const types = String(questionTypes).split(',').map(t => t.trim()).filter(Boolean);
+            if (types.length > 0) {
+                whereClauses.push(`question_type IN (${types.map(() => '?').join(',')})`);
+                params.push(...types);
+            }
         }
 
         const where = whereClauses.length > 0 ? 'WHERE ' + whereClauses.join(' AND ') + DIAGRAM_EXCLUSION_CLAUSE : 'WHERE 1=1 ' + DIAGRAM_EXCLUSION_CLAUSE;
@@ -252,7 +298,7 @@ app.get('/api/practice/questions', async (req, res) => {
             'final_answer', final_answer
         )) FROM questions ${where} LIMIT 50;`;
         
-        let result = await queryDB(sql);
+        let result = await queryDB(sql, params);
         
         // Normalize LaTeX in all returned questions
         if (Array.isArray(result)) {
@@ -273,6 +319,9 @@ app.get('/api/practice/questions', async (req, res) => {
 app.post('/api/practice/check', async (req, res) => {
     try {
         const { uid, answer } = req.body;
+        if (!uid) {
+            return res.status(400).json({ error: 'Question uid is required' });
+        }
         
         const sql = `SELECT JSON_OBJECT(
             'uid', question_uid,
@@ -280,9 +329,9 @@ app.post('/api/practice/check', async (req, res) => {
             'solution_latex', solution_latex,
             'solution_text', solution_text,
             'question_type', question_type
-        ) FROM questions WHERE question_uid = '${uid}';`;
+        ) FROM questions WHERE question_uid = ?;`;
         
-        let result = await queryDB(sql);
+        let result = await queryDB(sql, [String(uid)]);
         
         if (!result) {
             return res.status(404).json({ error: 'Question not found' });
@@ -429,7 +478,6 @@ app.post('/api/practice/compile', async (req, res) => {
             });
 
             const data = await response.json();
-            console.log("WANDBOX DATA:", JSON.stringify(data, null, 2));
             
             res.json({
                 success: data.status === "0" && !data.compiler_error,

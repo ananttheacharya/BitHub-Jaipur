@@ -1,5 +1,13 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { fetchFacultyList, fetchFacultyStatus } from '../services/prosperoApi';
+import {
+  fetchFacultyList,
+  fetchFacultyStatus,
+  fetchFacultyMe,
+  putFacultyConsent,
+  postFacultyAway,
+  deleteFacultyAway,
+} from '../services/prosperoApi';
+import { useProsperoAuth } from '../services/authContext';
 
 const IS_DEV = Boolean(import.meta.env.DEV);
 const IST_TIMEZONE = 'Asia/Kolkata';
@@ -48,8 +56,100 @@ async function loadFixturesModule() {
   return import('../data/prosperoFixtures');
 }
 
-function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding, headerSlot }) {
+function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding, onNotify, initialSelfService = false, headerSlot }) {
+  const { isSignedIn, hasRole, openAuthModal } = useProsperoAuth();
+  const [activeMode, setActiveMode] = useState(initialSelfService ? 'me' : 'directory'); // 'directory' | 'me'
   const [useFixtureFallback, setUseFixtureFallback] = useState(false);
+
+  // M4 Faculty Self-Service (/faculty/me) state
+  const [meData, setMeData] = useState(null);
+  const [meLoading, setMeLoading] = useState(false);
+  const [meError, setMeError] = useState('');
+  const [consentVisibility, setConsentVisibility] = useState('status_and_room');
+  const [awayFromLocal, setAwayFromLocal] = useState(() => getIstDatetimeInputValue(new Date()));
+  const [awayUntilLocal, setAwayUntilLocal] = useState(() =>
+    getIstDatetimeInputValue(new Date(Date.now() + 2 * 3_600_000))
+  );
+  const [awayNote, setAwayNote] = useState('');
+  const [savingMe, setSavingMe] = useState(false);
+
+  const loadFacultyMe = useCallback(async () => {
+    if (!isSignedIn || !hasRole('faculty')) {
+      setMeData(null);
+      return;
+    }
+    setMeLoading(true);
+    setMeError('');
+    try {
+      const data = await fetchFacultyMe();
+      setMeData(data);
+      if (data?.consent?.visibility) setConsentVisibility(data.consent.visibility);
+    } catch (err) {
+      setMeError(err.message || 'Could not load your faculty profile.');
+    } finally {
+      setMeLoading(false);
+    }
+  }, [isSignedIn, hasRole]);
+
+  useEffect(() => {
+    if (activeMode !== 'me') return undefined;
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) loadFacultyMe();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeMode, loadFacultyMe]);
+
+  const handleSaveConsent = async (status, visibility) => {
+    setSavingMe(true);
+    setMeError('');
+    try {
+      await putFacultyConsent(
+        status === 'granted' ? { status: 'granted', visibility } : { status: 'revoked' }
+      );
+      await loadFacultyMe();
+      onNotify?.(status === 'granted' ? 'Faculty finder consent saved.' : 'Consent revoked — hidden immediately.');
+    } catch (err) {
+      setMeError(err.message || 'Could not update consent.');
+    } finally {
+      setSavingMe(false);
+    }
+  };
+
+  const handleAddAway = async (e) => {
+    e.preventDefault();
+    setSavingMe(true);
+    setMeError('');
+    try {
+      await postFacultyAway({
+        fromAt: toIsoWithIstOffset(awayFromLocal),
+        untilAt: toIsoWithIstOffset(awayUntilLocal),
+        note: awayNote.trim() || null,
+      });
+      setAwayNote('');
+      await loadFacultyMe();
+      onNotify?.('Away window added.');
+    } catch (err) {
+      setMeError(err.message || 'Could not add away window.');
+    } finally {
+      setSavingMe(false);
+    }
+  };
+
+  const handleRemoveAway = async (id) => {
+    setSavingMe(true);
+    try {
+      await deleteFacultyAway(id);
+      await loadFacultyMe();
+      onNotify?.('Away window removed.');
+    } catch (err) {
+      setMeError(err.message || 'Could not remove away entry.');
+    } finally {
+      setSavingMe(false);
+    }
+  };
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [deptFilter, setDeptFilter] = useState('all');
@@ -163,7 +263,7 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding, headerSl
       cancelled = true;
       controller.abort();
     };
-  }, [useFixtureFallback, debouncedQuery, deptFilter, atLocal, fixtureScenario, reloadTick, mergeKnownDepartments]);
+  }, [useFixtureFallback, debouncedQuery, deptFilter, atLocal, fixtureScenario, reloadTick, mergeKnownDepartments, isSignedIn]);
 
   const openFacultyDetail = useCallback(
     async (item) => {
@@ -313,18 +413,33 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding, headerSl
             </div>
           </div>
 
-          {IS_DEV && (
-            <div className="cgpa-header-actions">
+          <div className="cgpa-header-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', zIndex: 2 }}>
+            <button
+              type="button"
+              className={`back-subjects-btn cgpa-change-prog-btn ${activeMode === 'directory' ? 'is-active' : ''}`}
+              onClick={() => setActiveMode('directory')}
+            >
+              Directory
+            </button>
+            <button
+              type="button"
+              className={`back-subjects-btn cgpa-change-prog-btn ${activeMode === 'me' ? 'is-active' : ''}`}
+              onClick={() => setActiveMode('me')}
+              id="faculty-self-service-btn"
+            >
+              Faculty Self-Service
+            </button>
+            {IS_DEV && activeMode === 'directory' && (
               <button
                 type="button"
                 className="back-subjects-btn cgpa-change-prog-btn"
                 onClick={() => switchSource(!useFixtureFallback)}
                 id="faculty-source-toggle-btn"
               >
-                {useFixtureFallback ? 'Sample Fixtures (Switch to Live)' : 'Live /v2 API'}
+                {useFixtureFallback ? 'Sample Fixtures (Live)' : 'Live /v2 API'}
               </button>
-            </div>
-          )}
+            )}
+          </div>
 
           <div className="subject-header-hills" aria-hidden="true">
             <svg viewBox="0 0 250 120" className="hills-svg" preserveAspectRatio="none">
@@ -334,6 +449,130 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding, headerSl
           </div>
         </div>
 
+        {activeMode === 'me' ? (
+          <section className="prospero-card" style={{ padding: '24px' }} id="faculty-self-service-panel">
+            {!isSignedIn ? (
+              <div className="prospero-empty">
+                <strong>Faculty Self-Service</strong>
+                <p className="ph-muted">Sign in with your @bitmesra.ac.in account to manage your visibility consent and away status.</p>
+                <button type="button" className="ph-btn-primary" onClick={() => openAuthModal({ tab: 'signin' })}>
+                  Sign in with @bitmesra.ac.in
+                </button>
+              </div>
+            ) : !hasRole('faculty') ? (
+              <div className="prospero-empty">
+                <strong>Verify your faculty initials first</strong>
+                <p className="ph-muted">
+                  Only verified BIT Jaipur faculty appear in the Faculty Finder, and only after explicitly opting in.
+                </p>
+                <button type="button" className="ph-btn-primary" onClick={() => openAuthModal({ tab: 'verify' })}>
+                  Request Faculty Verification &rarr;
+                </button>
+              </div>
+            ) : meLoading ? (
+              <div className="ph-muted">Loading your faculty settings...</div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                {meError && <div className="prospero-alert error">{meError}</div>}
+                {meData && (
+                  <>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+                      <div>
+                        <span className="ph-pill mono">{meData.facultyCode}</span>
+                        <h2 style={{ marginTop: '6px' }}>{meData.fullName}</h2>
+                        <p className="ph-muted">{meData.department} · {meData.email}</p>
+                      </div>
+                      <span className={`status-tag ${meData.consent?.status === 'granted' ? 'status-approved' : 'status-pending'}`}>
+                        Consent: {meData.consent?.status || 'none'}
+                      </span>
+                    </div>
+
+                    <div className="lf-contact-box">
+                      <strong>Opt-In Consent &amp; Visibility</strong>
+                      <p className="ph-muted" style={{ fontSize: '0.86rem' }}>
+                        Students see only what you choose below. Status uses &ldquo;No class scheduled&rdquo; (never &ldquo;free&rdquo;). Revoking removes you from all responses immediately.
+                      </p>
+                      <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '8px', alignItems: 'center' }}>
+                        <select
+                          className="prospero-select"
+                          value={consentVisibility}
+                          onChange={(e) => setConsentVisibility(e.target.value)}
+                        >
+                          <option value="status_only">Status Only (&ldquo;In class&rdquo; / &ldquo;Away&rdquo;)</option>
+                          <option value="status_and_room">Status &amp; Room (&ldquo;In class · CR-04 · till 11:50&rdquo;)</option>
+                          <option value="full_timetable">Full Daily Timetable</option>
+                        </select>
+                        <button
+                          type="button"
+                          className="ph-btn-primary"
+                          disabled={savingMe}
+                          onClick={() => handleSaveConsent('granted', consentVisibility)}
+                        >
+                          {meData.consent?.status === 'granted' ? 'Update Consent' : 'Grant Consent & Opt In'}
+                        </button>
+                        {meData.consent?.status === 'granted' && (
+                          <button
+                            type="button"
+                            className="ph-btn-quiet danger"
+                            disabled={savingMe}
+                            onClick={() => handleSaveConsent('revoked', null)}
+                          >
+                            Revoke Consent
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <form onSubmit={handleAddAway} className="prospero-form">
+                      <h3>I&rsquo;m Away Until&hellip;</h3>
+                      <div className="prospero-form-row">
+                        <label className="prospero-field">
+                          <span>From (IST)</span>
+                          <input type="datetime-local" value={awayFromLocal} onChange={(e) => setAwayFromLocal(e.target.value)} required />
+                        </label>
+                        <label className="prospero-field">
+                          <span>Until (IST)</span>
+                          <input type="datetime-local" value={awayUntilLocal} onChange={(e) => setAwayUntilLocal(e.target.value)} required />
+                        </label>
+                      </div>
+                      <label className="prospero-field">
+                        <span>Short Note (optional, max 80 chars)</span>
+                        <input type="text" maxLength={80} placeholder="e.g. In a department meeting, On leave" value={awayNote} onChange={(e) => setAwayNote(e.target.value)} />
+                      </label>
+                      <div>
+                        <button type="submit" className="ph-btn-secondary" disabled={savingMe}>
+                          + Add Away Window
+                        </button>
+                      </div>
+                    </form>
+
+                    {meData.away && meData.away.length > 0 && (
+                      <div>
+                        <h4 style={{ marginBottom: '8px' }}>Active Away Windows</h4>
+                        <div className="auth-req-list">
+                          {meData.away.map((a) => (
+                            <div key={a.id} className="auth-req-item">
+                              <div>
+                                <strong>{a.note || 'Away'}</strong>
+                                <div className="ph-muted mono" style={{ fontSize: '0.78rem' }}>
+                                  {a.fromAt} &rarr; {a.untilAt}
+                                </div>
+                              </div>
+                              <button type="button" className="ph-btn-quiet danger" onClick={() => handleRemoveAway(a.id)}>
+                                Remove
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
+          </section>
+        ) : (
+        <>
         {/* Sample Fixture Notice (dev only) */}
         {IS_DEV && useFixtureFallback ? (
           <div className="cgpa-data-notice is-partial" role="status" id="faculty-sample-notice">
@@ -470,6 +709,15 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding, headerSl
                 : error.message}
             </p>
             <div className="finder-state-actions">
+              {isAuthError && (
+                <button
+                  type="button"
+                  className="ph-btn-primary"
+                  onClick={() => openAuthModal({ tab: 'signin' })}
+                >
+                  Sign in with @bitmesra.ac.in
+                </button>
+              )}
               <button type="button" className="filter-badge-btn" onClick={triggerReload}>
                 Try again
               </button>
@@ -576,6 +824,8 @@ function FacultyFinder({ theme, onToggleTheme, onBack, onBackToLanding, headerSl
               })}
             </div>
           </>
+        )}
+        </>
         )}
       </main>
 

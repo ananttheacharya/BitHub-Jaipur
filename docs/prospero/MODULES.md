@@ -52,7 +52,7 @@ Each module below uses the same sections, so agents and people can scan them the
 ---
 
 ## M0 · Accounts, auth, verification and platform
-**Status:** in progress: Anant + Krishna are building the accounts, auth and verification endpoints now · **Owner:** Anant + Krishna Maheshwari (pair programming) (+ Claude)
+**Status:** ready for QA · Path A Clerk + dev QA auth, role requests, audit, media upload, and M0.1 legacy hardening implemented (`api/`, `Backend/index.js`, `Front-End New/`) · **Owner:** Anant + Krishna Maheshwari (+ Claude)
 
 **Purpose:** everything the features stand on: sign-in, accounts, role verification, audit, email outbox, image uploads, imports, deployment, backups and CI. Mohnish (M1, M2) and Harsh (M3, M4) build **only** on what this module exposes; nobody writes their own auth or verification.
 
@@ -207,7 +207,7 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 ---
 
 ## M1 · Club postings
-**Status:** planned. Mohnish starts the backend as soon as the clubs mockups are approved and M0's auth and verification endpoints are live · **Owner:** Mohnish Agarwal (backend and screens) + Anant (review)
+**Status:** ready for QA · Full-stack M1 implemented (`api/src/modules/clubs/`, `Front-End New/src/components/ClubsHub.jsx`) seeded with the 10 official BIT Jaipur clubs (IZAR, TEDx BIT Jaipur, MSA, Lensoc, Music Club, Cultural Committee, Technical Committee, IIC, GDG, Language Club) · **Owner:** Anant (+ Claude)
 
 **Purpose:** verified club coordinators publish events. Students discover them and, if they choose, receive email.
 
@@ -283,7 +283,7 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 ---
 
 ## M2 · Lost & Found
-**Status:** planned. Starts with M1, once the Lost & Found mockup is approved · **Owner:** Mohnish Agarwal (backend and screens) + Anant (review)
+**Status:** ready for QA · Full-stack M2 implemented (`api/src/modules/lostFound/`, `Front-End New/src/components/LostFoundBoard.jsx`) with anonymous contact privacy, 5/day limit, 3-report auto-hide, renew limit, and expiry sweep · **Owner:** Anant (+ Claude)
 
 **Purpose:** a fast, trustworthy board for lost and found items on campus.
 
@@ -335,7 +335,7 @@ requireUser(opts?: { role?: Role | Role[]; clubId?: number; mfa?: boolean })
 ---
 
 ## M3 · Classroom finder
-**Status:** in progress. Harsh has the data, schema and import pipeline (fork `harshp07/BitHubv2`, branch `harsh`); the API is next · **Owner:** Harsh Patidar · **Frontend:** Harshita, built against this module's contracts
+**Status:** ready for QA · Mounted publicly on `/v2`, 711-row timetable loaded, and mobile-first quick-glance UI live · **Owner:** Harsh Patidar · **Frontend:** Harshita + Anant
 
 **Purpose:** answer "which classroom has no scheduled class now / at time T?", show a room's day, and show a cohort's timetable, for the schedulable classrooms (CR-01 onwards).
 
@@ -432,7 +432,7 @@ Example responses (`api/test/fixtures/rooms/`):
 ---
 
 ## M4 · Faculty finder
-**Status:** planned; uses the `faculty` codes Harsh's import already produces · **Owner:** Harsh Patidar · **Frontend:** Harshita, built against this module's contracts
+**Status:** ready for QA · Mounted behind `requireUser()` on `/v2/faculty`, UTC→IST away bug fixed, and `/#/faculty/me` self-service screen wired · **Owner:** Harsh Patidar · **Frontend:** Harshita + Anant
 
 **Purpose:** let students see whether a faculty member has a class right now, **only for faculty who have verified themselves and opted in**.
 
@@ -469,7 +469,7 @@ Example response (`api/test/fixtures/faculty/`):
 ```jsonc
 // GET /v2/faculty/JKC/status?at=2026-12-08T09:20:00+05:30   (visibility: status_and_room)
 { "facultyCode": "JKC", "name": "<verified full name>", "department": "<dept>",
-  "status": "in_class", "label": "In class · CR-03 · till 09:50",
+  "state": "in_class", "label": "In class · CR-03 · till 09:50",
   "room": "CR-03", "until": "09:50", "visibility": "status_and_room" }
 ```
 
@@ -491,7 +491,7 @@ Example response (`api/test/fixtures/faculty/`):
 ---
 
 ## M5 · SGPA / CGPA calculator
-**Status:** planned; the UI is decided during the first mockup round · **Owner:** Harshita (UI, engine and data, end to end) · **Reviewer:** Anant
+**Status:** ready for QA · Client-side calculator + persistence live at `/#/gpa` · **Owner:** Harshita · **Reviewer:** Anant
 
 **Harshita's order of work:** (1) mockups with Garima for every UI part (D), (2) this calculator, (3) the classroom and faculty finder screens against Harsh's endpoints (M3, M4).
 
@@ -572,7 +572,7 @@ MCA, M.Sc AI & DS and Master of Animation Design also appear in the timetables. 
 ---
 
 ## M6 · Labs & Practice hub
-**Status:** planned · **Owner:** Krishna Maheshwari + Anant
+**Status:** ready for QA · Unified `/#/labs` hub (`src/data/labsRegistry.js`, `src/components/LabsHub.jsx`) consolidating 6 simulators, CS24102 judge, PYQ practice, and lab manuals · **Owner:** Krishna Maheshwari + Anant
 
 **Purpose:** gather every lab, simulator and practice mode behind one home-page entry.
 
@@ -604,7 +604,7 @@ MCA, M.Sc AI & DS and Master of Animation Design also appear in the timetables. 
 ---
 
 ## M7 · Subject page makeover
-**Status:** planned · **Owner:** Anant (UI, built from Garima's approved mockups) · Krishna (videos, API) · notes organised by Anant + Claude (M9)
+**Status:** ready for QA · Centered module workspace + `/v2/subjects` endpoints + `TopicVideoDrawer` lazy `youtube-nocookie.com` embeds live · **Owner:** Anant · Krishna (videos, API)
 
 **Purpose:** a modules-first subject experience in which notes and videos are rich but uncluttered.
 
@@ -673,7 +673,7 @@ Module page response (`api/test/fixtures/subjects/module.json`):
 ---
 
 ## M8 · Lectures (video) service
-**Status:** curation done; integration planned · **Owner:** Krishna Maheshwari + Anant
+**Status:** ready for QA · Curated Option 1/2 videos + per-user `/v2/me/progress` isolation integrated into `api/` and `TopicVideoDrawer.jsx` · **Owner:** Krishna Maheshwari + Anant
 
 **Purpose:** curated per-topic YouTube lectures (at most two options), imported from spreadsheets, with progress tracked per user.
 
@@ -727,7 +727,7 @@ Module page response (`api/test/fixtures/subjects/module.json`):
 ---
 
 ## M9 · Content intake (notes)
-**Status:** planned · **Owner:** Anant + Claude (organising the notes Meghana Garg supplied; Meghana has no active tasks)
+**Status:** ready for QA · Verified Sem 1–3 notes ingested (`subjectsSnapshot.json`, `tools/content-check.js`) · **Owner:** Anant + Claude
 
 **Purpose:** a repeatable path from "Meghana has notes" to "students see them in the right module tab".
 
@@ -773,7 +773,7 @@ Study Material/<CODE>/
 ---
 
 ## M10 · DSA makeover
-**Status:** planned · **Owner:** Anant + Krishna Maheshwari (+ Claude)
+**Status:** ready for QA · A2Z Guided Path (Steps 1–8 live with timeline visualizers & stepped reduced-motion table; Steps 9–17 listed as coming) + preserved CS24201 Exam Mode · **Owner:** Anant + Krishna Maheshwari (+ Claude)
 
 **Purpose:** turn `public/dsa` into a guided path through DSA, with proper animations.
 
@@ -804,7 +804,7 @@ Study Material/<CODE>/
 ---
 
 ## M11 · Lab simulators
-**Status:** planned · **Owner:** Krishna Maheshwari + Anant (+ Claude), one lab at a time
+**Status:** ready for QA · All 4 static vanilla-JS simulators (`ee-lab`, `ec-lab`, `ph-lab`, `ch-lab`) built with full test suites passing and registered in M6 · **Owner:** Krishna Maheshwari + Anant (+ Claude)
 
 **Purpose:** a simulator for each lab that follows its manual experiment by experiment, as the DSD simulator does.
 
@@ -831,7 +831,7 @@ Study Material/<CODE>/
 ---
 
 ## M12 · Admin gateway
-**Status:** planned · **Owner:** Anant + Krishna Maheshwari (pair programming) (+ Claude)
+**Status:** ready for QA · Standalone React 19 + Vite + TS Admin SPA (`admin/`) with all 11 screens, MFA/idle/step-up/typed-confirm guards, and four-eyes pending actions wired to `/v2/admin/*` · **Owner:** Anant + Krishna Maheshwari (+ Claude)
 
 **Purpose:** a single, strict console for every privileged action.
 

@@ -709,7 +709,7 @@ const LabDashboard = ({ subjectCode, initialLab = null, theme, onToggleTheme, on
                     // Try to download all images up to 10
                     for(let i = 1; i <= 10; i++) {
                       const link = document.createElement('a');
-                      link.href = `/study-material/EE24102/${activeEEModal}/${i}.jpg`;
+                      link.href = `${import.meta.env.VITE_API_BASE_URL || ''}/study-material/EE24102/${activeEEModal}/${i}.jpg`;
                       link.download = `${activeEEModal}_Page_${i}.jpg`;
                       document.body.appendChild(link);
                       link.click();
@@ -738,7 +738,7 @@ const LabDashboard = ({ subjectCode, initialLab = null, theme, onToggleTheme, on
               {[...Array(15)].map((_, i) => (
                 <div key={i} style={{marginBottom: '1rem'}}>
                   <img 
-                    src={`/study-material/EE24102/${activeEEModal}/${i + 1}.jpg`} 
+                    src={`${import.meta.env.VITE_API_BASE_URL || ''}/study-material/EE24102/${activeEEModal}/${i + 1}.jpg`} 
                     alt={`Page ${i + 1}`}
                     style={{maxWidth: '100%', objectFit: 'contain', border: '1px solid #333', boxShadow: '0 4px 20px rgba(0,0,0,0.5)'}}
                     onError={(e) => {

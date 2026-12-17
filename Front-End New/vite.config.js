@@ -64,7 +64,7 @@ export default defineConfig({
         changeOrigin: true
       },
       '/v2': {
-        target: process.env.VITE_BACKEND_URL || 'http://localhost:3001',
+        target: process.env.VITE_V2_BACKEND_URL || 'http://localhost:3002',
         changeOrigin: true
       },
       '/study-material': {

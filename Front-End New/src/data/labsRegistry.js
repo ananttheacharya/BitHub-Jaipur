@@ -1,0 +1,186 @@
+/**
+ * M6 · Labs & Practice Hub Single Source of Truth Registry
+ * Consolidates all static simulators (DSD, DSA, EE, EC, PH, CH),
+ * CS24102 Online Judge, Practical Guides, and per-subject Practice modes.
+ */
+
+export function buildStaticSubAppUrl(folder, { theme = 'light', api = false } = {}) {
+  const basePath = window.location.pathname.replace(/(\/index\.html)?\/?$/, '');
+  const apiParam =
+    api && import.meta.env.VITE_API_BASE_URL
+      ? `&api=${encodeURIComponent(import.meta.env.VITE_API_BASE_URL)}`
+      : '';
+  return `${basePath}/${folder}/?from=prospero&theme=${theme}${apiParam}`;
+}
+
+export const LABS_REGISTRY = [
+  // ---------- Interactive Simulators (DSD, DSA, M11 Labs) ----------
+  {
+    id: 'ec-lab',
+    title: 'Electronics Engineering Lab Simulator',
+    semester: 1,
+    kind: 'simulator',
+    subjectCode: 'EC24102',
+    staticFolder: 'ec-lab',
+    status: 'live',
+    blurb: 'Diode, Zener, bridge rectifier, BJT CE & op-amp dual-channel scope.',
+    meta: '8 Experiments · Dual CRO',
+  },
+  {
+    id: 'ch-lab',
+    title: 'Chemistry Lab Titration Simulator',
+    semester: 1,
+    kind: 'simulator',
+    subjectCode: 'CH24102',
+    staticFolder: 'ch-lab',
+    status: 'live',
+    blurb: 'Virtual burette, indicator color shift, EDTA hardness, pH & conductivity.',
+    meta: '7 Experiments · Live Curves',
+  },
+  {
+    id: 'ee-lab',
+    title: 'Electrical Engineering Lab Simulator',
+    semester: 2,
+    kind: 'simulator',
+    subjectCode: 'EE24102',
+    staticFolder: 'ee-lab',
+    status: 'live',
+    blurb: 'Complex phasor MNA circuit solver: KVL/KCL, Thevenin, RLC resonance, 3-phase.',
+    meta: '10 Experiments · AC/DC MNA',
+  },
+  {
+    id: 'ph-lab',
+    title: 'Engineering Physics Lab Simulator',
+    semester: 2,
+    kind: 'simulator',
+    subjectCode: 'PH24102',
+    staticFolder: 'ph-lab',
+    status: 'live',
+    blurb: "Newton's rings, diffraction grating, optical fiber NA, Hall effect & regression.",
+    meta: '8 Experiments · Error Analysis',
+  },
+  {
+    id: 'dsd',
+    title: 'Digital System Design Lab Simulator',
+    semester: 3,
+    kind: 'simulator',
+    subjectCode: 'EC24203',
+    staticFolder: 'dsd',
+    status: 'live',
+    blurb: 'Virtual breadboard & 74xx IC trainer kit, 555 transient solver & Verilog.',
+    meta: '22 Experiments · Trainer Kit',
+  },
+  {
+    id: 'dsa',
+    title: 'DSA A2Z Path & CS24201 Visualizers',
+    semester: 3,
+    kind: 'simulator',
+    subjectCode: 'CS24201',
+    staticFolder: 'dsa',
+    includeApi: true,
+    status: 'live',
+    blurb: 'Striver A2Z Steps 1–8 timeline visualizers + CS24201 slides, PYQs & compiler.',
+    meta: 'A2Z Path + Exam Mode',
+  },
+
+  // ---------- Online Judge ----------
+  {
+    id: 'pps-judge',
+    title: 'PPS C Programming Online Judge',
+    semester: 2,
+    kind: 'judge',
+    subjectCode: 'CS24102',
+    labActionCode: 'LAB-SEM2',
+    labItemCode: 'CS24102',
+    status: 'live',
+    blurb: 'Guided C lab sheets with Monaco editor, automated test cases & live execution.',
+    meta: 'CS24102 · C Compiler',
+  },
+
+  // ---------- Practical Guides & Lab Manuals ----------
+  {
+    id: 'me24102-guide',
+    title: 'Engineering Drawing Sheets & Guides',
+    semester: 1,
+    kind: 'lab-files',
+    subjectCode: 'ME24102',
+    labActionCode: 'LAB-SEM1',
+    labItemCode: 'ME24102',
+    status: 'live',
+    blurb: 'CAD sheets, solids, isometric views, section of solids & viva prep.',
+    meta: 'Sem 1 · Lab Files',
+  },
+  {
+    id: 'ec24102-guide',
+    title: 'Basic Electronics Lab Manual & Writeups',
+    semester: 1,
+    kind: 'lab-files',
+    subjectCode: 'EC24102',
+    labActionCode: 'LAB-SEM1',
+    labItemCode: 'EC24102',
+    status: 'live',
+    blurb: 'Official ECE lab manual PDF and experiment write-up notes.',
+    meta: 'Sem 1 · Manual PDF',
+  },
+  {
+    id: 'ch24102-guide',
+    title: 'Chemistry Lab Manual',
+    semester: 1,
+    kind: 'lab-files',
+    subjectCode: 'CH24102',
+    labActionCode: 'LAB-SEM1',
+    labItemCode: 'CH24102',
+    status: 'live',
+    blurb: 'Titration procedures, reagent tables, and viva questions.',
+    meta: 'Sem 1 · Manual PDF',
+  },
+  {
+    id: 'pe24102-guide',
+    title: 'Engineering Workshop Manuals',
+    semester: 1,
+    kind: 'lab-files',
+    subjectCode: 'PE24102',
+    labActionCode: 'LAB-SEM1',
+    labItemCode: 'PE24102',
+    status: 'live',
+    blurb: 'Machine, Fitting, Carpentry, and Welding shop manuals.',
+    meta: 'Sem 1 · 4 Shops',
+  },
+  {
+    id: 'ph24102-guide',
+    title: 'Physics Lab Manual',
+    semester: 2,
+    kind: 'lab-files',
+    subjectCode: 'PH24102',
+    labActionCode: 'LAB-SEM2',
+    labItemCode: 'PH24102',
+    status: 'live',
+    blurb: 'Complete optics, laser & electromagnetism lab manual.',
+    meta: 'Sem 2 · Manual PDF',
+  },
+  {
+    id: 'ee24102-guide',
+    title: 'Electrical Engineering Lab Files (EXP 1–10)',
+    semester: 2,
+    kind: 'lab-files',
+    subjectCode: 'EE24102',
+    labActionCode: 'LAB-SEM2',
+    labItemCode: 'EE24102',
+    status: 'live',
+    blurb: 'Scanned circuit readings, experiment sheets & viva material.',
+    meta: 'Sem 2 · 10 Experiments',
+  },
+
+  // ---------- Subject Practice Modes (PYQ Practice Engine) ----------
+  { id: 'prac-ma24101', title: 'Mathematics I Practice', semester: 1, kind: 'practice', subjectCode: 'MA24101', status: 'live', blurb: 'Module-wise PYQ practice with LaTeX step solutions.', meta: 'MA24101' },
+  { id: 'prac-ec24101', title: 'Basic Electronics Practice', semester: 1, kind: 'practice', subjectCode: 'EC24101', status: 'live', blurb: 'Diodes, BJTs, op-amps & digital logic PYQs.', meta: 'EC24101' },
+  { id: 'prac-ch24101', title: 'Chemistry Practice', semester: 1, kind: 'practice', subjectCode: 'CH24101', status: 'live', blurb: 'Solved numericals and short-answer PYQs.', meta: 'CH24101' },
+  { id: 'prac-me24101', title: 'Basic Mechanical Practice', semester: 1, kind: 'practice', subjectCode: 'ME24101', status: 'live', blurb: 'Statics, trusses, thermodynamics & stress PYQs.', meta: 'ME24101' },
+  { id: 'prac-cs24101', title: 'PPS (C Programming) Practice', semester: 2, kind: 'practice', subjectCode: 'CS24101', status: 'live', blurb: 'Pointers, arrays, structures & C output PYQs.', meta: 'CS24101' },
+  { id: 'prac-ma24103', title: 'Mathematics II Practice', semester: 2, kind: 'practice', subjectCode: 'MA24103', status: 'live', blurb: 'ODEs, Laplace, complex variables & Fourier PYQs.', meta: 'MA24103' },
+  { id: 'prac-ph24101', title: 'Physics Practice', semester: 2, kind: 'practice', subjectCode: 'PH24101', status: 'live', blurb: 'Optics, EMT, relativity, quantum & laser PYQs.', meta: 'PH24101' },
+  { id: 'prac-ee24101', title: 'Basic Electrical Practice', semester: 2, kind: 'practice', subjectCode: 'EE24101', status: 'live', blurb: 'DC/AC networks, phasors, transformers & machines.', meta: 'EE24101' },
+  { id: 'prac-cs24201', title: 'Data Structures Practice', semester: 3, kind: 'practice', subjectCode: 'CS24201', status: 'live', blurb: 'Trees, graphs, sorting, hashing & stack/queue PYQs.', meta: 'CS24201' },
+  { id: 'prac-ec24203', title: 'Digital System Design Practice', semester: 3, kind: 'practice', subjectCode: 'EC24203', status: 'live', blurb: 'K-maps, combinational & sequential circuits PYQs.', meta: 'EC24203' },
+  { id: 'prac-ai24201', title: 'Artificial Intelligence Practice', semester: 3, kind: 'practice', subjectCode: 'AI24201', status: 'live', blurb: 'Heuristic search, logic, Bayes nets & MDP PYQs.', meta: 'AI24201' },
+];

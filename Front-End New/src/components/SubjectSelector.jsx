@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import CreatorsSection from './CreatorsSection';
 import subjectsSnapshot from '../data/subjectsSnapshot.json';
-import { fetchFreeRooms } from '../services/prosperoApi';
+import { fetchEvents, fetchFreeRooms } from '../services/prosperoApi';
+import { BIT_JAIPUR_EVENTS_SEED } from '../data/clubsAndLfSeed';
 
 const SEMESTER_ORDER = {
   1: ['MA24101', 'EC24101', 'CH24101', 'CE24101', 'ME24101'],
@@ -45,6 +46,8 @@ function SubjectSelector({
   onSelectSubject,
   onOpenClassroomFinder,
   onOpenFacultyFinder,
+  onOpenClubs,
+  onOpenLabsHub,
   onNotify,
   activeSemester: controlledSemester,
   onChangeSemester,
@@ -55,8 +58,9 @@ function SubjectSelector({
   const activeSemester = controlledSemester ?? internalSemester;
   const setActiveSemester = onChangeSemester || setInternalSemester;
 
-  // Subtle live room glance (fails silently when /v2 is offline)
+  // Subtle live room glance + nearest upcoming club event ("Next up" chip)
   const [roomGlance, setRoomGlance] = useState(null);
+  const [nextEvent, setNextEvent] = useState(() => BIT_JAIPUR_EVENTS_SEED[0] || null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -74,6 +78,17 @@ function SubjectSelector({
       })
       .catch(() => {
         // Silent fallback: keep the chip clean without alarming offline banners
+      });
+
+    fetchEvents({ limit: 1 }, { signal: controller.signal })
+      .then((data) => {
+        if (cancelled || !data) return;
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          setNextEvent(data.items[0]);
+        }
+      })
+      .catch(() => {
+        // Keep seed event quietly when API is offline
       });
 
     return () => {
@@ -143,6 +158,19 @@ function SubjectSelector({
                 id="btn-faculty-finder"
               >
                 <span>Faculty</span>
+                <span className="ph-chip-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            )}
+
+            {onOpenClubs && nextEvent && (
+              <button
+                type="button"
+                className="ph-glance-chip is-nextup"
+                onClick={() => onOpenClubs(nextEvent.clubSlug)}
+                id="btn-next-up-event"
+              >
+                <span className="ph-muted">Next up ·</span>
+                <strong>{nextEvent.clubName}: {nextEvent.title.length > 26 ? `${nextEvent.title.slice(0, 25)}…` : nextEvent.title}</strong>
                 <span className="ph-chip-arrow" aria-hidden="true">&rarr;</span>
               </button>
             )}
@@ -347,9 +375,9 @@ function SubjectSelector({
               <button
                 type="button"
                 className="ph-btn-primary"
-                onClick={() => onSelectSubject(labCode)}
+                onClick={() => (onOpenLabsHub ? onOpenLabsHub() : onSelectSubject(labCode))}
               >
-                {isSem3 ? 'Browse Practical Guides →' : `Open Sem ${activeSemester} Labs →`}
+                Open Labs &amp; Practice Hub &rarr;
               </button>
             </div>
           </aside>

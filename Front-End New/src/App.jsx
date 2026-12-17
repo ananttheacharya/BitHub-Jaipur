@@ -1,43 +1,129 @@
 /**
- * App.jsx — BitHub Routing & State Controller
+ * App.jsx — BitHub – Prospero Hash Router & State Controller
  *
- * Coordinates three views in the application:
- *   1. landing: Campus selection landing page (Jaipur / Mesra)
- *   2. subject-selector: Intermediate course selection arranged by Semester 1 & Semester 2
- *   3. subject-dashboard: Dynamic specific dashboard for active course codes or lab items
+ * Hash routes (Cloudflare Pages cleanUrls safe):
+ *   (no hash)            → Campus Landing Page (or SubjectSelector if ?view=jaipur)
+ *   #/                   → Subject Selector (Prospero Notebook Home)
+ *   #/s/:code            → Subject Workspace (M7/M8)
+ *   #/s/:code/m/:n       → Subject Module Workspace
+ *   #/practice/:code     → Subject Practice Mode (?module=n)
+ *   #/labs               → Unified Labs & Practice Hub (M6)
+ *   #/labs/:labAction    → Practical Guides & CS24102 Judge
+ *   #/clubs              → Clubs & Events Hub (M1)
+ *   #/clubs/:slug        → Single Club Page (M1)
+ *   #/events/:publicId   → Event Detail (M1)
+ *   #/lost-found         → Lost & Found Board (M2)
+ *   #/rooms              → Classroom Finder (M3)
+ *   #/faculty            → Faculty Finder Directory (M4)
+ *   #/faculty/me         → Faculty Self-Service Consent & Away (M4)
+ *   #/gpa                → SGPA / CGPA Calculator (M5)
  */
 
 import { useState, useCallback, useRef, useEffect, lazy, Suspense } from 'react';
 import CampusCard from './components/CampusCard';
 import Toast from './components/Toast';
 import ProsperoHeader from './components/ProsperoHeader';
+import AuthModal from './components/AuthModal';
+import { ProsperoAuthProvider } from './services/authContext';
 
 const SubjectSelector = lazy(() => import('./components/SubjectSelector'));
 const JaipurDashboard = lazy(() => import('./components/JaipurDashboard'));
 const LabDashboard = lazy(() => import('./components/LabDashboard'));
+const LabsHub = lazy(() => import('./components/LabsHub'));
 const CgpaCalculator = lazy(() => import('./components/CgpaCalculator'));
 const ClassroomFinder = lazy(() => import('./components/ClassroomFinder'));
 const FacultyFinder = lazy(() => import('./components/FacultyFinder'));
+const ClubsHub = lazy(() => import('./components/ClubsHub'));
+const LostFoundBoard = lazy(() => import('./components/LostFoundBoard'));
 import confetti from 'canvas-confetti';
 
-/* Import campus images from the images directory */
 import jaipurImg from '../images/jaipur.png';
 import mesraImg from '../images/mesra.png';
-// import mananImg from '../ProfilePics/mananonhisweddingnight.jpg'; // BACKUP 69 EASTER EGG
 
-function App() {
-  // ?view=jaipur opens the Jaipur page directly (used by the DSD lab simulator's back link)
-  const [view, setView] = useState(() => (new URLSearchParams(window.location.search).get('view') === 'jaipur' ? 'subject-selector' : 'landing')); // 'landing', 'subject-selector', 'subject-dashboard'
-  const [theme, setTheme] = useState(() => (new URLSearchParams(window.location.search).get('theme') === 'dark' ? 'dark' : 'light')); // 'light', 'dark'
-  const [selectedSubjectCode, setSelectedSubjectCode] = useState(null);
-  const [selectedLabCode, setSelectedLabCode] = useState(null);
+function parseHashRoute() {
+  const rawHash = window.location.hash || '';
+  const searchParams = new URLSearchParams(window.location.search);
+
+  if (!rawHash || rawHash === '#') {
+    if (searchParams.get('view') === 'jaipur') {
+      return { view: 'subject-selector' };
+    }
+    return { view: 'landing' };
+  }
+
+  const withoutHash = rawHash.replace(/^#/, '');
+  const [pathPart] = withoutHash.split('?');
+  const parts = pathPart.split('/').filter(Boolean);
+
+  if (parts.length === 0) return { view: 'subject-selector' };
+
+  const head = parts[0].toLowerCase();
+  if (head === 'landing') return { view: 'landing' };
+  if (head === 'rooms') return { view: 'classroom-finder' };
+  if (head === 'faculty') {
+    return { view: 'faculty-finder', selfService: parts[1]?.toLowerCase() === 'me' };
+  }
+  if (head === 'gpa' || head === 'cgpa') return { view: 'cgpa-calculator' };
+  if (head === 'clubs') {
+    return { view: 'clubs', clubSlug: parts[1] ? decodeURIComponent(parts[1]) : null };
+  }
+  if (head === 'events') {
+    return { view: 'clubs', eventId: parts[1] ? decodeURIComponent(parts[1]) : null };
+  }
+  if (head === 'lost-found' || head === 'lf') return { view: 'lost-found' };
+  if (head === 'labs') {
+    if (parts[1]) {
+      return {
+        view: 'lab-files',
+        subjectCode: decodeURIComponent(parts[1]).toUpperCase(),
+        labCode: parts[2] ? decodeURIComponent(parts[2]).toUpperCase() : null,
+      };
+    }
+    return { view: 'labs-hub' };
+  }
+  if (head === 's' && parts[1]) {
+    return {
+      view: 'subject-dashboard',
+      subjectCode: decodeURIComponent(parts[1]).toUpperCase(),
+    };
+  }
+  if (head === 'practice' && parts[1]) {
+    return {
+      view: 'subject-dashboard',
+      subjectCode: decodeURIComponent(parts[1]).toUpperCase(),
+    };
+  }
+  return { view: 'subject-selector' };
+}
+
+function setHash(path) {
+  const target = path.startsWith('#') ? path : `#${path}`;
+  if (window.location.hash !== target) {
+    window.location.hash = target;
+  }
+}
+
+function AppShell() {
+  const [route, setRoute] = useState(() => parseHashRoute());
+  const [theme, setTheme] = useState(() =>
+    new URLSearchParams(window.location.search).get('theme') === 'dark' ? 'dark' : 'light'
+  );
   const [activeSemester, setActiveSemester] = useState(1);
-  
-  const [isMobileMode] = useState(false);
+
   const [toastVisible, setToastVisible] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const timerRef = useRef(null);
   const wobbleTimeoutRef = useRef(null);
+
+  // Sync with browser hash navigation (back / forward / shared deep links)
+  useEffect(() => {
+    const onHashChange = () => {
+      setRoute(parseHashRoute());
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   /* Synchronize html theme attribute and browser theme-color with React state */
   useEffect(() => {
@@ -48,168 +134,71 @@ function App() {
     }
   }, [theme]);
 
-  /* Synchronize force-mobile-mode class with React state */
-  useEffect(() => {
-    if (isMobileMode) {
-      document.body.classList.add('force-mobile-mode');
-    } else {
-      document.body.classList.remove('force-mobile-mode');
-    }
-  }, [isMobileMode]);
-
-  /* Toggle Light / Dark Mode globally */
   const toggleTheme = useCallback(() => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
-  /* Show a transient notification toast across any view */
   const showToast = useCallback((message) => {
     if (timerRef.current) clearTimeout(timerRef.current);
-
     setToastMessage(message);
     setToastVisible(true);
-
-    timerRef.current = setTimeout(() => {
-      setToastVisible(false);
-    }, 2600);
+    timerRef.current = setTimeout(() => setToastVisible(false), 2800);
   }, []);
 
-  /* Unified Prospero top navigation handler */
-  const handleProsperoNavigate = useCallback((route) => {
-    if (route === 'home') {
-      setView('subject-selector');
-    } else if (route === 'classroom') {
-      setView('classroom-finder');
-    } else if (route === 'faculty') {
-      setView('faculty-finder');
-    } else if (route === 'cgpa') {
-      setView('cgpa-calculator');
-    } else if (route === 'labs') {
-      setSelectedLabCode(null);
-      setSelectedSubjectCode(activeSemester === 2 ? 'LAB-SEM2' : activeSemester === 3 ? 'LAB-ALL' : 'LAB-SEM1');
-      setView('subject-dashboard');
-    }
+  const navigateHash = useCallback((hashPath) => {
+    setHash(hashPath);
+    setRoute(parseHashRoute());
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [activeSemester]);
+  }, []);
 
-  /* Cleanup timer on unmount */
+  const handleProsperoNavigate = useCallback(
+    (navId) => {
+      if (navId === 'home') navigateHash('#/');
+      else if (navId === 'classroom') navigateHash('#/rooms');
+      else if (navId === 'faculty') navigateHash('#/faculty');
+      else if (navId === 'cgpa') navigateHash('#/gpa');
+      else if (navId === 'labs') navigateHash('#/labs');
+      else if (navId === 'clubs') navigateHash('#/clubs');
+      else if (navId === 'lf') navigateHash('#/lost-found');
+    },
+    [navigateHash]
+  );
+
   useEffect(() => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, []);
 
-  /* Easter egg: listen for '67' to trigger confetti and wobbly page tilt */
+  /* Easter egg: listen for '67' to trigger confetti and wobbly page tilt (respects reduced motion) */
   useEffect(() => {
     let keyBuffer = '';
-    
     const handleKeyDown = (e) => {
-      // Ignore keys when modifier keys (like Ctrl, Alt, Meta) are held down
       if (e.ctrlKey || e.altKey || e.metaKey) return;
-      
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
       const key = e.key;
       if (key && key.length === 1) {
-        keyBuffer += key;
-        keyBuffer = keyBuffer.slice(-10); // Keep only the last 10 characters
-        
+        keyBuffer = (keyBuffer + key).slice(-10);
         if (keyBuffer.endsWith('67')) {
-          // Trigger confetti burst
-          confetti({
-            particleCount: 150,
-            spread: 80,
-            origin: { y: 0.6 }
-          });
-          
-          confetti({
-            particleCount: 60,
-            angle: 60,
-            spread: 55,
-            origin: { x: 0 }
-          });
-
-          confetti({
-            particleCount: 60,
-            angle: 120,
-            spread: 55,
-            origin: { x: 1 }
-          });
-          
-          // Clean up any existing wobble class and timer
-          if (wobbleTimeoutRef.current) {
-            clearTimeout(wobbleTimeoutRef.current);
-          }
-          document.body.classList.remove('easter-egg-wobble');
-          
-          // Trigger wobbly web page tilt (force reflow to restart animation if triggered rapidly)
-          void document.body.offsetWidth;
-          
-          document.body.classList.add('easter-egg-wobble');
-          
-          wobbleTimeoutRef.current = setTimeout(() => {
+          const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          if (!reduced) {
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+            confetti({ particleCount: 60, angle: 60, spread: 55, origin: { x: 0 } });
+            confetti({ particleCount: 60, angle: 120, spread: 55, origin: { x: 1 } });
+            if (wobbleTimeoutRef.current) clearTimeout(wobbleTimeoutRef.current);
             document.body.classList.remove('easter-egg-wobble');
-            wobbleTimeoutRef.current = null;
-          }, 1300); // matches the CSS animation duration
-
-          keyBuffer = ''; // Reset the buffer
-        }
-        /* --- 69 EASTER EGG BACKUP ---
-        else if (keyBuffer.endsWith('69')) {
-          const duration = 3000;
-          const end = Date.now() + duration;
-
-          (function frame() {
-            confetti({
-              particleCount: 15,
-              angle: 60,
-              spread: 55,
-              origin: { x: 0 },
-              colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff']
-            });
-            confetti({
-              particleCount: 15,
-              angle: 120,
-              spread: 55,
-              origin: { x: 1 },
-              colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff']
-            });
-
-            if (Date.now() < end) {
-              requestAnimationFrame(frame);
-            }
-          }());
-
-          // Brutalist animation
-          const rootElement = document.getElementById('root');
-          if (rootElement) {
-            rootElement.classList.add('easter-egg-brutalist');
+            void document.body.offsetWidth;
+            document.body.classList.add('easter-egg-wobble');
+            wobbleTimeoutRef.current = setTimeout(() => {
+              document.body.classList.remove('easter-egg-wobble');
+              wobbleTimeoutRef.current = null;
+            }, 1300);
           }
-          
-          let img = document.getElementById('easter-egg-69-img');
-          if (!img) {
-            img = document.createElement('img');
-            img.id = 'easter-egg-69-img';
-            img.src = mananImg;
-            img.className = 'easter-egg-image-overlay';
-            document.body.appendChild(img);
-          }
-          img.style.display = 'block';
-
-          setTimeout(() => {
-            if (rootElement) {
-              rootElement.classList.remove('easter-egg-brutalist');
-            }
-            if (img) {
-              img.style.display = 'none';
-            }
-          }, 3000);
-
-          keyBuffer = ''; // Reset the buffer
+          keyBuffer = '';
         }
-        */
       }
     };
-    
-    window.addEventListener('keydown', handleKeyDown, true); // use capture to ensure it handles keyboard event anywhere
+    window.addEventListener('keydown', handleKeyDown, true);
     return () => {
       window.removeEventListener('keydown', handleKeyDown, true);
       if (wobbleTimeoutRef.current) clearTimeout(wobbleTimeoutRef.current);
@@ -223,176 +212,228 @@ function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onNavigate={handleProsperoNavigate}
-        onBackToLanding={() => setView('landing')}
-        onComingSoon={showToast}
+        onBackToLanding={() => navigateHash('#/landing')}
       />
     ),
-    [theme, toggleTheme, handleProsperoNavigate, showToast]
+    [theme, toggleTheme, handleProsperoNavigate, navigateHash]
   );
 
-  // PAGE VIEW ROUTER
-  const renderContent = () => {
-    let content;
-    if (view === 'cgpa-calculator') {
-      content = (
-        <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
-          <CgpaCalculator
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onBack={() => setView('subject-selector')}
-            onBackToLanding={() => setView('landing')}
-            headerSlot={renderProsperoHeader('cgpa')}
-          />
-        </Suspense>
-      );
-    } else if (view === 'classroom-finder') {
-      content = (
-        <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
-          <ClassroomFinder
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onBack={() => setView('subject-selector')}
-            onBackToLanding={() => setView('landing')}
-            headerSlot={renderProsperoHeader('classroom')}
-          />
-        </Suspense>
-      );
-    } else if (view === 'faculty-finder') {
-      content = (
-        <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
-          <FacultyFinder
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onBack={() => setView('subject-selector')}
-            onBackToLanding={() => setView('landing')}
-            headerSlot={renderProsperoHeader('faculty')}
-          />
-        </Suspense>
-      );
-    } else if (view === 'subject-dashboard' && selectedSubjectCode) {
-      if (selectedSubjectCode.startsWith('LAB-')) {
-        content = (
-          <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
-            <LabDashboard 
-              key={`${selectedSubjectCode}-${selectedLabCode || 'menu'}`}
-              subjectCode={selectedSubjectCode}
-              initialLab={selectedLabCode}
-              theme={theme} 
-              onToggleTheme={toggleTheme} 
-              onBack={() => {
-                setSelectedLabCode(null);
-                setView('subject-selector');
-              }}
-              headerSlot={renderProsperoHeader('labs')}
-            />
-          </Suspense>
-        );
-      } else {
-        content = (
-          <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
-            <JaipurDashboard
-              key={selectedSubjectCode}
-              subjectCode={selectedSubjectCode}
-              theme={theme}
-              onToggleTheme={toggleTheme}
-              onBack={() => setView('subject-selector')}
-              onOpenLab={(actionCode, labItemCode) => {
-                setSelectedSubjectCode(actionCode);
-                setSelectedLabCode(labItemCode || null);
-                setView('subject-dashboard');
-                window.scrollTo({ top: 0, behavior: 'instant' });
-              }}
-              headerSlot={renderProsperoHeader('home')}
-            />
-          </Suspense>
-        );
-      }
-    } else if (view === 'subject-selector') {
-      content = (
-        <Suspense fallback={<div className="practice-loader-container"><div className="practice-spinner"></div></div>}>
-          <SubjectSelector
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onSelectSubject={(code) => {
-              setSelectedLabCode(null);
-              setSelectedSubjectCode(code);
-              setView('subject-dashboard');
-              window.scrollTo({ top: 0, behavior: 'instant' });
-            }}
-            activeSemester={activeSemester}
-            onChangeSemester={setActiveSemester}
-            onOpenCgpaCalculator={() => setView('cgpa-calculator')}
-            onOpenClassroomFinder={() => setView('classroom-finder')}
-            onOpenFacultyFinder={() => setView('faculty-finder')}
-            onBackToLanding={() => setView('landing')}
-            onNotify={showToast}
-            headerSlot={renderProsperoHeader('home')}
-          />
-        </Suspense>
-      );
-    } else {
-      content = (
-        <main className="landing-page" id="landing-page">
-          {/* Light/Dark Toggle Switch on landing page top right */}
-          <div className="landing-theme-toggle-wrapper">
-            <button 
-              className="theme-toggle-btn" 
-              onClick={toggleTheme}
-              title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-              aria-label="Toggle theme mode"
-              id="landing-theme-toggle"
-            >
-              {theme === 'light' ? (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
-                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                </svg>
-              )}
-              <span className="theme-toggle-slider">
-                <span className="theme-toggle-knob" />
-              </span>
-            </button>
-          </div>
+  const loader = (
+    <div className="practice-loader-container">
+      <div className="practice-spinner" />
+    </div>
+  );
 
-          <h1 className="landing-title" id="bithub-title">BitHub</h1>
-          <p className="landing-subtitle" id="campus-subtitle">Select your campus</p>
-
-          <div className="campus-grid" id="campus-grid">
-            <CampusCard
-              name="JAIPUR"
-              image={jaipurImg}
-              href="#"
-              disabled={false}
-              onClick={() => setView('subject-selector')}
-            />
-            <CampusCard
-              name="MESRA"
-              image={mesraImg}
-              href="/dev-root/index.html"
-              disabled={false}
-            />
-          </div>
-
-          <footer className="landing-footer" id="landing-footer">
-            © 2025–2026 Birla Institute of Technology | Team BitHub
-          </footer>
-        </main>
-      );
-    }
-
-    return (
-      <>
-        {content}
-        <Toast message={toastMessage} visible={toastVisible} />
-      </>
+  let content;
+  if (route.view === 'cgpa-calculator') {
+    content = (
+      <Suspense fallback={loader}>
+        <CgpaCalculator
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onBack={() => navigateHash('#/')}
+          onBackToLanding={() => navigateHash('#/landing')}
+          headerSlot={renderProsperoHeader('cgpa')}
+        />
+      </Suspense>
     );
-  };
+  } else if (route.view === 'classroom-finder') {
+    content = (
+      <Suspense fallback={loader}>
+        <ClassroomFinder
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onBack={() => navigateHash('#/')}
+          onBackToLanding={() => navigateHash('#/landing')}
+          headerSlot={renderProsperoHeader('classroom')}
+        />
+      </Suspense>
+    );
+  } else if (route.view === 'faculty-finder') {
+    content = (
+      <Suspense fallback={loader}>
+        <FacultyFinder
+          key={route.selfService ? 'faculty-me' : 'faculty-dir'}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onBack={() => navigateHash('#/')}
+          onBackToLanding={() => navigateHash('#/landing')}
+          onNotify={showToast}
+          initialSelfService={Boolean(route.selfService)}
+          headerSlot={renderProsperoHeader('faculty')}
+        />
+      </Suspense>
+    );
+  } else if (route.view === 'clubs') {
+    content = (
+      <Suspense fallback={loader}>
+        <ClubsHub
+          initialClubSlug={route.clubSlug || null}
+          initialEventId={route.eventId || null}
+          onSelectClubSlug={(slug) => navigateHash(slug ? `#/clubs/${encodeURIComponent(slug)}` : '#/clubs')}
+          onSelectEventId={(evId) => {
+            if (evId) setHash(`#/events/${encodeURIComponent(evId)}`);
+            else if (route.clubSlug) setHash(`#/clubs/${encodeURIComponent(route.clubSlug)}`);
+            else setHash('#/clubs');
+          }}
+          onBack={() => navigateHash('#/')}
+          onNotify={showToast}
+          headerSlot={renderProsperoHeader('clubs')}
+        />
+      </Suspense>
+    );
+  } else if (route.view === 'lost-found') {
+    content = (
+      <Suspense fallback={loader}>
+        <LostFoundBoard
+          onBack={() => navigateHash('#/')}
+          onNotify={showToast}
+          headerSlot={renderProsperoHeader('lf')}
+        />
+      </Suspense>
+    );
+  } else if (route.view === 'labs-hub') {
+    content = (
+      <Suspense fallback={loader}>
+        <LabsHub
+          theme={theme}
+          initialSemester="all"
+          onOpenLabFiles={(actionCode, itemCode) =>
+            navigateHash(itemCode ? `#/labs/${actionCode}/${itemCode}` : `#/labs/${actionCode}`)
+          }
+          onOpenPractice={(code) => navigateHash(`#/s/${code}`)}
+          onBack={() => navigateHash('#/')}
+          headerSlot={renderProsperoHeader('labs')}
+        />
+      </Suspense>
+    );
+  } else if (route.view === 'lab-files' && route.subjectCode) {
+    content = (
+      <Suspense fallback={loader}>
+        <LabDashboard
+          key={`${route.subjectCode}-${route.labCode || 'menu'}`}
+          subjectCode={route.subjectCode}
+          initialLab={route.labCode || null}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onBack={() => navigateHash('#/labs')}
+          headerSlot={renderProsperoHeader('labs')}
+        />
+      </Suspense>
+    );
+  } else if (route.view === 'subject-dashboard' && route.subjectCode) {
+    content = (
+      <Suspense fallback={loader}>
+        <JaipurDashboard
+          key={route.subjectCode}
+          subjectCode={route.subjectCode}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onBack={() => navigateHash('#/')}
+          onOpenLab={(actionCode, labItemCode) => {
+            if (actionCode?.startsWith('LAB-')) {
+              navigateHash(labItemCode ? `#/labs/${actionCode}/${labItemCode}` : `#/labs/${actionCode}`);
+            } else {
+              navigateHash('#/labs');
+            }
+          }}
+          headerSlot={renderProsperoHeader('home')}
+        />
+      </Suspense>
+    );
+  } else if (route.view === 'subject-selector') {
+    content = (
+      <Suspense fallback={loader}>
+        <SubjectSelector
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onSelectSubject={(code) => {
+            if (code.startsWith('LAB-')) navigateHash(`#/labs/${code}`);
+            else navigateHash(`#/s/${code}`);
+          }}
+          activeSemester={activeSemester}
+          onChangeSemester={setActiveSemester}
+          onOpenCgpaCalculator={() => navigateHash('#/gpa')}
+          onOpenClassroomFinder={() => navigateHash('#/rooms')}
+          onOpenFacultyFinder={() => navigateHash('#/faculty')}
+          onOpenClubs={(slug) => navigateHash(slug ? `#/clubs/${encodeURIComponent(slug)}` : '#/clubs')}
+          onOpenLabsHub={() => navigateHash('#/labs')}
+          onBackToLanding={() => navigateHash('#/landing')}
+          onNotify={showToast}
+          headerSlot={renderProsperoHeader('home')}
+        />
+      </Suspense>
+    );
+  } else {
+    content = (
+      <main className="landing-page" id="landing-page">
+        <div className="landing-theme-toggle-wrapper">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
+            aria-label="Toggle theme mode"
+            id="landing-theme-toggle"
+          >
+            {theme === 'light' ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="toggle-icon">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            )}
+            <span className="theme-toggle-slider">
+              <span className="theme-toggle-knob" />
+            </span>
+          </button>
+        </div>
 
-  return renderContent();
+        <span className="landing-kicker">BIRLA INSTITUTE OF TECHNOLOGY</span>
+        <h1 className="landing-title" id="bithub-title">BitHub</h1>
+        <p className="landing-subtitle" id="campus-subtitle">Select your campus</p>
+
+        <div className="campus-grid" id="campus-grid">
+          <CampusCard
+            name="JAIPUR"
+            image={jaipurImg}
+            href="#/"
+            disabled={false}
+            onClick={() => navigateHash('#/')}
+          />
+          <CampusCard
+            name="MESRA"
+            image={mesraImg}
+            href="/dev-root/index.html"
+            disabled={false}
+          />
+        </div>
+
+        <footer className="landing-footer" id="landing-footer">
+          © 2025–2026 Birla Institute of Technology | Team BitHub
+        </footer>
+      </main>
+    );
+  }
+
+  return (
+    <>
+      {content}
+      <AuthModal onNotify={showToast} />
+      <Toast message={toastMessage} visible={toastVisible} />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <ProsperoAuthProvider>
+      <AppShell />
+    </ProsperoAuthProvider>
+  );
 }
 
 export default App;

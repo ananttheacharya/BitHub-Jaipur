@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useProsperoAuth } from '../services/authContext';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -16,21 +17,15 @@ function ProsperoHeader({
   onToggleTheme,
   onNavigate,
   onBackToLanding,
-  onComingSoon,
 }) {
   const items = useMemo(() => NAV_ITEMS, []);
+  const { isSignedIn, user, openAuthModal } = useProsperoAuth();
 
-  const handleNavClick = (id) => {
-    if (id === 'clubs') {
-      onComingSoon?.('Clubs (M1) is coming soon!');
-      return;
-    }
-    if (id === 'lf') {
-      onComingSoon?.('Lost & Found (M2) is coming soon!');
-      return;
-    }
-    onNavigate?.(id);
-  };
+  const shortHandle = useMemo(() => {
+    if (!user?.email) return 'Account';
+    const local = user.email.split('@')[0] || 'Student';
+    return local.length > 14 ? `${local.slice(0, 12)}…` : local;
+  }, [user]);
 
   return (
     <header className="ph-header" id="prospero-header">
@@ -60,7 +55,7 @@ function ProsperoHeader({
               id={item.domId}
               className={`ph-nav-link ${isActive ? 'active' : ''}`}
               aria-current={isActive ? 'page' : undefined}
-              onClick={() => handleNavClick(item.id)}
+              onClick={() => onNavigate?.(item.id)}
             >
               {item.label}
             </button>
@@ -94,11 +89,19 @@ function ProsperoHeader({
 
         <button
           type="button"
-          className="ph-login-btn"
+          className={`ph-login-btn ${isSignedIn ? 'is-signed-in' : ''}`}
           id="header-login-btn"
-          onClick={() => onComingSoon?.('Institute sign-in (@bitmesra.ac.in) is coming soon!')}
+          onClick={() => openAuthModal({ tab: isSignedIn ? 'account' : 'signin' })}
+          title={isSignedIn ? user?.email : 'Sign in with @bitmesra.ac.in'}
         >
-          Login
+          {isSignedIn ? (
+            <>
+              <span className="ph-user-dot" aria-hidden="true" />
+              <span>{shortHandle}</span>
+            </>
+          ) : (
+            'Login'
+          )}
         </button>
       </div>
     </header>

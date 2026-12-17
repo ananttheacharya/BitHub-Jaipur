@@ -11,6 +11,7 @@ import {
 } from '../utils/moduleNotes';
 
 const PracticeMode = lazy(() => import('./PracticeMode'));
+import TopicVideoDrawer from './TopicVideoDrawer';
 
 function renderSubjectIcon(code) {
   switch (code) {
@@ -666,11 +667,11 @@ function JaipurDashboard({ subjectCode, theme, onToggleTheme, onBack, onOpenLab,
                 </svg>
               </button>
               {currentTopicsOpen && (
-                <ul className="sp-topics-list">
-                  {topics.map((topic) => (
-                    <li key={topic} className="sp-topic-pill">{topic}</li>
-                  ))}
-                </ul>
+                <TopicVideoDrawer
+                  subjectCode={subjectCode}
+                  moduleNumber={n}
+                  topics={topics}
+                />
               )}
             </div>
           )}

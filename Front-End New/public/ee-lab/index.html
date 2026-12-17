@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <script>/* hosts with clean URLs serve this folder as ".../ee-lab": restore the slash so relative paths resolve */ if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EE24102 Electrical Engineering Lab · BitHub</title>
+  <meta name="description" content="Interactive Complex Phasor Modified Nodal Analysis (MNA) simulator for BIT Jaipur EE24102 Electrical Engineering Lab covering all 10 experiments.">
+  <meta name="theme-color" content="#4A0E0E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c65575'/%3E%3Cpath d='M18 5L8 18h7l-1 9 10-13h-7z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ee.css">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript><p style="padding:2rem;font-family:sans-serif">The EE24102 Electrical Lab simulator requires JavaScript.</p></noscript>
+  <script src="core/mna.js"></script>
+  <script src="core/experiments.js"></script>
+  <script src="web/util.js"></script>
+  <script src="web/circuit.js"></script>
+  <script src="web/plots.js"></script>
+  <script src="web/tour.js"></script>
+  <script src="web/app.js"></script>
+</body>
+</html>

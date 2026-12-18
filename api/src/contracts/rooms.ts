@@ -16,6 +16,7 @@ export const isoDateTime = z.string().datetime({ offset: true });
 export const dayName = z.enum([
   "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
 ]);
+export const timetableSemester = z.number().int().min(1).max(12).nullable();
 
 /** teaching = normal day. Anything else comes from calendar_days. */
 export const dayKind = z.enum(["teaching", "holiday", "exam", "no_class", "event"]);
@@ -86,7 +87,7 @@ export const roomDayResponse = z.object({
     end: hhmm,
     subject: z.string(),
     course: z.string(),
-    semester: z.number().int().nullable(),
+    semester: timetableSemester,
     section: z.string().nullable(),
     facultyCodes: z.array(z.string()),
     status: z.enum(["CONFIRMED", "INFERRED"]),
@@ -116,12 +117,15 @@ export const gridResponse = availabilityBasis.omit({ basis: true }).extend({
 // ---------- GET /v2/timetable?course=&semester=&section= ----------
 export const timetableQuery = z.object({
   course: z.string().min(1),
-  semester: z.coerce.number().int().min(1).max(12),
+  semester: z.preprocess(
+    (v) => (v === null || v === "null" || v === "" ? null : v),
+    z.union([z.null(), z.coerce.number().int().min(1).max(12)]),
+  ),
   section: z.string().optional(),
 });
 export const timetableResponse = z.object({
   course: z.string(),
-  semester: z.number().int().nullable(),
+  semester: timetableSemester,
   section: z.string().nullable(),
   term: z.string(),
   timetableUpdatedAt: isoDateTime,
@@ -141,7 +145,7 @@ export const timetableResponse = z.object({
 export const cohortsResponse = z.object({
   cohorts: z.array(z.object({
     course: z.string(),
-    semester: z.number().int().nullable(),
+    semester: timetableSemester,
     section: z.string().nullable(),
   })),
 });

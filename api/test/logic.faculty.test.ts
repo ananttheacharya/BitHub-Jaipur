@@ -93,6 +93,27 @@ describe("state", () => {
     expect(JSON.stringify(s)).not.toMatch(/private note/);
     expect(contract.safeParse(s).success).toBe(true);
   });
+  it("a mixed-case faculty code matches entries case-insensitively", () => {
+    const s = facultyStatus(inp({
+      person: { ...person, facultyCode: "ABTh" },
+      entries: [entry({ start: "09:00", end: "09:50", facultyCodes: ["ABTH"], roomIds: ["CR-03"], subject: "Circuits" })],
+    }))!;
+    expect(s).toMatchObject({ state: "in_class", facultyCode: "ABTh", room: "CR-03" });
+  });
+  it("UTC away timestamps convert to college time (IST), including after 18:30 UTC", () => {
+    // 09:30 UTC == 15:00 IST on 2026-12-08
+    const sameDayUtc = [{ fromAt: "2026-12-08T03:30:00.000Z", untilAt: "2026-12-08T09:30:00.000Z", note: null }];
+    const s1 = facultyStatus(inp({ away: sameDayUtc, date: "2026-12-08", time: "09:20", consent: vis("status_and_room") }))!;
+    expect(s1).toMatchObject({ state: "away", label: "Away · until 3 pm", until: "15:00" });
+
+    // 19:00 UTC on Dec 8 == 00:30 IST on Dec 9 (date boundary!)
+    const crossesMidnight = [{ fromAt: "2026-12-08T12:00:00.000Z", untilAt: "2026-12-08T19:00:00.000Z", note: null }];
+    const sBefore = facultyStatus(inp({ away: crossesMidnight, date: "2026-12-08", time: "18:00", consent: vis("status_and_room") }))!;
+    expect(sBefore).toMatchObject({ state: "away", label: "Away · until 2026-12-09", until: null });
+
+    const sAfter = facultyStatus(inp({ away: crossesMidnight, date: "2026-12-09", time: "00:10", consent: vis("status_and_room") }))!;
+    expect(sAfter).toMatchObject({ state: "away", label: "Away · until 12:30 am", until: "00:30" });
+  });
   it("away for several days", () => {
     const away = [{ fromAt: "2026-12-07T00:00:00+05:30", untilAt: "2026-12-10T18:00:00+05:30", note: null }];
     const s = facultyStatus(inp({ away, consent: vis("status_and_room") }))!;

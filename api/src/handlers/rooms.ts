@@ -4,8 +4,17 @@ import * as c from "../contracts/rooms";
 import { collegeClock } from "../logic/clock";
 import { freeRooms, roomDay, roomGrid } from "../logic/rooms";
 import { DAY_NAMES } from "../logic/types";
-import { fail, ok, parseOr400, type Ctx, type Result } from "./types";
+import { fail, ok, parseOr400, type Ctx, type Result, type RoomWithType } from "./types";
 import type { RoomsRepo, TermInfo } from "./repo";
+
+const DAY_VIEWABLE_VENUE_TYPES = new Set<RoomWithType["venueType"]>([
+  "CLASSROOM",
+  "COMPUTER_LAB",
+  "SPECIALIZED_LAB",
+  "WORKSHOP",
+  "DRAWING_HALL",
+  "SEMINAR_HALL",
+]);
 
 const noTerm = () => fail(503, "TERM_NOT_LOADED", "No timetable has been imported yet.");
 
@@ -35,8 +44,12 @@ export async function getRoomDay(repo: RoomsRepo, classroomId: string, query: un
   const q = parseOr400(c.roomDayQuery, query);
   if (!q.ok) return q.res;
   return withTerm(repo, async (term) => {
-    const rooms = await repo.listRooms();
-    if (!rooms.some((r) => r.classroomId === classroomId)) return fail(404, "ROOM_NOT_FOUND", "No such classroom.");
+    const room = repo.getRoom
+      ? await repo.getRoom(classroomId)
+      : (await repo.listRooms()).find((r) => r.classroomId === classroomId) ?? null;
+    if (!room || !DAY_VIEWABLE_VENUE_TYPES.has(room.venueType)) {
+      return fail(404, "ROOM_NOT_FOUND", "No such classroom.");
+    }
     const [entries, calendar, overrides] = await Promise.all([
       repo.listEntries(term.id), repo.listCalendar(term.id), repo.listOverrides(term.id)]);
     return ok(roomDay({ termId: term.id, entries, calendar, overrides, classroomId, date: q.data.date }));

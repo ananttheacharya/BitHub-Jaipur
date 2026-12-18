@@ -2,18 +2,28 @@
 // This checks the SQL text and the empty-result paths. It is NOT a replacement for a run against real MySQL.
 import { describe, it, expect } from "vitest";
 import { drizzle } from "drizzle-orm/mysql2";
-import { drizzleFacultyRepo, drizzleRoomsRepo, hhmmOf, rowToEntry } from "../src/db/repos";
+import {
+  drizzleFacultyRepo, drizzleRoomsRepo, hhmmOf, isoOf,
+  MYSQL_TIMEZONE, mysqlPoolConfig, rowToEntry,
+} from "../src/db/repos";
+import { facultyAway } from "../src/db/schema/faculty";
 import type { timetableEntries } from "../src/db/schema/rooms";
 
-function fakeDb() {
+function fakeDb(handlers: Array<(sql: string, values: unknown[]) => unknown[] | null> = []) {
   const sqls: string[] = [];
   const params: unknown[][] = [];
+  const run = async (q: { sql: string }, values?: unknown[]) => {
+    const v = values ?? [];
+    sqls.push(q.sql); params.push(v);
+    for (const h of handlers) {
+      const res = h(q.sql, v);
+      if (res !== null) return [res, []];
+    }
+    return [[], []];
+  };
   const pool = {
-    query: async (q: { sql: string; rowsAsArray?: boolean }, values?: unknown[]) => {
-      sqls.push(q.sql); params.push(values ?? []);
-      return [[], []];
-    },
-    execute: async (q: { sql: string }, values?: unknown[]) => { sqls.push(q.sql); params.push(values ?? []); return [[], []]; },
+    query: run,
+    execute: run,
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return { db: drizzle(pool as any), sqls, params };
@@ -38,6 +48,14 @@ describe("row -> entry", () => {
     const e = rowToEntry(row({ timeValidationStatus: "UNVALIDATED", classroomId: null }));
     expect(e).toMatchObject({ start: null, end: null, status: "UNVALIDATED", roomIds: [] });
   });
+  it("uses faculty junction links and multiple roomIds when provided", () => {
+    const e = rowToEntry(row({ facultyCodeRaw: "RAW1", venueRaw: "CR-04 / CR-05", classroomId: "CR-04" }), {
+      facultyCodes: ["PRI", "COT"],
+      roomIds: ["CR-04", "CR-05"],
+    });
+    expect(e.facultyCodes).toEqual(["PRI", "COT"]);
+    expect(e.roomIds).toEqual(["CR-04", "CR-05"]);
+  });
   it("hhmmOf", () => { expect([hhmmOf("09:50:00"), hhmmOf(null)]).toEqual(["09:50", null]); });
 });
 
@@ -53,10 +71,33 @@ describe("rooms repo SQL", () => {
     expect(sqls[0]).toMatch(/from `timetable_entries` where `timetable_entries`.`term_id` = \?/i);
     expect(params[0]).toContain(7);
   });
-  it("rooms list only schedulable classrooms", async () => {
+  it("rooms list only schedulable classrooms; getRoom can fetch labs for room-day", async () => {
     const { db, sqls } = fakeDb();
     await drizzleRoomsRepo(db).listRooms();
     expect(sqls[0]).toMatch(/`is_schedulable_classroom` = \?/);
+    await drizzleRoomsRepo(db).getRoom!("CL-2");
+    expect(sqls[1]).toMatch(/from `classrooms` where `classrooms`.`classroom_id` = \?/i);
+    expect(sqls[1]).not.toMatch(/where.*`is_schedulable_classroom`/i);
+  });
+  it("listEntries reconstructs multiple faculty associations from timetable_entry_faculty and multiple rooms", async () => {
+    // Drizzle mysql2 reads positional column arrays (rowsAsArray: true) per table column order in schema/rooms.ts
+    const nowStr = "2026-12-08 00:00:00";
+    const { db, sqls } = fakeDb([
+      (s) => /from `timetable_entries`/i.test(s)
+        ? [[42, 7, "B.Tech CSE", 5, "A", "Tuesday", "9:00–9:50", "09:00:00", "09:50:00", "INFERRED", "Lab", "RAW", "CR-01 / CR-02", "CR-01", "x.csv", 2, null, nowStr, nowStr]]
+        : null,
+      (s) => /from `timetable_entry_faculty`/i.test(s)
+        ? [[42, "BETA", "CO_TEACHER"], [42, "ALPHA", "PRIMARY"]]
+        : null,
+      (s) => /from `venue_aliases`/i.test(s)
+        ? [["CR-01", "CR-01", nowStr, nowStr], ["CR-02", "CR-02", nowStr, nowStr]]
+        : null,
+    ]);
+    const list = await drizzleRoomsRepo(db).listEntries("7");
+    expect(sqls.some((s) => /from `timetable_entry_faculty`/i.test(s))).toBe(true);
+    expect(list).toHaveLength(1);
+    expect(list[0].facultyCodes).toEqual(["ALPHA", "BETA"]);
+    expect(list[0].roomIds).toEqual(["CR-01", "CR-02"]);
   });
 });
 
@@ -72,6 +113,27 @@ describe("faculty repo SQL", () => {
     expect(await drizzleFacultyRepo(db).removeAway("AAA", "5")).toBe(false);
     expect(sqls.some((s) => /^delete/i.test(s))).toBe(false);
     expect(sqls[0]).toMatch(/`faculty_away`.`id` = \? and `faculty_away`.`faculty_code` = \?/i);
+  });
+  it("non-numeric or invalid away ids never hit MariaDB", async () => {
+    for (const bad of ["abc", "NaN", "0", "-5", "1.5", "12abc", "", "99999999999999999999999"]) {
+      const { db, sqls } = fakeDb();
+      expect(await drizzleFacultyRepo(db).removeAway("AAA", bad), bad).toBe(false);
+      expect(sqls, bad).toEqual([]);
+    }
+  });
+  it("MySQL pool timezone is explicitly UTC ('Z') and Drizzle DATETIME round-trips cleanly", () => {
+    const cfg = mysqlPoolConfig({ host: "localhost", database: "bithub", timezone: "local" });
+    expect(MYSQL_TIMEZONE).toBe("Z");
+    expect(cfg.timezone).toBe("Z");
+    const utcStr = "2026-12-08T19:00:00.000Z";
+    const d = new Date(utcStr);
+    const driverVal = facultyAway.untilAt.mapToDriverValue(d);
+    expect(driverVal).toBe("2026-12-08 19:00:00.000");
+    const roundTripped = facultyAway.untilAt.mapFromDriverValue(driverVal as string);
+    expect(roundTripped instanceof Date ? roundTripped.toISOString() : String(roundTripped)).toBe(utcStr);
+    // Bare MySQL DATETIME string without offset must still be parsed as UTC, never host local (IST)
+    expect(isoOf("2026-12-08 19:00:00")).toBe("2026-12-08T19:00:00.000Z");
+    expect(isoOf(d)).toBe(utcStr);
   });
   it("saving consent is an upsert", async () => {
     const { db, sqls } = fakeDb();

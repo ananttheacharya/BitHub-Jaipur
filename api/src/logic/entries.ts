@@ -15,8 +15,8 @@ export interface RawRow {
 }
 
 export interface PrepareOptions {
-  /** A venue like "OD/CR 04" names a classroom among other places. true = treat that classroom as busy
-   *  (the honest answer is "might be in use"). Decision still open with Harsh; default true. */
+  /** A venue like "OD/CR 04" names a classroom among other places. Unified rule: true (every named classroom
+   *  counts as busy, because the honest answer is "might be in use"). */
   compositeCountsAsBusy?: boolean;
 }
 

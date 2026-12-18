@@ -5,18 +5,20 @@ const H = "date,kind,label,follows_day\n";
 const msgs = (t: string) => parseCalendarCsv(t).problems.map((p) => `${p.line}: ${p.message}`);
 
 describe("calendar.csv", () => {
-  it("accepts holidays, exam days, events and swapped days", () => {
+  it("accepts holidays, exam days, events, swapped days, and plain teaching rows", () => {
     const r = parseCalendarCsv(H + [
       "2026-12-25,holiday,Christmas,",
       "2026-12-14,exam,End semester exams,",
       "2026-12-20,event,Tech fest,",
       "2026-12-12,teaching,Saturday follows Wednesday,Wednesday",
       "2026-12-30,no_class,Winter break,",
+      "2026-12-08,teaching,,",
     ].join("\n"));
     expect(r.problems).toEqual([]);
-    expect(r.rows).toHaveLength(5);
+    expect(r.rows).toHaveLength(6);
     expect(r.rows[3]).toEqual({ date: "2026-12-12", kind: "teaching", label: "Saturday follows Wednesday", followsDay: "Wednesday" });
     expect(r.rows[0]).toEqual({ date: "2026-12-25", kind: "holiday", label: "Christmas", followsDay: null });
+    expect(r.rows[5]).toEqual({ date: "2026-12-08", kind: "teaching", label: null, followsDay: null });
   });
   it("works with Windows line endings and a blank last line", () => {
     expect(parseCalendarCsv("date,kind,label,follows_day\r\n2026-12-25,holiday,Christmas,\r\n\r\n").rows).toHaveLength(1);
@@ -33,7 +35,6 @@ describe("calendar.csv", () => {
       "2026-12-27,exam,Exams,Monday",          // 6 follows on a non-teaching day
       "2026-12-28,teaching,Swap,Funday",       // 7 bad weekday name
       "2026-12-09,teaching,Same day,Wednesday",// 8 2026-12-09 is a Wednesday
-      "2026-12-29,teaching,,",                 // 9 pointless row
     ].join("\n"))).toEqual([
       '2: "2026-02-30" is not a real date (use YYYY-MM-DD)',
       '3: "25-12-2026" is not a real date (use YYYY-MM-DD)',
@@ -42,7 +43,6 @@ describe("calendar.csv", () => {
       "6: follows_day only makes sense for a teaching day, not exam",
       '7: follows_day "Funday" must be a weekday name like Wednesday',
       "8: 2026-12-09 is already a Wednesday; follows_day Wednesday changes nothing",
-      "9: a plain teaching day needs no row; remove it, or add follows_day for a swapped day",
     ]);
   });
   it("rejects a date that appears twice", () => {

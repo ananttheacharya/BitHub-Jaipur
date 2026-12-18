@@ -9,6 +9,7 @@ export interface TermInfo { id: string; name: string; updatedAt: string }
 export interface RoomsRepo {
   getActiveTerm(): Promise<TermInfo | null>;
   listRooms(): Promise<RoomWithType[]>;
+  getRoom?(classroomId: string): Promise<RoomWithType | null>;
   listEntries(termId: string): Promise<Entry[]>;
   listCalendar(termId: string): Promise<CalendarRow[]>;
   listOverrides(termId: string): Promise<RoomOverride[]>;

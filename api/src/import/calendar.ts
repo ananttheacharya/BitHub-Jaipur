@@ -1,6 +1,6 @@
-// calendar.csv: date, kind, label, follows_day. One row per special date (holiday, exam, swapped day...).
-// Every other date is a normal teaching day. Returns the good rows AND every problem, so the import can show
-// all mistakes at once instead of stopping at the first.
+// calendar.csv: date, kind, label, follows_day. Accepts special dates (holiday, exam, swapped day...) as well
+// as plain teaching-day rows (e.g. term start/end anchors). Unlisted dates inside the loaded calendar range
+// resolve as normal teaching days. Returns the good rows AND every problem, so the import can show all mistakes at once.
 import { parseCsv } from "./csv";
 import { DAY_NAMES, type DayKind, type DayName } from "../logic/types";
 import type { CalendarRow } from "../logic/calendar";
@@ -42,7 +42,6 @@ export function parseCalendarCsv(text: string): CalendarParse {
     else {
       if (kind !== "teaching" && label === "") { bad(`${kind} needs a label (for example the holiday name)`); ok = false; }
       if (follows !== "" && kind !== "teaching") { bad(`follows_day only makes sense for a teaching day, not ${kind}`); ok = false; }
-      if (kind === "teaching" && follows === "" && label === "") { bad("a plain teaching day needs no row; remove it, or add follows_day for a swapped day"); ok = false; }
     }
     if (follows !== "" && !(DAY_NAMES as readonly string[]).includes(follows)) { bad(`follows_day "${follows}" must be a weekday name like Wednesday`); ok = false; }
     if (follows !== "" && ok && realDate(date)) {

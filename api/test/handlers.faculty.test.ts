@@ -50,11 +50,21 @@ describe("privacy", () => {
     expect(answers[1].body).toEqual(answers[0].body);
     expect(answers[2].body).toEqual(answers[0].body);
   });
-  it("a visible teacher's status follows the chosen visibility; the code is case-insensitive", async () => {
+  it("a visible teacher's status follows the chosen visibility; the code is case-insensitive (ABTh, ABTH, abth)", async () => {
     const r = await h.getFacultyStatus(rooms, fresh(), "aaa", {}, ctx);
     expect(r.status).toBe(200);
     expect(r.body).toMatchObject({ state: "in_class", room: "CR-03", until: "09:50", visibility: "status_and_room" });
     expect(f.facultyStatusResponse.safeParse(r.body).success).toBe(true);
+
+    const mixedRepo = h.memoryFacultyRepo([rec("ABTh", "Mixed Case", { consent: granted("status_only") })]);
+    for (const c of ["ABTh", "ABTH", "abth"]) {
+      const m = await h.getFacultyStatus(rooms, mixedRepo, c, {}, ctx);
+      expect(m.status, c).toBe(200);
+      expect(m.body).toMatchObject({ facultyCode: "ABTh", state: "no_class" });
+    }
+    const me = await h.getMe(mixedRepo, { userId: "u-ABTh", role: "faculty", facultyCode: "abth" }, ctx);
+    expect(me.status).toBe(200);
+    expect(me.body).toMatchObject({ facultyCode: "ABTh" });
   });
   it("list filters by name and department", async () => {
     const repo = fresh();
@@ -133,12 +143,15 @@ describe("a teacher's own screens", () => {
     const long = await h.postAway(repo, asFaculty("AAA"), { fromAt: NOW, untilAt: "2026-12-08T12:00:00+05:30", note: "x".repeat(81) }, ctx);
     expect(long.status).toBe(400);
   });
-  it("one teacher cannot delete another's away entry", async () => {
+  it("one teacher cannot delete another's away entry; invalid/non-numeric away ids are rejected safely", async () => {
     const repo = fresh();
     const add = await h.postAway(repo, asFaculty("AAA"), { fromAt: NOW, untilAt: "2026-12-08T12:00:00+05:30" }, ctx);
     const id = (add.body as { id: string }).id;
     const r = await h.deleteAway(repo, asFaculty("BBB"), id, ctx);
     expect(r.status).toBe(404);
     expect((await h.getMe(repo, asFaculty("AAA"), ctx) as h.Ok<{ away: unknown[] }>).body.away).toHaveLength(1);
+    expect((await h.deleteAway(repo, asFaculty("AAA"), "   ", ctx)).status).toBe(400);
+    expect((await h.deleteAway(repo, asFaculty("AAA"), "bad!id", ctx)).status).toBe(400);
+    expect((await h.deleteAway(repo, asFaculty("AAA"), "abc", ctx)).status).toBe(404);
   });
 });

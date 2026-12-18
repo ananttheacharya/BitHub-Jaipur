@@ -17,7 +17,7 @@ const freeFx = fx("free.json");
 const term = { id: "T", name: freeFx.term as string, updatedAt: freeFx.timetableUpdatedAt as string };
 const repo = h.memoryRoomsRepo({
   term, rooms: fx("rooms.json").rooms,
-  entries: prepareEntries(raw, index, "T", { compositeCountsAsBusy: false }), // same rule as the Python generator
+  entries: prepareEntries(raw, index, "T"), // unified rule: composite venues count as busy
   calendar: fx("calendar.json").days,
 });
 const ctx: h.Ctx = { now: () => new Date("2026-12-08T09:45:00Z"), audit: () => {} };
@@ -99,7 +99,7 @@ describe("errors use the contract's error shape", () => {
 describe("behaviour", () => {
   it("only the active term is used", async () => {
     const two = h.memoryRoomsRepo({ term: { id: "NEW", name: "Even semester 2027", updatedAt: term.updatedAt },
-      rooms: fx("rooms.json").rooms, entries: prepareEntries(raw, index, "T", { compositeCountsAsBusy: false }), calendar: [] });
+      rooms: fx("rooms.json").rooms, entries: prepareEntries(raw, index, "T"), calendar: [] });
     const r = (await h.getFreeRooms(two, { at: "2026-12-08T10:15:00+05:30" }, ctx)) as h.Ok<z.infer<typeof c.freeRoomsResponse>>;
     expect(r.body.rooms).toHaveLength(14); // no entries for the new term, so nothing is scheduled
     expect(r.body.term).toBe("Even semester 2027");
@@ -119,5 +119,44 @@ describe("behaviour", () => {
   it("no response says empty or vacant", async () => {
     const bodies = [await h.getFreeRooms(repo, {}, ctx), await h.getGrid(repo, { date: "2026-12-08" })];
     expect(JSON.stringify(bodies)).not.toMatch(/\b(empty|vacant)\b/i);
+  });
+  it("labs are queryable via room-day while remaining excluded from free/list endpoints", async () => {
+    const labRoom: h.RoomWithType = { classroomId: "CL-2", displayName: "Computer Lab 2", building: "Main", floor: "1st", capacity: 30, venueType: "COMPUTER_LAB" };
+    const nonPhysical: h.RoomWithType = { classroomId: "Online", displayName: "Online", building: null, floor: null, capacity: null, venueType: "NON_PHYSICAL" };
+    const labRepo = h.memoryRoomsRepo({
+      term: { id: "T1", name: "Test term", updatedAt: term.updatedAt },
+      rooms: fx("rooms.json").rooms,
+      extraRooms: [labRoom, nonPhysical],
+      entries: [entry({ start: "10:00", end: "10:50", roomIds: ["CL-2"], venueRaw: "CL-2", subject: "DSA Lab" })],
+      calendar: fx("calendar.json").days,
+    });
+    const listed = await h.getRooms(labRepo) as h.Ok<{ rooms: Array<{ classroomId: string }> }>;
+    expect(listed.body.rooms.map((r) => r.classroomId)).not.toContain("CL-2");
+    const day = await h.getRoomDay(labRepo, "CL-2", { date: "2026-12-08" }) as h.Ok<z.infer<typeof c.roomDayResponse>>;
+    expect(day.status).toBe(200);
+    expect(day.body.classes.map((x) => x.subject)).toEqual(["DSA Lab"]);
+    expect(c.roomDayResponse.safeParse(day.body).success).toBe(true);
+    expect((await h.getRoomDay(labRepo, "Online", { date: "2026-12-08" })).status).toBe(404);
+  });
+  it("supports null and valid semester values consistently across cohorts and timetable queries", async () => {
+    const nullSemEntry = entry({ course: "Workshop Cert", semester: null, section: null, day: "Monday", subject: "Orientation" });
+    const nullRepo = h.memoryRoomsRepo({
+      term: { id: "T1", name: "Test term", updatedAt: term.updatedAt },
+      rooms: fx("rooms.json").rooms,
+      entries: [nullSemEntry],
+      calendar: fx("calendar.json").days,
+    });
+    const coh = await h.getCohorts(nullRepo) as h.Ok<z.infer<typeof c.cohortsResponse>>;
+    expect(c.cohortsResponse.safeParse(coh.body).success).toBe(true);
+    expect(coh.body.cohorts).toEqual([{ course: "Workshop Cert", semester: null, section: null }]);
+
+    for (const semVal of [null, "null", ""]) {
+      const tt = await h.getTimetable(nullRepo, { course: "Workshop Cert", semester: semVal }) as h.Ok<z.infer<typeof c.timetableResponse>>;
+      expect(tt.status).toBe(200);
+      expect(tt.body.semester).toBeNull();
+      expect(c.timetableResponse.safeParse(tt.body).success).toBe(true);
+    }
+    expect((await h.getTimetable(nullRepo, { course: "Workshop Cert", semester: "0" })).status).toBe(400);
+    expect((await h.getTimetable(nullRepo, { course: "Workshop Cert", semester: "13" })).status).toBe(400);
   });
 });

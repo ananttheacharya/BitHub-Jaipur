@@ -60,8 +60,9 @@ export function facultyStatus(inp: FacultyInput): FacultyStatusOut | null {
   const head = { facultyCode: person.facultyCode, name: person.name, department: person.department, at };
 
   const { counted } = countable(inp.entries, inp.termId);
+  const codeKey = person.facultyCode.trim().toUpperCase();
   const mine = d.classesRun
-    ? counted.filter((e) => e.day === d.day && e.facultyCodes.includes(person.facultyCode))
+    ? counted.filter((e) => e.day === d.day && e.facultyCodes.some((c) => c.trim().toUpperCase() === codeKey))
         .sort((a, b) => a.start.localeCompare(b.start))
     : [];
   const roomOf = (e: Entry) => e.roomIds[0] ?? (e.venueRaw || null);

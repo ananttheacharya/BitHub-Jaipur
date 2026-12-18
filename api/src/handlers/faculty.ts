@@ -10,6 +10,9 @@ import type { FacultyRecord, FacultyRepo, RoomsRepo, StoredConsent } from "./rep
 
 export const CONSENT_TEXT_VERSION = "v1";
 
+const normalizeCode = (code: string) => code.trim().toUpperCase();
+const awayIdParam = z.string().trim().min(1).max(64).regex(/^[A-Za-z0-9_-]+$/, "Invalid away entry id.");
+
 const hidden = () => fail(404, "FACULTY_NOT_FOUND", "No such faculty member.");
 
 async function timetableFor(rooms: RoomsRepo) {
@@ -36,7 +39,7 @@ export async function getFacultyStatus(rooms: RoomsRepo, fac: FacultyRepo, code:
   if (!q.ok) return q.res;
   const tt = await timetableFor(rooms);
   if (!tt) return fail(503, "TERM_NOT_LOADED", "No timetable has been imported yet.");
-  const rec = await fac.getByCode(code.trim().toUpperCase());
+  const rec = await fac.getByCode(normalizeCode(code));
   if (!rec) return hidden();
   const clock = collegeClock(q.data.at ? new Date(q.data.at) : ctx.now());
   const s = facultyStatus({ person: rec.person, consent: rec.consent, away: rec.away, ...tt, date: clock.date, time: clock.time });
@@ -48,7 +51,7 @@ export async function getFacultyStatus(rooms: RoomsRepo, fac: FacultyRepo, code:
 async function ownRecord(fac: FacultyRepo, user: User | null): Promise<{ rec: FacultyRecord } | { res: Ok<ReturnType<typeof fail>["body"]> }> {
   const forbidden = { res: fail(403, "FORBIDDEN", "This is only for verified faculty.") };
   if (!user || user.role !== "faculty" || !user.facultyCode) return forbidden;
-  const rec = await fac.getByCode(user.facultyCode);
+  const rec = await fac.getByCode(normalizeCode(user.facultyCode));
   if (!rec || rec.userId !== user.userId) return forbidden;
   return { rec };
 }
@@ -106,8 +109,10 @@ export async function postAway(fac: FacultyRepo, user: User | null, body: unknow
 export async function deleteAway(fac: FacultyRepo, user: User | null, id: string, ctx: Ctx): Promise<Result<null>> {
   const own = await ownRecord(fac, user);
   if ("res" in own) return own.res;
-  const removed = await fac.removeAway(own.rec.person.facultyCode, id);
+  const parsedId = parseOr400(awayIdParam, id);
+  if (!parsedId.ok) return parsedId.res;
+  const removed = await fac.removeAway(own.rec.person.facultyCode, parsedId.data);
   if (!removed) return fail(404, "AWAY_NOT_FOUND", "No such away entry.");
-  ctx.audit({ actor: user!.userId, action: "faculty.away.removed", target: own.rec.person.facultyCode, detail: { id } });
+  ctx.audit({ actor: user!.userId, action: "faculty.away.removed", target: own.rec.person.facultyCode, detail: { id: parsedId.data } });
   return ok(null, 204);
 }

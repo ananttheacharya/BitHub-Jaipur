@@ -89,6 +89,25 @@ describe("freeRooms", () => {
       expect(r.calendarKnown).toBe(true);
       expect(r.warning).toBeNull();
     });
+    it("unlisted weekday inside covered calendar span resolves as normal teaching day without warning", () => {
+      const span = [
+        cal({ date: "2026-12-01", kind: "teaching" }),
+        cal({ date: "2026-12-25", kind: "holiday", label: "Christmas" }),
+      ];
+      const covered = freeRooms(base({ entries: busyTuesday, calendar: span, date: "2026-12-08" }));
+      expect(covered.dayKind).toBe("teaching");
+      expect(covered.calendarKnown).toBe(true);
+      expect(covered.warning).toBeNull();
+      expect(ids(covered)).not.toContain("CR-01");
+
+      const sun = freeRooms(base({ entries: busyTuesday, calendar: span, date: "2026-12-13" }));
+      expect(sun.dayKind).toBe("no_class");
+      expect(sun.calendarKnown).toBe(true);
+
+      const uncovered = freeRooms(base({ entries: busyTuesday, calendar: span, date: "2027-01-05" }));
+      expect(uncovered.calendarKnown).toBe(false);
+      expect(uncovered.warning).toMatch(/not loaded/i);
+    });
     it("exam day: timetable still used, with a warning", () => {
       const r = freeRooms(base({ entries: busyTuesday, calendar: [cal({ date: "2026-12-08", kind: "exam" })] }));
       expect(r.dayKind).toBe("exam");

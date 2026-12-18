@@ -1,5 +1,6 @@
-// Which kind of day is a date? Uses the academic calendar (calendar_days) when we have a row.
-// With no row we assume a normal day and say so (calendarKnown = false). Sunday is never a teaching day.
+// Which kind of day is a date? Uses the academic calendar (calendar_days) when we have a row,
+// or treats unlisted dates within the loaded calendar span as normal weekdays (Sunday = no_class).
+// Outside the covered calendar span (or when empty), calendarKnown = false with a warning.
 import type { DayKind } from "./types";
 import { DAY_NAMES } from "./types";
 import type { DayName } from "./types";
@@ -32,9 +33,20 @@ export function resolveDay(date: string, calendar: CalendarRow[]): ResolvedDay {
   const weekday = weekdayOf(date);
   const row = calendar.find((c) => c.date === date);
   if (!row) {
+    let minDate: string | null = null;
+    let maxDate: string | null = null;
+    for (const c of calendar) {
+      if (minDate === null || c.date < minDate) minDate = c.date;
+      if (maxDate === null || c.date > maxDate) maxDate = c.date;
+    }
+    const covered = minDate !== null && maxDate !== null && date >= minDate && date <= maxDate;
     if (weekday === "Sunday") {
       return { date, weekday, day: weekday, dayKind: "no_class", label: "Sunday", warning: null,
-        calendarKnown: false, classesRun: false };
+        calendarKnown: covered, classesRun: false };
+    }
+    if (covered) {
+      return { date, weekday, day: weekday, dayKind: "teaching", label: null,
+        warning: null, calendarKnown: true, classesRun: true };
     }
     return { date, weekday, day: weekday, dayKind: "teaching", label: null,
       warning: "Holiday list not loaded for this date. Showing the normal timetable.",

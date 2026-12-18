@@ -1,8 +1,8 @@
 // Express routers for the classroom finder (M3) and faculty finder (M4).
-// They only translate HTTP <-> handlers. Login and role checks are NOT here: mount them in the app
-// (M0's requireUser) before these routers, and tell the routers who is signed in with `getUser`.
-//   app.use("/v2", requireUser, v2Router({ rooms, faculty, ctx, getUser }))
-import express, { Router, type NextFunction, type Request, type Response } from "express";
+// M3 routes (rooms, timetable, calendar) are public.
+// M4 routes (/faculty*) require authentication (M0's requireUser), and /faculty/me* additionally checks faculty role.
+//   app.use("/v2", v2Router({ rooms, faculty, ctx, getUser, requireUser }))
+import express, { Router, type NextFunction, type Request, type RequestHandler, type Response } from "express";
 import * as h from "../handlers";
 
 export interface HttpDeps {
@@ -11,6 +11,8 @@ export interface HttpDeps {
   ctx: h.Ctx;
   /** The signed-in person for this request (from M0's requireUser), or null. */
   getUser: (req: Request) => h.User | null;
+  /** Auth middleware applied ONLY to protected faculty routes (/faculty*). Defaults to requiring getUser(req) !== null. */
+  requireUser?: RequestHandler;
   /** Called for unexpected errors (log them). Optional. */
   onError?: (err: unknown, req: Request) => void;
 }
@@ -40,12 +42,22 @@ export function roomsRouter(d: HttpDeps): Router {
 
 export function facultyRouter(d: HttpDeps): Router {
   const r = Router();
-  r.get("/faculty", wrap((req) => h.getFacultyList(d.rooms, d.faculty, req.query, d.ctx)));
-  r.get("/faculty/me", wrap((req) => h.getMe(d.faculty, d.getUser(req), d.ctx)));
-  r.put("/faculty/me/consent", wrap((req) => h.putConsent(d.faculty, d.getUser(req), req.body, d.ctx)));
-  r.post("/faculty/me/away", wrap((req) => h.postAway(d.faculty, d.getUser(req), req.body, d.ctx)));
-  r.delete("/faculty/me/away/:id", wrap((req) => h.deleteAway(d.faculty, d.getUser(req), String(req.params.id), d.ctx)));
-  r.get("/faculty/:facultyCode/status", wrap((req) => h.getFacultyStatus(d.rooms, d.faculty, String(req.params.facultyCode), req.query, d.ctx)));
+  const requireAuth: RequestHandler = d.requireUser ?? ((req, res, next) => {
+    if (!d.getUser(req)) {
+      res.status(401).json({ error: { code: "NO_SESSION", message: "Sign in to view faculty status." } });
+      return;
+    }
+    next();
+  });
+  const fac = Router();
+  fac.use(requireAuth);
+  fac.get("/", wrap((req) => h.getFacultyList(d.rooms, d.faculty, req.query, d.ctx)));
+  fac.get("/me", wrap((req) => h.getMe(d.faculty, d.getUser(req), d.ctx)));
+  fac.put("/me/consent", wrap((req) => h.putConsent(d.faculty, d.getUser(req), req.body, d.ctx)));
+  fac.post("/me/away", wrap((req) => h.postAway(d.faculty, d.getUser(req), req.body, d.ctx)));
+  fac.delete("/me/away/:id", wrap((req) => h.deleteAway(d.faculty, d.getUser(req), String(req.params.id), d.ctx)));
+  fac.get("/:facultyCode/status", wrap((req) => h.getFacultyStatus(d.rooms, d.faculty, String(req.params.facultyCode), req.query, d.ctx)));
+  r.use("/faculty", fac);
   return r;
 }
 

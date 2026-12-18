@@ -78,6 +78,21 @@ def room_id(venue: str):
             or _LOOSE.get(re.sub(r"[^A-Z0-9]", "", venue.upper())))
 
 
+def room_ids(venue: str):
+    """Mirror api/src/logic/aliases.ts resolveVenue with compositeCountsAsBusy=True."""
+    whole = room_id(venue)
+    if whole:
+        return [whole]
+    if "/" not in venue:
+        return []
+    found = []
+    for part in venue.split("/"):
+        rid = room_id(part)
+        if rid and rid not in found:
+            found.append(rid)
+    return found
+
+
 def mins(hhmm: str) -> int:
     return int(hhmm[:2]) * 60 + int(hhmm[3:])
 
@@ -91,11 +106,12 @@ def load():
     with open(MASTER, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             s, e, status = parse_time(r["time"])
+            rids = room_ids(r["venue"])
             rows.append({
                 "course": r["course"], "semester": int(r["semester"]) if r["semester"].isdigit() else None,
                 "section": r["section"] or None, "day": r["day"], "start": s, "end": e,
                 "status": status, "subject": r["subject"], "faculty": codes(r["faculty_code"]),
-                "venue": r["venue"], "room": room_id(r["venue"]),
+                "venue": r["venue"], "rooms": rids, "room": rids[0] if rids else None,
             })
     return rows
 
@@ -127,11 +143,11 @@ def main() -> int:
         w0 = mins(at); w1 = w0 + minutes
         out = []
         for rm in rooms:
-            busy = [r for r in counted if r["room"] == rm["classroomId"] and r["day"] == day
+            busy = [r for r in counted if rm["classroomId"] in r["rooms"] and r["day"] == day
                     and mins(r["start"]) < w1 and mins(r["end"]) > w0]
             if busy:
                 continue
-            later = sorted((mins(r["start"]) for r in counted if r["room"] == rm["classroomId"]
+            later = sorted((mins(r["start"]) for r in counted if rm["classroomId"] in r["rooms"]
                             and r["day"] == day and mins(r["start"]) >= w1))
             until = f"{later[0]//60:02d}:{later[0]%60:02d}" if later else None
             out.append({**{k: rm[k] for k in ("classroomId", "displayName", "building", "floor", "capacity")},
@@ -155,8 +171,9 @@ def main() -> int:
     # a busy room on Tuesday for the room-day example
     by_room = defaultdict(list)
     for r in counted:
-        if r["room"] and r["day"] == day:
-            by_room[r["room"]].append(r)
+        if r["day"] == day:
+            for rid in r["rooms"]:
+                by_room[rid].append(r)
     best = max(by_room, key=lambda k: len(by_room[k]))
     cls = sorted(by_room[best], key=lambda r: r["start"])
     gaps, cur = [], mins(college_start)
@@ -179,7 +196,7 @@ def main() -> int:
     for rm in rooms:
         cells = []
         for h in hours:
-            hit = [r for r in counted if r["room"] == rm["classroomId"] and r["day"] == day
+            hit = [r for r in counted if rm["classroomId"] in r["rooms"] and r["day"] == day
                    and mins(r["start"]) < (h + 1) * 60 and mins(r["end"]) > h * 60]
             cells.append({"state": "class" if hit else "no_class",
                           "subject": hit[0]["subject"] if hit else None})

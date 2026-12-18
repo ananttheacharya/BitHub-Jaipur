@@ -4,22 +4,31 @@ import type { Entry, RoomOverride } from "../logic/types";
 import type { FacultyRecord, FacultyRepo, RoomsRepo, TermInfo } from "./repo";
 import type { RoomWithType } from "./types";
 
+export type MemoryRoom = RoomWithType & { isSchedulableClassroom?: boolean };
+
 export function memoryRoomsRepo(data: {
-  term: TermInfo | null; rooms: RoomWithType[]; entries: Entry[]; calendar: CalendarRow[]; overrides?: RoomOverride[];
+  term: TermInfo | null; rooms: MemoryRoom[]; extraRooms?: MemoryRoom[]; entries: Entry[]; calendar: CalendarRow[]; overrides?: RoomOverride[];
 }): RoomsRepo {
+  const allRooms = [...data.rooms, ...(data.extraRooms ?? [])];
+  const stripSched = ({ isSchedulableClassroom: _s, ...r }: MemoryRoom): RoomWithType => r;
   return {
     getActiveTerm: async () => data.term,
-    listRooms: async () => data.rooms,
+    listRooms: async () => data.rooms.filter((r) => r.isSchedulableClassroom !== false).map(stripSched),
+    getRoom: async (classroomId) => {
+      const r = allRooms.find((x) => x.classroomId === classroomId);
+      return r ? stripSched(r) : null;
+    },
     listEntries: async (termId) => data.entries.filter((e) => e.termId === termId),
     listCalendar: async () => data.calendar,
     listOverrides: async () => data.overrides ?? [],
   };
 }
 
+const normCode = (code: string) => code.trim().toUpperCase();
+
 export function memoryFacultyRepo(records: FacultyRecord[]): FacultyRepo {
   let nextId = 1;
-  const norm = (s: string) => s.trim().toUpperCase();
-  const find = (code: string) => records.find((r) => norm(r.person.facultyCode) === norm(code)) ?? null;
+  const find = (code: string) => records.find((r) => normCode(r.person.facultyCode) === normCode(code)) ?? null;
   return {
     listFaculty: async () => records,
     getByCode: async (code) => find(code),

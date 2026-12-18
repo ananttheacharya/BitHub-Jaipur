@@ -14,9 +14,9 @@ const index = buildAliasIndex(parseAliasCsv(repoFile("tools", "timetable", "data
 const raw = parseCsv(repoFile("tools", "timetable", "data", "processed", "master_timetable.csv")) as unknown as RawRow[];
 const fx = (f: string) => JSON.parse(readFileSync(join(process.cwd(), "test", "fixtures", "rooms", f), "utf8"));
 const rooms = fx("rooms.json").rooms.map(({ venueType: _v, ...r }: { venueType: string }) => r);
-// The Python generator uses the stricter rule (composite venues block nothing), so match it here.
-const entries = prepareEntries(raw, index, "T", { compositeCountsAsBusy: false });
-const withComposite = prepareEntries(raw, index, "T", { compositeCountsAsBusy: true });
+// Unified rule: composite venues (e.g. "OD/CR 04") block the classrooms they name.
+const entries = prepareEntries(raw, index, "T");
+const withoutComposite = prepareEntries(raw, index, "T", { compositeCountsAsBusy: false });
 
 describe("real timetable", () => {
   it("711 rows: 393 CONFIRMED, 318 INFERRED, none unreadable", () => {
@@ -25,8 +25,8 @@ describe("real timetable", () => {
     expect(entries.filter((e) => e.status === "INFERRED")).toHaveLength(318);
     expect(entries.filter((e) => e.status === "UNVALIDATED")).toHaveLength(0);
   });
-  it("512 rows land in a CR room (502 plus 10 CL13 rows read as CR-13)", () => {
-    expect(entries.filter((e) => e.roomIds.length > 0)).toHaveLength(512);
+  it("521 rows land in a CR room (502 plain + 10 CL13 as CR-13 + 9 composite)", () => {
+    expect(entries.filter((e) => e.roomIds.length > 0)).toHaveLength(521);
   });
   it("free rooms Tuesday 15:15 for 50 min equals the example response", () => {
     const f = fx("free.json");
@@ -40,13 +40,17 @@ describe("real timetable", () => {
     const r = roomDay({ termId: "T", entries, calendar: [], classroomId: d.classroomId, date: d.date });
     expect(r).toEqual(d);
   });
-  it("counting composite venues as busy only ever removes rooms from the free list", () => {
+  it("counting composite venues as busy blocks OD/CR 04 on Monday and only removes rooms from free list", () => {
+    const mon = freeRooms({ termId: "T", termName: "t", timetableUpdatedAt: "2026-12-05T12:00:00+05:30", entries, rooms,
+      calendar: [], date: "2026-12-07", time: "15:15", minutes: 50 }).rooms.map((x) => x.classroomId);
+    expect(mon).not.toContain("CR-04");
+    expect(mon).not.toContain("CR-05");
     for (const time of ["09:00", "10:15", "12:30", "15:15", "17:00"]) {
       for (const date of ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"]) {
         const args = { termId: "T", termName: "t", timetableUpdatedAt: "2026-12-05T12:00:00+05:30", rooms,
           calendar: [], date, time, minutes: 50 };
-        const loose = freeRooms({ ...args, entries }).rooms.map((x) => x.classroomId);
-        const strict = freeRooms({ ...args, entries: withComposite }).rooms.map((x) => x.classroomId);
+        const loose = freeRooms({ ...args, entries: withoutComposite }).rooms.map((x) => x.classroomId);
+        const strict = freeRooms({ ...args, entries }).rooms.map((x) => x.classroomId);
         expect(strict.every((id) => loose.includes(id))).toBe(true);
       }
     }
